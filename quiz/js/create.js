@@ -1,14 +1,14 @@
 // JinjaQuiz: quiz oluşturma sayfası (/quiz/create/). Sanatçı ve şarkı araması ayrı sekmelerde;
 // sanatçının popüler şarkıları ve tüm albümleri tek tek ya da topluca eklenebilir.
 import { searchArtists, searchTracks, artistInfo, artistTop, artistAlbums, albumTracks, ownTracks, isAlternate, customLists, saveCustom, removeCustom, cleanTracks, fold, cdn } from "./music.js?v=5de02ecb";
-import { fetchCommunity, loadFull, publishQuiz, removeQuiz, myPubkey, myPubs, MIN_TRACKS, MAX_TRACKS } from "./community.js?v=d090c9f6";
+import { fetchCommunity, loadFull, publishQuiz, removeQuiz, myPubkey, myPubs, MIN_TRACKS, MAX_TRACKS } from "./community.js?v=1c065b7f";
 import { TCATS, TART, EMOJIS, T_MIN, T_MAX, cleanItems, cleanCat, cleanEmoji, isTF, IMG } from "./trivia.js?v=407248e6";
 import { cleanOps, RANK_PTS, OP_PTS } from "./engine.js?v=98cadfe4";
 import { isBadName, isBadText } from "./badwords.js?v=6a18ca32";
 import { quizSlug, slugify } from "./slug.js?v=52460850";
 import { initI18n } from "./i18n.js?v=fde6c7b9";
 import { rankItems } from "./rank.js?v=0f5feb29";
-import { OP_MIN } from "./community.js?v=d090c9f6";
+import { OP_MIN } from "./community.js?v=1c065b7f";
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);

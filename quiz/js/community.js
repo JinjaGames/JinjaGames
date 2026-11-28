@@ -285,7 +285,11 @@ export async function removeQuiz(q) {
   if (!ok) throw Error("Kaldırılamadı. Bağlantını kontrol et.");
 }
 
+// Deneme kipi (yalnızca yerel geliştirme sunucusunda, localStorage "jqOffline" = "1"): hiçbir kayıt röleye gitmez,
+// başarılı sayılır. Denemelerde oynanan oyunlar, profiller ve puanlar gerçek verilere karışmasın diye.
+const OFFLINE = (() => { try { return /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && localStorage.getItem("jqOffline") === "1"; } catch { return false; } })();
 export async function sendToRelays(e) {
+  if (OFFLINE) return true;
   const results = await Promise.all(RELAYS.map((url) => relayCall(url,
     (ws) => ws.send(JSON.stringify(["EVENT", e])),
     (x) => (x[0] === "OK" && x[1] === e.id ? !!x[2] : undefined), 7000)));
@@ -321,6 +325,7 @@ addEventListener("pagehide", () => outboxFlush());
 /** Birden çok kaydı her röleye tek bağlantıyla gönderir. Dönüş: en az bir rölenin kabul ettiği kayıt kimlikleri. */
 export async function sendMany(events) {
   const ok = new Set();
+  if (OFFLINE) { for (const e of events) ok.add(e.id); return ok; }
   if (!events.length) return ok;
   const want = new Set(events.map((e) => e.id));
   await Promise.all(RELAYS.map((url) => {

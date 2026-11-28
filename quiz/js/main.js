@@ -1,133 +1,48 @@
 import { PRESETS, MIXES, loadTracks, searchArtists, customLists, saveCustom, removeCustom, fold, cdn, realPic, loadPresetPictures } from "./music.js?v=5de02ecb";
 import { sfx, sfxEnabled, setSfx, setSfxVolume } from "./sfx.js?v=6879311b";
 import { randomName } from "./names.js?v=cd76f969";
-import { fetchCommunity, loadFull, removeQuiz, hideQuiz, unhideQuiz, hiddenList, mixPics, myPubkey } from "./community.js?v=d090c9f6";
+import { fetchCommunity, loadFull, removeQuiz, hideQuiz, unhideQuiz, hiddenList, mixPics, myPubkey } from "./community.js?v=1c065b7f";
 import { Game, MAX_PLAYERS, RANK_PTS, OP_PTS, NUM_BONUS } from "./engine.js?v=98cadfe4";
-import { lbKey, loadBoard, peekBoard, submitScore, myBest, isMine, syncMine, claimMine, playerScores, LB_TOP, LB_QUESTIONS } from "./board.js?v=9e0f6214";
-import { quizSlug, slugTable } from "./slug.js?v=52460850";
-import { maskName, maskText, isBadName } from "./badwords.js?v=6a18ca32";
+import { peekBoard, submitScore, myBest, isMine, playerScores, LB_QUESTIONS } from "./board.js?v=96dcd6b9";
+import { slugTable } from "./slug.js?v=52460850";
+import { maskName, maskText } from "./badwords.js?v=6a18ca32";
 import { AVATARS, ICON_AVATARS, LETTER_AVATARS, isLetterAvatar } from "./avatars.js?v=7a799e4a";
 import { RANK_QUIZZES, RANK_CATS, rankItems, fromYouTube } from "./rank.js?v=0f5feb29";
-import { TRIVIA, TCATS, TART, EMOJIS, cleanItems, IMG, ANI_IMG, FLAG, flagUrl, cleanEmo, SHAPE, shapeUrl } from "./trivia.js?v=407248e6";
+import { TRIVIA, TCATS, TART, EMOJIS, cleanItems, flagUrl, shapeUrl } from "./trivia.js?v=407248e6";
 import { ANIME_QUIZZES, ERAS, animeItems, animeOps, animeCounts } from "./anime.js?v=f898caad";
-import { NUMCATS, fmtNum, farEnough, numChain } from "./numdata.js?v=3b722d65";
+import { NUMCATS, fmtNum, numChain } from "./numdata.js?v=3b722d65";
 import { hostRoom, guestRoom, newCode, validCode } from "./net.js?v=89a4c749";
-import { announceLobby, listLobbies } from "./lobbies.js?v=3a7a866c";
-import { countPlay, loadPlays, plays, players, onPlays, playsLoaded } from "./plays.js?v=087f2206";
+import { announceLobby, listLobbies } from "./lobbies.js?v=b125067b";
+import { countPlay, loadPlays, plays, players, onPlays, playsLoaded } from "./plays.js?v=c986fd3d";
 import { dailyQuiz, dailyDate, dailyLeft, dailyLabel, dailyResult, saveDaily, dailyStreak } from "./daily.js?v=f077d9fe";
 import { initI18n, LANG, applyLang } from "./i18n.js?v=fde6c7b9";
 import { initTabs, tabsUpdate, lobbyElsewhere, pidTaken, takeLobby } from "./tabs.js?v=cf76c530";
-import { favList, isFav, favCount, toggleFav, loadFavs, onFavs, favKey } from "./favs.js?v=4c3560b8";
-import { linkSoon } from "./identity.js?v=bd978f78";
-import { profileSource, profileDirty, loadProfile } from "./pubprofile.js?v=0c4674ef";
+import { favList, isFav, favCount, toggleFav, loadFavs, onFavs, favKey } from "./favs.js?v=52cf1ad9";
+import { linkSoon } from "./identity.js?v=b51260f3";
+import { profileSource, profileDirty, loadProfile } from "./pubprofile.js?v=e589c94d";
 import { bump as statBump, totals as statTotals, seedStats } from "./stats.js?v=07f89cd5";
 import { initAccount, googleButton, googlePrompt, signOut, account, onAccount, accountReady, push as pushAccount } from "./account.js?v=f148791d";
+import { $, $$, AVATAR_ICONS, COLORS, PHOTO, app, cleanView, esc, fail, ic, lvl, num, sheet, sheetBody, skCards, skRows, store, toast, uid } from "./ui.js?v=34c5fb61";
+import { TEN, animateCounts, boardHtml, confetti, fillBoards, isStreakKey, lbOf, rankingHtml } from "./results.js?v=f24109a2";
+import { numStage, opAnswers, opPicks, opStage, rankAnswers, rankRedraw, rankStage, rk, rkFilled, rkPicks, rkPlace, rkRemove, yt, ytPaint, ytPause, ytPlay, ytState, ytVolume } from "./stages.js?v=39330695";
+import { CHAT_MAX, chat, chatAdd, chatBuild, chatClean, chatMinimize, chatReset, chatSend, chatVis, emoOpen, emoShow, hostChat, hostEmo } from "./chat.js?v=83b4edce";
+import { audio, gainOf, listen, player, playsUsed, prime, reversedClip, rgain, stopClip, volume } from "./audio.js?v=66ec1563";
 
-// ---------- yardımcılar ----------
-const $ = (s, r = document) => r.querySelector(s);
-const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const esc = (s) =>
-  String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-const ic = (n, cls = "") =>
-  `<i class="ic ${esc(cls)}" aria-hidden="true" style="--i:url(assets/icons/${/^[a-z0-9-]{1,32}$/.test(n) ? n : "music"}.svg?v=2)"></i>`;
-const store = {
-  get(k, d, s = localStorage) {
-    try {
-      return JSON.parse(s.getItem(k)) ?? d;
-    } catch {
-      return d;
-    }
-  },
-  set(k, v, s = localStorage) {
-    try {
-      s.setItem(k, JSON.stringify(v));
-    } catch {}
-  },
-  del(k, s = localStorage) {
-    try {
-      s.removeItem(k);
-    } catch {}
-  },
-};
-const uid = () => Math.random().toString(36).slice(2, 12);
-// Yüklenirken iskelet görünüm (dönen simge yerine içeriğin taslağı)
-const skRows = (n = 4) => `<div class="skWrap" aria-busy="true" aria-label="Yükleniyor">${Array.from({ length: n }, (_, i) => `<div class="skRow" style="--i:${i}"><span class="sk skAv"></span><span class="skCol"><span class="sk skL" style="width:${60 - (i % 3) * 12}%"></span><span class="sk skL" style="width:${34 + (i % 2) * 10}%"></span></span></div>`).join("")}</div>`;
-const skCards = (n = 4) => Array.from({ length: n }, (_, i) => `<div class="skCard" style="--i:${i}" aria-hidden="true"><span class="sk skArt"></span><span class="sk skL" style="width:70%"></span><span class="sk skL" style="width:45%"></span></div>`).join("");
-
-const AVATAR_ICONS = ICON_AVATARS;
-const COLORS = ["coral", "violet", "mint", "gold", "sky", "rose"];
-const LEVELS = { 5: "Kolay", 3: "Orta", 1: "Zor" };
-// tersten çalınan quizde zorluklar: kolay 10, orta 5, zor 3 sn
-const RLEVELS = { 10: "Kolay", 5: "Orta", 3: "Zor" };
-const lvl = (clip, rev) => (rev ? RLEVELS : LEVELS)[clip] || "";
-const PHOTO = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]{1,30000}$/;
-const num = (v) => (Number.isFinite(Number(v)) ? Number(v) : 0);
-
-// Kurucudan gelen oyun durumu (başka birinin tarayıcısı) tür tür süzülür: sayılar sayı, kimlikler
-// güvenli karakter, adresler yalnızca Deezer CDN'i, profil parçaları izin listesinden.
-const NUM = new Set(["ys", "slots", "rankAt", "pts", "count", "clip", "score", "round", "points", "ms", "index", "set", "seconds", "start", "end", "offset", "autoAt", "now", "streak", "lbr", "hits", "pool", "v", "out", "bonus"]);
-const IDK = new Set(["id", "pid", "host", "me", "code"]);
-function cleanView(x, k = "", depth = 0) {
-  if (depth > 10) return null;
-  if (Array.isArray(x)) return x.slice(0, 500).map((y) => cleanView(y, k, depth + 1));
-  if (x && typeof x === "object") {
-    const o = {};
-    for (const [kk, v] of Object.entries(x).slice(0, 300)) {
-      if (kk === "__proto__" || kk === "constructor" || kk === "prototype") continue;
-      o[kk.replace(/[^A-Za-z0-9_-]/g, "").slice(0, 40)] = cleanView(v, kk, depth + 1);
-    }
-    return o;
-  }
-  if (NUM.has(k)) return x == null ? null : num(x);
-  if (IDK.has(k)) return String(x ?? "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 40);
-  if (k === "url" || k === "cover" || k === "picture") return cdn(x);
-  if (k === "photo") return PHOTO.test(x || "") ? x : "";
-  if (k === "pic") return IMG.test(x || "") || ANI_IMG.test(x || "") ? x : null;
-  if (k === "flag" || k === "qflag") return FLAG.test(x || "") ? x : null;
-  if (k === "qshape") return SHAPE.test(x || "") ? x : null;
-  if (k === "emo") return cleanEmo(x) || null;
-  if (k === "avatar") return AVATARS.includes(x) ? x : "headphones";
-  if (k === "color") return COLORS.includes(x) ? x : "coral";
-  if (k === "art") return x === "hero" ? "hero" : "";
-  if (k === "emoji") return EMOJIS.includes(x) ? x : "";
-  if (k === "kind") return ["trivia", "rank", "op", "num"].includes(x) ? x : "song";
-  if (k === "f") return /^[a-z]{2}(-[a-z]{2,3})?$/.test(x || "") ? x : "";
-  if (k === "e") return cleanEmo(x) || "";
-  if (k === "lid") return lbKey(x);
-  if (k === "yt") return /^[\w-]{11}$/.test(x || "") ? x : null;
-  if (typeof x === "string") return x.slice(0, 300);
-  return typeof x === "number" || typeof x === "boolean" || x === null ? x : null;
-}
-
-const app = $("#app");
-const sheet = $("#sheet");
-const sheetBody = $("#sheetBody");
 initI18n();
 
-let profile = store.get("jqProfile", null);
+export let profile = store.get("jqProfile", null);
 const hadPid = !!store.get("jqPid", null, sessionStorage);
-let pid = store.get("jqPid", null, sessionStorage) || uid();
+export let pid = store.get("jqPid", null, sessionStorage) || uid();
 store.set("jqPid", pid, sessionStorage);
 
 const ui = { cat: "", genre: "Keşfet", query: "", results: null, searching: false, community: null, communityErr: false };
-let mode = null; // { role: "host"|"guest"|"solo", game?, net?, code }
-let view = null; // oyuncuya özel oyun durumu
+export let mode = null; // { role: "host"|"guest"|"solo", game?, net?, code }
+export let view = null; // oyuncuya özel oyun durumu
 let lastSig = "";
 let lastCore = "";
 
-// ---------- bildirim ----------
-let toastT;
-function toast(msg, kind = "") {
-  const t = $("#toast");
-  t.textContent = msg;
-  t.className = "show " + kind;
-  clearTimeout(toastT);
-  toastT = setTimeout(() => (t.className = ""), 3200);
-}
-const fail = (e) => toast(e?.message || String(e), "bad");
-
 // ---------- profil ----------
-function avatar(p, size = "") {
+export function avatar(p, size = "") {
   const color = COLORS.includes(p.color) ? p.color : "coral";
   const av = AVATARS.includes(p.avatar) ? p.avatar : "headphones";
   return `<span class="av ${color} ${esc(size)}">${PHOTO.test(p.photo || "") ? `<img src="${esc(p.photo)}" alt="">` : isLetterAvatar(av) ? `<span class="avL" aria-hidden="true">${av}</span>` : ic(av)}</span>`;
@@ -142,7 +57,7 @@ function setTheme(t) {
   $('meta[name="theme-color"]')?.setAttribute("content", light ? "#f6f3ee" : "#0d0d10");
 }
 let barHtml = "";
-function topbar() {
+export function topbar() {
   const inRoom = mode && mode.role !== "solo" && screen !== "room"; // solo oyunda "Lobiye dön" yok
   const html = `
     ${screen === "home" ? `<a class="jg-back" href="/" title="JinjaGames ana sayfasına dön" aria-label="JinjaGames ana sayfasına dön"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg><img src="/favicon-j-shuriken-32.png" width="20" height="20" alt=""></a>` : `<button class="jg-back" data-go="home" title="JinjaQuiz ana sayfasına dön" aria-label="JinjaQuiz ana sayfasına dön"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg><img src="/favicon-j-shuriken-32.png" width="20" height="20" alt=""></button>`}
@@ -171,231 +86,8 @@ function topbar() {
   }
 }
 
-// ---------- ses ----------
-const audio = new Audio();
-audio.preload = "auto";
-const volume = () => Math.min(1, Math.max(0, num(store.get("jqVolume", 0.8))));
-// Kulak sesi doğrusal duymaz: çubuk kareli eğriyle uygulanır. 0 = tamamen sessiz, en sağ = sesin tamamı.
-const gainOf = (v) => (v <= 0.001 ? 0 : v * v);
-audio.volume = gainOf(volume());
-// Bir olayı bekler; hata ya da zaman aşımında reddeder.
-function waitAudio(ev, ms) {
-  return new Promise((res, rej) => {
-    const done = (fn) => () => {
-      clearTimeout(t);
-      audio.removeEventListener(ev, ok);
-      audio.removeEventListener("error", bad);
-      fn();
-    };
-    const ok = done(res);
-    const bad = done(() => rej(Error("load")));
-    const t = setTimeout(done(() => rej(Error("timeout"))), ms);
-    audio.addEventListener(ev, ok, { once: true });
-    audio.addEventListener("error", bad, { once: true });
-  });
-}
-// iOS Safari: <audio> ancak kullanıcı dokunuşuyla bir kez çalındıktan sonra, sonradan (otomatik) başlatılabilir.
-// Bu yüzden ilk dokunuşta aynı eleman sessiz bir kayıtla "kilidi açılır"; sonraki tüm şarkılar bu elemanla çalınır.
-const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-const SILENT = (() => {
-  const n = 800, b = new Uint8Array(44 + n), v = new DataView(b.buffer);
-  const w = (o, t) => [...t].forEach((c, i) => (b[o + i] = c.charCodeAt(0)));
-  w(0, "RIFF"); v.setUint32(4, 36 + n, true); w(8, "WAVEfmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true);
-  v.setUint16(22, 1, true); v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true);
-  v.setUint16(34, 8, true); w(36, "data"); v.setUint32(40, n, true); b.fill(128, 44);
-  let bin = ""; for (const x of b) bin += String.fromCharCode(x);
-  return "data:audio/wav;base64," + btoa(bin);
-})();
-let audioUnlocked = false;
-function unlockAudio() {
-  if (audioUnlocked) return;
-  // Zaten bir şarkı yükleniyor/çalıyorsa o kendi dokunuşuyla zaten çalışır; elemanı bozma.
-  if (player.playing || player.loading) return;
-  try { rctx ??= new (window.AudioContext || window.webkitAudioContext)(); rctx.resume?.().catch(() => {}); } catch {}
-  const keep = audio.muted;
-  audio.muted = true;
-  audio.src = SILENT;
-  player.url = null; // gerçek şarkı sonra yeniden yüklensin
-  const p = audio.play();
-  const done = () => { audio.pause(); audio.muted = keep; };
-  if (p?.then) p.then(() => { audioUnlocked = true; done(); }, () => { audio.muted = keep; });
-  else { audioUnlocked = true; done(); }
-}
-for (const ev of ["touchend", "pointerup", "click", "keydown"]) addEventListener(ev, unlockAudio, { capture: true, passive: true });
-async function startAt(offset) {
-  // iOS, dokunuşsuz <audio> için hiç veri indirmez (loadedmetadata gelmez): sessiz başlatıp yüklemeyi tetikle.
-  if (audio.readyState < 1 && IOS) {
-    audio.muted = true;
-    audio.play().catch(() => {});
-  }
-  if (audio.readyState < 1) await waitAudio("loadedmetadata", 9000);
-  if (Math.abs(audio.currentTime - offset) > 0.05) {
-    const seeked = waitAudio("seeked", 5000);
-    audio.currentTime = offset;
-    await seeked;
-  }
-  if (audio.readyState < 3) await waitAudio("canplay", 5000).catch(() => {});
-  audio.volume = gainOf(volume());
-  audio.muted = audio.volume === 0;
-  await audio.play();
-}
-const player = { url: null, qid: null, playing: false, stopT: null, startedAt: 0, clip: 0 };
-function prime(url) {
-  url = cdn(url);
-  if (url && url !== player.url) {
-    player.url = url;
-    audio.src = url;
-    audio.load();
-  }
-}
-function stopClip() {
-  clearTimeout(player.stopT);
-  player.endAt = 0;
-  try { rsrc?.stop(); } catch {}
-  rsrc = null;
-  if (player.playing) audio.pause();
-  player.playing = false;
-  document.body.classList.remove("playing");
-}
-const playsKey = (qid) => "jqPlays:" + qid;
-const playsUsed = (qid) => store.get(playsKey(qid), 0, sessionStorage);
-// Tersten çalma: önizleme indirilir, kesit ters çevrilip Web Audio ile çalınır.
-let rctx = null, rsrc = null, rgain = null;
-const rcache = new Map();
-async function reversedClip(url, offset, clip) {
-  rctx ??= new (window.AudioContext || window.webkitAudioContext)();
-  const key = `${url}|${offset}|${clip}`;
-  if (!rcache.has(key)) {
-    rcache.set(key, (async () => {
-      const buf = await (await fetch(url)).arrayBuffer();
-      // Eski iOS sürümleri yalnızca callback'li decodeAudioData'yı destekler.
-      const full = await new Promise((res, rej) => { const r = rctx.decodeAudioData(buf, res, rej); r?.then?.(res, rej); });
-      const sr = full.sampleRate, a = Math.floor(offset * sr), len = Math.min(full.length - a, Math.floor(clip * sr));
-      const out = rctx.createBuffer(full.numberOfChannels, len, sr);
-      for (let ch = 0; ch < full.numberOfChannels; ch++) {
-        const src = full.getChannelData(ch).subarray(a, a + len), dst = out.getChannelData(ch);
-        for (let i = 0; i < len; i++) dst[i] = src[len - 1 - i];
-      }
-      return out;
-    })());
-    rcache.get(key).catch(() => rcache.delete(key));
-  }
-  return rcache.get(key);
-}
-async function listenReversed(q, auto) {
-  player.loading = true;
-  player.needTap = false;
-  paint();
-  try {
-    rctx ??= new (window.AudioContext || window.webkitAudioContext)();
-    // iOS'ta dokunuşsuz resume() hiç bitmeyen bir söz verir; bu yüzden beklemeden, zaman aşımıyla çağır.
-    // (Dokunuşla çağrılmışsa senkron kısımda başlatıldığı için izin alınır.)
-    const resumed = rctx.state === "running" ? null : Promise.race([rctx.resume().catch(() => {}), new Promise((r) => setTimeout(r, 600))]);
-    const bufP = reversedClip(cdn(q.url), q.offset, q.clip);
-    const buf = await Promise.race([bufP, new Promise((_, rej) => setTimeout(() => rej(Error("timeout")), 15000))]);
-    if (resumed) await resumed;
-    if (view?.question?.id !== q.id) { player.loading = false; return; }
-    if (rctx.state !== "running") throw Object.assign(Error("tap"), { name: "NotAllowedError" });
-    const g = (rgain = rctx.createGain());
-    g.gain.value = gainOf(volume());
-    rsrc = rctx.createBufferSource();
-    rsrc.buffer = buf;
-    rsrc.connect(g).connect(rctx.destination);
-    rsrc.start();
-  } catch (e) {
-    player.loading = false;
-    if (e.name === "NotAllowedError") player.needTap = true;
-    if (!auto) fail(e.name === "NotAllowedError" ? Error("Dinlemek için butona dokun.") : Error("Kesit yüklenemedi. Tekrar dinle'ye bas."));
-    paint();
-    return;
-  }
-  player.loading = false;
-  store.set(playsKey(q.id), playsUsed(q.id) + 1, sessionStorage);
-  player.playing = true;
-  player.qid = q.id;
-  player.startedAt = performance.now();
-  player.clip = q.clip * 1000;
-  document.body.classList.add("playing");
-  player.stopT = setTimeout(() => { stopClip(); paint(); }, q.clip * 1000);
-  paint();
-}
-async function listen(auto = false) {
-  const q = view?.question;
-  if (!q || view.phase !== "question" || !q.url || player.playing || q.mine) return;
-  const now = hostNow();
-  if (now < q.start || now >= q.end || playsUsed(q.id) >= 3) return;
-  if (player.loading) return;
-  if (q.reverse) return listenReversed(q, auto);
-  prime(q.url);
-  player.loading = true;
-  player.needTap = false;
-  paint();
-  // Ses gerçekten ilerliyor mu? Bazen play() başarılı döner ama ağ takıldığı için ses gelmez.
-  const flowing = async () => {
-    const t0 = audio.currentTime;
-    for (let i = 0; i < 16; i++) {
-      await new Promise((r) => setTimeout(r, 100));
-      if (audio.currentTime - t0 > 0.12) return true;
-    }
-    return false;
-  };
-  const reload = () => {
-    audio.src = player.url;
-    audio.load();
-  };
-  try {
-    let ok = false;
-    for (let attempt = 0; attempt < 3 && !ok; attempt++) {
-      if (attempt) reload(); // takılan ya da yarım kalan yükleme: kaynağı baştan yükle
-      try {
-        await startAt(q.offset);
-        ok = await flowing();
-        if (!ok) audio.pause();
-      } catch (e) {
-        if (e.name === "NotAllowedError") throw e;
-      }
-      if (view?.question?.id !== q.id) break;
-    }
-    if (!ok) throw Error("stall");
-  } catch (e) {
-    player.loading = false;
-    // Tarayıcı otomatik çalmaya izin vermediyse diski parlat; dokununca çalar.
-    if (e.name === "NotAllowedError") player.needTap = true;
-    if (!auto) fail(e.name === "NotAllowedError" ? Error("Dinlemek için butona dokun.") : Error("Kesit yüklenemedi. Tekrar dinle'ye bas."));
-    paint();
-    return;
-  }
-  player.loading = false;
-  // Soru bu arada değiştiyse çalma.
-  if (view?.question?.id !== q.id) return stopClip();
-  store.set(playsKey(q.id), playsUsed(q.id) + 1, sessionStorage);
-  player.playing = true;
-  player.qid = q.id;
-  // Ses akışı kontrol edilirken çalan kısım da klipten sayılır (1 sn'lik kesit uzamasın).
-  const played = Math.max(0, Math.min(0.5, audio.currentTime - q.offset)) * 1000;
-  player.startedAt = performance.now() - played;
-  player.clip = q.clip * 1000;
-  player.endAt = num(q.offset) + num(q.clip); // sekme arka plandayken zamanlayıcılar gecikir; ses konumundan da durdurulur
-  document.body.classList.add("playing");
-  player.stopT = setTimeout(() => {
-    stopClip();
-    paint();
-  }, q.clip * 1000 - played);
-  paint();
-}
-audio.addEventListener("timeupdate", () => {
-  if (player.playing && player.endAt && audio.currentTime >= player.endAt) { stopClip(); paint(); }
-});
-// Sekme arka plandayken (başka sekme, küçültülmüş pencere) ekran çizimi durur; ama soru açılınca kesit yine
-// kendiliğinden çalmalı, süre ve geçişler işlemeli. Bu yüzden gizliyken de düzenli aralıkla işlenir.
-setInterval(() => {
-  if (!document.hidden || screen !== "room") return;
-  paint();
-  ytPaint();
-}, 250);
-
 // ---------- saat ----------
-const hostNow = () => Date.now() + (mode?.role === "guest" ? mode.net.offset : 0);
+export const hostNow = () => Date.now() + (mode?.role === "guest" ? mode.net.offset : 0);
 
 // ---------- oturum ----------
 // Kurucunun oyun durumu (cevaplar dahil) oturum deposunda düz metin durmasın: basit karıştırma.
@@ -635,189 +327,6 @@ function startGuest(code, { fromList = false, pw = "", keepChat = false, moving 
   persist();
   render();
 }
-// ---------- lobi sohbeti: geçici, hiçbir yere yazılmaz ----------
-// Mesajlar yalnızca o an lobide olanlara gider (kurucunun tarayıcısı üzerinden); en fazla son 10 mesaj bellekte
-// durur. Sonradan katılan eskileri görmez; lobiden çıkınca ya da lobi kapanınca hepsi silinir. Quizler ve oyunlar
-// arasında sürer. Ad, kurucudaki oyuncu kaydından yazılır (başkası adına mesaj atılamaz).
-const CHAT_MAX = 10;
-const chat = { code: "", list: [], exp: false, min: store.get("jqChatMin", false), unread: 0, rate: new Map() };
-const chatClean = (t) => String(t ?? "").replace(/[\u0000-\u001f\u007f​-‏‪-‮⁦-⁩]/g, " ").replace(/\s+/g, " ").trim().slice(0, 200);
-const chatMask = (t) => t.replace(/\S+/g, (w) => (isBadName(w) ? "*".repeat(Math.min(8, Math.max(3, [...w].length))) : w));
-// Sohbet bu sekmede (oturum deposunda) da tutulur: sayfa yenilenince ya da bağlantı yeniden kurulunca kaybolmaz.
-// Lobiden çıkınca silinir.
-function chatReset(code = "") {
-  const keep = code ? store.get("jqChat", null, sessionStorage) : null;
-  Object.assign(chat, { code, list: [] });
-  if (!code) { chat.exp = false; store.del("jqChat", sessionStorage); }
-  chat.rate.clear();
-  if (keep?.code === code && Array.isArray(keep.list)) for (const m of keep.list.slice(-CHAT_MAX)) chatAdd(m, true);
-  chatDraw();
-}
-function chatAdd(m, quiet = false) {
-  if (!m || typeof m !== "object") return;
-  const text = chatMask(chatClean(m.text));
-  if (!text) return;
-  const msg = {
-    id: String(m.id || "").replace(/[^a-z0-9]/g, "").slice(0, 12) || uid(),
-    pid: String(m.pid || "").replace(/[^a-z0-9]/g, "").slice(0, 16),
-    name: chatClean(m.name).slice(0, 20) || "Oyuncu",
-    avatar: AVATARS.includes(m.avatar) ? m.avatar : "headphones",
-    color: COLORS.includes(m.color) ? m.color : "coral",
-    text,
-  };
-  if (chat.list.some((x) => x.id === msg.id)) return;
-  chat.list = [...chat.list, msg].slice(-CHAT_MAX);
-  if (chat.code) store.set("jqChat", { code: chat.code, list: chat.list }, sessionStorage);
-  if (quiet) return;
-  if (msg.pid !== pid) {
-    sfx("pick");
-    if (chat.min) { chat.unread = Math.min(99, chat.unread + 1); topbar(); }
-  }
-  chatDraw();
-}
-// Kurucu: mesajı doğrular, hızını sınırlar (10 sn'de en çok 5), herkese yollar.
-function hostChat(from, text) {
-  if (mode?.role !== "host") return false;
-  const p = mode.game.players.find((x) => x.pid === from);
-  const t = chatClean(text);
-  if (!p || !t) return false;
-  const now = Date.now();
-  const r = (chat.rate.get(from) || []).filter((x) => now - x < 10000);
-  if (r.length >= 5) return false;
-  r.push(now);
-  chat.rate.set(from, r);
-  const msg = { id: uid(), pid: from, name: p.name, avatar: p.avatar, color: p.color, text: chatMask(t) };
-  chatAdd(msg);
-  mode.net?.chat(msg);
-  return true;
-}
-function chatSend(text) {
-  const t = chatClean(text);
-  if (!t || !mode || mode.role === "solo") return false;
-  if (mode.role === "host") {
-    if (!hostChat(pid, t)) { toast("Biraz yavaş: birkaç saniye sonra tekrar yaz.", "bad"); return false; }
-    return true;
-  }
-  try { mode.net.chat(t); return true; } catch (e) { fail(e); return false; }
-}
-// Sohbet kutusu sayfaya sabittir (gartic.io gibi): bilgisayarda sağda, telefonda en altta.
-// Telefonda kapalıyken son iki mesaj ve yazma kutusu görünür; mesajlara dokununca son 10 mesaja açılır.
-const chatEl = document.createElement("section");
-chatEl.id = "chatBox";
-chatEl.className = "chatBox";
-chatEl.hidden = true;
-function chatBuild() {
-  chatEl.setAttribute("aria-label", "Lobi sohbeti");
-  chatEl.innerHTML = `<header class="chatHead"><span class="chatTitle"><b>Sohbet</b></span><small>Geçici · son 10 mesaj</small><button type="button" class="icon sm chatExp" aria-label="Sohbeti genişlet ya da daralt">${ic("chevron-down")}</button><button type="button" class="icon sm chatMin" aria-label="Sohbeti kapat" title="Sohbeti kapat">${ic("x")}</button></header>
-  <ol class="chatList" id="chatList" aria-live="polite"></ol>
-  <form class="chatForm" id="chatForm" autocomplete="off"><button type="button" class="icon sm chatMin chatMinM" aria-label="Sohbeti kapat" title="Sohbeti kapat">${ic("x")}</button><button type="button" class="icon sm emoBtn" aria-label="Emoji gönder" title="Emoji gönder">${ic("smile-plus")}</button><input id="chatIn" maxlength="200" placeholder="Mesaj yaz…" enterkeyhint="send" aria-label="Mesaj yaz"><button class="btn primary" type="submit" aria-label="Gönder">${ic("send")}</button></form>`;
-  if (!chatEl.hidden) chatDraw();
-}
-chatBuild();
-document.body.append(chatEl);
-const chatMobile = () => matchMedia("(max-width: 1099px)").matches;
-// Sohbet kapatılınca üst çubukta bir düğmeye dönüşür (yeni mesaj sayısıyla); tercih hatırlanır.
-function chatMinimize(min) {
-  chat.min = !!min;
-  store.set("jqChatMin", chat.min);
-  if (!chat.min) chat.unread = 0;
-  chatVis(true);
-  topbar();
-  if (!chat.min && !chatMobile()) $("#chatIn")?.focus();
-}
-chatEl.addEventListener("click", (e) => {
-  const eb = e.target.closest(".emoBtn");
-  if (eb) return emoOpen(eb);
-  if (e.target.closest(".chatMin")) return chatMinimize(true);
-  if (e.target.closest(".chatExp")) { chat.exp = !chat.exp; return chatDraw(); }
-  if (e.target.closest(".chatList") && chatMobile() && !chat.exp) { chat.exp = true; chatDraw(); }
-});
-// telefonda sohbet çubuğunun yüksekliği kadar alttan boşluk (alt düğmeler çubuğun üstünde kalsın)
-new ResizeObserver(() => document.documentElement.style.setProperty("--chatH", `${chatEl.hidden ? 0 : chatEl.offsetHeight}px`)).observe(chatEl);
-// Sohbet yalnızca bir lobideyken (kurucu ya da oyuncu) lobi ve oyun ekranında görünür; tek başına oyunda yok.
-function chatVis(force = false) {
-  const on = !!mode && mode.role !== "solo" && screen === "room" && !chat.min;
-  document.body.classList.toggle("hasChat", on);
-  if (chatEl.hidden === !on && !force) return;
-  chatEl.hidden = !on;
-  if (!on) document.documentElement.style.setProperty("--chatH", "0px");
-  chatDraw();
-}
-function chatDraw() {
-  chatEl.classList.toggle("exp", !!chat.exp);
-  const list = $("#chatList");
-  list.innerHTML = chat.list.length
-    ? chat.list.map((m) => `<li class="${m.pid === pid ? "me" : ""}" data-noi18n>${avatar(view?.players?.find((p) => p.pid === m.pid) || m, "xs")}<span class="chatMsg"><b>${esc(maskName(m.name))}</b> <span>${esc(m.text)}</span></span></li>`).join("")
-    : `<li class="chatEmpty">Henüz mesaj yok. Selam ver! 👋</li>`;
-  list.scrollTop = list.scrollHeight;
-}
-
-// ---------- emoji tepkileri: lobide ve oyunda herkes görür; hiçbir yere yazılmaz ----------
-const EMOS = ["😂", "🔥", "👏", "😮", "😭", "🤔", "❤️", "👍"];
-const emoLayer = document.createElement("div");
-emoLayer.className = "emoLayer";
-emoLayer.setAttribute("aria-hidden", "true");
-const emoTray = document.createElement("div");
-emoTray.className = "emoTray";
-emoTray.hidden = true;
-emoTray.setAttribute("role", "group");
-emoTray.setAttribute("aria-label", "Emoji gönder");
-emoTray.innerHTML = EMOS.map((e, i) => `<button type="button" data-emo="${i}" aria-label="${e}">${e}</button>`).join("");
-document.body.append(emoLayer, emoTray);
-function emoOpen(btn) {
-  if (!emoTray.hidden) return emoClose();
-  emoTray.hidden = false;
-  const r = btn.getBoundingClientRect();
-  const w = emoTray.offsetWidth, h = emoTray.offsetHeight;
-  emoTray.style.left = `${Math.round(Math.min(innerWidth - w - 8, Math.max(8, r.left + r.width / 2 - w / 2)))}px`;
-  emoTray.style.top = `${Math.round(r.top > h + 16 ? r.top - h - 8 : r.bottom + 8)}px`;
-}
-function emoClose() { emoTray.hidden = true; }
-emoTray.addEventListener("click", (e) => {
-  const b = e.target.closest("[data-emo]");
-  if (b) emoSend(Number(b.dataset.emo));
-});
-document.addEventListener("pointerdown", (e) => { if (!emoTray.hidden && !e.target.closest(".emoTray, .emoBtn")) emoClose(); }, true);
-addEventListener("keydown", (e) => { if (e.key === "Escape") emoClose(); });
-const emoRate = new Map();
-// Kurucu: tepkiyi doğrular, hızını sınırlar (4 sn'de en çok 8), herkese yollar.
-// Oyuncu kendi tarafında 4 sn'de 6 ile sınırlanır ve uyarılır: kurucuya ulaşan her tepki herkese gider (sessizce düşmez).
-function hostEmo(from, e) {
-  if (mode?.role !== "host") return;
-  const i = Number(e);
-  if (!Number.isInteger(i) || i < 0 || i >= EMOS.length || !mode.game.players.some((p) => p.pid === from)) return;
-  const now = Date.now();
-  const r = (emoRate.get(from) || []).filter((t) => now - t < 4000);
-  if (r.length >= (from === pid ? 6 : 8)) return false;
-  r.push(now);
-  emoRate.set(from, r);
-  const m = { pid: from, e: i };
-  emoShow(m);
-  mode.net?.emo(m);
-  return true;
-}
-function emoSend(i) {
-  if (!mode || mode.role === "solo") return;
-  if (mode.role === "host") { if (hostEmo(pid, i) === false) toast("Biraz yavaş!", "bad"); return; }
-  const now = Date.now();
-  const r = (emoRate.get(pid) || []).filter((t) => now - t < 4000);
-  if (r.length >= 6) return toast("Biraz yavaş!", "bad");
-  try { mode.net.emo(i); r.push(now); emoRate.set(pid, r); } catch (e) { fail(e); }
-}
-function emoShow(m) {
-  const i = Number(m?.e);
-  if (!Number.isInteger(i) || !EMOS[i] || document.hidden) return;
-  const p = view?.players?.find((x) => x.pid === String(m.pid || ""));
-  const el = document.createElement("div");
-  el.className = "emoFly";
-  el.style.setProperty("--x", `${Math.round(Math.random() * 110)}px`);
-  el.style.setProperty("--r", `${Math.round(Math.random() * 24 - 12)}deg`);
-  el.innerHTML = `<span class="emoBig">${EMOS[i]}</span>${p ? `<span class="emoWho" data-noi18n>${avatar(p, "xs")}<b>${esc(maskName(p.name))}</b></span>` : ""}`;
-  emoLayer.append(el);
-  while (emoLayer.children.length > 14) emoLayer.firstChild.remove();
-  setTimeout(() => el.remove(), 2800);
-}
-
 // ---------- istekler: oyuncular quiz önerir, kurucu ve herkes görür, oy verir ----------
 // Oyuncu yalnızca quizin kimliğini yollar; ad ve görsel kurucunun kendi listesinden alınır (sahte istek olmaz).
 function hostSuggest(from, a) {
@@ -1024,7 +533,7 @@ function leaveRoom(silent = false, keepChat = false) {
     render();
   }
 }
-async function act(a) {
+export async function act(a) {
   try {
     if (!mode) return false;
     if (mode.role === "guest") await mode.net.act(a);
@@ -1071,7 +580,7 @@ async function copy(text, msg) {
 }
 
 // ---------- ekranlar ----------
-let screen = "home";
+export let screen = "home";
 // ses efektleri: oyun durumundaki değişikliklere göre (quiz açılışı, soru geçişi, doğru/yanlış, bitiş)
 const snd = { q: null, phase: null, done: false };
 function sfxTrack() {
@@ -1264,7 +773,7 @@ function dailyShareText() {
 // Sayı Quizi kategorileri de birer quiz gibi açılır (detay sayfası: solo / arkadaşlarla, en uzun seriler tablosu)
 const NUM_LISTS = NUMCATS.map((c) => ({ id: "num-" + c.id, kind: "num", numcat: c.id, name: c.name, emoji: c.emoji, genre: "Sayı", n: c.items.length,
   desc: `${c.ask} Doğru bildikçe serin uzar, ilk yanlışta oyun biter; aynı öğe iki kez gelmez. Arkadaşlarla oynarken yanlış bilen elenir, son kalan kazanır.` }));
-function allLists() {
+export function allLists() {
   return [daily(), ...PRESETS, ...MIXES, ...RANK_QUIZZES, ...ANIME_QUIZZES, ...TRIVIA, ...NUM_LISTS, ...(ui.community || []), ...customLists().map((l) => ({ ...l, genre: "Senin" }))];
 }
 const hue = (name) => {
@@ -1272,7 +781,7 @@ const hue = (name) => {
   for (const c of String(name || "?")) h = (h * 31 + c.charCodeAt(0)) >>> 0;
   return h % 360;
 };
-function cover(l, cls = "", big = false) {
+export function cover(l, cls = "", big = false) {
   if (l?.kind === "num") {
     const c = NUMCATS.find((x) => x.id === l.numcat);
     const fl = c ? c.items.filter((x) => x.f).slice(0, 3) : [];
@@ -1479,7 +988,7 @@ function initVinyl() {
 }
 
 // ---------- Sayı Quizi kartları ----------
-const numBest = (id) => num(store.get("jqNumBest", {})[id]);
+export const numBest = (id) => num(store.get("jqNumBest", {})[id]);
 function numRail() {
   return `<div class="hm-rail num">
     <div class="hm-railHead"><h3>Sayı Quizi</h3><button class="hm-more" data-tab="Sayı">Tümünü gör ${ic("chevron-right")}</button></div>
@@ -1638,7 +1147,7 @@ function resultsHtml() {
     )
     .join("")}</div></div>`;
 }
-const spinner = () => `<span class="spin" aria-hidden="true"></span>`;
+export const spinner = () => `<span class="spin" aria-hidden="true"></span>`;
 
 // ---- oda ekranları ----
 function renderRoom() {
@@ -1701,8 +1210,8 @@ function renderRoom() {
 }
 
 const GAME = new Set(["preparing", "question", "reveal"]);
-const isHost = () => view && view.host === view.me;
-const playerMap = () => new Map(view.players.map((p) => [p.pid, p]));
+export const isHost = () => view && view.host === view.me;
+export const playerMap = () => new Map(view.players.map((p) => [p.pid, p]));
 
 function miniHtml(v) {
   if (v.solo) return "";
@@ -1716,7 +1225,7 @@ function miniHtml(v) {
 }
 const ansCountText = (v) => (v.solo ? "" : `${num(v.question?.answered?.length)}/${v.players.filter((p) => p.online && p.out == null).length} cevapladı`);
 
-function vchip(p, q, reveal, me) {
+export function vchip(p, q, reveal, me) {
   const r = reveal ? q.reveal?.results?.[p.pid] : null;
   return `<span class="vchip ${p.pid === me ? "me" : ""}${r ? (r.correct ? " ok" : " no") : ""}" title="${esc(maskName(p.name))}${r ? ` · +${num(r.points)}` : ""}" aria-label="${esc(maskName(p.name))}">${avatar(p, "sm")}</span>`;
 }
@@ -2073,557 +1582,9 @@ function boardFlip(before) {
   }
 }
 
-// ---------- Sayı Quizi sorusu (lobide): iki taraf, büyük olanı seç ----------
-function numStage(v, q, reveal, cdHtml, set) {
-  const pm = playerMap();
-  const meP = pm.get(v.me);
-  const out = meP?.out != null;
-  const pair = q.pair || [];
-  const win = reveal ? (num(pair[0]?.v) >= num(pair[1]?.v) ? 0 : 1) : -1;
-  const hue0 = num(NUMCATS.find((c) => c.id === set.numcat)?.hue);
-  const side = (x, i) => {
-    const voters = Object.entries(q.votes || {}).filter(([, a]) => a === x.n).map(([p]) => pm.get(p)).filter(Boolean);
-    const picked = q.mine?.answer === x.n;
-    return `<button class="nqSide s${i} ${reveal ? (i === win ? "win" : "lose") : ""} ${picked ? "picked" : ""}" data-ans="${i}" ${reveal || q.mine || out ? "disabled" : ""} style="--h:${(hue0 + i * 40) % 360}">
-      ${x.f ? `<img class="nqBg" src="${esc(flagUrl(x.f))}" alt="">` : `<span class="nqEmo">${esc(x.e || "❓")}</span>`}
-      <span class="nqName">${esc(x.n)}</span>
-      <span class="nqVal ${reveal ? "on" : ""}">${reveal ? esc(fmtNum(num(x.v), q.fmt)) : "?"}</span>
-      ${voters.length ? `<span class="voters">${voters.slice(0, 6).map((p) => vchip(p, q, reveal, v.me)).join("")}${voters.length > 6 ? `<span class="vmore">+${voters.length - 6}</span>` : ""}</span>` : ""}
-    </button>`;
-  };
-  const r = reveal ? q.reveal.results[v.me] : null;
-  const verdict = !reveal || out && !r ? "" : r?.correct ? `<span class="verdict good">${ic("check")} +${num(r.points)}</span>` : r ? `<span class="verdict bad">${ic("x")} Elendin</span>` : `<span class="verdict">${ic("timer")} Süre doldu · elendin</span>`;
-  return `<div class="tq nqm ${reveal ? "done" : ""}">${cdHtml}
-    <h2 class="tqText">${esc(q.text)}</h2>
-    ${out && !(reveal && r) ? `<p class="nqOutNote">${ic("eye")}${meP.out === 0 ? "Bu tura sonradan katıldın; bitince sen de oynarsın." : `Elendin · serin <b>${num(meP.hits)}</b>. Oyunu izliyorsun.`}</p>` : ""}
-    <div class="nqBoard">${pair[0] ? side(pair[0], 0) : ""}<span class="nqVs">VS</span>${pair[1] ? side(pair[1], 1) : ""}</div>
-    ${verdict ? `<div class="nqVerdict">${verdict}</div>` : ""}
-  </div>`;
-}
-
-// ---------- Sıralama sorusu ----------
-// 57M, 840K, 1B gibi küsuratsız kısa sayı
-const shortNum = (n) => (n >= 1e9 ? `${Math.round(n / 1e9)}B` : n >= 1e6 ? `${Math.round(n / 1e6)}M` : n >= 1e3 ? `${Math.round(n / 1e3)}K` : String(Math.round(n)));
-// Sıralar sabit yerlidir (boşluk kalabilir). Tıklayınca şarkı, en son konulan yerden sonraki ilk boşluğa
-// (yoksa baştaki ilk boşluğa) gider; ilk şarkı 1. sıraya. Sürükle-bırak ile istenen sıraya da konur.
-const rk = { qid: "", picks: [], last: -1 };
-function rkPicks(q) {
-  if (rk.qid !== q.id) Object.assign(rk, { qid: q.id, picks: Array(num(q.slots) || 5).fill(null), last: -1 });
-  return rk.picks;
-}
-const rkFilled = (q) => rkPicks(q).filter(Boolean).length;
-function rkPlace(q, song, at) {
-  const p = rkPicks(q);
-  const from = p.indexOf(song);
-  if (at == null) {
-    if (from >= 0) return;
-    const n = p.length;
-    for (let k = 1; k <= n; k++) { const i = (rk.last + k + n) % n; if (!p[i]) { at = i; break; } }
-    if (at == null) return false;
-  }
-  // hedefte şarkı varsa: sürüklenen bir sıradan geliyorsa yer değiştirir, havuzdan geliyorsa havuza döner
-  const prev = p[at];
-  if (from >= 0) p[from] = prev && from !== at ? prev : null;
-  p[at] = song;
-  rk.last = at;
-  return true;
-}
-function rkRemove(q, i) {
-  const p = rkPicks(q);
-  if (!p[i]) return;
-  p[i] = null;
-}
-function rankStage(v, q, reveal, cdHtml) {
-  const pic = q.picture ? `<img class="rkPic" src="${esc(q.picture)}" alt="" referrerpolicy="no-referrer">` : `<span class="rkPic noart">${ic("mic-vocal")}</span>`;
-  return `<div class="rk ${reveal ? "done" : ""}">
-    ${reveal ? "" : cdHtml}
-    <div class="rkHead">${pic}<div><h2>${esc(q.artist || "")}</h2><p>${esc(q.text || "")}</p></div></div>
-    <div id="rkBody">${rankBody(v, q, reveal)}</div>
-  </div>`;
-}
-function rankBody(v, q, reveal) {
-  const n = num(q.slots) || 5;
-  if (reveal) {
-    const r = q.reveal.results[v.me];
-    const order = q.reveal.order || [];
-    const mineA = Array.isArray(r?.answer) ? r.answer : [];
-    // Her sıra için: senin koyduğun şarkı | işaret | o sıradaki doğru şarkı. Yakın olanlarda gerçek yeri de yazılır.
-    const cnt = { ok: 0, near: 0, miss: 0 };
-    const rows = order.map((t, i) => {
-      const said = mineA[i];
-      const m = r?.marks?.[i];
-      const cls = m === 2 ? "ok" : m === 1 ? "near" : "miss";
-      cnt[cls]++;
-      const real = said ? order.indexOf(said) : -1;
-      const pc = num(q.reveal.plays?.[i]);
-      const mark = m === 2 ? ic("check") : m === 1 ? "~" : ic("x");
-      const pts = m === 2 ? `+${RANK_PTS.exact}` : m === 1 ? `+${RANK_PTS.near}` : "0";
-      const why = !said ? "Boş kaldı" : m === 2 ? "Doğru yerde" : m === 1 ? `İlk 5'te, aslında ${real + 1}. sırada` : "İlk 5'te değil";
-      return `<li class="rkCmp ${cls}" style="--i:${i}">
-        <b class="rkN">${i + 1}</b>
-        <div class="rkMine"><small>Senin</small><span>${said ? esc(said) : "—"}</span><em>${why}</em></div>
-        <i class="rkMark" aria-label="${why}">${mark}<small>${pts}</small></i>
-        <div class="rkTrue"><small>Doğru</small><span>${esc(t)}</span>${pc ? `<em>${ic("headphones")}${shortNum(pc)} dinlenme</em>` : ""}</div>
-      </li>`;
-    }).join("");
-    const legend = `<div class="rkLegend"><span class="ok">${ic("check")} ${cnt.ok} doğru yerde</span><span class="near">~ ${cnt.near} ilk 5'te ama yeri yanlış</span><span class="miss">${ic("x")} ${cnt.miss} kaçtı</span></div>`;
-    const perfect = r?.correct;
-    const verdict = !r ? `<span class="verdict">${ic("timer")} Süre doldu</span>` : perfect ? `<span class="verdict good big">${ic("trophy")} Tam isabet! +${num(r.points)}</span>` : num(r.points) > 0 ? `<span class="verdict mid">+${num(r.points)}</span>` : `<span class="verdict bad">${ic("x")} Hiçbiri tutmadı</span>`;
-    return `<div class="rkVerdict">${verdict}</div>${r ? legend : ""}<ol class="rkList reveal cmp">${rows}</ol>${perfect ? confetti() : ""}`;
-  }
-  const mineA = Array.isArray(q.mine?.answer) ? q.mine.answer : null;
-  const picks = mineA || rkPicks(q);
-  let next = -1;
-  if (!mineA) for (let k = 1; k <= n; k++) { const i = (rk.last + k + n) % n; if (!picks[i]) { next = i; break; } }
-  const slots = Array.from({ length: n }, (_, i) => {
-    const t = picks[i];
-    return t
-      ? `<li><button class="rkSlot full" data-rs="${i}" data-slot="${i}" ${mineA ? "disabled" : ""} aria-label="${i + 1}. sıradan çıkar"><b class="rkN">${i + 1}</b><span class="rkT">${esc(t)}</span>${mineA ? "" : `<i class="rkGrip" aria-hidden="true">⋮⋮</i><i class="rkX">${ic("x")}</i>`}</button></li>`
-      : `<li><div class="rkSlot ${i === next ? "next" : ""}" data-slot="${i}"><b class="rkN">${i + 1}</b><span class="rkT">${i === next ? "Aşağıdan bir şarkı seç" : ""}</span></div></li>`;
-  }).join("");
-  const pool = mineA ? "" : `<div class="rkPool">${(q.options || []).map((o, i) => {
-    const at = picks.indexOf(o);
-    return `<button class="rkOpt ${at >= 0 ? "used" : ""}" data-rk="${i}" ${at >= 0 ? `aria-pressed="true"` : ""}>${at >= 0 ? `<b>${at + 1}</b>` : ""}${esc(o)}</button>`;
-  }).join("")}</div>`;
-  // Sıralar solda (telefonda üstte), şıklar sağda düzenli bir ızgarada; seçilen şık yerinde soluk kalır, numarasıyla.
-  return `<div class="rkPlay"><ol class="rkList">${slots}</ol>${pool}</div>`;
-}
-function rankAnswers(v, q, reveal) {
-  if (reveal || q.mine) return q.mine && !reveal ? `<div class="locked">${ic("check")} Sıralaman kilitlendi</div>` : "";
-  const n = num(q.slots) || 5, f = rkFilled(q), full = f >= n;
-  return `<div class="rkDock"><button class="btn ghost" data-do="rkclear" ${f ? "" : "disabled"} aria-label="Temizle">${ic("rotate-ccw")}<span>Temizle</span></button><button class="btn primary lg" data-do="rkgo" id="rkGo" ${full ? "" : "disabled"}>${ic("check")}${full ? "Sıralamayı kilitle" : `${f}/${n} seçildi`}</button></div>`;
-}
-function rankRedraw() {
-  const q = view?.question;
-  if (!q || q.kind !== "rank") return;
-  const b = $("#rkBody");
-  if (b) b.innerHTML = rankBody(view, q, false);
-  const d = $(".rkDock");
-  if (d) d.outerHTML = rankAnswers(view, q, false);
-}
-
-const drag = { el: null, song: "", from: -1, x: 0, y: 0, ghost: null, moved: false, over: null };
-function rkCanDrag() {
-  const q = view?.question;
-  return screen === "room" && q?.kind === "rank" && view.phase === "question" && !q.mine && hostNow() >= q.start;
-}
-document.addEventListener("pointerdown", (e) => {
-  if (e.button > 0 || !rkCanDrag()) return;
-  const el = e.target.closest(".rkOpt, .rkSlot.full");
-  if (!el) return;
-  const q = view.question;
-  const song = el.dataset.rk !== undefined ? q.options[Number(el.dataset.rk)] : rkPicks(q)[Number(el.dataset.rs)];
-  if (!song) return;
-  Object.assign(drag, { el, song, from: el.dataset.rs !== undefined ? Number(el.dataset.rs) : -1, x: e.clientX, y: e.clientY, moved: false, over: null, touch: e.pointerType === "touch", armed: e.pointerType !== "touch" });
-  // dokunmatikte sayfa kaydırılabilsin diye sürükleme kısa basılı tutunca başlar
-  clearTimeout(drag.hold);
-  if (drag.touch) drag.hold = setTimeout(() => { if (drag.el === el) { drag.armed = true; el.classList.add("armed"); navigator.vibrate?.(15); } }, 220);
-});
-document.addEventListener("touchmove", (e) => { if (drag.el && drag.armed) e.preventDefault(); }, { passive: false });
-document.addEventListener("pointermove", (e) => {
-  if (!drag.el) return;
-  if (!drag.moved) {
-    if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 8) return;
-    if (!drag.armed) { clearTimeout(drag.hold); drag.el = null; return; } // kaydırma
-    drag.moved = true;
-    drag.ghost = document.createElement("div");
-    drag.ghost.className = "rkGhost";
-    drag.ghost.textContent = drag.song;
-    document.body.append(drag.ghost);
-    drag.el.classList.add("dragging");
-    document.body.classList.add("rkDragging");
-  }
-  e.preventDefault();
-  drag.ghost.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -60%)`;
-  const t = document.elementFromPoint(e.clientX, e.clientY)?.closest("[data-slot]");
-  if (t !== drag.over) { drag.over?.classList.remove("over"); t?.classList.add("over"); drag.over = t; }
-}, { passive: false });
-function endDrag(e, cancel) {
-  clearTimeout(drag.hold);
-  if (!drag.el) return;
-  const { moved, over, song, from } = drag;
-  drag.ghost?.remove();
-  drag.el.classList.remove("dragging", "armed");
-  drag.over?.classList.remove("over");
-  document.body.classList.remove("rkDragging");
-  Object.assign(drag, { el: null, ghost: null, over: null });
-  if (!moved || cancel || !rkCanDrag()) return;
-  // sürükleme bitti: ardından gelen tıklama yok sayılsın
-  drag.skipClick = performance.now();
-  const q = view.question;
-  if (over) { rkPlace(q, song, Number(over.dataset.slot)); sfx("pick"); }
-  else if (from >= 0) { rkRemove(q, from); sfx("unpick"); }
-  rankRedraw();
-}
-document.addEventListener("pointerup", (e) => endDrag(e, false));
-document.addEventListener("pointercancel", (e) => endDrag(e, true));
-document.addEventListener("click", (e) => {
-  if (drag.skipClick && performance.now() - drag.skipClick < 400) { drag.skipClick = 0; e.stopPropagation(); e.preventDefault(); }
-}, true);
-
-// ---------- Anime opening sorusu (YouTube) ----------
-const op = { qid: "", a: null, s: null };
-function opPicks(q) {
-  if (op.qid !== q.id) Object.assign(op, { qid: q.id, a: null, s: null });
-  return op;
-}
-function opStage(v, q, reveal, cdHtml) {
-  return `<div class="opq ${reveal ? "done" : ""}">
-    ${reveal ? "" : cdHtml}
-    <span class="tqNo">${ic("tv")} Opening ${num(v.index) + 1}</span>
-    <div class="opScreen" id="ytSlot"></div>
-    ${reveal ? `<div class="tqAns"><span class="tqAnsText"><small>Doğru cevap</small><b>${esc(q.reveal.title)}</b><small>${ic("music")} ${esc(q.reveal.song || "")}</small>${opVerdict(q.reveal.results[v.me])}</span></div>${ytToggleBtn()}` : q.mine ? `<p class="muted opPaused">${ic("pause")} Cevabın kilitlendi, şarkı durduruldu</p>` : `<button class="btn soft sm opTap" data-do="ytplay">${ic("volume-2")}Ses gelmiyor mu? Dokun</button>`}
-  </div>`;
-}
-function opVerdict(r) {
-  if (!r) return `<span class="verdict">${ic("timer")} Süre doldu</span>`;
-  if (r.correct) return `<span class="verdict good">${ic("sparkles")} İkisi de doğru! +${num(r.points)}</span>`;
-  if (r.partial) return `<span class="verdict mid">${r.hit?.anime ? "Anime doğru" : "Şarkı doğru"} · +${num(r.points)}</span>`;
-  return `<span class="verdict bad">${ic("x")} Yanlış</span>`;
-}
-function opAnswers(v, q, reveal) {
-  const p = opPicks(q);
-  const mineA = q.mine?.answer && typeof q.mine.answer === "object" ? q.mine.answer : null;
-  const row = (opts, key, title, icon, right, picked) => `<div class="opRow"><h3>${title}</h3><div class="answers ${v.solo ? "" : "multi"}">${(opts || [])
-    .map((o, i) => {
-      const isRight = reveal && o === right;
-      const isPicked = picked === o;
-      const cls = isRight ? "right" : reveal && isPicked ? "wrong" : isPicked ? "picked" : "";
-      return `<button class="ans ${cls}" data-${key}="${i}" ${reveal || mineA ? "disabled" : ""}><kbd>${key === "oa" ? "ABCD"[i] : "1234"[i]}</kbd><span class="ansText">${esc(o)}</span></button>`;
-    })
-    .join("")}</div></div>`;
-  const myA = reveal ? q.reveal.results[v.me]?.answer : mineA;
-  return `<div class="opAns">${row(q.options, "oa", "Anime", "tv", reveal ? q.reveal.title : null, myA?.anime ?? p.a)}${row(q.options2, "os", "Şarkı", "music", reveal ? q.reveal.song : null, myA?.song ?? p.s)}</div>`;
-}
-// YouTube oynatıcı: yeniden çizimlerde kesilmesin diye #app dışında, sabit konumda durur ve soru alanının üstüne hizalanır.
-const YT_ORIGIN = "https://www.youtube-nocookie.com";
-const yt = { host: null, frame: null, qid: "", ready: false, live: false, playing: false, want: false, state: -1, paused: false, failed: false, hs: 0, chk: 0 };
-function ytCmd(func, args = []) {
-  try { yt.frame?.contentWindow?.postMessage(JSON.stringify({ event: "command", func, args }), YT_ORIGIN); } catch {}
-}
-function ytToggleBtn() {
-  const on = yt.state === 1 && !yt.paused;
-  return `<button class="btn soft sm opTap" data-do="yttoggle" id="ytTog">${on ? `${ic("pause")}Durdur` : `${ic("play")}Dinlemeye devam et`}</button>`;
-}
-// Oynatıcıyla el sıkışma: YouTube oynatıcısı hazır olduğunu bildirene kadar "dinliyorum" mesajı tekrarlanır;
-// komutlar ancak bundan sonra gönderilir (önceden gönderilenler yutuluyordu: ses gelmiyor, ses ayarı etki etmiyordu).
-addEventListener("message", (e) => {
-  if (e.origin !== YT_ORIGIN || !yt.frame || e.source !== yt.frame.contentWindow) return;
-  let d;
-  try { d = typeof e.data === "string" ? JSON.parse(e.data) : e.data; } catch { return; }
-  if (!d || typeof d !== "object") return;
-  if (!yt.live) {
-    // oynatıcı ilk kez cevap verdi: olayları dinlemeye kaydol, bekleyen oynatma isteğini (ses ayarıyla) yeniden gönder
-    yt.live = yt.ready = true;
-    clearInterval(yt.hs);
-    for (const ev of ["onStateChange", "onError"]) ytCmd("addEventListener", [ev]);
-    if (yt.want && !yt.paused) ytPlay();
-  }
-  const st = d.event === "onStateChange" ? d.info : d.event === "infoDelivery" ? d.info?.playerState : undefined;
-  if (typeof st === "number" && st !== yt.state) ytState(st);
-  if (d.event === "onError") ytFail();
-});
-function ytState(s) {
-  yt.state = s;
-  yt.host?.classList.toggle("blocked", false);
-  const b = $("#ytTog");
-  if (b) b.outerHTML = ytToggleBtn();
-}
-// Video bu ülkede/gömülü oynatıcıda açılmıyorsa: tek başına oynarken soru geçilir, lobide uyarı gösterilir.
-function ytFail() {
-  if (yt.failed) return;
-  yt.failed = true;
-  yt.host?.classList.add("failed", "covered");
-  const qid = yt.qid;
-  if (view?.solo && view.phase === "question" && view.question?.id === qid)
-    setTimeout(() => { if (view?.phase === "question" && view.question?.id === qid) { toast("Bu opening'in videosu açılamadı, sıradakine geçiliyor."); act({ type: "skip" }); } }, 1500);
-}
-function ytEnsure(q) {
-  if (!yt.host) {
-    yt.host = document.createElement("div");
-    yt.host.className = "ytHost";
-    yt.host.innerHTML = `<div class="ytCover"><span class="eq"><i></i><i></i><i></i><i></i><i></i></span><b class="ok">Dinle</b><small class="ok">Görüntü kapalı</small><b class="bad">Video açılamadı</b><small class="bad">Bu opening şu an oynatılamıyor</small></div>`;
-    document.body.append(yt.host);
-  }
-  if (yt.qid === q.id) return;
-  yt.frame?.remove();
-  clearInterval(yt.hs);
-  clearTimeout(yt.chk);
-  Object.assign(yt, { qid: q.id, ready: false, live: false, playing: false, want: false, state: -1, paused: false, failed: false, autoPaused: false });
-  yt.host.classList.remove("failed", "blocked");
-  const f = document.createElement("iframe");
-  f.title = "Anime opening";
-  f.allow = "autoplay; encrypted-media";
-  f.referrerPolicy = "strict-origin-when-cross-origin";
-  f.src = `https://www.youtube-nocookie.com/embed/${q.yt}?enablejsapi=1&controls=0&disablekb=1&fs=0&iv_load_policy=3&modestbranding=1&playsinline=1&rel=0&cc_load_policy=0&start=${num(q.ys)}&origin=${encodeURIComponent(location.origin)}`;
-  f.addEventListener("load", () => {
-    let n = 0;
-    const hello = () => { try { f.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), YT_ORIGIN); } catch {} };
-    hello();
-    clearInterval(yt.hs);
-    yt.hs = setInterval(() => {
-      if (yt.frame !== f || yt.live) return clearInterval(yt.hs);
-      hello();
-      // oynatıcı geç açılıyorsa komutları yine de dene; el sıkışma cevap gelene kadar sürer (gelince oynatma yeniden gönderilir)
-      if (++n === 16 && !yt.ready) { yt.ready = true; if (yt.want) ytPlay(); }
-      if (n > 240) clearInterval(yt.hs);
-    }, 250);
-  });
-  yt.frame = f;
-  yt.host.prepend(f);
-}
-function ytVolume() {
-  const g = gainOf(volume());
-  // önce sesi aç, sonra seviyeyi ver: unMute eski seviyeyi geri yüklüyordu
-  if (g === 0) ytCmd("mute");
-  else { ytCmd("unMute"); ytCmd("setVolume", [Math.round(g * 100)]); }
-}
-function ytPlay() {
-  yt.want = true;
-  yt.paused = false;
-  if (!yt.ready) return;
-  ytVolume();
-  ytCmd("playVideo");
-  yt.playing = true;
-  // tarayıcı sesli otomatik oynatmayı engellediyse "dokun" düğmesi öne çıkar
-  clearTimeout(yt.chk);
-  const qid = yt.qid;
-  yt.chk = setTimeout(() => { if (yt.qid === qid && yt.state !== 1 && !yt.failed && !yt.paused) yt.host?.classList.add("blocked"), $(".opTap")?.classList.add("pulse"); }, 2500);
-}
-function ytPause() {
-  yt.paused = true;
-  clearTimeout(yt.chk);
-  ytCmd("pauseVideo");
-}
-function ytStop() {
-  if (!yt.host) return;
-  yt.frame?.remove();
-  clearInterval(yt.hs);
-  clearTimeout(yt.chk);
-  Object.assign(yt, { frame: null, qid: "", ready: false, live: false, playing: false, want: false, state: -1, paused: false, failed: false, autoPaused: false });
-  yt.host.hidden = true;
-}
-function ytPaint() {
-  const q = view?.question;
-  const slot = screen === "room" && q?.kind === "op" && ["question", "reveal"].includes(view.phase) ? $("#ytSlot") : null;
-  if (!slot) return yt.qid && ytStop();
-  ytEnsure(q);
-  const r = slot.getBoundingClientRect();
-  Object.assign(yt.host.style, { top: `${r.top}px`, left: `${r.left}px`, width: `${r.width}px`, height: `${r.height}px` });
-  yt.host.hidden = false;
-  const pre = view.phase === "question" && hostNow() < q.start;
-  yt.host.classList.toggle("covered", yt.failed || (view.phase === "question" && (!q.video || pre)));
-  yt.host.classList.toggle("pre", pre);
-  // soru sırasında başlık ve "diğer videolar" şeridi hep örtülü (cevabı ele vermesin)
-  yt.host.classList.toggle("q", view.phase === "question");
-  if (!pre && !yt.want) ytPlay();
-  // cevap kilitlenince şarkı durur; çözümde istenirse devam ettirilir
-  // (tek kişide cevap verince doğrudan çözüme geçilir: orada da bir kez durdurulur)
-  const answered = view.phase === "question" ? !!q.mine : view.phase === "reveal" && !!q.reveal?.results?.[view.me]?.answer;
-  if (answered && !yt.autoPaused) { yt.autoPaused = true; ytPause(); }
-}
-
-// ---------- puan sıralaması: her quizde ilk 10 + (ilk 10'da değilse) kendi satırın ----------
-const TEN = "";
-// Sıralaması olan quizler: hazır ve topluluk quizleri (kişisel listeler ve sanatçı sıralama quizleri hariç)
-const lbOf = (l) => (l?.kind === "num" ? lbKey("nq-" + l.numcat) : l && l.kind !== "rank" && l.genre !== "Senin" ? lbKey(l.id) : "");
-// Sayı Quizi anahtarı "nq-<kategori>"; topluluk quizlerinin kimliği de "nq-<16 hane>-…" ile başlar, onlar seri değildir
-const isStreakKey = (key) => /^nq-(?![0-9a-f]{16}-)/.test(String(key));
-// İlk 20 gösterilir. Oyuncu ilk 20'de değilse sırası "–" olarak, bu cihazdaki en iyi puanıyla en altta görünür.
-function boardRows(rows, key) {
-  const meAt = rows.findIndex(isMine);
-  const best = myBest(key);
-  const mine = meAt >= LB_TOP ? rows[meAt] : meAt < 0 && best > 0 ? { s: best, n: profile?.name || "Sen", a: profile?.avatar, k: profile?.color, p: profile?.photo, me: 1 } : null;
-  if (!rows.length && !mine) return `<p class="lbEmpty">${ic("trophy")}<span>${isStreakKey(key) ? "Henüz kimse yok. Bir seri yap, ilk sen ol!" : "Henüz kimse yok. Puanlı modda bir oyun bitir, ilk sen ol!"}</span></p>`;
-  const row = (r, i) =>
-    `<li class="${r.me || isMine(r) ? "me" : ""}${i >= 0 && i < 3 ? ` t${i + 1}` : ""}" data-player="${esc(r.me ? "me" : r.pk)}" tabindex="0" role="link" aria-label="${esc(maskName(r.n))} profilini aç"><span class="lbN">${i >= 0 ? i + 1 : "–"}</span>${avatar({ avatar: r.a, color: r.k, photo: r.p }, "xs")}<b data-noi18n>${esc(maskName(r.n))}</b>${r.me || isMine(r) ? `<em>Sen</em>` : ""}<span class="lbS">${num(r.s)}${isStreakKey(key) ? "<small> seri</small>" : ""}</span></li>`;
-  return `<ol class="lbList">${rows.slice(0, LB_TOP).map(row).join("")}${mine ? `<li class="lbGap" aria-hidden="true"><i></i><i></i><i></i></li>${row(mine, -1)}` : ""}</ol>`;
-}
-// note: güvenli HTML olmalı (yalnızca sayılar ve sabit metin)
-function boardHtml(key, { title = "Puan sıralaması", note = "" } = {}) {
-  if (!key) return "";
-  if (isStreakKey(key) && title === "Puan sıralaması") title = "En uzun seriler";
-  const rows = peekBoard(key);
-  loadBoard(key).then(() => {
-    fillBoards(key);
-    // sıralamadaki kendi satırım eski profilimle (ör. fotoğrafsız) kalmışsa güncelle
-    if (profile) syncMine(key, profile).then((ch) => ch && fillBoards(key)).catch(() => {});
-    // bu cihazdaki rekor sıralamada görünmüyorsa (ör. hesaba bağlanmadan önceki kimlikle yapılmışsa) şimdiki kimlikle yazılır
-    if (profile) claimMine(key, profile).then((ch) => ch && fillBoards(key)).catch(() => {});
-  }, () => fillBoards(key, true));
-  return `<section class="lb" data-lb="${esc(key)}">
-    <header class="lbHead"><h3>${ic("trophy")}<span>${esc(title)}</span></h3><small>İlk ${LB_TOP}</small></header>
-    ${note ? `<p class="lbNote">${note}</p>` : ""}
-    <div class="lbBody" aria-live="polite">${rows ? boardRows(rows, key) : skRows(5)}</div>
-    <p class="lbRule">${isStreakKey(key) ? "Seri: hiç yanlış yapmadan art arda bilinen soru sayısı. Solo ve arkadaşlarla oynanan oyunların hepsi sayılır; herkesin en uzun serisi görünür." : "Yalnızca <b>Puanlı</b> modda oynanan oyunlar sıralamaya girer: 10 soru (quizde daha azı varsa hepsi), şarkı seçimi yok. Puan, cevap süresi ayarından bağımsız hesaplanır."}</p>
-  </section>`;
-}
-function fillBoards(key, failed = false) {
-  const rows = peekBoard(key);
-  for (const el of $$(".lb")) {
-    if (el.dataset.lb !== key) continue;
-    const body = el.querySelector(".lbBody");
-    const html = rows ? boardRows(rows, key) : failed ? `<p class="lbEmpty">Sıralama şu an yüklenemedi.</p>` : null;
-    if (html != null && body.innerHTML !== html) body.innerHTML = html;
-  }
-}
-// Quiz bitince: 10 soruluk oyunsa sonucu (rekorsa) gönder, sıralamayı göster.
-let lbDone = { sig: "", prev: 0 };
-function lbResult(v, set) {
-  const key = lbKey(set?.lid);
-  if (!key || set.kind === "rank" || set.survival) return "";
-  const me = v.players.find((p) => p.pid === v.me);
-  if (set.kind === "num") {
-    if (!me) return boardHtml(key);
-    const sc = num(me.hits);
-    const sig = v.code + ":" + set.id + ":" + me.pid;
-    if (lbDone.sig !== sig) { lbDone = { sig, prev: Math.max(myBest(key), numBest(set.numcat)) }; numRecord(set.numcat, sc, me); }
-    const prev = lbDone.prev;
-    return boardHtml(key, { note: sc > prev ? `${ic("sparkles")}<span>${prev ? `Yeni rekor! Serin <b>${sc}</b> (önceki ${prev})` : `Serin <b>${sc}</b>`}</span>` : `<span>Serin <b>${sc}</b>${prev ? ` · rekorun <b>${prev}</b>` : ""}</span>` });
-  }
-  let note = "";
-  const need = Math.min(LB_QUESTIONS, num(set.pool) || LB_QUESTIONS);
-  if (!set.ranked) note = `<span>Serbest oyunlar sıralamaya girmez. Puan için quiz sayfasında <b>Puanlı</b> modu seç.</span>`;
-  else if (num(set.count) !== need) note = `<span>Bazı şarkılar açılamadığı için bu oyun sıralamaya girmedi.</span>`;
-  else if (me) {
-    const sig = v.code + ":" + set.id + ":" + me.pid;
-    const sc = num(me.lbr);
-    if (lbDone.sig !== sig) {
-      lbDone = { sig, prev: myBest(key) };
-      if (sc > lbDone.prev) submitScore({ key, score: sc, correct: num(me.hits), name: me.name, avatar: me.avatar, color: me.color, photo: me.pid === pid ? profile?.photo || me.photo : me.photo }).then(() => fillBoards(key)).catch(() => {});
-    }
-    const prev = lbDone.prev;
-    note = sc > prev
-      ? `${ic("sparkles")}<span>${prev ? `Yeni rekor! Sıralama puanın <b>${sc}</b> (önceki ${prev})` : `Sıralama puanın <b>${sc}</b>`}</span>`
-      : !sc && !prev
-        ? `<span>Bu oyunda doğru cevap olmadığı için sıralamaya puan gitmedi. Bir tur daha?</span>`
-        : `<span>Sıralama puanın <b>${sc}</b> · rekorun <b>${prev}</b></span>`;
-  }
-  return boardHtml(key, { title: "Quiz sıralaması", note });
-}
-
-function rankingHtml(v) {
-  const final = v.phase === "done";
-  const host = isHost();
-  const set = v.queue[v.set];
-  if (v.solo) {
-    const ps = v.players;
-    const maxQ = v.queue.slice(0, v.set + 1).reduce((s, x) => s + num(x.count), 0) * 100;
-    const sc = num(ps[0]?.score);
-    const rec = final ? saveBest(set, sc) : {};
-    if (set?.survival) {
-      const st = num(set.streak);
-      return `<section class="ranking">
-      <span class="kicker">${esc(set.name)} · Hayatta Kalma</span>
-      <h1><span data-count="${st}">${st}</span> <small>soruluk seri</small></h1>
-      <p class="muted">${rec.newStreak ? "Yeni rekor!" : rec.streak ? `Rekorun: ${num(rec.streak)}` : ""} ${st >= num(set.count) ? "Hepsini bildin, inanılmaz!" : st >= 10 ? "Çok iyi gidiyordun!" : "Bir daha dene, seriyi uzat."}</p>
-      ${rec.newStreak && st > 2 ? confetti() : ""}
-    </section>
-    <div class="dock split"><button class="btn primary lg" data-do="again">${ic("rotate-ccw")}Tekrar dene</button><button class="btn ghost lg" data-do="leave">Ana sayfa</button></div>`;
-    }
-    return `<section class="ranking">
-      <span class="kicker">${final ? "Oyun bitti" : esc(set?.name || "") + " bitti"}</span>
-      <h1><span data-count="${sc}">${sc}</span> <small>/ ${num(maxQ)} puan</small></h1>
-      ${rec.newScore ? `<p class="recNew">${ic("trophy")} Yeni rekor!</p>` : ""}
-      <p class="muted">${sc >= maxQ * 0.7 ? (set?.kind === "trivia" ? "Bilgin sağlam!" : "Kulağın keskin!") : sc >= maxQ * 0.4 ? "Fena değil, bir tur daha?" : "Isınma turuydu sayalım."}</p>
-      ${sc >= maxQ * 0.7 ? confetti() : ""}
-      ${lbResult(v, set)}
-    </section>
-    <div class="dock split">${
-      final
-        ? `<button class="btn primary lg" data-do="again">${ic("shuffle")}Tekrar oyna</button><button class="btn ghost lg" data-do="leave">Ana sayfa</button>`
-        : `<button class="btn primary lg wide" data-do="next">Sıradaki quiz: ${esc(v.queue[v.set + 1]?.name || "")} ${ic("chevron-right")}</button>`
-    }</div>`;
-  }
-  // Bu quizin sıralaması: yalnızca bu quizde toplanan puan (round).
-  const ps = [...v.players].sort((a, b) => num(b.round) - num(a.round));
-  const podium = [ps[1], ps[0], ps[2]];
-  const total = [...v.players].sort((a, b) => num(b.score) - num(a.score));
-  const showTotal = (v.history?.length || 0) > 1;
-  const next = final ? null : v.queue[v.set + 1];
-  return `<section class="ranking">
-    ${confetti()}
-    <span class="kicker">${esc(set?.name || "Quiz")} bitti</span>
-    <h1>Quiz sıralaması</h1>
-    <div class="podium">${podium
-      .map((p, i) =>
-        p
-          ? `<div class="pod p${[2, 1, 3][i]} ${p.pid === v.me ? "me" : ""}">${[2, 1, 3][i] === 1 ? `<span class="crownTop">${ic("crown")}</span>` : ""}${avatar(p, "lg")}<b data-noi18n>${esc(p.name)}</b><span data-count="${num(p.round)}">${num(p.round)}</span><div class="step">${[2, 1, 3][i]}</div></div>`
-          : `<div class="pod empty"></div>`,
-      )
-      .join("")}</div>
-    ${ps.length > 3 ? `<ol class="list">${ps.slice(3).map((p, i) => `<li class="${p.pid === v.me ? "me" : ""}" style="--i:${i}">${i + 4}. ${avatar(p, "sm")}<b data-noi18n>${esc(p.name)}</b><span>${num(p.round)}</span></li>`).join("")}</ol>` : ""}
-    ${
-      showTotal
-        ? `<div class="totals"><h2>${ic("trophy")} Genel sıralama <small>${num(v.history.length)} quiz</small></h2><ol class="list">${total
-            .map((p, i) => `<li class="${p.pid === v.me ? "me" : ""}" style="--i:${i}"><span class="rank r${i + 1}">${i + 1}</span>${avatar(p, "sm")}<b data-noi18n>${esc(p.name)}</b><span data-count="${num(p.score)}">${num(p.score)}</span></li>`)
-            .join("")}</ol></div>`
-        : ""
-    }
-    ${lbResult(v, set)}
-    ${next ? `<div class="nextCard">${cover(next, "qImg")}<span class="qInfo"><small>Sıradaki quiz</small><b>${esc(next.name)}</b><small>${next.kind === "num" ? "Sayı Quizi" : `${num(next.count)} soru · ${next.kind === "trivia" ? "Trivia" : next.kind === "rank" || next.kind === "op" ? kindName(next.kind) : "Şarkı"}`}</small></span><span class="rankLeft" id="rankLeft2"></span></div>` : ""}
-  </section>
-  <div class="dock split">
-    ${
-      host
-        ? final
-          ? `<button class="btn primary lg" data-do="tolobby">${ic("users")}Herkesi lobiye döndür</button><button class="btn ghost lg" data-do="leaveask">${ic("door-open")}Lobiyi kapat</button>`
-          : `<button class="btn primary lg wide nextQuiz" data-do="next"><span>Sıradaki quiz: ${esc(v.queue[v.set + 1]?.name || "")}</span><span class="rankLeft" id="rankLeft"></span>${ic("chevron-right")}</button>`
-        : final
-          ? `<p class="waiting">${spinner()} Kurucu lobiye dönünce yeni quizlerle devam edebilirsiniz</p><button class="btn ghost" data-do="leaveask">Ayrıl</button>`
-          : `<p class="waiting">${spinner()} Kurucu başlatınca ya da süre dolunca başlıyor</p>`
-    }
-  </div>`;
-}
-
-// Solo rekorlar (bu tarayıcıda): quiz adına göre en iyi puan ve en uzun hayatta kalma serisi
-let savedFor = "";
-function saveBest(set, score) {
-  const l = allLists().find((x) => x.name === set?.name && (x.kind === "trivia") === (set?.kind === "trivia"));
-  if (!l) return {};
-  const all = bests();
-  const b = { ...(all[l.id] || {}) };
-  const key = mode?.code + ":" + set.id + ":" + (set.survival ? set.streak : score);
-  if (savedFor === key) return { ...b, newScore: b.lastNew === "s", newStreak: b.lastNew === "k" };
-  savedFor = key;
-  b.lastNew = "";
-  if (set.survival) {
-    if (num(set.streak) > num(b.streak)) (b.streak = num(set.streak)), (b.lastNew = "k");
-  } else if (score > num(b.score)) (b.score = score), (b.lastNew = "s");
-  all[l.id] = b;
-  store.set("jqBest", all);
-  return { ...b, newScore: b.lastNew === "s", newStreak: b.lastNew === "k" };
-}
-
-function confetti() {
-  const colors = ["#ff5b3a", "#ffc23d", "#34d67f", "#5aa0ff", "#c78bff", "#ff8a5c"];
-  let out = "";
-  for (let i = 0; i < 46; i++)
-    out += `<i style="--x:${(Math.random() * 100).toFixed(1)}%;--d:${(Math.random() * 1.6).toFixed(2)}s;--t:${(2.2 + Math.random() * 1.8).toFixed(2)}s;--r:${Math.round(Math.random() * 720 - 360)}deg;--c:${colors[i % colors.length]}"></i>`;
-  return `<div class="confetti" aria-hidden="true">${out}</div>`;
-}
-
-// Puanlar ekrana gelirken sıfırdan sayarak yükselir.
-function animateCounts(root = app) {
-  if (document.hidden || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  root.querySelectorAll("[data-count]").forEach((el) => {
-    const to = num(el.dataset.count);
-    if (!to || el.dataset.done) return;
-    el.dataset.done = 1;
-    const from = num(el.dataset.from);
-    const t0 = performance.now() + (el.dataset.from ? 350 : 0), dur = 900;
-    const step = (t) => {
-      const k = Math.max(0, Math.min(1, (t - t0) / dur));
-      el.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3)));
-      if (k < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  });
-}
-
 // ---------- canlı boyama (zamanlayıcılar, dinleme halkası) ----------
 let autoPlayedFor = null;
-function paint() {
+export function paint() {
   // Quiz arası: sıradaki quize geri sayım (çok oyunculu)
   if (screen === "room" && view?.phase === "ranking" && view.rankAt) {
     const t = `${Math.max(0, Math.ceil((view.rankAt - hostNow()) / 1000))} sn`;
@@ -3347,7 +2308,7 @@ function setupFoot(enqueue, disabled = "") {
 }
 // Quiz ayarları (soru sayısı, cevap türü, kesit, şarkı seçimi): hem lobideki pencerede hem detay sayfasında
 const ITEM_KINDS = ["trivia", "rank", "op", "num"];
-const kindName = (k) => ({ trivia: "Trivia", rank: "Sıralama quizi", op: "Anime opening quizi", num: "Sayı Quizi" })[k] || "Şarkı quizi";
+export const kindName = (k) => ({ trivia: "Trivia", rank: "Sıralama quizi", op: "Anime opening quizi", num: "Sayı Quizi" })[k] || "Şarkı quizi";
 function optsHtml(l) {
   if (l.kind === "num")
     return `<div class="opts"><div class="rkRules">
@@ -3463,7 +2424,7 @@ function modeChoice(l, inSheet = false) {
 }
 
 // ---------- quiz detay sayfası: kapak, bilgiler, oyun türü ve modu, BAŞLA ----------
-const bests = () => store.get("jqBest", {});
+export const bests = () => store.get("jqBest", {});
 function renderDetail() {
   const l = sheetCtx.list;
   const trivia = l.kind === "trivia";
@@ -3671,7 +2632,7 @@ function openListNow(id, fromHistory = false, revHint = false) {
 // bitince oyun kazanılır; zincirin uzunluğu o oyunun en uzun serisidir.
 let nq = null;
 // Rekor: bu tarayıcıda saklanır ve "En uzun seriler" sıralamasına (board.js, nq-<kategori>) gönderilir.
-function numRecord(id, streak, who = profile) {
+export function numRecord(id, streak, who = profile) {
   const all = store.get("jqNumBest", {});
   const prev = num(all[id]);
   if (streak > prev) (all[id] = streak), store.set("jqNumBest", all);
