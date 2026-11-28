@@ -1,14 +1,14 @@
 // JinjaQuiz: quiz oluşturma sayfası (/quiz/create/). Sanatçı ve şarkı araması ayrı sekmelerde;
 // sanatçının popüler şarkıları ve tüm albümleri tek tek ya da topluca eklenebilir.
 import { searchArtists, searchTracks, artistInfo, artistTop, artistAlbums, albumTracks, ownTracks, isAlternate, customLists, saveCustom, removeCustom, cleanTracks, fold, cdn } from "./music.js?v=8";
-import { fetchCommunity, loadFull, publishQuiz, removeQuiz, myPubkey, MIN_TRACKS, MAX_TRACKS } from "./community.js?v=15";
+import { fetchCommunity, loadFull, publishQuiz, removeQuiz, myPubkey, myPubs, MIN_TRACKS, MAX_TRACKS } from "./community.js?v=16";
 import { TCATS, TART, EMOJIS, T_MIN, T_MAX, cleanItems, cleanCat, cleanEmoji, isTF, IMG } from "./trivia.js?v=6";
 import { cleanOps, RANK_PTS, OP_PTS } from "./engine.js?v=16";
 import { isBadName, isBadText } from "./badwords.js?v=2";
 import { quizSlug, slugify } from "./slug.js?v=1";
-import { initI18n } from "./i18n.js?v=15";
+import { initI18n } from "./i18n.js?v=16";
 import { rankItems } from "./rank.js?v=7";
-import { OP_MIN } from "./community.js?v=15";
+import { OP_MIN } from "./community.js?v=16";
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -349,11 +349,11 @@ async function saveOps() {
   st.saving = true; drawLists();
   try {
     if (st.public) {
-      const q = await publishQuiz({ kind: "op", d: st.d, name: st.name, desc: st.desc, author: st.author || "Anonim", emoji: st.emoji, items, prevAt: st.prevAt });
+      const q = await publishQuiz({ kind: "op", d: st.d, name: st.name, desc: st.desc, author: st.author || "Anonim", emoji: st.emoji, items, prevAt: st.prevAt, pubkey: st.pubkey });
       if (st.localId) removeCustom(st.localId);
       finish(q, "topluluk");
     } else {
-      if (st.d) await removeQuiz({ d: st.d, pubkey: myPubkey(), at: st.prevAt }).catch(() => {});
+      if (st.d) await removeQuiz({ d: st.d, pubkey: st.pubkey || myPubkey(), at: st.prevAt }).catch(() => {});
       finish(keepCustom({ id: st.localId || "my" + Math.random().toString(36).slice(2, 10), kind: "op", cat: "Anime", name: st.name, desc: st.desc, emoji: st.emoji, items, genre: "Senin" }), "senin");
     }
   } catch (e) { st.saving = false; drawLists(); fail(e); }
@@ -365,11 +365,11 @@ async function saveRank() {
   const base = { kind: "rank", name: st.name, desc: st.desc, items: R.items, artist: R.artist.name, artistId: R.artist.id, picture: R.artist.picture || "" };
   try {
     if (st.public) {
-      const q = await publishQuiz({ ...base, d: st.d, author: st.author || "Anonim", prevAt: st.prevAt });
+      const q = await publishQuiz({ ...base, d: st.d, author: st.author || "Anonim", prevAt: st.prevAt, pubkey: st.pubkey });
       if (st.localId) removeCustom(st.localId);
       finish(q, "topluluk");
     } else {
-      if (st.d) await removeQuiz({ d: st.d, pubkey: myPubkey(), at: st.prevAt }).catch(() => {});
+      if (st.d) await removeQuiz({ d: st.d, pubkey: st.pubkey || myPubkey(), at: st.prevAt }).catch(() => {});
       finish(keepCustom({ ...base, id: st.localId || "my" + Math.random().toString(36).slice(2, 10), genre: "Senin" }), "senin");
     }
   } catch (e) { st.saving = false; drawLists(); fail(e); }
@@ -595,7 +595,7 @@ async function checkPublishNow() {
       const [{ PRESETS, MIXES }, { TRIVIA }, { RANK_QUIZZES }, { ANIME_QUIZZES }, comm] = await Promise.all([
         import("./music.js?v=8"), import("./trivia.js?v=6"), import("./rank.js?v=7"), import("./anime.js?v=5"), fetchCommunity({ ms: 2500 }).catch(() => []),
       ]);
-      const mineNow = (x) => st.d && x.d === st.d && x.pubkey === myPubkey(); // düzenlenen quizin kendisi
+      const mineNow = (x) => st.d && x.d === st.d && x.pubkey === (st.pubkey || myPubkey()); // düzenlenen quizin kendisi
       taken = [...PRESETS, ...MIXES, ...TRIVIA, ...RANK_QUIZZES, ...ANIME_QUIZZES, ...comm].some((x) => !mineNow(x) && quizSlug(x) === slug);
     } catch {}
   }
@@ -621,12 +621,12 @@ async function save() {
   try {
     const tracks = cleanTracks(st.tracks);
     if (st.public) {
-      const q = await publishQuiz({ d: st.d, name: st.name, desc: st.desc, author: st.author || "Anonim", tracks, rev: st.kind === "rev", prevAt: st.prevAt });
+      const q = await publishQuiz({ d: st.d, name: st.name, desc: st.desc, author: st.author || "Anonim", tracks, rev: st.kind === "rev", prevAt: st.prevAt, pubkey: st.pubkey });
       if (st.localId) removeCustom(st.localId);
       // Ana sayfa röleler yanıt vermeden de göstersin
       finish(q, "topluluk");
     } else {
-      if (st.d) await removeQuiz({ d: st.d, pubkey: myPubkey(), at: st.prevAt }).catch(() => {});
+      if (st.d) await removeQuiz({ d: st.d, pubkey: st.pubkey || myPubkey(), at: st.prevAt }).catch(() => {});
       finish(keepCustom({ id: st.localId || "my" + Math.random().toString(36).slice(2, 10), name: st.name, desc: st.desc, picture: tracks.find((t) => t.cover)?.cover || "", artists: [], tracks, ...(st.kind === "rev" ? { rev: true } : {}), genre: "Senin" }), "senin");
     }
   } catch (e) {
@@ -655,11 +655,11 @@ async function saveTrivia() {
   st.saving = true; drawLists();
   try {
     if (st.public) {
-      const q = await publishQuiz({ kind: "trivia", d: st.d, name: st.name, desc: st.desc, author: st.author || "Anonim", cat: st.cat, emoji: st.emoji, items, prevAt: st.prevAt });
+      const q = await publishQuiz({ kind: "trivia", d: st.d, name: st.name, desc: st.desc, author: st.author || "Anonim", cat: st.cat, emoji: st.emoji, items, prevAt: st.prevAt, pubkey: st.pubkey });
       if (st.localId) removeCustom(st.localId);
       finish(q, "topluluk");
     } else {
-      if (st.d) await removeQuiz({ d: st.d, pubkey: myPubkey(), at: st.prevAt }).catch(() => {});
+      if (st.d) await removeQuiz({ d: st.d, pubkey: st.pubkey || myPubkey(), at: st.prevAt }).catch(() => {});
       finish(keepCustom({ id: st.localId || "my" + Math.random().toString(36).slice(2, 10), kind: "trivia", name: st.name, desc: st.desc, cat: st.cat, emoji: st.emoji, items, genre: "Senin" }), "senin");
     }
   } catch (e) {
@@ -771,7 +771,7 @@ document.addEventListener("click", async (e) => {
       }
       case "unpublish":
         if (!(await ask({ title: "Yayından kaldırılsın mı?", text: `“${st.name}” topluluktan kalkar; artık kimse göremez ve oynayamaz. Bu işlem geri alınamaz.`, ok: "Yayından kaldır" }))) return;
-        await removeQuiz({ d: st.d, at: st.prevAt, pubkey: myPubkey() });
+        await removeQuiz({ d: st.d, at: st.prevAt, pubkey: st.pubkey || myPubkey() });
         toast("Quiz yayından kaldırıldı.");
         return setTimeout(() => (location.href = "../?tab=topluluk"), 600);
     }
@@ -859,7 +859,7 @@ addEventListener("popstate", async () => {
     // ana sayfa quizi yanında getirdiyse hemen aç; yoksa topluluktan getir (bu arada "yükleniyor" görünür)
     let handed = null;
     try { handed = JSON.parse(sessionStorage.getItem("jqEdit")); sessionStorage.removeItem("jqEdit"); } catch {}
-    st.loadingEdit = !(handed?.id === id && handed.pubkey === myPubkey());
+    st.loadingEdit = !(handed?.id === id && myPubs().has(handed.pubkey));
     if (st.loadingEdit) drawAll();
     try {
       const q = !st.loadingEdit ? handed : (await fetchCommunity({ ms: 4000 })).find((x) => x.id === id && x.mine);

@@ -2,7 +2,8 @@
 // d = "jqplays:<quiz>"); içinde o quizi bu tarayıcıda kaç kez bitirdiği yazar. Aynı kişi 4 kez oynadıysa 4 sayılır.
 // Bir quizin toplamı = herkesin kendi sayısının toplamı. Röleler eski kayıtları silebileceği için
 // tools/archive_community.mjs sayıları quiz/data/plays.json içine biriktirir; site ikisini birleştirir.
-import { sign, myPubkey, blocked, onOutbox, outboxSoon, relayRead } from "./community.js?v=15";
+import { sign, myPubkey, blocked, onOutbox, outboxSoon, relayRead } from "./community.js?v=16";
+import { canon12, loadAliases } from "./identity.js?v=1";
 
 const KIND = 30078;
 const TAG = "jinjaquiz-plays";
@@ -107,7 +108,10 @@ export function loadPlays({ fresh = false } = {}) {
   loadP ??= (async () => {
     flush();
     const per = new Map(); // quiz -> Map(kişi -> sayı)
-    const put = (k, pk, n) => {
+    await loadAliases();
+    // aynı kişinin anahtarları tek kişi: en büyük sayı (hesaba bağlanınca sayılar birleşir, toplanmaz)
+    const put = (k, pk0, n) => {
+      const pk = canon12(pk0);
       if (!per.has(k)) per.set(k, new Map());
       const m = per.get(k);
       if (!(m.get(pk) >= n)) m.set(pk, n);
@@ -127,7 +131,7 @@ export function loadPlays({ fresh = false } = {}) {
       const p = parse(e);
       if (p && !bad(p.pk)) put(p.k, p.pk, p.n);
     }
-    const me = myPubkey().slice(0, 12);
+    const me = canon12(myPubkey().slice(0, 12));
     for (const [k, n] of Object.entries(local.get(LOCAL, {}))) if (playKey(k) && n > 0) put(k, me, Math.min(PLAYS_MAX, n | 0));
     totals.clear();
     people.clear();

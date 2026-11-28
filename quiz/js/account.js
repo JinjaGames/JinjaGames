@@ -18,7 +18,12 @@ export const GOOGLE_CLIENT = "601277947311-hnfats0hog6v7as6do71mah55c17f9uq.apps
 
 import { mergeStats } from "./stats.js?v=1";
 
-const SYNC = ["jqStats", "jqProfile", "jqCustomLists", "jqFavs", "jqBest", "jqNumBest", "jqLbBest", "jqDaily", "jqPlays", "jqHidden", "jqNostrKey"];
+const SYNC = ["jqStats", "jqProfile", "jqCustomLists", "jqFavs", "jqBest", "jqNumBest", "jqLbBest", "jqDaily", "jqPlays", "jqHidden", "jqNostrKey", "jqNostrKeys", "jqRecent"];
+// Bu tarayıcıdaki verilerin sahibi olan hesap (çıkış yapınca da kalır). Başka bir hesapla girilirse önceki
+// hesabın verileri o hesaba karışmaz: kenara (STASH) konur, o hesapla yeniden girilince geri birleşir.
+const OWNER = "jqOwner";
+const STASH = "jqStash";
+const KEYBAK = "jqKeyBackup"; // bu tarayıcıda görülen bütün anahtarlar (yalnızca burada; hiçbir anahtar kaybolmasın)
 const FLAG = "jqAuth"; // bu tarayıcıda giriş yapılmış (açılışta kütüphaneyi yüklemek için)
 const SENT = "jqSyncSent"; // { uid, data: son eşitlenen değerler, at: anahtar başına değişiklik zamanı }
 const get = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
@@ -45,13 +50,15 @@ async function load() {
     user = u ? { uid: u.uid, name: u.displayName || "", email: u.email || "", photo: u.photoURL || "" } : null;
     set(FLAG, u ? "1" : null);
     tell();
-    if (u) { await pull().catch(() => {}); await retryPhoto().catch(() => {}); }
+    if (u) await pull().catch(() => {});
   });
   return fb;
 }
 
 /** Açılışta: bu tarayıcıda daha önce giriş yapıldıysa oturumu geri yükle (ve hesaptaki yenilikleri al). */
 export function initAccount() {
+  const sent = json(get(SENT), null);
+  if (sent?.uid && !get(OWNER)) set(OWNER, sent.uid);
   if (!FIREBASE || get(FLAG) !== "1") return;
   load().catch(() => {});
 }
@@ -147,6 +154,10 @@ async function writeDoc(data, at) {
   const r = await fetch(docUrl(user.uid), { method: "PATCH", headers: { ...(await auth()), "Content-Type": "application/json" }, body: JSON.stringify(body) });
   if (!r.ok) throw Error("Hesaba yazılamadı.");
 }
+function backupKeys(...ks) {
+  const all = new Set([...json(get(KEYBAK), []), ...ks].filter((k) => typeof k === "string" && /^[0-9a-f]{64}$/.test(k)));
+  set(KEYBAK, JSON.stringify([...all].slice(-50)));
+}
 const snapshot = () => Object.fromEntries(SYNC.map((k) => [k, get(k)]).filter(([, v]) => v != null));
 // Son eşitlemeden beri bu cihazda değişen anahtarlar, değişme zamanlarıyla
 function localChanges(sent) {
@@ -162,7 +173,13 @@ function union(local, cloud) {
   const L = (k, d) => json(local[k], d), C = (k, d) => json(cloud[k], d);
   // profil ve sıralama kimliği: hesapta varsa hesabınki (her cihazda aynı ad, fotoğraf ve sıralama satırı)
   if (cloud.jqProfile) out.jqProfile = cloud.jqProfile;
+  // sıralama kimliği: hesabınki; bu tarayıcının anahtarı da anahtar halkasına girer (puanları ve quizleri kaybolmaz)
+  const ring = new Set([...C("jqNostrKeys", []), ...L("jqNostrKeys", []), cloud.jqNostrKey, local.jqNostrKey].filter((k) => typeof k === "string" && /^[0-9a-f]{64}$/.test(k)));
   if (/^[0-9a-f]{64}$/.test(cloud.jqNostrKey || "")) out.jqNostrKey = cloud.jqNostrKey;
+  if (ring.size > 1) out.jqNostrKeys = JSON.stringify([...ring].slice(-20));
+  const rec = new Map();
+  for (const r of [...C("jqRecent", []), ...L("jqRecent", [])]) if (r?.id && !(rec.get(r.id)?.at >= r.at)) rec.set(r.id, r);
+  out.jqRecent = JSON.stringify([...rec.values()].sort((a, b) => b.at - a.at).slice(0, 20));
   const lists = new Map([...C("jqCustomLists", []), ...L("jqCustomLists", [])].filter((l) => l?.id).map((l) => [l.id, l]));
   out.jqCustomLists = JSON.stringify([...lists.values()]);
   out.jqFavs = JSON.stringify([...new Set([...L("jqFavs", []), ...C("jqFavs", [])])].slice(0, 300));
@@ -180,60 +197,47 @@ function union(local, cloud) {
  * sonrasında anahtar başına en son değiştirilen kazanır (bir cihazda silinen favori öbüründe geri gelmez).
  * Bu cihazın verisi değiştiyse sayfa bir kez yenilenir (oyun sürerken değil).
  */
-// Google hesabının fotoğrafı küçük bir kopya olarak profile konur (sitenin profil fotoğrafı biçimi)
-async function googlePhoto(url) {
-  if (!/^https:\/\/lh\d\.googleusercontent\.com\//.test(url || "")) return "";
-  // (fetch ile istenince Google sunucusu reddedebiliyor; görsel olarak, yönlendiren adres göndermeden yüklenince açılıyor)
-  return new Promise((ok) => {
-    const img = new Image();
-    img.crossOrigin = "anonymous";
-    img.referrerPolicy = "no-referrer";
-    img.onload = () => {
-      try {
-        const c = document.createElement("canvas");
-        c.width = c.height = 128;
-        c.getContext("2d").drawImage(img, 0, 0, 128, 128);
-        const out = c.toDataURL("image/jpeg", 0.82);
-        ok(/^data:image\/jpeg;base64,[A-Za-z0-9+/=]{1,30000}$/.test(out) ? out : "");
-      } catch { ok(""); }
-    };
-    img.onerror = () => ok("");
-    setTimeout(() => ok(""), 8000);
-    img.src = url.replace(/=s\d+(-c)?$/, "") + "=s160-c";
-  });
-}
-// İlk girişte Google fotoğrafı alınamadıysa sonraki açılışlarda yeniden denenir (oyuncu kendi fotoğrafını seçene kadar)
-const GPHOTO = "jqGPhoto";
-async function retryPhoto() {
-  if (get(GPHOTO) !== user.uid) return;
-  const p = json(get("jqProfile"), null);
-  if (!p || p.photo) return set(GPHOTO, null);
-  const photo = await googlePhoto(user.photo);
-  if (!photo) return;
-  set("jqProfile", JSON.stringify({ ...p, photo }));
-  set(GPHOTO, null);
-  await push();
-  tell();
+/**
+ * Bu hesapla bu cihazdaki ilk eşitlemenin sonucu (saf işlev; test edilebilsin diye ayrı).
+ *  - Veriler misafirken birikmişse ya da aynı hesapla yeniden giriliyorsa: ikisi birleşir. İstatistikler cihaz başına
+ *    tutulduğu için birleşince toplanmaz, kaybolmaz da (bkz. stats.js).
+ *  - Veriler başka bir hesabınsa: o hesaba ait kalır (kenara konur), bu hesaba karışmaz; bu hesapla burada daha önce
+ *    oynanmışsa kenardaki verisi geri gelir.
+ *  - Hesapta hiç profil yoksa (ilk kez giriliyor): ad Google hesabından gelir; simge, harf, renk ve (yüklendiyse)
+ *    fotoğraf bu cihazdaki gibi kalır. Google fotoğrafı alınmaz.
+ */
+export function firstSync({ local, cloud, owner, uid, gname, stash }) {
+  let st = null;
+  if (owner && owner !== uid) {
+    st = { ...stash, [owner]: local };
+    local = st[uid] || {};
+    delete st[uid];
+    st = Object.fromEntries(Object.entries(st).slice(-3));
+  }
+  const data = union(local, cloud);
+  if (!cloud.jqProfile) {
+    const lp = json(local.jqProfile, {}) || {};
+    const name = String(gname || "").replace(/\s+/g, " ").trim().slice(0, 20) || lp.name || "Oyuncu";
+    data.jqProfile = JSON.stringify({ name, avatar: lp.avatar || "headphones", color: lp.color || "coral", photo: lp.photo || "" });
+  }
+  if (!data.jqNostrKey) delete data.jqNostrKey; // önceki hesabın anahtarı kullanılmaz; yenisi oluşturulur
+  return { data, stash: st };
 }
 async function pull() {
   const found = await readDoc();
   const doc = found || { data: {}, at: {} };
   const sent = json(get(SENT), null);
-  const local = snapshot();
+  const owner = get(OWNER) || "";
+  let local = snapshot();
+  backupKeys(local.jqNostrKey, doc.data.jqNostrKey, ...json(local.jqNostrKeys, []));
   let data, at;
   if (!sent || sent.uid !== user.uid) {
-    data = union(local, doc.data);
-    // Bu hesapla ilk kez giriliyor (hesapta hiç profil yok): bu tarayıcıdaki ad hesaba yazılmaz;
-    // ad ve fotoğraf Google hesabından gelir (simge ve renk bu cihazdaki gibi kalır).
-    // Daha önce oynanmış hesapta ise hesabın profili gelir (union bunu yapar).
-    if (!doc.data.jqProfile) {
-      const lp = json(local.jqProfile, {}) || {};
-      const name = String(user.name || "").replace(/\s+/g, " ").trim().slice(0, 20) || lp.name || "Oyuncu";
-      const photo = await googlePhoto(user.photo);
-      if (!photo && user.photo) set(GPHOTO, user.uid);
-      data.jqProfile = JSON.stringify({ name, avatar: lp.avatar || "headphones", color: lp.color || "coral", photo });
-    }
+    const plan = firstSync({ local, cloud: doc.data, owner, uid: user.uid, gname: user.name, stash: json(get(STASH), {}) || {} });
+    data = plan.data;
+    if (plan.stash) set(STASH, JSON.stringify(plan.stash));
     at = Object.fromEntries(Object.keys(data).map((k) => [k, Date.now()]));
+    // anahtar değiştiyse kalpler yeni kimlikle yeniden yayınlansın (eski kimliğin listesi bağla birleşir)
+    if ((data.jqNostrKey ?? null) !== (get("jqNostrKey") ?? null)) set("jqFavsDirty", "1");
   } else {
     const mine = localChanges(sent);
     data = { ...doc.data };
@@ -241,8 +245,10 @@ async function pull() {
     for (const k of mine.changed) if (!(Number(doc.at[k]) > mine.at[k])) { data[k] = local[k]; at[k] = mine.at[k]; }
     data.jqStats = mergeStats(doc.data.jqStats, local.jqStats);
   }
-  const changed = SYNC.some((k) => (data[k] ?? null) !== (local[k] ?? null));
+  const before = snapshot();
+  const changed = SYNC.some((k) => (data[k] ?? null) !== (before[k] ?? null));
   for (const k of SYNC) set(k, data[k] ?? null);
+  set(OWNER, user.uid);
   await writeDoc(data, at);
   set(SENT, JSON.stringify({ uid: user.uid, data, at }));
   if (changed && !document.body.dataset.phase) location.reload();

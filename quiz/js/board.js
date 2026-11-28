@@ -3,7 +3,8 @@
 // Herkese açık röleler eski kayıtları silebilir; tools/archive_community.mjs bu kayıtları da
 // quiz/data/scores.json içine biriktirir. Site ikisini birleştirir, her oyuncunun en iyi puanını sayar.
 // Sıralamaya yalnızca 10 soruluk oyunlar girer; puan, süre ayarından bağımsız hesaplanır (engine.js, lbPoints).
-import { sign, valid, relayCall, sendToRelays, RELAYS, myPubkey, blocked } from "./community.js?v=15";
+import { sign, valid, relayCall, sendToRelays, RELAYS, myPubkey, myPubs, blocked, relayRead } from "./community.js?v=16";
+import { canon, loadAliases, keysOf } from "./identity.js?v=1";
 
 export const LB_QUESTIONS = 10;
 export const LB_TOP = 20;
@@ -57,7 +58,7 @@ const local = {
 export function plausible(key, s, c) {
   if (/^(t-|daily-)/.test(key) || /^an-(?!op$)/.test(key)) return s <= Math.min(1000, c * 100);
   if (key === "an-op") return s <= 1500;
-  if (key.startsWith("nq-")) return s <= 300; // Sayı Quizi: seri (en uzun zincir öğe sayısından kısa)
+  if (/^nq-(?![0-9a-f]{16}-)/.test(key)) return s <= 300; // Sayı Quizi: seri (en uzun zincir öğe sayısından kısa)
   return s <= Math.min(1625, c * 163);
 }
 /** Kaydı sıralama satırına çevirir; bozuksa null. */
@@ -100,8 +101,10 @@ function merge(key, events) {
   const best = new Map();
   const last = new Map(); // oyuncunun en yeni kaydı: ad, simge ve fotoğraf buradan (profilini değiştirdiyse güncel görünsün)
   for (const e of events) {
-    const r = parse(e, key);
-    if (!r) continue;
+    const r0 = parse(e, key);
+    if (!r0) continue;
+    // aynı kişinin anahtarları (hesaba bağlanmadan önceki misafir anahtarı gibi) tek satır sayılır
+    const r = r0.pk === canon(r0.pk) ? r0 : { ...r0, pk: canon(r0.pk) };
     const p = best.get(r.pk);
     // Aynı oyuncunun en iyi puanı sayılır; eşitse önce ulaşan önde.
     if (!p || r.s > p.s || (r.s === p.s && r.at < p.at)) best.set(r.pk, r);
@@ -149,6 +152,7 @@ export function loadBoard(key, { fresh = false } = {}) {
   if (loading.has(key)) return loading.get(key);
   const p = (async () => {
     retryPending();
+    const ali = loadAliases();
     const sub = "lb" + Math.random().toString(36).slice(2, 8);
     const got = [];
     const arc = archive();
@@ -163,6 +167,7 @@ export function loadBoard(key, { fresh = false } = {}) {
     const mine = ownEvents.get(key);
     const bl = await blocked();
     const events = [...got, ...fromArc.filter(valid), ...(mine ? [mine] : [])].filter((e) => !bl.pubkeys.has(e.pubkey));
+    await ali;
     const rows = merge(key, events);
     cache.set(key, { rows, events, at: Date.now() });
     return rows;
@@ -216,4 +221,49 @@ function retryPending() {
   for (const e of pend) if (valid(e)) sendToRelays(e).then((ok) => { if (!ok) local.set(PENDING, [...local.get(PENDING, []), e].slice(-30)); }).catch(() => {});
 }
 
-export const isMine = (row) => row?.pk === myPubkey();
+export const isMine = (row) => !!row?.pk && (myPubs().has(row.pk) || canon(row.pk) === canon(myPubkey()));
+
+/**
+ * Bu cihazdaki rekor sıralamada hiç görünmüyorsa (ör. başka bir anahtarla yapılmış ve o anahtar artık yok,
+ * ya da röleler kaydı silmiş) şimdiki kimlikle yeniden yayınlanır: oyuncu kendi rekoruyla sıralamada görünür.
+ */
+const claimed = new Set();
+export async function claimMine(key, profile) {
+  key = lbKey(key);
+  const c = cache.get(key);
+  const best = myBest(key);
+  if (!key || !c || !best || claimed.has(key)) return false;
+  const me = c.rows.find(isMine);
+  if (me && me.s >= best) return false;
+  claimed.add(key);
+  const content = JSON.stringify({
+    v: 1, q: key, s: best, c: LB_QUESTIONS,
+    n: str(profile?.name, 24) || "Anonim", a: AVATARS.includes(profile?.avatar) ? profile.avatar : "headphones", k: COLORS.includes(profile?.color) ? profile.color : "coral",
+    ...((await tinyPhoto(profile?.photo)) ? { p: await tinyPhoto(profile.photo) } : {}),
+  });
+  const e = sign(KIND, [["d", "jqscore:" + key], ["t", LB_TAG], ["client", "jinjagames.com/quiz"]], content);
+  if (!parse(e, key)) return false; // mantık sınırını aşan yerel değer gönderilmez
+  ownEvents.set(key, e);
+  c.events.push(e);
+  c.rows = merge(key, c.events);
+  sendToRelays(e).catch(() => {});
+  return true;
+}
+
+/** Bir oyuncunun (bütün anahtarlarıyla) quiz rekorları: [{ q, s, at }] en yeni önde. Profil sayfası için. */
+export async function playerScores(pk) {
+  await loadAliases();
+  const pubs = keysOf(pk);
+  const [arc, live] = await Promise.all([archive(), relayRead({ kinds: [KIND], authors: pubs, "#t": [LB_TAG], limit: 500 }).catch(() => [])]);
+  const best = new Map();
+  for (const e of [...arc.filter((x) => pubs.includes(x?.pubkey)), ...live]) {
+    if (!pubs.includes(e?.pubkey) || !valid(e)) continue;
+    const d = (e.tags.find((t) => t[0] === "d") || [])[1] || "";
+    const key = d.startsWith("jqscore:") ? d.slice(8) : "";
+    const r = key && parse(e, key);
+    if (!r) continue;
+    const p = best.get(key);
+    if (!p || r.s > p.s) best.set(key, { q: key, s: r.s, at: r.at });
+  }
+  return [...best.values()].sort((a, b) => b.at - a.at);
+}

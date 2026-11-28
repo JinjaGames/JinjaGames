@@ -37,10 +37,24 @@ function secret() {
   return k;
 }
 export const myPubkey = () => bytesToHex(schnorr.getPublicKey(secret()));
+// Anahtar halkası: bu oyuncunun şimdiye kadar kullandığı bütün anahtarlar (Google hesabıyla eşitlenir).
+// Hesaba bağlanınca bu tarayıcının eski anahtarı kaybolmaz; o anahtarla yapılan quizler hâlâ düzenlenebilir,
+// puanlar ve oynanmalar aynı kişiye sayılır (bkz. identity.js).
+const KEYS = "jqNostrKeys";
+const isKey = (k) => typeof k === "string" && /^[0-9a-f]{64}$/.test(k);
+export function myKeys() {
+  let list = [];
+  try { list = JSON.parse(localStorage.getItem(KEYS)) || []; } catch {}
+  return [...new Set([secret(), ...(Array.isArray(list) ? list : []).filter(isKey)])];
+}
+const pubCache = new Map();
+export const pubOf = (sk) => { if (!pubCache.has(sk)) pubCache.set(sk, bytesToHex(schnorr.getPublicKey(sk))); return pubCache.get(sk); };
+/** Bu oyuncunun bütün açık anahtarları (şu anki dahil) */
+export const myPubs = () => new Set(myKeys().map(pubOf));
+const secretFor = (pk) => myKeys().find((k) => pubOf(k) === pk) || null;
 
 export const eventId = (e) => bytesToHex(sha256(enc.encode(JSON.stringify([0, e.pubkey, e.created_at, e.kind, e.tags, e.content]))));
-export function sign(kind, tags, content, after = 0) {
-  const sk = secret();
+export function sign(kind, tags, content, after = 0, sk = secret()) {
   // Değiştirilebilir kayıtta en yeni zaman damgası kazanır: önceki sürümden kesinlikle sonra olmalı.
   const e = { pubkey: bytesToHex(schnorr.getPublicKey(sk)), created_at: Math.max(Math.floor(Date.now() / 1000), after + 1), kind, tags, content };
   e.id = eventId(e);
@@ -76,7 +90,7 @@ export function parse(e) {
       name, desc: str(c.desc, 160), author: str(c.author, 24) || "Anonim",
       emoji: c.kind === "op" ? cleanEmoji(c.emoji) : "", picture: c.kind === "rank" ? cdn(c.cover) : "",
       artist: str(c.artist, 80), artistId: int(c.artistId), rcat: "Topluluk", cat: c.kind === "op" ? "Anime" : "",
-      genre: "Topluluk", items, mine: e.pubkey === myPubkey(),
+      genre: "Topluluk", items, mine: myPubs().has(e.pubkey),
     };
   }
   if (c.kind === "trivia") {
@@ -87,7 +101,7 @@ export function parse(e) {
       id, d, pubkey: e.pubkey, at: e.created_at, kind: "trivia",
       name, desc: str(c.desc, 160), author: str(c.author, 24) || "Anonim",
       cat: cleanCat(c.cat), emoji: cleanEmoji(c.emoji), picture: "",
-      genre: "Topluluk", items, mine: e.pubkey === myPubkey(),
+      genre: "Topluluk", items, mine: myPubs().has(e.pubkey),
     };
   }
   const seen = new Set();
@@ -102,7 +116,7 @@ export function parse(e) {
     name, desc: str(c.desc, 160), author: str(c.author, 24) || "Anonim",
     picture: cdn(c.cover) || tracks.find((t) => t.cover)?.cover || "",
     ...(mixPics(tracks).length > 1 ? { pics: mixPics(tracks) } : {}),
-    genre: "Topluluk", tracks, rev: !!c.rev, mine: e.pubkey === myPubkey(),
+    genre: "Topluluk", tracks, rev: !!c.rev, mine: myPubs().has(e.pubkey),
   };
 }
 
@@ -237,7 +251,7 @@ export async function fetchCommunity({ limit = 300, ms = 6000 } = {}) {
 }
 
 /** Quizi yayınlar (aynı d ile tekrar çağırmak günceller). En az bir röle kabul ederse başarılıdır. */
-export async function publishQuiz({ d, name, desc, author, tracks, kind, items, cat, emoji, artist, artistId, picture, rev, prevAt = 0 }) {
+export async function publishQuiz({ d, name, desc, author, tracks, kind, items, cat, emoji, artist, artistId, picture, rev, prevAt = 0, pubkey = "" }) {
   d ||= "jinjaquiz:" + bytesToHex(crypto.getRandomValues(new Uint8Array(8)));
   const content = kind === "rank" ? JSON.stringify({
     v: 1, kind: "rank", name: str(name, 60), desc: str(desc, 160), author: str(author, 24), artist: str(artist, 80), artistId: int(artistId), cover: cdn(picture),
@@ -252,7 +266,8 @@ export async function publishQuiz({ d, name, desc, author, tracks, kind, items, 
     v: 1, name: str(name, 60), desc: str(desc, 160), author: str(author, 24), cover: tracks.find((t) => t.cover)?.cover || "", ...(rev ? { rev: 1 } : {}),
     tracks: tracks.slice(0, MAX_TRACKS).map((t) => ({ id: t.id, t: str(t.title, 120), a: str(t.artist, 80), ...(t.cover ? { c: t.cover } : {}) })),
   });
-  const e = sign(KIND, [["d", d], ["t", TAG], ["client", "jinjagames.com/quiz"]], content, prevAt);
+  // eski anahtarla yayınlanmış quiz, aynı anahtarla güncellenir (yoksa adresi değişir, yeni quiz olur)
+  const e = sign(KIND, [["d", d], ["t", TAG], ["client", "jinjagames.com/quiz"]], content, prevAt, (pubkey && secretFor(pubkey)) || secret());
   const ok = await sendToRelays(e);
   if (!ok) throw Error("Quiz yayınlanamadı. İnternet bağlantını kontrol edip tekrar dene.");
   return parse(e);
@@ -262,8 +277,9 @@ export async function publishQuiz({ d, name, desc, author, tracks, kind, items, 
 export async function removeQuiz(q) {
   // Silme isteği (e2), "silindi" kaydından (e1) önceye tarihlenir: röleler e2'den önceki sürümleri silse de
   // e1 kalır; böylece site arşivindeki eski sürüm de geri gelmez.
-  const e2 = sign(5, [["a", `${KIND}:${q.pubkey}:${q.d}`]], "");
-  const e1 = sign(KIND, [["d", q.d], ["t", TAG]], JSON.stringify({ v: 1, deleted: true }), Math.max(q.at || 0, e2.created_at));
+  const sk = (q.pubkey && secretFor(q.pubkey)) || secret();
+  const e2 = sign(5, [["a", `${KIND}:${pubOf(sk)}:${q.d}`]], "", 0, sk);
+  const e1 = sign(KIND, [["d", q.d], ["t", TAG]], JSON.stringify({ v: 1, deleted: true }), Math.max(q.at || 0, e2.created_at), sk);
   const ok = await sendToRelays(e1);
   sendToRelays(e2);
   if (!ok) throw Error("Kaldırılamadı. Bağlantını kontrol et.");

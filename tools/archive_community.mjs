@@ -165,7 +165,7 @@ function validScore(e) {
     if (!c || c.v !== 1 || "jqscore:" + c.q !== d || !Number.isInteger(c.s) || c.s < 0 || c.s > 2000) return false;
     // sitedeki mantık sınırı (quiz/js/board.js, plausible) ile aynı
     const cc = Math.max(0, Math.min(10, Number(c.c) | 0)), k = c.q;
-    const ok = /^(t-|daily-)/.test(k) || /^an-(?!op$)/.test(k) ? c.s <= Math.min(1000, cc * 100) : k === "an-op" ? c.s <= 1500 : k.startsWith("nq-") ? c.s <= 300 : c.s <= Math.min(1625, cc * 163);
+    const ok = /^(t-|daily-)/.test(k) || /^an-(?!op$)/.test(k) ? c.s <= Math.min(1000, cc * 100) : k === "an-op" ? c.s <= 1500 : /^nq-(?![0-9a-f]{16}-)/.test(k) ? c.s <= 300 : c.s <= Math.min(1625, cc * 163);
     if (!ok) return false;
     const id = bytesToHex(sha256(enc.encode(JSON.stringify([0, e.pubkey, e.created_at, e.kind, e.tags, e.content]))));
     if (id !== e.id) return false;
@@ -316,4 +316,52 @@ console.log(`Favori listeleri: ${Object.keys(sortedF).length} kişi`);
 if (JSON.stringify(sortedF) !== beforeF || !Object.keys(sortedF).length) {
   writeFileSync(FAVS, JSON.stringify({ note: "JinjaQuiz favori listeleri (kişi başına en yeni liste; kişi = açık anahtarın ilk 12 hanesi). tools/archive_community.mjs üretir.", by: sortedF }) + "\n");
 }
+// ---- Kimlik bağları (quiz/js/identity.js) ve herkese açık profiller (quiz/js/pubprofile.js) ----
+// İkisi de oyuncu başına değiştirilebilir kayıt: arşiv kişi + d başına EN YENİ kaydı tutar.
+function verifySig(e) {
+  try {
+    const id = bytesToHex(sha256(enc.encode(JSON.stringify([0, e.pubkey, e.created_at, e.kind, e.tags, e.content]))));
+    return id === e.id && schnorr.verify(hexToBytes(e.sig), hexToBytes(e.id), hexToBytes(e.pubkey));
+  } catch {
+    return false;
+  }
+}
+function fetchTag(url, tag, sub) {
+  return new Promise((resolve) => {
+    const got = [];
+    let ws;
+    const done = () => { clearTimeout(t); try { ws.close(); } catch {} resolve(got); };
+    const t = setTimeout(done, 15000);
+    try { ws = new WebSocket(url); } catch { return done(); }
+    ws.onopen = () => ws.send(JSON.stringify(["REQ", sub, { kinds: [KIND], "#t": [tag], limit: 5000 }]));
+    ws.onerror = done;
+    ws.onmessage = (m) => {
+      let x;
+      try { x = JSON.parse(m.data); } catch { return; }
+      if (x[0] === "EVENT" && x[1] === sub) got.push(x[2]);
+      if ((x[0] === "EOSE" || x[0] === "CLOSED") && x[1] === sub) done();
+    };
+  });
+}
+async function archiveLatest(file, tag, ds, maxLen, note) {
+  const path = join(ROOT, file);
+  let old = [];
+  try { old = JSON.parse(readFileSync(path, "utf8")).events || []; } catch {}
+  const last = new Map();
+  const add = (e) => {
+    if (!e || e.kind !== KIND || typeof e.content !== "string" || e.content.length > maxLen || !/^[0-9a-f]{64}$/.test(e.pubkey || "")) return;
+    if (!ds.includes(dTag(e)) || !e.tags.some((t) => t[0] === "t" && t[1] === tag) || BLOCKED.has(e.pubkey) || !verifySig(e)) return;
+    const k = e.pubkey + "|" + dTag(e), p = last.get(k);
+    if (!p || e.created_at > p.created_at) last.set(k, pick(e));
+  };
+  old.forEach(add);
+  (await Promise.all(RELAYS.map((u) => fetchTag(u, tag, "x" + tag.slice(-3))))).flat().forEach(add);
+  const events = [...last.values()].sort((a, b) => b.created_at - a.created_at).slice(0, 20000);
+  console.log(`${file}: ${old.length} → ${events.length}`);
+  if (JSON.stringify(old.map((e) => e.id).sort()) !== JSON.stringify(events.map((e) => e.id).sort())) {
+    writeFileSync(path, JSON.stringify({ note, events }) + "\n");
+  }
+}
+await archiveLatest("quiz/data/ids.json", "jinjaquiz-id", ["jqmoved", "jqkeys"], 4000, "JinjaQuiz kimlik bağları (aynı oyuncunun anahtarları; kişi başına en yeni kayıt). tools/archive_community.mjs üretir.");
+await archiveLatest("quiz/data/profiles.json", "jinjaquiz-profile", ["jqprofile"], 30000, "JinjaQuiz herkese açık oyuncu profilleri (kişi başına en yeni kayıt). tools/archive_community.mjs üretir.");
 process.exit(0);

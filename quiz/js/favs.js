@@ -2,7 +2,8 @@
 // her oyuncunun tek bir imzalı Nostr kaydı vardır (NIP-78, kind 30078, d = "jqfavs"); içinde favori quizlerinin
 // listesi durur. Bir quizin kalp sayısı = listesinde o quiz olan farklı kişi sayısı. Röleler eski kayıtları
 // silebileceği için tools/archive_community.mjs listeleri quiz/data/favs.json içine biriktirir; site ikisini birleştirir.
-import { sign, myPubkey, blocked, onOutbox, outboxSoon, relayRead } from "./community.js?v=15";
+import { sign, myPubkey, blocked, onOutbox, outboxSoon, relayRead } from "./community.js?v=16";
+import { canon12, loadAliases } from "./identity.js?v=1";
 
 const KIND = 30078;
 const TAG = "jinjaquiz-favs";
@@ -91,9 +92,10 @@ export function loadFavs({ fresh = false } = {}) {
   loadAt = Date.now();
   loadP = (async () => {
     flush();
-    const me = myPubkey().slice(0, 12);
-    const last = new Map(); // kişi -> { at, f }
-    const put = (pk, at, f) => { const p = last.get(pk); if (!p || at > p.at) last.set(pk, { at, f }); };
+    await loadAliases();
+    const me = canon12(myPubkey().slice(0, 12));
+    const last = new Map(); // kişi -> { at, f } (aynı kişinin anahtarları tek kişi: en yeni listesi)
+    const put = (pk0, at, f) => { const pk = canon12(pk0); const p = last.get(pk); if (!p || at > p.at) last.set(pk, { at, f }); };
     const bl = await blocked();
     const bad = (pk) => [...bl.pubkeys].some((x) => x.startsWith(pk));
     try {

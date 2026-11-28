@@ -1,9 +1,9 @@
 import { PRESETS, MIXES, loadTracks, searchArtists, customLists, saveCustom, removeCustom, fold, cdn, realPic, loadPresetPictures } from "./music.js?v=8";
 import { sfx, sfxEnabled, setSfx, setSfxVolume } from "./sfx.js?v=5";
 import { randomName } from "./names.js";
-import { fetchCommunity, loadFull, removeQuiz, hideQuiz, unhideQuiz, hiddenList, mixPics } from "./community.js?v=15";
+import { fetchCommunity, loadFull, removeQuiz, hideQuiz, unhideQuiz, hiddenList, mixPics, myPubkey } from "./community.js?v=16";
 import { Game, MAX_PLAYERS, RANK_PTS, OP_PTS, NUM_BONUS } from "./engine.js?v=16";
-import { lbKey, loadBoard, peekBoard, submitScore, myBest, isMine, syncMine, LB_TOP, LB_QUESTIONS } from "./board.js?v=11";
+import { lbKey, loadBoard, peekBoard, submitScore, myBest, isMine, syncMine, claimMine, playerScores, LB_TOP, LB_QUESTIONS } from "./board.js?v=13";
 import { quizSlug, slugTable } from "./slug.js?v=1";
 import { maskName, maskText, isBadName } from "./badwords.js?v=2";
 import { AVATARS, ICON_AVATARS, LETTER_AVATARS, isLetterAvatar } from "./avatars.js?v=1";
@@ -13,13 +13,15 @@ import { ANIME_QUIZZES, ERAS, animeItems, animeOps, animeCounts } from "./anime.
 import { NUMCATS, fmtNum, farEnough, numChain } from "./numdata.js?v=2";
 import { hostRoom, guestRoom, newCode, validCode } from "./net.js?v=7";
 import { announceLobby, listLobbies } from "./lobbies.js?v=9";
-import { countPlay, loadPlays, plays, players, onPlays, playsLoaded } from "./plays.js?v=10";
+import { countPlay, loadPlays, plays, players, onPlays, playsLoaded } from "./plays.js?v=11";
 import { dailyQuiz, dailyDate, dailyLeft, dailyLabel, dailyResult, saveDaily, dailyStreak } from "./daily.js?v=3";
-import { initI18n, LANG, applyLang } from "./i18n.js?v=15";
+import { initI18n, LANG, applyLang } from "./i18n.js?v=16";
 import { initTabs, tabsUpdate, lobbyElsewhere, pidTaken, takeLobby } from "./tabs.js?v=1";
-import { favList, isFav, favCount, toggleFav, loadFavs, onFavs, favKey } from "./favs.js?v=2";
+import { favList, isFav, favCount, toggleFav, loadFavs, onFavs, favKey } from "./favs.js?v=3";
+import { linkSoon } from "./identity.js?v=1";
+import { profileSource, profileDirty, loadProfile } from "./pubprofile.js?v=1";
 import { bump as statBump, totals as statTotals, seedStats } from "./stats.js?v=1";
-import { initAccount, googleButton, googlePrompt, signOut, account, onAccount, accountReady, push as pushAccount } from "./account.js?v=5";
+import { initAccount, googleButton, googlePrompt, signOut, account, onAccount, accountReady, push as pushAccount } from "./account.js?v=6";
 
 // ---------- yardımcılar ----------
 const $ = (s, r = document) => r.querySelector(s);
@@ -964,6 +966,14 @@ function trackAnswer(v) {
   const r = q.reveal.results?.[v.me];
   if (r) statBump({ answered: 1, correct: r.correct ? 1 : 0, points: num(r.points) });
 }
+// son oynanan quizler (profilde görünür; hesapla eşitlenir)
+function addRecent(id, name) {
+  id = String(id || "");
+  if (!/^[a-z0-9][a-z0-9-]{0,63}$/.test(id) || /^(my|dz)/.test(id)) { profileDirty(); return; }
+  const list = store.get("jqRecent", []).filter((r) => r?.id && r.id !== id);
+  store.set("jqRecent", [{ id, n: String(name || "").slice(0, 60), at: Date.now() }, ...list].slice(0, 20));
+  profileDirty();
+}
 function trackPlays(v) {
   trackAnswer(v);
   if (!v || !Array.isArray(v.history)) return;
@@ -983,6 +993,7 @@ function trackPlays(v) {
     if (h.top?.some((t) => t.pid === v.me)) {
       const first = h.top.length > 1 && h.top[0].pid === v.me && num(h.top[0].pts) > 0 && num(h.top[0].pts) > num(h.top[1]?.pts);
       statBump({ played: 1, lobby: v.solo ? 0 : 1, wins: first ? 1 : 0 });
+      addRecent(h.qid, h.name);
     }
     if (h.qid?.startsWith("daily-") && h.top?.some((t) => t.pid === v.me)) finishDaily(h, v);
   }
@@ -1083,12 +1094,13 @@ function render() {
   topbar();
   chatVis();
   document.body.dataset.phase = screen === "room" && mode && view ? view.phase : "";
-  if (screen !== "detail" && screen !== "profile" && location.pathname !== BASE) history.replaceState(history.state, "", BASE + location.search + location.hash);
+  if (screen !== "detail" && screen !== "profile" && screen !== "player" && location.pathname !== BASE) history.replaceState(history.state, "", BASE + location.search + location.hash);
   if (screen === "pw" && pwAsk && !mode) return renderPw();
   if (screen === "room" && mode) { const out = renderRoom(); sfxTrack(); return out; }
   if (screen === "detail" && sheetCtx?.list) return renderDetail();
   if (screen === "number") return renderNumber();
   if (screen === "profile") return renderProfile();
+  if (screen === "player") return renderPlayer();
   screen = "home";
   lastSig = "";
   renderHome();
@@ -2415,7 +2427,8 @@ function ytPaint() {
 const TEN = "";
 // Sıralaması olan quizler: hazır ve topluluk quizleri (kişisel listeler ve sanatçı sıralama quizleri hariç)
 const lbOf = (l) => (l?.kind === "num" ? lbKey("nq-" + l.numcat) : l && l.kind !== "rank" && l.genre !== "Senin" ? lbKey(l.id) : "");
-const isStreakKey = (key) => String(key).startsWith("nq-");
+// Sayı Quizi anahtarı "nq-<kategori>"; topluluk quizlerinin kimliği de "nq-<16 hane>-…" ile başlar, onlar seri değildir
+const isStreakKey = (key) => /^nq-(?![0-9a-f]{16}-)/.test(String(key));
 // İlk 20 gösterilir. Oyuncu ilk 20'de değilse sırası "–" olarak, bu cihazdaki en iyi puanıyla en altta görünür.
 function boardRows(rows, key) {
   const meAt = rows.findIndex(isMine);
@@ -2423,7 +2436,7 @@ function boardRows(rows, key) {
   const mine = meAt >= LB_TOP ? rows[meAt] : meAt < 0 && best > 0 ? { s: best, n: profile?.name || "Sen", a: profile?.avatar, k: profile?.color, p: profile?.photo, me: 1 } : null;
   if (!rows.length && !mine) return `<p class="lbEmpty">${ic("trophy")}<span>${isStreakKey(key) ? "Henüz kimse yok. Bir seri yap, ilk sen ol!" : "Henüz kimse yok. Puanlı modda bir oyun bitir, ilk sen ol!"}</span></p>`;
   const row = (r, i) =>
-    `<li class="${r.me || isMine(r) ? "me" : ""}${i >= 0 && i < 3 ? ` t${i + 1}` : ""}"><span class="lbN">${i >= 0 ? i + 1 : "–"}</span>${avatar({ avatar: r.a, color: r.k, photo: r.p }, "xs")}<b data-noi18n>${esc(maskName(r.n))}</b>${r.me || isMine(r) ? `<em>Sen</em>` : ""}<span class="lbS">${num(r.s)}${isStreakKey(key) ? "<small> seri</small>" : ""}</span></li>`;
+    `<li class="${r.me || isMine(r) ? "me" : ""}${i >= 0 && i < 3 ? ` t${i + 1}` : ""}" data-player="${esc(r.me ? "me" : r.pk)}" tabindex="0" role="link" aria-label="${esc(maskName(r.n))} profilini aç"><span class="lbN">${i >= 0 ? i + 1 : "–"}</span>${avatar({ avatar: r.a, color: r.k, photo: r.p }, "xs")}<b data-noi18n>${esc(maskName(r.n))}</b>${r.me || isMine(r) ? `<em>Sen</em>` : ""}<span class="lbS">${num(r.s)}${isStreakKey(key) ? "<small> seri</small>" : ""}</span></li>`;
   return `<ol class="lbList">${rows.slice(0, LB_TOP).map(row).join("")}${mine ? `<li class="lbGap" aria-hidden="true"><i></i><i></i><i></i></li>${row(mine, -1)}` : ""}</ol>`;
 }
 // note: güvenli HTML olmalı (yalnızca sayılar ve sabit metin)
@@ -2435,6 +2448,8 @@ function boardHtml(key, { title = "Puan sıralaması", note = "" } = {}) {
     fillBoards(key);
     // sıralamadaki kendi satırım eski profilimle (ör. fotoğrafsız) kalmışsa güncelle
     if (profile) syncMine(key, profile).then((ch) => ch && fillBoards(key)).catch(() => {});
+    // bu cihazdaki rekor sıralamada görünmüyorsa (ör. hesaba bağlanmadan önceki kimlikle yapılmışsa) şimdiki kimlikle yazılır
+    if (profile) claimMine(key, profile).then((ch) => ch && fillBoards(key)).catch(() => {});
   }, () => fillBoards(key, true));
   return `<section class="lb" data-lb="${esc(key)}">
     <header class="lbHead"><h3>${ic("trophy")}<span>${esc(title)}</span></h3><small>İlk ${LB_TOP}</small></header>
@@ -2742,6 +2757,7 @@ addEventListener("popstate", () => {
     return;
   }
   if (st?.jqScreen === "profile") { if (screen !== "profile") openProfilePage(true); return; }
+  if (st?.jqScreen === "player" && /^[0-9a-f]{64}$/.test(st.pk || "")) return openPlayer(st.pk, null, true);
   if (st?.jqScreen === "number") return; // ileri tuşu: sayı quizi yeniden başlamasın, olduğu yerde kal
   if (screen !== "home" && !(screen === "room" && mode)) showHomeFromHistory();
 });
@@ -2997,6 +3013,78 @@ async function googleSignIn(btn) {
     btn?.classList.remove("busy");
   }
 }
+// ---------- profil sayfaları: kendi profilin (/quiz/profile) ve başka oyuncunun profili (/quiz/oyuncu-<anahtar>) ----------
+const nf = (x) => Number(x || 0).toLocaleString("tr-TR");
+let listIdx = { n: -1, m: null };
+function listById(id) {
+  const all = allLists();
+  if (listIdx.n !== all.length) listIdx = { n: all.length, m: new Map(all.map((l) => [l.id, l])) };
+  return listIdx.m.get(id) || null;
+}
+const recentName = (id) => store.get("jqRecent", []).find((r) => r.id === id)?.n || "";
+const myTop = () => Object.entries(store.get("jqPlays", {})).filter(([, n]) => num(n) > 0).sort((x, y) => y[1] - x[1]).slice(0, 12)
+  .map(([id, n]) => [id, listById(id)?.name || recentName(id), num(n)]).filter((x) => x[1]).slice(0, 8);
+// Herkese açık profil kaydının içeriği (pubprofile.js yayınlar; değişmediyse gönderilmez)
+function pubContent() {
+  if (!profile) return null;
+  const base = { v: 1, n: profile.name, a: profile.avatar, k: profile.color, p: profile.photo || "" };
+  if (profile.pub === false) return { ...base, pub: false };
+  return {
+    ...base, pub: true, st: statTotals(),
+    top: myTop(),
+    fav: favList().map((id) => [id, listById(id)?.name || recentName(id)]).filter((x) => x[1]).slice(0, 12),
+    rec: store.get("jqRecent", []).slice(0, 10).map((r) => [r.id, r.n || listById(r.id)?.name || "", Math.floor(num(r.at) / 1000)]).filter((x) => x[1]),
+    nb: Object.values(store.get("jqNumBest", {})).reduce((m, v) => Math.max(m, num(v)), 0),
+    days: Object.keys(store.get("jqDaily", {}) || {}).length,
+    made: (ui.community || []).filter((l) => l.mine).length,
+  };
+}
+const ago = (sec) => {
+  const d = Math.max(0, Date.now() / 1000 - sec);
+  return d < 3600 ? `${Math.max(1, Math.round(d / 60))} dk önce` : d < 86400 ? `${Math.round(d / 3600)} sa önce` : d < 86400 * 30 ? `${Math.round(d / 86400)} gün önce` : new Date(sec * 1000).toLocaleDateString("tr-TR", { day: "numeric", month: "short" });
+};
+// quiz şeridi: [id, ad, sayı/zaman]; sitede bulunan quiz tıklanınca açılır
+function pfStrip(title, icon, items, meta, empty) {
+  const row = ([id, name, x]) => {
+    const l = listById(id);
+    const inner = `${l ? cover(l, "pfQc") : `<span class="pfQc noart mono emo" style="--h:${hue(name)}">${esc((name || "?").slice(0, 1))}</span>`}<span class="pfQt"><b data-noi18n>${esc(l?.name || name)}</b>${meta ? `<small>${meta(x, l)}</small>` : ""}</span>`;
+    return l ? `<button class="pfQ" data-list="${esc(id)}">${inner}</button>` : `<div class="pfQ off">${inner}</div>`;
+  };
+  return `<section class="pfCard pfList"><header class="pfCardHead"><h2>${ic(icon)}${esc(title)}</h2></header>
+    ${items.length ? `<div class="pfQs">${items.map(row).join("")}</div>` : `<p class="pfEmpty">${esc(empty)}</p>`}</section>`;
+}
+function pfStats(t, { nb = 0, days = 0, made = 0, streak = null, favs = 0 } = {}) {
+  const rate = t.answered ? Math.round((t.correct / t.answered) * 100) : 0;
+  const tile = (icon, v, label, sub = "") => `<div class="stat">${ic(icon)}<b>${esc(String(v))}</b><span>${esc(label)}</span>${sub ? `<small>${esc(sub)}</small>` : ""}</div>`;
+  return `<div class="pfKpis">
+      <div class="kpi"><span class="kpiIc">${ic("play")}</span><b>${nf(t.played)}</b><span>Oynanan quiz</span><small>${nf(t.lobby)} tanesi lobide</small></div>
+      <div class="kpi gold"><span class="kpiIc">${ic("crown")}</span><b>${nf(t.wins)}</b><span>Lobide birincilik</span><small>${t.lobby ? `lobi oyunlarının %${Math.round((t.wins / t.lobby) * 100)} kadarı` : "henüz lobi oyunu yok"}</small></div>
+      <div class="kpi kpiR" style="--p:${rate}"><span class="kpiRing" aria-hidden="true"></span><b>%${rate}</b><span>Doğru oranı</span><small>${nf(t.correct)} / ${nf(t.answered)} soru</small></div>
+    </div>
+    <div class="stats">
+      ${tile("circle-help", nf(t.answered), "Cevaplanan soru")}
+      ${tile("sparkles", nf(t.points), "Toplam puan")}
+      ${tile("hash", nf(nb), "Sayı Quizi rekoru", `${nf(t.numGames)} oyun`)}
+      ${tile("timer", nf(days), "Günün quizi", streak != null ? `seri ${streak} gün` : "")}
+      ${tile("heart", nf(favs), "Favori quiz")}
+      ${tile("plus", nf(made), "Yaptığı quiz")}
+    </div>`;
+}
+function pfHero(p, { own = false, pub = true, kicker = "Oyuncu", sub = "" } = {}) {
+  const color = COLORS.includes(p.color) ? p.color : "coral";
+  const u = own ? account() : null;
+  const chips = own
+    ? `<span class="pfChip ${u ? "ok" : ""}">${ic(u ? "check" : "user")}${u ? "Google hesabı bağlı" : "Misafir · bu tarayıcıda"}</span><span class="pfChip">${ic(pub ? "eye" : "eye-off")}${pub ? "Profil herkese açık" : "Profil gizli"}</span>`
+    : sub ? `<span class="pfChip">${sub}</span>` : "";
+  return `<header class="pfHero ${color}">
+    <div class="pfHeroAv">${avatar(p, "xl")}</div>
+    <div class="pfHeroTxt"><span class="kicker">${esc(kicker)}</span><h1 data-noi18n>${esc(maskName(p.name || "Oyuncu"))}</h1><div class="pfChips">${chips}</div></div>
+    ${own ? `<div class="pfHeroAct">
+      <div class="seg pfVis" role="group" aria-label="Profil görünürlüğü"><button data-do="pubOn" aria-pressed="${pub}">${ic("eye")}Herkese açık</button><button data-do="pubOff" aria-pressed="${!pub}">${ic("eye-off")}Gizli</button></div>
+      <div class="pfHeroBtns"><button class="btn soft sm" data-do="editProfile">${ic("sliders-horizontal")}Düzenle</button>${pub ? `<button class="btn ghost sm" data-do="viewPublic">${ic("users")}Başkaları nasıl görüyor</button>` : ""}</div>
+    </div>` : ""}
+  </header>`;
+}
 function openProfilePage(fromHistory = false) {
   if (!profile) return openSheet("profile");
   pfEd = null;
@@ -3007,42 +3095,76 @@ function openProfilePage(fromHistory = false) {
 }
 function renderProfile() {
   const ed = profEd();
-  const t = statTotals();
-  const nb = Object.values(store.get("jqNumBest", {})).reduce((m, v) => Math.max(m, num(v)), 0);
-  const days = Object.keys(store.get("jqDaily", {}) || {}).length;
-  const mine = (ui.community || []).filter((l) => l.mine).length;
-  const rate = t.answered ? Math.round((t.correct / t.answered) * 100) : 0;
-  const tile = (icon, v, label, sub = "") => `<div class="stat">${ic(icon)}<b>${esc(String(v))}</b><span>${esc(label)}</span>${sub ? `<small>${esc(sub)}</small>` : ""}</div>`;
-  const nf = (x) => Number(x).toLocaleString("tr-TR");
+  const pub = profile?.pub !== false;
+  const c = pubContent() || {};
   app.innerHTML = `<section class="pf">
     <button class="dtBack" data-go="home">${ic("arrow-left")}Ana sayfa</button>
-    <div class="pfHead"><span class="kicker">Profil</span><h1>Profilin</h1></div>
+    ${pfHero({ name: profile?.name, avatar: profile?.avatar, color: profile?.color, photo: profile?.photo }, { own: true, pub, kicker: "Profilin" })}
     <div class="pfGrid">
       <div class="pfCol">
-        <div class="pfCard">${acctBox()}</div>
-        <div class="pfCard prof">${profileEditorHtml(ed)}
-          <button class="btn primary wide" data-do="saveProfile">${ic("check")}Kaydet</button>
-        </div>
+        <section class="pfCard"><header class="pfCardHead"><h2>${ic("trophy")}İstatistiklerin</h2><small class="muted">${account() ? "Bütün cihazlarının toplamı" : "Bu tarayıcıda · Google ile girersen cihazların toplanır"}</small></header>
+          ${pfStats(statTotals(), { nb: c.nb, days: c.days, made: c.made, streak: dailyStreak(), favs: favList().length })}</section>
+        ${pfStrip("En çok oynadıkların", "flame", myTop(), (n) => `${nf(n)} kez`, "Bitirdiğin quizler burada görünür.")}
+        ${pfStrip("Favorilerin", "heart", favList().slice(0, 12).map((id) => [id, listById(id)?.name || ""]).filter((x) => x[1]), null, "Kalbe bastığın quizler burada görünür.")}
+        ${pfStrip("Son oynadıkların", "rotate-ccw", store.get("jqRecent", []).slice(0, 10).map((r) => [r.id, r.n, Math.floor(num(r.at) / 1000)]), (t) => ago(t), "Henüz bir quiz bitirmedin.")}
       </div>
-      <div class="pfCol">
-        <div class="pfCard"><div class="pfCardHead"><h2>İstatistiklerin</h2><small class="muted">${account() ? "Bütün cihazlarının toplamı" : "Bu tarayıcıda · giriş yaparsan cihazların toplanır"}</small></div>
-          <div class="stats">
-            ${tile("play", nf(t.played), "Oynanan quiz")}
-            ${tile("users", nf(t.lobby), "Lobide oynanan quiz")}
-            ${tile("crown", nf(t.wins), "Lobide birincilik")}
-            ${tile("circle-help", nf(t.answered), "Cevaplanan soru")}
-            ${tile("check", `%${rate}`, "Doğru oranı", `${nf(t.correct)} doğru`)}
-            ${tile("sparkles", nf(t.points), "Toplam puan")}
-            ${tile("hash", nf(nb), "Sayı Quizi rekoru", `${nf(t.numGames)} oyun`)}
-            ${tile("timer", nf(days), "Günün quizi", `seri ${dailyStreak()} gün`)}
-            ${tile("heart", nf(favList().length), "Favori quiz")}
-            ${tile("plus", nf(mine), "Yaptığın quiz")}
-          </div>
-        </div>
+      <div class="pfCol pfSide">
+        <section class="pfCard prof" id="pfEdit"><header class="pfCardHead"><h2>${ic("sliders-horizontal")}Profili düzenle</h2></header>${profileEditorHtml(ed)}
+          <button class="btn primary wide" data-do="saveProfile">${ic("check")}Kaydet</button>
+        </section>
+        <section class="pfCard">${acctBox()}</section>
+        <p class="pfNote">${ic(pub ? "eye" : "eye-off")}<span>${pub ? "Sıralamada adına tıklayan herkes istatistiklerini, en çok oynadıklarını, favorilerini ve son oynadıklarını görür. İstersen gizleyebilirsin." : "Profilin gizli: sıralamada adına tıklayan yalnızca adını ve simgeni görür."}</span></p>
       </div>
     </div>
   </section>`;
   mountGoogle();
+}
+// başka bir oyuncunun profili
+let pv = null; // { pk, seed, data, scores, self }
+function openPlayer(pk, seed, fromHistory = false, boot = false, self = false) {
+  if (!self && !boot && isMine({ pk })) return openProfilePage(fromHistory);
+  pv = { pk, seed, data: undefined, scores: null, self };
+  if (boot) history.replaceState({ jqScreen: "player", pk }, "", BASE + "oyuncu-" + pk);
+  else if (!fromHistory) pushScreen({ jqScreen: "player", pk }, BASE + "oyuncu-" + pk);
+  screen = "player";
+  render();
+  scrollTo({ top: 0 });
+  const want = pv;
+  Promise.all([loadProfile(pk).catch(() => null), playerScores(pk).catch(() => [])]).then(([data, scores]) => {
+    if (pv !== want) return;
+    pv.data = data;
+    pv.scores = scores;
+    if (screen === "player") renderPlayer();
+  });
+}
+function renderPlayer() {
+  if (!pv) return;
+  const d = pv.data, s = pv.seed || {};
+  const p = d ? { name: d.n, avatar: d.a, color: d.k, photo: d.p } : { name: s.n || "Oyuncu", avatar: s.a, color: s.k, photo: s.p };
+  const loading = d === undefined;
+  const byKey = new Map(allLists().map((l) => [lbOf(l), l]).filter(([k]) => k));
+  const scores = (pv.scores || []).map((r) => ({ ...r, l: byKey.get(r.q) })).filter((r) => r.l).slice(0, 12);
+  const sub = loading ? "Profil yükleniyor…" : !d ? "Profil paylaşılmamış" : !d.pub ? `${ic("eye-off")}Profil gizli` : d.at ? `${ic("timer")}Son güncelleme ${ago(d.at)}` : "";
+  let body = "";
+  if (loading) body = `<div class="pfGrid one"><section class="pfCard">${skRows(4)}</section></div>`;
+  else if (d && !d.pub) body = `<div class="pfLock">${ic("lock")}<b>Bu oyuncu profilini gizli tutuyor</b><span>Yalnızca adı ve simgesi görünür.</span></div>`;
+  else {
+    const scoreHtml = `<section class="pfCard pfList"><header class="pfCardHead"><h2>${ic("trophy")}Rekorları</h2><small class="muted">sıralamaya giren en iyi puanları</small></header>
+      ${scores.length ? `<div class="pfQs">${scores.map((r) => `<button class="pfQ" data-list="${esc(r.l.id)}">${cover(r.l, "pfQc")}<span class="pfQt"><b data-noi18n>${esc(r.l.name)}</b><small>${ago(r.at)}</small></span><em class="pfPts">${nf(r.s)}${isStreakKey(r.q) ? " seri" : ""}</em></button>`).join("")}</div>` : `<p class="pfEmpty">Sıralamaya giren bir puanı yok.</p>`}</section>`;
+    body = d
+      ? `<div class="pfGrid">
+          <div class="pfCol"><section class="pfCard"><header class="pfCardHead"><h2>${ic("trophy")}İstatistikleri</h2></header>${pfStats(d.st, { nb: d.nb, days: d.days, made: d.made, favs: d.fav.length })}</section>
+            ${pfStrip("En çok oynadıkları", "flame", d.top, (n) => `${nf(n)} kez`, "Henüz yok.")}
+            ${pfStrip("Son oynadıkları", "rotate-ccw", d.rec, (t) => ago(t), "Henüz yok.")}</div>
+          <div class="pfCol pfSide">${scoreHtml}${pfStrip("Favorileri", "heart", d.fav, null, "Henüz favorisi yok.")}</div>
+        </div>`
+      : `<div class="pfLock soft">${ic("user")}<b>Bu oyuncu henüz profil paylaşmamış</b><span>Oyuncu siteyi yeniden açtığında profili kendiliğinden paylaşılır (gizlemediyse).</span></div><div class="pfGrid one">${scoreHtml}</div>`;
+  }
+  app.innerHTML = `<section class="pf">
+    <button class="dtBack" data-go="home">${ic("arrow-left")}Ana sayfa</button>
+    ${pfHero(p, { kicker: pv.self ? "Profilin · başkalarının gördüğü" : "Oyuncu", sub })}
+    ${body}
+  </section>`;
 }
 function profileSheet() {
   const ed = profEd();
@@ -3622,6 +3744,7 @@ function numPick(i) {
     if (nq.phase !== "done") {
       nq.newBest = numRecord(nq.cat.id, nq.streak);
       statBump({ played: 1, numGames: 1, answered: nq.streak + (ok ? 0 : 1), correct: nq.streak });
+      addRecent("num-" + nq.cat.id, nq.cat.name);
       if (last) { sfx("perfect"); confetti(); }
     }
     renderNumber();
@@ -3691,6 +3814,22 @@ async function doAction(a, el) {
       return profRedraw();
     case "profilePage":
       return openProfilePage();
+    case "pubOn":
+    case "pubOff": {
+      if (!profile) return;
+      const on = a === "pubOn";
+      profile = { ...profile };
+      if (on) delete profile.pub; else profile.pub = false;
+      store.set("jqProfile", profile);
+      profileDirty(1500);
+      if (account()) pushAccount().catch(() => {});
+      toast(on ? "Profilin herkese açık: sıralamada adına tıklayan görebilir." : "Profilin gizli: başkaları yalnızca adını ve simgeni görür.");
+      return renderProfile();
+    }
+    case "editProfile":
+      return $("#pfEdit")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    case "viewPublic":
+      return openPlayer(myPubkey(), null, false, false, true);
     case "googleSignIn":
       return googleSignIn(el);
     case "signOut":
@@ -3817,7 +3956,8 @@ async function doAction(a, el) {
     case "saveProfile": {
       const ed = edName();
       ed.name = ed.name.trim() || ed.suggest || randomName();
-      profile = { name: ed.name, avatar: ed.avatar, color: ed.color, photo: ed.photo };
+      profile = { name: ed.name, avatar: ed.avatar, color: ed.color, photo: ed.photo, ...(profile?.pub === false ? { pub: false } : {}) };
+      profileDirty(3000);
       store.set("jqProfile", profile);
       if (account()) pushAccount().catch(() => {});
       if (onPf()) {
@@ -3895,6 +4035,24 @@ function pickHit(i) {
 
 // Şıklar ve plak normal "click" ile işlenir: basıp parmağını / fareyi şıkkın dışına kaydırıp
 // bırakırsan seçilmiş sayılmaz (telefonda kaydırırken yanlışlıkla cevap vermeyi önler).
+// sıralamada bir oyuncuya tıklayınca profili açılır
+function playerFromRow(li) {
+  const pk = li.dataset.player;
+  if (sheet.open) closeSheet();
+  if (pk === "me" || isMine({ pk })) return openProfilePage();
+  if (!/^[0-9a-f]{64}$/.test(pk)) return;
+  const key = li.closest(".lb")?.dataset.lb;
+  const r = key && peekBoard(key)?.find((x) => x.pk === pk);
+  openPlayer(pk, r ? { n: r.n, a: r.a, k: r.k, p: r.p } : null);
+}
+document.addEventListener("click", (e) => {
+  const li = e.target.closest("li[data-player]");
+  if (li && !e.target.closest("button")) playerFromRow(li);
+});
+document.addEventListener("keydown", (e) => {
+  const li = e.target.closest?.("li[data-player]");
+  if (li && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); playerFromRow(li); }
+});
 document.addEventListener("click", async (e) => {
   const b = e.target.closest("button, [data-close]");
   if (!b || b.disabled) return;
@@ -3904,6 +4062,7 @@ document.addEventListener("click", async (e) => {
     if (d.fav) {
       const on = toggleFav(d.fav);
       sfx(on ? "pick" : "unpick");
+      profileDirty();
       favPaint(d.fav);
       if (!on && screen === "home" && ui.genre === "Favoriler") renderHome();
       else if (screen === "home" && ui.genre === "Keşfet") bgRender(); // "Favorilerin" rafı
@@ -4259,6 +4418,9 @@ async function boot() {
   if (qSlug) history.replaceState(null, "", BASE);
   seedStats();
   initAccount();
+  linkSoon();
+  profileSource(pubContent);
+  profileDirty(8000);
   communityP = loadCommunity();
   animeCounts().then((ok) => { if (ok && screen === "home" && !mode) bgRender(); });
   // opening quizinin kartında da sayı görünsün (küçük dosya)
@@ -4285,7 +4447,8 @@ async function boot() {
   }
   if (saved?.role === "guest" && validCode(saved.code) && profile) return startGuest(saved.code, { pw: saved.pw || "", own: true });
   render();
-  if (qSlug === "profile" && !validCode(invite)) { history.replaceState({ jqScreen: "profile" }, "", BASE + "profile"); if (profile) openProfilePage(true); }
+  if (/^oyuncu-[0-9a-f]{64}$/.test(qSlug || "") && !validCode(invite)) openPlayer(qSlug.slice(7), null, true, true);
+  else if (qSlug === "profile" && !validCode(invite)) { history.replaceState({ jqScreen: "profile" }, "", BASE + "profile"); if (profile) openProfilePage(true); }
   else if (qSlug && !validCode(invite)) openSlug(qSlug, qNew);
   if (validCode(invite)) {
     // şifreli lobinin davet bağlantısı şifreyi de taşır (s=); adres çubuğunda kalmasın
