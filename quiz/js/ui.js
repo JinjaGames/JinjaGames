@@ -94,3 +94,6 @@ export function toast(msg, kind = "") {
   toastT = setTimeout(() => (t.className = ""), 3200);
 }
 export const fail = (e) => toast(e?.message || String(e), "bad");
+
+// ana sayfa ve lobi seçicinin durumu (sekme, arama, topluluk listesi…); modüller ortak kullanır
+export const ui = { cat: "", genre: "Keşfet", query: "", results: null, searching: false, community: null, communityErr: false };
