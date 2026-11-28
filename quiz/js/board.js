@@ -3,8 +3,8 @@
 // Herkese açık röleler eski kayıtları silebilir; tools/archive_community.mjs bu kayıtları da
 // quiz/data/scores.json içine biriktirir. Site ikisini birleştirir, her oyuncunun en iyi puanını sayar.
 // Sıralamaya yalnızca 10 soruluk oyunlar girer; puan, süre ayarından bağımsız hesaplanır (engine.js, lbPoints).
-import { sign, valid, relayCall, sendToRelays, RELAYS, myPubkey, myPubs, blocked, relayRead } from "./community.js?v=17";
-import { canon, loadAliases, keysOf } from "./identity.js?v=1";
+import { sign, valid, relayCall, sendToRelays, RELAYS, myPubkey, myPubs, blocked, relayRead } from "./community.js?v=d090c9f6";
+import { canon, loadAliases, keysOf } from "./identity.js?v=bd978f78";
 
 export const LB_QUESTIONS = 10;
 export const LB_TOP = 20;
@@ -13,7 +13,7 @@ export const LB_MAX = 2000;
 const KIND = 30078;
 const BEST = "jqLbBest";
 const PENDING = "jqLbPending";
-import { AVATARS } from "./avatars.js?v=1";
+import { AVATARS } from "./avatars.js?v=7a799e4a";
 const COLORS = ["coral", "violet", "mint", "gold", "sky", "rose"];
 const str = (v, n) => (typeof v === "string" ? v.replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, n) : "");
 // Profil fotoğrafı sıralamada küçük (40 px) bir kopya olarak gider; kayıt şişmesin.

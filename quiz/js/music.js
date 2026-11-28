@@ -275,7 +275,7 @@ export async function preview(trackId) {
   };
 }
 
-import { cleanItems, cleanCat, cleanEmoji } from "./trivia.js?v=6";
+import { cleanItems, cleanCat, cleanEmoji } from "./trivia.js?v=407248e6";
 
 // Kullanıcının bulduğu sanatçılar ve kendi (yalnızca bende) quizleri tarayıcıda saklanır.
 const KEY = "jqCustomLists";

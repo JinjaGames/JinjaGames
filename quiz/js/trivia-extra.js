@@ -1,14 +1,14 @@
 // Trivia soru havuzlarını büyütür: her quizde en az 50 soru olsun ki oyuncular ezberleyemesin.
 // Parça dosyaları (trivia-x*.js) quiz kimliğine göre ek sorular verir; trivia.js bunları birleştirir.
-import X1 from "./trivia-x1.js?v=2";
-import X2 from "./trivia-x2.js?v=2";
-import X3 from "./trivia-x3.js?v=2";
-import X4 from "./trivia-x4.js?v=2";
-import X5 from "./trivia-x5.js?v=2";
-import X6 from "./trivia-x6.js?v=2";
-import X7 from "./trivia-x7.js?v=2";
-import X8 from "./trivia-x8.js?v=2";
-import Y1 from "./trivia-y1.js?v=1";
+import X1 from "./trivia-x1.js?v=ff5829bd";
+import X2 from "./trivia-x2.js?v=50c057b2";
+import X3 from "./trivia-x3.js?v=7e8fc840";
+import X4 from "./trivia-x4.js?v=4c49acac";
+import X5 from "./trivia-x5.js?v=f0550843";
+import X6 from "./trivia-x6.js?v=913432d1";
+import X7 from "./trivia-x7.js?v=2bdd7208";
+import X8 from "./trivia-x8.js?v=40de0d17";
+import Y1 from "./trivia-y1.js?v=05889a7f";
 
 export const EXTRA = {};
 for (const part of [X1, X2, X3, X4, X5, X6, X7, X8, Y1])

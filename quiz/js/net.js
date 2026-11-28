@@ -1,6 +1,6 @@
 // Sunucusuz çok oyunculu bağlantı: WebRTC (Trystero). Eşleşme için herkese açık Nostr
 // röleleri kullanılır; oyun verisi oyuncular arasında doğrudan, şifreli akar.
-import { joinRoom, selfId } from "../vendor/trystero.js";
+import { joinRoom, selfId } from "../vendor/trystero.js?v=7585808e";
 
 const CONFIG = {
   appId: "jinjagames.jinjaquiz.v1",

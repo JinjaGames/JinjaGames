@@ -1,0 +1,36 @@
+# JinjaQuiz otomatik testleri: quiz'e dokunan her gönderimde ve çekme isteğinde çalışır.
+#  - dosya sürümleri güncel mi (tools/stamp.mjs --check)
+#  - bütün betiklerin sözdizimi geçerli mi (tools/check_syntax.mjs)
+#  - test paketi (tests/quiz): eşitleme, istatistik, sıralama, kimlik bağı, oyun motoru, quiz verileri, topluluk kayıtları
+# Paket kurulumu yok; yalnızca Node.js.
+name: JinjaQuiz testleri
+
+on:
+  push:
+    paths: ["quiz/**", "tests/**", "tools/stamp.mjs", "tools/check_syntax.mjs", "tools/archive_community.mjs", "package.json", ".github/workflows/quiz-tests.yml"]
+  pull_request:
+    paths: ["quiz/**", "tests/**", "tools/**", "package.json"]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Dosya sürümleri güncel mi
+        run: node tools/stamp.mjs --check
+
+      - name: Sözdizimi
+        run: node tools/check_syntax.mjs
+
+      - name: Testler
+        run: npm test

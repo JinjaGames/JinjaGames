@@ -2,11 +2,11 @@
 // (NIP-78 uygulama verisi, kind 30078) olarak yazılır; herkes aynı etiketle okur. Yazar, bu tarayıcıda
 // saklanan anahtarla imzalar; aynı quizi yalnızca o güncelleyebilir ya da kaldırabilir.
 // Gelen her kayıt imzası doğrulandıktan ve alan alan süzüldükten sonra kullanılır.
-import { schnorr, sha256, bytesToHex, hexToBytes } from "../vendor/nostr-sign.js";
-import { cdn } from "./music.js?v=8";
-import { cleanItems, cleanCat, cleanEmoji, T_MIN, T_MAX } from "./trivia.js?v=6";
-import { cleanRank, cleanOps } from "./engine.js?v=17";
-import { isBadName, isBadText, maskName, maskText } from "./badwords.js?v=2";
+import { schnorr, sha256, bytesToHex, hexToBytes } from "../vendor/nostr-sign.js?v=14ca8b21";
+import { cdn } from "./music.js?v=5de02ecb";
+import { cleanItems, cleanCat, cleanEmoji, T_MIN, T_MAX } from "./trivia.js?v=407248e6";
+import { cleanRank, cleanOps } from "./engine.js?v=98cadfe4";
+import { isBadName, isBadText, maskName, maskText } from "./badwords.js?v=6a18ca32";
 // Önceden yayınlanmış quizlerde uygunsuz ad / açıklama / yazar ekranda gizlenir (kayda dokunulmaz).
 const tidy = (q) => (isBadText(q.name) || isBadText(q.desc) || isBadName(q.author) ? { ...q, name: maskText(q.name), desc: isBadText(q.desc) ? "" : q.desc, author: maskName(q.author) } : q);
 

@@ -16,7 +16,7 @@ export const FIREBASE = {
 // "jinjagames.com oturumunu google.com ile açın" diye açılır; uzun izin listesi gösteren eski pencere kullanılmaz.
 export const GOOGLE_CLIENT = "601277947311-hnfats0hog6v7as6do71mah55c17f9uq.apps.googleusercontent.com";
 
-import { mergeStats } from "./stats.js?v=1";
+import { mergeStats } from "./stats.js?v=07f89cd5";
 
 const SYNC = ["jqStats", "jqProfile", "jqCustomLists", "jqFavs", "jqBest", "jqNumBest", "jqLbBest", "jqDaily", "jqPlays", "jqHidden", "jqNostrKey", "jqNostrKeys", "jqRecent"];
 // Bu tarayıcıdaki verilerin sahibi olan hesap (çıkış yapınca da kalır). Başka bir hesapla girilirse önceki
@@ -41,8 +41,8 @@ export const accountReady = () => !!FIREBASE;
 async function load() {
   if (fb) return fb;
   if (!FIREBASE) throw Error("Giriş henüz hazır değil.");
-  const app = await import("../vendor/firebase/firebase-app.js");
-  const mod = await import("../vendor/firebase/firebase-auth.js");
+  const app = await import("../vendor/firebase/firebase-app.js?v=dd327354");
+  const mod = await import("../vendor/firebase/firebase-auth.js?v=a1a4f456");
   const a = app.initializeApp(FIREBASE);
   const auth = mod.initializeAuth(a, { persistence: [mod.indexedDBLocalPersistence, mod.browserLocalPersistence] });
   fb = { auth, mod };
@@ -267,5 +267,5 @@ export async function push() {
   set(SENT, JSON.stringify({ uid: user.uid, data: { ...sent.data, ...Object.fromEntries([...mine.changed].map((k) => [k, get(k)])) }, at }));
 }
 // değişiklikler 30 sn'de bir ve sekme gizlenirken toplu gider
-setInterval(() => { if (user && !document.hidden) push().catch(() => {}); }, 30000);
+setInterval(() => { if (user && !document.hidden) push().catch(() => {}); }, 30000).unref?.(); // (unref: yalnızca Node testlerinde; tarayıcıda yok)
 addEventListener("visibilitychange", () => { if (document.hidden && user) push().catch(() => {}); });

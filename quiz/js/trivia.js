@@ -1,12 +1,12 @@
-import { MORE } from "./trivia-more.js?v=4";
-import { EXTRA, FLAG_QUIZZES, flagFor } from "./trivia-extra.js?v=3";
-import { NEW } from "./trivia-new.js?v=1";
-import { NEW2 } from "./trivia-new2.js?v=1";
-import { MAPS } from "./trivia-maps.js?v=2";
-import { N3A } from "./trivia-n3a.js?v=1";
-import { N3B } from "./trivia-n3b.js?v=1";
-import { N3C } from "./trivia-n3c.js?v=1";
-import { N3D } from "./trivia-n3d.js?v=1";
+import { MORE } from "./trivia-more.js?v=c1952366";
+import { EXTRA, FLAG_QUIZZES, flagFor } from "./trivia-extra.js?v=2882c3fc";
+import { NEW } from "./trivia-new.js?v=097d16ff";
+import { NEW2 } from "./trivia-new2.js?v=af2095a6";
+import { MAPS } from "./trivia-maps.js?v=7fa22900";
+import { N3A } from "./trivia-n3a.js?v=c6c657e5";
+import { N3B } from "./trivia-n3b.js?v=2a129955";
+import { N3C } from "./trivia-n3c.js?v=2930efc0";
+import { N3D } from "./trivia-n3d.js?v=3bd5692c";
 
 // Trivia quizleri: müzik dışı bilgi soruları. Her soru { q: soru, a: [doğru, yanlış, yanlış, yanlış] }
 // biçimindedir; ilk cevap her zaman doğrudur, oyunda şıklar karıştırılır. Doğru/Yanlış soruları iki şıklıdır.

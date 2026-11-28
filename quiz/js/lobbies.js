@@ -3,14 +3,14 @@
 // dakikada bir tazeler. Ana sayfa son 3 dakikada tazelenen, oyunu başlamamış ve dolmamış lobileri listeler.
 // Her lobi kendi rastgele anahtarıyla imzalanır: duyuru kurucunun topluluk quizleriyle ilişkilendirilemez.
 // Özel lobiler hiç duyurulmaz. Sohbet ve oyun verisi duyuruya girmez.
-import { schnorr, sha256, bytesToHex } from "../vendor/nostr-sign.js";
-import { relayCall, sendToRelays, RELAYS, valid } from "./community.js?v=17";
+import { schnorr, sha256, bytesToHex } from "../vendor/nostr-sign.js?v=14ca8b21";
+import { relayCall, sendToRelays, RELAYS, valid } from "./community.js?v=d090c9f6";
 
 const KIND = 30078;
 const TAG = "jinjaquiz-lobby";
 export const LOBBY_TTL = 180; // sn: bu kadar süre tazelenmeyen duyuru listelenmez
 const enc = new TextEncoder();
-import { AVATARS } from "./avatars.js?v=1";
+import { AVATARS } from "./avatars.js?v=7a799e4a";
 const COLORS = ["coral", "violet", "mint", "gold", "sky", "rose"];
 const CODE = /^[A-HJ-NP-Z2-9]{5}$/;
 const str = (v, n) => (typeof v === "string" ? v.replace(/[\u0000-\u001f\u007f​-‏‪-‮]/g, " ").replace(/\s+/g, " ").trim().slice(0, n) : "");

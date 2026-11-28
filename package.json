@@ -1,0 +1,10 @@
+{
+  "name": "jinjagames",
+  "private": true,
+  "description": "jinjagames.com — statik site (GitHub Pages). Paket kurulumu gerekmez; yalnızca Node.js (22.15+) yeter.",
+  "scripts": {
+    "test": "node --import ./tests/quiz/env.mjs --test \"tests/quiz/*.test.mjs\"",
+    "stamp": "node tools/stamp.mjs",
+    "check": "node tools/stamp.mjs --check && node tools/check_syntax.mjs && npm test"
+  }
+}
