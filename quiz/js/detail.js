@@ -1,19 +1,19 @@
 // Lobide quiz ekleme penceresi, oyun kurulumu (soru sayısı, zorluk, mod) ve quiz detay sayfası.
 import { ERAS, animeItems } from "./anime.js?v=f898caad";
-import { LB_QUESTIONS } from "./board.js?v=96dcd6b9";
+import { LB_QUESTIONS } from "./board.js?v=5fc5334e";
 import { dailyResult } from "./daily.js?v=f077d9fe";
-import { NUM_BONUS, OP_PTS, RANK_PTS } from "./engine.js?v=98cadfe4";
-import { favCount, favKey, isFav } from "./favs.js?v=52cf1ad9";
-import { customLists, fold, loadTracks } from "./music.js?v=5de02ecb";
-import { rankItems } from "./rank.js?v=0f5feb29";
-import { TEN, boardHtml, lbOf } from "./results.js?v=8f76e858";
-import { $, $$, app, esc, ic, lvl, num, sheet, sheetBody, skRows, store, toast, ui } from "./ui.js?v=de159023";
-import { BASE, mode, openList, render, screen, setProfile, setScreen, slugOf, topbar, view } from "./main.js?v=bd8b8192";
-import { dtPlaysHtml, playNum, playsTag } from "./tracking.js?v=b75daca3";
-import { allLists, cover, renderHome } from "./home.js?v=21859ec2";
-import { closeSheet, normPublished, sheetCtx } from "./sheets.js?v=d2c7e52f";
-import { TABS, cardSub, inTab, isHost, keepVisible, numBest, resultsHtml, spinner, subsFor } from "./cards.js?v=888068d3";
-import { inGame } from "./live.js?v=33dc06f9";
+import { NUM_BONUS, OP_PTS, RANK_PTS } from "./engine.js?v=7fe207de";
+import { favCount, favKey, isFav } from "./favs.js?v=0536b828";
+import { customLists, fold, loadTracks } from "./music.js?v=9d038163";
+import { rankItems } from "./rank.js?v=21c8d514";
+import { TEN, boardHtml, lbOf } from "./results.js?v=9a560fcd";
+import { $, $$, app, esc, ic, lvl, num, sheet, sheetBody, skRows, store, toast, ui } from "./ui.js?v=417ddc09";
+import { BASE, mode, openList, render, screen, setProfile, setScreen, slugOf, topbar, view } from "./main.js?v=3dc0319d";
+import { dtPlaysHtml, playNum, playsTag } from "./tracking.js?v=ab071ebc";
+import { allLists, cover, renderHome } from "./home.js?v=d3f0fbd1";
+import { closeSheet, normPublished, sheetCtx } from "./sheets.js?v=58db2e23";
+import { TABS, cardSub, inTab, isHost, keepVisible, numBest, resultsHtml, spinner, subsFor } from "./cards.js?v=d8fe3fd6";
+import { inGame } from "./live.js?v=f7192d16";
 
 // ---------- lobide "Quiz ekle" penceresi: ana sayfadaki türlere ayrılmış (Sayı Quizi hariç; o tek kişilik) ----------
 export const pick = { tab: "Hepsi", cat: "", q: "" };
@@ -188,16 +188,22 @@ export function clipSeg() {
   if (!opts.includes(sheetCtx.clip)) sheetCtx.clip = rev ? 5 : 3;
   return `<div class="seg" data-opt="clip" id="clipSeg">${opts.map((n) => `<button data-v="${n}" aria-pressed="${sheetCtx.clip === n}">${lvl(n, rev)} · ${n} sn</button>`).join("")}</div>`;
 }
+// tanı: localStorage "jqDebug" = "1" iken şarkı listesinin neden ekrana gelmediği konsola yazılır
+const dbg = (...a) => { try { if (localStorage.getItem("jqDebug") === "1") console.info("[jq]", ...a); } catch {} };
 export async function fillTracks(l, ok) {
   try {
+    dbg("şarkılar yükleniyor", l.id);
     const tracks = await loadTracks(l);
-    if (sheetCtx.list !== l || !ok()) return;
+    // Aynı quiz mi: nesne değil kimlik karşılaştırılır (quiz bilgisi yeniden çizilince nesne değişebilir)
+    if (String(sheetCtx.list?.id) !== String(l.id) || !ok()) return dbg("şarkılar geldi ama ekran değişmiş", l.id, sheetCtx.list?.id, ok());
+    dbg("şarkılar geldi", l.id, tracks.length);
     sheetCtx.tracks = tracks;
     sheetCtx.ids ??= new Set(tracks.map((t) => t.id));
     if ($("#trackCount")) $("#trackCount").textContent = `${tracks.length} şarkı`;
     drawTracks();
     $$("[data-needtracks]").forEach((b) => (b.disabled = false));
   } catch (e) {
+    dbg("şarkılar yüklenemedi", l.id, e?.message);
     if ($("#trackCount")) $("#trackCount").textContent = e.message;
     if ($("#trackList")) $("#trackList").innerHTML = `<p class="muted">${esc(e.message)}</p>`;
   }

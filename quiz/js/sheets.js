@@ -1,20 +1,20 @@
 // Alt pencereler (sheet): ayarlar, onaylar, quiz düzenleme/kaldırma, lobiden ayrılma, ilk açılıştaki ad penceresi.
-import { isHost, numBest } from "./cards.js?v=888068d3";
-import { fetchCommunity, hiddenList, hideQuiz, loadFull, removeQuiz } from "./community.js?v=1c065b7f";
+import { isHost, numBest } from "./cards.js?v=d8fe3fd6";
+import { fetchCommunity, hiddenList, hideQuiz, loadFull, removeQuiz } from "./community.js?v=c5718d28";
 import { dailyLabel, dailyResult } from "./daily.js?v=f077d9fe";
-import { drawPick, pickerSheet, setupSheet } from "./detail.js?v=33dca8cd";
-import { inGame } from "./live.js?v=33dc06f9";
-import { cdn, removeCustom } from "./music.js?v=5de02ecb";
+import { drawPick, pickerSheet, setupSheet } from "./detail.js?v=c4938b1c";
+import { inGame } from "./live.js?v=f7192d16";
+import { cdn, removeCustom } from "./music.js?v=9d038163";
 import { randomName } from "./names.js?v=cd76f969";
-import { nq } from "./numquiz.js?v=b8161463";
-import { profileSheet } from "./profile.js?v=a5573f2c";
+import { nq } from "./numquiz.js?v=ca5f9495";
+import { profileSheet } from "./profile.js?v=6e8582ca";
 import { lobbyElsewhere } from "./tabs.js?v=cf76c530";
 import { cleanItems } from "./trivia.js?v=407248e6";
-import { $, AVATAR_ICONS, COLORS, esc, fail, ic, num, sheet, sheetBody, store, toast, ui } from "./ui.js?v=de159023";
-import { BASE, avatar, mode, profile, render, screen, setLastSig, setProfile, topbar, view } from "./main.js?v=bd8b8192";
-import { lobbyAnnounce, persist, startGuest, startHost, transferHost } from "./session.js?v=8b084278";
-import { act, hostAlone } from "./tracking.js?v=b75daca3";
-import { allLists, bgRender, cover, daily, renderHome } from "./home.js?v=21859ec2";
+import { $, AVATAR_ICONS, COLORS, esc, fail, ic, num, sheet, sheetBody, store, toast, ui } from "./ui.js?v=417ddc09";
+import { BASE, avatar, mode, profile, render, screen, setLastSig, setProfile, topbar, view } from "./main.js?v=3dc0319d";
+import { lobbyAnnounce, persist, startGuest, startHost, transferHost } from "./session.js?v=03f7a1ec";
+import { act, hostAlone } from "./tracking.js?v=ab071ebc";
+import { allLists, bgRender, cover, daily, renderHome } from "./home.js?v=d3f0fbd1";
 
 // ---------- alt sayfalar (sheet) ----------
 export let sheetCtx = {};

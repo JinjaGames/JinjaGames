@@ -1,6 +1,6 @@
 // Oyun motoru. Kurucunun tarayıcısında çalışır ve tek doğruluk kaynağıdır.
 // Diğer oyuncular yalnızca kendilerine özel durum özetini (view) alır.
-import { fold, preview } from "./music.js?v=5de02ecb";
+import { fold, preview } from "./music.js?v=9d038163";
 import { cleanItems, cleanEmoji } from "./trivia.js?v=407248e6";
 import { AVATARS } from "./avatars.js?v=7a799e4a";
 import { NUMCATS, numChain } from "./numdata.js?v=3b722d65";

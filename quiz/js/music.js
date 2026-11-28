@@ -4,6 +4,8 @@
 // çalışmasın diye istekler korumalı bir iframe'de (catalog.html, ayrı ve boş köken) yapılır; buraya
 // yalnızca düz JSON gelir ve aşağıda alan alan süzülür.
 
+// tanı: localStorage "jqDebug" = "1" iken katalog köprüsünün adımları konsola yazılır
+const dbg = (...a) => { try { if (localStorage.getItem("jqDebug") === "1") console.info("[jq:dz]", ...a); } catch {} };
 let seq = 0;
 const memo = new Map();
 const waiting = new Map();
@@ -23,13 +25,14 @@ function bridge() {
       if (!frame || e.source !== frame.contentWindow) return;
       const m = e.data;
       if (!m || m.dz !== 1) return;
-      if (m.ready) return resolve();
+      if (m.ready) { dbg("köprü hazır"); return resolve(); }
       const w = waiting.get(m.id);
       if (!w) return;
       waiting.delete(m.id);
       m.ok ? w.resolve(m.data) : w.reject(Error(m.error === "api" ? "Müzik kataloğu hata verdi." : m.error === "timeout" ? "Müzik kataloğu yanıt vermedi. Bağlantını kontrol et." : "Müzik kataloğuna ulaşılamadı."));
     });
     document.body.append(frame);
+    dbg("köprü kuruldu");
   });
   return ready;
 }
@@ -46,6 +49,7 @@ export async function jsonp(path, params = {}) {
       resolve: (d) => (clearTimeout(timer), resolve(d)),
       reject: (e) => (clearTimeout(timer), reject(e)),
     });
+    dbg("istek", id, path);
     frame.contentWindow.postMessage({ dz: 1, id, path, params }, "*");
   });
 }

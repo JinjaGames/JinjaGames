@@ -2,8 +2,8 @@
 // her oyuncunun tek bir imzalı Nostr kaydı vardır (NIP-78, kind 30078, d = "jqfavs"); içinde favori quizlerinin
 // listesi durur. Bir quizin kalp sayısı = listesinde o quiz olan farklı kişi sayısı. Röleler eski kayıtları
 // silebileceği için tools/archive_community.mjs listeleri quiz/data/favs.json içine biriktirir; site ikisini birleştirir.
-import { sign, myPubkey, blocked, onOutbox, outboxSoon, relayRead } from "./community.js?v=1c065b7f";
-import { canon12, loadAliases } from "./identity.js?v=b51260f3";
+import { sign, myPubkey, blocked, onOutbox, outboxSoon, relayRead } from "./community.js?v=c5718d28";
+import { canon12, loadAliases } from "./identity.js?v=9f719604";
 
 const KIND = 30078;
 const TAG = "jinjaquiz-favs";

@@ -1,23 +1,23 @@
 // Oyun oturumu: lobi kurma ve katılma (kurucu / oyuncu), oturumun sayfa yenilenince sürmesi, sekmeler arası lobi
 // devri, quiz istekleri, kuruculuk devri ve açık lobi duyurusu.
-import { listen, player, playsUsed, stopClip } from "./audio.js?v=e88d6935";
+import { listen, player, playsUsed, stopClip } from "./audio.js?v=76c21454";
 import { maskName } from "./badwords.js?v=6a18ca32";
-import { playerMap } from "./cards.js?v=888068d3";
-import { CHAT_MAX, chat, chatAdd, chatClean, chatReset, emoShow, hostChat, hostEmo } from "./chat.js?v=3d20f98c";
-import { kindName } from "./detail.js?v=33dca8cd";
-import { Game, MAX_PLAYERS } from "./engine.js?v=98cadfe4";
-import { allLists, cover } from "./home.js?v=21859ec2";
-import { autoPlayedFor } from "./live.js?v=33dc06f9";
-import { announceLobby } from "./lobbies.js?v=b125067b";
-import { cdn, realPic } from "./music.js?v=5de02ecb";
+import { playerMap } from "./cards.js?v=d8fe3fd6";
+import { CHAT_MAX, chat, chatAdd, chatClean, chatReset, emoShow, hostChat, hostEmo } from "./chat.js?v=d4aa2817";
+import { kindName } from "./detail.js?v=c4938b1c";
+import { Game, MAX_PLAYERS } from "./engine.js?v=7fe207de";
+import { allLists, cover } from "./home.js?v=d3f0fbd1";
+import { autoPlayedFor } from "./live.js?v=f7192d16";
+import { announceLobby } from "./lobbies.js?v=94d3e8fe";
+import { cdn, realPic } from "./music.js?v=9d038163";
 import { guestRoom, hostRoom, newCode, validCode } from "./net.js?v=89a4c749";
 import { sfx } from "./sfx.js?v=6879311b";
-import { openSheet } from "./sheets.js?v=d2c7e52f";
+import { openSheet } from "./sheets.js?v=58db2e23";
 import { lobbyElsewhere, tabsUpdate } from "./tabs.js?v=cf76c530";
-import { hostAlone, leaveRoom, trackPlays } from "./tracking.js?v=b75daca3";
+import { hostAlone, leaveRoom, trackPlays } from "./tracking.js?v=ab071ebc";
 import { EMOJIS } from "./trivia.js?v=407248e6";
-import { cleanView, esc, fail, ic, store, toast } from "./ui.js?v=de159023";
-import { askPw, avatar, hostNow, mode, pid, profile, render, screen, setLastSig, setMode, setPid, setPwAsk, setScreen, setView, view } from "./main.js?v=bd8b8192";
+import { cleanView, esc, fail, ic, store, toast } from "./ui.js?v=417ddc09";
+import { askPw, avatar, hostNow, mode, pid, profile, render, screen, setLastSig, setMode, setPid, setPwAsk, setScreen, setView, view } from "./main.js?v=3dc0319d";
 
 // ---------- oturum ----------
 // Kurucunun oyun durumu (cevaplar dahil) oturum deposunda düz metin durmasın: basit karıştırma.

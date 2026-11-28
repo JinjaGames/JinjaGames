@@ -1,8 +1,8 @@
 // Ortak arayüz yardımcıları: DOM kısayolları, kaçış, simge, yerel kayıt, iskelet görünüm, bildirim
 // ve kurucudan gelen oyun durumunun süzülmesi (cleanView). Hiçbir modüle bağlı değildir (yaprak modül).
 import { AVATARS, ICON_AVATARS } from "./avatars.js?v=7a799e4a";
-import { lbKey } from "./board.js?v=96dcd6b9";
-import { cdn } from "./music.js?v=5de02ecb";
+import { lbKey } from "./board.js?v=5fc5334e";
+import { cdn } from "./music.js?v=9d038163";
 import { ANI_IMG, EMOJIS, FLAG, IMG, SHAPE, cleanEmo } from "./trivia.js?v=407248e6";
 
 // ---------- yardımcılar ----------

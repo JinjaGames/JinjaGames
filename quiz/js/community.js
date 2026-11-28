@@ -3,9 +3,9 @@
 // saklanan anahtarla imzalar; aynı quizi yalnızca o güncelleyebilir ya da kaldırabilir.
 // Gelen her kayıt imzası doğrulandıktan ve alan alan süzüldükten sonra kullanılır.
 import { schnorr, sha256, bytesToHex, hexToBytes } from "../vendor/nostr-sign.js?v=14ca8b21";
-import { cdn } from "./music.js?v=5de02ecb";
+import { cdn } from "./music.js?v=9d038163";
 import { cleanItems, cleanCat, cleanEmoji, T_MIN, T_MAX } from "./trivia.js?v=407248e6";
-import { cleanRank, cleanOps } from "./engine.js?v=98cadfe4";
+import { cleanRank, cleanOps } from "./engine.js?v=7fe207de";
 import { isBadName, isBadText, maskName, maskText } from "./badwords.js?v=6a18ca32";
 // Önceden yayınlanmış quizlerde uygunsuz ad / açıklama / yazar ekranda gizlenir (kayda dokunulmaz).
 const tidy = (q) => (isBadText(q.name) || isBadText(q.desc) || isBadName(q.author) ? { ...q, name: maskText(q.name), desc: isBadText(q.desc) ? "" : q.desc, author: maskName(q.author) } : q);
