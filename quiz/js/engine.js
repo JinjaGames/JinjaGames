@@ -9,7 +9,7 @@ export const MAX_PLAYERS = 12;
 const PLAYS = 3;
 const COUNTDOWN = 3000;
 const INTRO = 2500;
-const AUTO_NEXT = 5000; // çok oyunculu: sonuç ekranı bu kadar sonra kendiliğinden geçer (sıralama değişimi görülsün)
+const AUTO_NEXT = 5000; // solo ve lobi: sonuç ekranı bu kadar sonra kendiliğinden geçer (sıralama değişimi görülsün)
 const NEXT_QUIZ = 30000; // çok oyunculu: quiz arası sıralama ekranı bu kadar sonra kendiliğinden geçer
 const RANK_N = 5; // sıralama quizi: kaç şarkı sıralanır
 const RANK_SECS = 60; // sıralama sorusu için süre (en az)
@@ -519,7 +519,7 @@ export class Game {
     const q = this.question;
     if (this.phase === "question")
       this.timer = setTimeout(() => this.reveal(), Math.max(0, q.end - Date.now()) + 150);
-    else if (this.phase === "reveal" && !this.solo)
+    else if (this.phase === "reveal")
       this.timer = setTimeout(() => this.phase === "reveal" && this.advance(), Math.max(0, q.autoAt - Date.now()));
     else if (this.phase === "ranking" && this.rankAt)
       this.timer = setTimeout(() => this.phase === "ranking" && this.next(), Math.max(0, this.rankAt - Date.now()));
@@ -620,7 +620,7 @@ export class Game {
       }
   }
   next() {
-    // Lobide sorudan soruya geçiş kendiliğinden olur; kurucu öne alamaz.
+    // Sorudan soruya geçiş kendiliğinden olur (5 sn); tek başına oynarken beklemeden de geçilebilir, lobide kurucu öne alamaz.
     if (this.phase === "reveal" && this.solo) this.advance();
     else if (this.phase === "ranking") this.begin();
   }
@@ -827,7 +827,7 @@ export class Game {
               mode: set.mode,
               start: q.start,
               end: q.end,
-              autoAt: reveal && !this.solo ? q.autoAt : null,
+              autoAt: reveal ? q.autoAt : null,
               options: ["choice", "rank", "op"].includes(set.mode) ? q.options : null,
               answered: Object.keys(q.answers),
               mine: mine ? (reveal ? mine : { answer: mine.answer }) : null,

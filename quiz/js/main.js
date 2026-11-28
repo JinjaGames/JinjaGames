@@ -1,8 +1,8 @@
 import { PRESETS, MIXES, loadTracks, searchArtists, customLists, saveCustom, removeCustom, fold, cdn, realPic, loadPresetPictures } from "./music.js?v=8";
 import { sfx, sfxEnabled, setSfx, setSfxVolume } from "./sfx.js?v=5";
 import { randomName } from "./names.js";
-import { fetchCommunity, loadFull, removeQuiz, hideQuiz, unhideQuiz, hiddenList, mixPics, myPubkey } from "./community.js?v=16";
-import { Game, MAX_PLAYERS, RANK_PTS, OP_PTS, NUM_BONUS } from "./engine.js?v=16";
+import { fetchCommunity, loadFull, removeQuiz, hideQuiz, unhideQuiz, hiddenList, mixPics, myPubkey } from "./community.js?v=17";
+import { Game, MAX_PLAYERS, RANK_PTS, OP_PTS, NUM_BONUS } from "./engine.js?v=17";
 import { lbKey, loadBoard, peekBoard, submitScore, myBest, isMine, syncMine, claimMine, playerScores, LB_TOP, LB_QUESTIONS } from "./board.js?v=13";
 import { quizSlug, slugTable } from "./slug.js?v=1";
 import { maskName, maskText, isBadName } from "./badwords.js?v=2";

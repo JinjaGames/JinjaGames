@@ -3,7 +3,7 @@
 // favori ve son oynadığı quizler. Oyuncu profilini gizlerse kayıtta yalnızca adı ve simgesi kalır
 // (bunlar zaten sıralamada görünüyor). Google ile giriş yapmayan oyuncular da profil paylaşabilir.
 // Röleler eski kayıtları silebileceği için tools/archive_community.mjs bunları quiz/data/profiles.json içine biriktirir.
-import { sign, valid, relayRead, onOutbox, outboxSoon } from "./community.js?v=16";
+import { sign, valid, relayRead, onOutbox, outboxSoon } from "./community.js?v=17";
 import { keysOf, loadAliases } from "./identity.js?v=1";
 import { AVATARS } from "./avatars.js?v=1";
 import { STAT_FIELDS } from "./stats.js?v=1";
