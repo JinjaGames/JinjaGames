@@ -1,14 +1,14 @@
 // Lobi içinde quiz seçme, oyun ekranı (soru, şıklar, sonuç) ve canlı sıralama.
-import { ansCountText, isHost, miniHtml, playerMap, resultsHtml, spinner, subsFor, vchip } from "./cards.js?v=d8fe3fd6";
-import { ITEM_KINDS, fillTracks, kindName, modeChoice, optsHtml, pick, pickBodyHtml, pickTabs, pickTabsHtml } from "./detail.js?v=c4938b1c";
+import { ansCountText, isHost, miniHtml, playerMap, resultsHtml, spinner, subsFor, vchip } from "./cards.js?v=95a12cd3";
+import { ITEM_KINDS, fillTracks, kindName, modeChoice, optsHtml, pick, pickBodyHtml, pickTabs, pickTabsHtml } from "./detail.js?v=ef3de155";
 import { fold } from "./music.js?v=9d038163";
 import { sfxEnabled } from "./sfx.js?v=6879311b";
-import { openSheet, setSheetCtx, sheetCtx } from "./sheets.js?v=58db2e23";
-import { numStage, opAnswers, opStage, rankAnswers, rankStage } from "./stages.js?v=9acc6cea";
+import { openSheet, setSheetCtx, sheetCtx } from "./sheets.js?v=ec841b05";
+import { numStage, opAnswers, opStage, rankAnswers, rankStage } from "./stages.js?v=4687acca";
 import { flagUrl, shapeUrl } from "./trivia.js?v=407248e6";
 import { $, $$, esc, ic, lvl, num } from "./ui.js?v=417ddc09";
-import { avatar, hostNow, mode, render, screen, setLastSig, view } from "./main.js?v=3dc0319d";
-import { cover } from "./home.js?v=d3f0fbd1";
+import { avatar, hostNow, mode, render, screen, setLastSig, view } from "./main.js?v=186c64e3";
+import { cover } from "./home.js?v=c520d355";
 
 // ---------- lobide quiz seçme: ayrı pencere yok, lobinin içinde ----------
 // Türler sekmeli; bir quize dokununca ayarları (soru sayısı, cevap türü…) seçim kutusunun hemen üstünde açılır.

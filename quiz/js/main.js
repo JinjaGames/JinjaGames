@@ -22,22 +22,22 @@ import { profileSource, profileDirty } from "./pubprofile.js?v=8d67252e";
 import { seedStats } from "./stats.js?v=07f89cd5";
 import { initAccount, onAccount } from "./account.js?v=f148791d";
 import { $, COLORS, PHOTO, app, esc, fail, ic, num, sheet, store, toast, uid, ui } from "./ui.js?v=417ddc09";
-import { lbOf } from "./results.js?v=9a560fcd";
+import { lbOf } from "./results.js?v=628ca85f";
 
-import { chat, chatVis } from "./chat.js?v=d4aa2817";
-import { volume } from "./audio.js?v=76c21454";
-import { renderNumber, setNq } from "./numquiz.js?v=ca5f9495";
-import { onPf, openPlayer, openProfilePage, profileSheet, pubContent, renderPlayer, renderProfile, setPfEd } from "./profile.js?v=6e8582ca";
-import { loadAnime, loadRank, lobbyNew, optsHtml, pick, renderDetail } from "./detail.js?v=c4938b1c";
-import { isHost, renderRoom } from "./cards.js?v=d8fe3fd6";
-import { loadCommunity, openSheet, setSheetCtx, sheetCtx } from "./sheets.js?v=58db2e23";
-import { inLobbyPick, showSetup } from "./game.js?v=f1913c7e";
-import { allLists, bgRender, daily, drawLobbies, refreshLobbies, renderHome } from "./home.js?v=d3f0fbd1";
-import { giveLobby, startGuest, startHost, unseal } from "./session.js?v=03f7a1ec";
+import { chat, chatVis } from "./chat.js?v=1bdc234c";
+import { volume } from "./audio.js?v=0a0b5668";
+import { renderNumber, setNq } from "./numquiz.js?v=65c1f4a6";
+import { onPf, openPlayer, openProfilePage, profileSheet, pubContent, renderPlayer, renderProfile, setPfEd } from "./profile.js?v=0ec76f56";
+import { loadAnime, loadRank, lobbyNew, optsHtml, pick, renderDetail } from "./detail.js?v=ef3de155";
+import { isHost, renderRoom } from "./cards.js?v=95a12cd3";
+import { loadCommunity, openSheet, setSheetCtx, sheetCtx } from "./sheets.js?v=ec841b05";
+import { inLobbyPick, showSetup } from "./game.js?v=9ff7ef0d";
+import { allLists, bgRender, daily, drawLobbies, refreshLobbies, renderHome } from "./home.js?v=c520d355";
+import { giveLobby, startGuest, startHost, unseal } from "./session.js?v=5ec3bb43";
 
-import { startPaint } from "./live.js?v=f7192d16";
+import { startPaint } from "./live.js?v=a3282af0";
 // olay dinleyicileri en sonda kaydedilir (diğer modüllerin dinleyicilerinden sonra)
-import "./events.js?v=e8a7434e";
+import "./events.js?v=8ee70add";
 initI18n();
 
 export let profile = store.get("jqProfile", null);

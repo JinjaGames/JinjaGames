@@ -51,14 +51,15 @@ function strong(v) {
     const comp = [];
     let w;
     do { w = st.pop(); on.delete(w); comp.push(w); } while (w !== v);
-    comp.sort();
+    const rel = (f) => relative(QUIZ, f).split(sep).join("/"); // makineden bağımsız (Windows / Linux aynı özeti versin)
+    comp.sort((a, b) => (rel(a) < rel(b) ? -1 : 1));
     const h = createHash("sha256");
     for (const f of comp) {
       h.update(relative(QUIZ, f).split(sep).join("/") + "\0" + norm(src.get(f), JS_SPEC) + "\0");
       for (const d of deps.get(f)) if (!comp.includes(d)) h.update(hash.get(d) + "\0");
     }
     const group = h.digest("hex");
-    for (const f of comp) hash.set(f, comp.length === 1 ? group.slice(0, 8) : createHash("sha256").update(group + f).digest("hex").slice(0, 8));
+    for (const f of comp) hash.set(f, comp.length === 1 ? group.slice(0, 8) : createHash("sha256").update(group + rel(f)).digest("hex").slice(0, 8));
   }
 }
 for (const f of src.keys()) if (!index.has(f)) strong(f);
