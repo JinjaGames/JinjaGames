@@ -22,22 +22,22 @@ import { profileSource, profileDirty } from "./pubprofile.js?v=8d67252e";
 import { seedStats } from "./stats.js?v=07f89cd5";
 import { initAccount, onAccount } from "./account.js?v=f148791d";
 import { $, COLORS, PHOTO, app, esc, fail, ic, num, sheet, store, toast, uid, ui } from "./ui.js?v=417ddc09";
-import { lbOf } from "./results.js?v=628ca85f";
+import { lbOf } from "./results.js?v=5cc132d0";
 
-import { chat, chatVis } from "./chat.js?v=1bdc234c";
-import { volume } from "./audio.js?v=0a0b5668";
-import { renderNumber, setNq } from "./numquiz.js?v=65c1f4a6";
-import { onPf, openPlayer, openProfilePage, profileSheet, pubContent, renderPlayer, renderProfile, setPfEd } from "./profile.js?v=0ec76f56";
-import { loadAnime, loadRank, lobbyNew, optsHtml, pick, renderDetail } from "./detail.js?v=ef3de155";
-import { isHost, renderRoom } from "./cards.js?v=95a12cd3";
-import { loadCommunity, openSheet, setSheetCtx, sheetCtx } from "./sheets.js?v=ec841b05";
-import { inLobbyPick, showSetup } from "./game.js?v=9ff7ef0d";
-import { allLists, bgRender, daily, drawLobbies, refreshLobbies, renderHome } from "./home.js?v=c520d355";
-import { giveLobby, startGuest, startHost, unseal } from "./session.js?v=5ec3bb43";
+import { chat, chatVis } from "./chat.js?v=6f3ea340";
+import { volume } from "./audio.js?v=0e2b4afd";
+import { renderNumber, setNq } from "./numquiz.js?v=efb5449c";
+import { onPf, openPlayer, openProfilePage, profileSheet, pubContent, renderPlayer, renderProfile, setPfEd } from "./profile.js?v=3581d0e8";
+import { loadAnime, loadRank, lobbyNew, optsHtml, pick, renderDetail } from "./detail.js?v=a4b6737a";
+import { isHost, renderRoom } from "./cards.js?v=bacbe7e7";
+import { loadCommunity, openSheet, setSheetCtx, sheetCtx } from "./sheets.js?v=c247655e";
+import { inLobbyPick, showSetup } from "./game.js?v=6be528bb";
+import { allLists, bgRender, daily, drawLobbies, refreshLobbies, renderHome } from "./home.js?v=8172858f";
+import { giveLobby, startGuest, startHost, unseal } from "./session.js?v=d3d1e2d4";
 
-import { startPaint } from "./live.js?v=a3282af0";
+import { startPaint } from "./live.js?v=bbf2fa78";
 // olay dinleyicileri en sonda kaydedilir (diğer modüllerin dinleyicilerinden sonra)
-import "./events.js?v=8ee70add";
+import "./events.js?v=d41ab4ae";
 initI18n();
 
 export let profile = store.get("jqProfile", null);
@@ -318,6 +318,8 @@ async function boot() {
   render();
   if (/^oyuncu-[0-9a-f]{64}$/.test(qSlug || "") && !validCode(invite)) openPlayer(qSlug.slice(7), null, true, true);
   else if (qSlug === "profile" && !validCode(invite)) { history.replaceState({ jqScreen: "profile" }, "", BASE + "profile"); if (profile) openProfilePage(true); }
+  // ilk kez gelen oyuncu: önce adını seçer, sonra bağlantıdaki quiz açılır (ad penceresi quiz sayfasının üstünü örtmesin)
+  else if (qSlug && !validCode(invite) && !profile) return openSheet("profile", { then: () => openSlug(qSlug, qNew) });
   else if (qSlug && !validCode(invite)) openSlug(qSlug, qNew);
   if (validCode(invite)) {
     // şifreli lobinin davet bağlantısı şifreyi de taşır (s=); adres çubuğunda kalmasın

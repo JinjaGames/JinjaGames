@@ -1,25 +1,29 @@
 // Alt pencereler (sheet): ayarlar, onaylar, quiz düzenleme/kaldırma, lobiden ayrılma, ilk açılıştaki ad penceresi.
-import { isHost, numBest } from "./cards.js?v=95a12cd3";
+import { isHost, numBest } from "./cards.js?v=bacbe7e7";
 import { fetchCommunity, hiddenList, hideQuiz, loadFull, removeQuiz } from "./community.js?v=c5718d28";
 import { dailyLabel, dailyResult } from "./daily.js?v=f077d9fe";
-import { drawPick, pickerSheet, setupSheet } from "./detail.js?v=ef3de155";
-import { inGame } from "./live.js?v=a3282af0";
+import { drawPick, pickerSheet, setupSheet } from "./detail.js?v=a4b6737a";
+import { inGame } from "./live.js?v=bbf2fa78";
 import { cdn, removeCustom } from "./music.js?v=9d038163";
 import { randomName } from "./names.js?v=cd76f969";
-import { nq } from "./numquiz.js?v=65c1f4a6";
-import { profileSheet } from "./profile.js?v=0ec76f56";
+import { nq } from "./numquiz.js?v=efb5449c";
+import { profileSheet } from "./profile.js?v=3581d0e8";
 import { lobbyElsewhere } from "./tabs.js?v=cf76c530";
 import { cleanItems } from "./trivia.js?v=407248e6";
 import { $, AVATAR_ICONS, COLORS, esc, fail, ic, num, sheet, sheetBody, store, toast, ui } from "./ui.js?v=417ddc09";
-import { BASE, avatar, mode, profile, render, screen, setLastSig, setProfile, topbar, view } from "./main.js?v=186c64e3";
-import { lobbyAnnounce, persist, startGuest, startHost, transferHost } from "./session.js?v=5ec3bb43";
-import { act, hostAlone } from "./tracking.js?v=8384d166";
-import { allLists, bgRender, cover, daily, renderHome } from "./home.js?v=c520d355";
+import { BASE, avatar, mode, profile, render, screen, setLastSig, setProfile, topbar, view } from "./main.js?v=08faf711";
+import { lobbyAnnounce, persist, startGuest, startHost, transferHost } from "./session.js?v=d3d1e2d4";
+import { act, hostAlone } from "./tracking.js?v=65cb4762";
+import { allLists, bgRender, cover, daily, renderHome } from "./home.js?v=8172858f";
 
 // ---------- alt sayfalar (sheet) ----------
 export let sheetCtx = {};
 export function setSheetCtx(v) { return (sheetCtx = v); }
+// Quiz sayfasının durumu (seçilen quiz, şarkılar, mod) de sheetCtx'te durur. Sayfanın üstüne bir pencere açılınca
+// saklanır, pencere kapanınca geri gelir; yoksa sayfa yarım kalırdı (ör. şarkı listesi hiç yüklenmez, BAŞLA kapalı kalır).
+let detailCtx = null;
 export function openSheet(kind, ctx = {}) {
+  if (screen === "detail" && sheetCtx?.list && !sheetCtx.kind) detailCtx = sheetCtx;
   sheetCtx = { kind, ...ctx };
   sheet.dataset.kind = kind;
   if (kind === "profile") profileSheet();
@@ -199,6 +203,11 @@ export function autoProfile() {
   toast(`Adın: ${profile.name}. Sağ üstten istediğin zaman değiştirebilirsin.`);
   then?.();
 }
+sheet.addEventListener("close", () => {
+  const d = detailCtx;
+  detailCtx = null;
+  if (d && screen === "detail" && sheetCtx !== d && !(sheetCtx?.list && !sheetCtx.kind)) { sheetCtx = d; render(); }
+});
 sheet.addEventListener("cancel", (e) => { if (sheetCtx?.kind === "profile" && !profile) { e.preventDefault(); autoProfile(); } });
 sheet.addEventListener("click", (e) => {
   if (e.target !== sheet) return;

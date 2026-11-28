@@ -3,7 +3,7 @@ import { AVATARS } from "./avatars.js?v=7a799e4a";
 import { isBadName, maskName } from "./badwords.js?v=6a18ca32";
 import { sfx } from "./sfx.js?v=6879311b";
 import { $, COLORS, esc, fail, ic, store, toast, uid } from "./ui.js?v=417ddc09";
-import { avatar, mode, pid, screen, topbar, view } from "./main.js?v=186c64e3";
+import { avatar, mode, pid, screen, topbar, view } from "./main.js?v=08faf711";
 
 // ---------- lobi sohbeti: geçici, hiçbir yere yazılmaz ----------
 // Mesajlar yalnızca o an lobide olanlara gider (kurucunun tarayıcısı üzerinden); en fazla son 10 mesaj bellekte

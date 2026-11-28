@@ -6,14 +6,14 @@ import { NUM_BONUS, OP_PTS, RANK_PTS } from "./engine.js?v=7fe207de";
 import { favCount, favKey, isFav } from "./favs.js?v=0536b828";
 import { customLists, fold, loadTracks } from "./music.js?v=9d038163";
 import { rankItems } from "./rank.js?v=21c8d514";
-import { TEN, boardHtml, lbOf } from "./results.js?v=628ca85f";
+import { TEN, boardHtml, lbOf } from "./results.js?v=5cc132d0";
 import { $, $$, app, esc, ic, lvl, num, sheet, sheetBody, skRows, store, toast, ui } from "./ui.js?v=417ddc09";
-import { BASE, mode, openList, render, screen, setProfile, setScreen, slugOf, topbar, view } from "./main.js?v=186c64e3";
-import { dtPlaysHtml, playNum, playsTag } from "./tracking.js?v=8384d166";
-import { allLists, cover, renderHome } from "./home.js?v=c520d355";
-import { closeSheet, normPublished, sheetCtx } from "./sheets.js?v=ec841b05";
-import { TABS, cardSub, inTab, isHost, keepVisible, numBest, resultsHtml, spinner, subsFor } from "./cards.js?v=95a12cd3";
-import { inGame } from "./live.js?v=a3282af0";
+import { BASE, mode, openList, render, screen, setProfile, setScreen, slugOf, topbar, view } from "./main.js?v=08faf711";
+import { dtPlaysHtml, playNum, playsTag } from "./tracking.js?v=65cb4762";
+import { allLists, cover, renderHome } from "./home.js?v=8172858f";
+import { closeSheet, normPublished, sheetCtx } from "./sheets.js?v=c247655e";
+import { TABS, cardSub, inTab, isHost, keepVisible, numBest, resultsHtml, spinner, subsFor } from "./cards.js?v=bacbe7e7";
+import { inGame } from "./live.js?v=bbf2fa78";
 
 // ---------- lobide "Quiz ekle" penceresi: ana sayfadaki türlere ayrılmış (Sayı Quizi hariç; o tek kişilik) ----------
 export const pick = { tab: "Hepsi", cat: "", q: "" };

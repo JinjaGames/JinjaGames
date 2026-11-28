@@ -1,14 +1,14 @@
 // Oyun sırasında canlı boyama (geri sayım, dinleme halkası, otomatik geçiş sayacı) ve oyundan yanlışlıkla çıkmayı önleme.
-import { listen, player, playsUsed, prime, reversedClip } from "./audio.js?v=0a0b5668";
+import { listen, player, playsUsed, prime, reversedClip } from "./audio.js?v=0e2b4afd";
 import { cdn } from "./music.js?v=9d038163";
-import { nq } from "./numquiz.js?v=65c1f4a6";
-import { openPlayer, openProfilePage } from "./profile.js?v=0ec76f56";
+import { nq } from "./numquiz.js?v=efb5449c";
+import { openPlayer, openProfilePage } from "./profile.js?v=3581d0e8";
 import { sfx } from "./sfx.js?v=6879311b";
-import { ytPaint } from "./stages.js?v=4687acca";
+import { ytPaint } from "./stages.js?v=c6fdba85";
 import { $, $$, sheet, store } from "./ui.js?v=417ddc09";
-import { hostNow, mode, openList, render, screen, setHomeY, showHomeFromHistory, view } from "./main.js?v=186c64e3";
-import { openSheet, sheetCtx } from "./sheets.js?v=ec841b05";
-import { spinner } from "./cards.js?v=95a12cd3";
+import { hostNow, mode, openList, render, screen, setHomeY, showHomeFromHistory, view } from "./main.js?v=08faf711";
+import { openSheet, sheetCtx } from "./sheets.js?v=c247655e";
+import { spinner } from "./cards.js?v=bacbe7e7";
 
 // ---------- canlı boyama (zamanlayıcılar, dinleme halkası) ----------
 export let autoPlayedFor = null;
