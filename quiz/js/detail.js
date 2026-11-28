@@ -1,19 +1,19 @@
 // Lobide quiz ekleme penceresi, oyun kurulumu (soru sayısı, zorluk, mod) ve quiz detay sayfası.
 import { ERAS, animeItems } from "./anime.js?v=f898caad";
-import { LB_QUESTIONS } from "./board.js?v=5fc5334e";
+import { LB_QUESTIONS } from "./board.js?v=4881a5df";
 import { dailyResult } from "./daily.js?v=f077d9fe";
 import { NUM_BONUS, OP_PTS, RANK_PTS } from "./engine.js?v=7fe207de";
 import { favCount, favKey, isFav } from "./favs.js?v=0536b828";
 import { customLists, fold, loadTracks } from "./music.js?v=9d038163";
 import { rankItems } from "./rank.js?v=21c8d514";
-import { TEN, boardHtml, lbOf } from "./results.js?v=5cc132d0";
-import { $, $$, app, esc, ic, lvl, num, sheet, sheetBody, skRows, store, toast, ui } from "./ui.js?v=417ddc09";
-import { BASE, mode, openList, render, screen, setProfile, setScreen, slugOf, topbar, view } from "./main.js?v=08faf711";
-import { dtPlaysHtml, playNum, playsTag } from "./tracking.js?v=65cb4762";
-import { allLists, cover, renderHome } from "./home.js?v=8172858f";
-import { closeSheet, normPublished, sheetCtx } from "./sheets.js?v=c247655e";
-import { TABS, cardSub, inTab, isHost, keepVisible, numBest, resultsHtml, spinner, subsFor } from "./cards.js?v=bacbe7e7";
-import { inGame } from "./live.js?v=bbf2fa78";
+import { TEN, boardHtml, lbOf } from "./results.js?v=4b4d0354";
+import { $, $$, app, esc, ic, lvl, num, sheet, sheetBody, skRows, store, toast, ui } from "./ui.js?v=b199741b";
+import { BASE, mode, openList, render, screen, setProfile, setScreen, slugOf, topbar, view } from "./main.js?v=b07dcab8";
+import { dtPlaysHtml, playNum, playsTag } from "./tracking.js?v=f928878e";
+import { allLists, cover, renderHome } from "./home.js?v=967df8c4";
+import { closeSheet, normPublished, sheetCtx } from "./sheets.js?v=e2b6a4f8";
+import { TABS, cardSub, inTab, isHost, keepVisible, numBest, resultsHtml, spinner, subsFor } from "./cards.js?v=aec3c322";
+import { inGame } from "./live.js?v=51052b85";
 
 // ---------- lobide "Quiz ekle" penceresi: ana sayfadaki türlere ayrılmış (Sayı Quizi hariç; o tek kişilik) ----------
 export const pick = { tab: "Hepsi", cat: "", q: "" };

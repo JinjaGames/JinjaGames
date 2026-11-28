@@ -1,33 +1,33 @@
 // Olaylar: tıklama, klavye, form ve sayfa olayları; düğmelerin eylemleri (doAction). Yalnızca dinleyici kaydeder;
 // main.js diğer modüllerden sonra içe aktarır (dinleyicilerin sırası eskisi gibi kalsın).
 import { account, push as pushAccount, signOut } from "./account.js?v=f148791d";
-import { audio, gainOf, listen, rgain } from "./audio.js?v=0e2b4afd";
-import { isMine, peekBoard } from "./board.js?v=5fc5334e";
-import { resultsHtml, spinner } from "./cards.js?v=bacbe7e7";
-import { chatBuild, chatMinimize, chatSend, emoOpen } from "./chat.js?v=6f3ea340";
+import { audio, gainOf, listen, rgain } from "./audio.js?v=6dbb6716";
+import { isMine, peekBoard } from "./board.js?v=4881a5df";
+import { resultsHtml, spinner } from "./cards.js?v=aec3c322";
+import { chatBuild, chatMinimize, chatSend, emoOpen } from "./chat.js?v=0ee78cbc";
 import { hiddenList, myPubkey, unhideQuiz } from "./community.js?v=c5718d28";
 import { dailyResult } from "./daily.js?v=f077d9fe";
-import { clipSeg, drawPick, drawTracks, loadAnime, pick, pickCreate, pickerSheet, setupPayload } from "./detail.js?v=a4b6737a";
+import { clipSeg, drawPick, drawTracks, loadAnime, pick, pickCreate, pickerSheet, setupPayload } from "./detail.js?v=c057e57e";
 import { toggleFav } from "./favs.js?v=0536b828";
-import { setLobSel, showSetup } from "./game.js?v=6be528bb";
-import { allLists, bgRender, daily, dailyShareText, drawLobbies, favPaint, refreshLobbies, renderHome } from "./home.js?v=8172858f";
+import { setLobSel, showSetup } from "./game.js?v=081b44bf";
+import { allLists, bgRender, daily, dailyShareText, drawLobbies, favPaint, refreshLobbies, renderHome } from "./home.js?v=967df8c4";
 import { applyLang } from "./i18n.js?v=fde6c7b9";
-import { inGame } from "./live.js?v=bbf2fa78";
+import { inGame } from "./live.js?v=51052b85";
 import { PRESETS, fold, saveCustom, searchArtists } from "./music.js?v=9d038163";
 import { randomName } from "./names.js?v=cd76f969";
 import { validCode } from "./net.js?v=89a4c749";
-import { nq, numPick, startNumber } from "./numquiz.js?v=efb5449c";
-import { edName, googleSignIn, onPf, openPlayer, openProfilePage, profEd, profRedraw, renderProfile, resizePhoto } from "./profile.js?v=3581d0e8";
+import { nq, numPick, startNumber } from "./numquiz.js?v=22e123d8";
+import { edName, googleSignIn, onPf, openPlayer, openProfilePage, profEd, profRedraw, renderProfile, resizePhoto } from "./profile.js?v=e6bbe6ed";
 import { profileDirty } from "./pubprofile.js?v=8d67252e";
-import { adoptLobby, lobbyAnnounce, persist, startGuest, startHost } from "./session.js?v=d3d1e2d4";
+import { adoptLobby, lobbyAnnounce, persist, startGuest, startHost } from "./session.js?v=91e39efa";
 import { setSfx, setSfxVolume, sfx, sfxEnabled } from "./sfx.js?v=6879311b";
-import { autoProfile, closeSheet, editQuiz, guardLeave, inParty, loadCommunity, openSheet, rmConfirm, setSheetCtx, setVis, sheetCtx } from "./sheets.js?v=c247655e";
-import { opPicks, rankRedraw, rk, rkFilled, rkPicks, rkPlace, rkRemove, yt, ytPause, ytPlay, ytState, ytVolume } from "./stages.js?v=c6fdba85";
+import { autoProfile, closeSheet, editQuiz, guardLeave, inParty, loadCommunity, openSheet, rmConfirm, setSheetCtx, setVis, sheetCtx } from "./sheets.js?v=e2b6a4f8";
+import { opPicks, rankRedraw, rk, rkFilled, rkPicks, rkPlace, rkRemove, yt, ytPause, ytPlay, ytState, ytVolume } from "./stages.js?v=b52f2849";
 import { lobbyElsewhere, takeLobby } from "./tabs.js?v=cf76c530";
-import { act, hostAlone, inviteLink, leaveRoom } from "./tracking.js?v=65cb4762";
+import { act, hostAlone, inviteLink, leaveRoom } from "./tracking.js?v=f928878e";
 import { TRIVIA } from "./trivia.js?v=407248e6";
-import { $, $$, fail, num, sheet, sheetBody, store, toast, ui } from "./ui.js?v=417ddc09";
-import { askPw, backHome, copy, hostNow, mode, openList, pid, profile, pwAsk, quizUrl, render, screen, setBarHtml, setLastCore, setLastSig, setProfile, setPwAsk, setScreen, setTheme, topbar, view } from "./main.js?v=08faf711";
+import { $, $$, fail, num, sheet, sheetBody, store, toast, ui } from "./ui.js?v=b199741b";
+import { askPw, backHome, copy, hostNow, mode, openList, pid, profile, pwAsk, quizUrl, render, screen, setBarHtml, setLastCore, setLastSig, setProfile, setPwAsk, setScreen, setTheme, topbar, view } from "./main.js?v=b07dcab8";
 
 // ---------- olaylar ----------
 async function doAction(a, el) {

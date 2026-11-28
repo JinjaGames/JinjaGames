@@ -6,10 +6,8 @@
 import { sign, valid, relayCall, sendToRelays, RELAYS, myPubkey, myPubs, blocked, relayRead } from "./community.js?v=c5718d28";
 import { canon, loadAliases, keysOf } from "./identity.js?v=9f719604";
 
-export const LB_QUESTIONS = 10;
 export const LB_TOP = 20;
 export const LB_TAG = "jinjaquiz-score";
-export const LB_MAX = 2000;
 const KIND = 30078;
 const BEST = "jqLbBest";
 const PENDING = "jqLbPending";
@@ -53,14 +51,9 @@ const local = {
   },
 };
 
-// Puanın mantık sınırı: imzalı kayıt herkes tarafından yazılabildiği için, 10 soruda alınabilecek en yüksek puanı
-// (ve doğru sayısıyla tutarlılığı) aşan kayıtlar sayılmaz. Trivia: soru başı 100; şarkı: en zor ayarda soru başı 163.
-export function plausible(key, s, c) {
-  if (/^(t-|daily-)/.test(key) || /^an-(?!op$)/.test(key)) return s <= Math.min(1000, c * 100);
-  if (key === "an-op") return s <= 1500;
-  if (/^nq-(?![0-9a-f]{16}-)/.test(key)) return s <= 300; // Sayı Quizi: seri (en uzun zincir öğe sayısından kısa)
-  return s <= Math.min(1625, c * 163);
-}
+// Puanın mantık sınırları (en yüksek puan, insan hızı, tarih) ortak dosyada: arşiv betiği de aynısını kullanır
+import { plausible, LB_MAX, LB_QUESTIONS } from "./scorerules.js?v=bc5405e8";
+export { plausible, LB_MAX, LB_QUESTIONS };
 /** Kaydı sıralama satırına çevirir; bozuksa null. */
 function parse(e, key) {
   const d = (e.tags.find((t) => t[0] === "d") || [])[1] || "";
@@ -70,7 +63,7 @@ function parse(e, key) {
   const s = Number(c?.s);
   if (!c || c.v !== 1 || c.q !== key || !Number.isInteger(s) || s < 0 || s > LB_MAX) return null;
   const cc = Math.max(0, Math.min(LB_QUESTIONS, Number(c.c) | 0));
-  if (!plausible(key, s, cc)) return null;
+  if (!plausible(key, s, cc, e.created_at)) return null;
   return {
     pk: e.pubkey,
     s,

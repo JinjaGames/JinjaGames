@@ -6,6 +6,7 @@
 // Puan sıralaması kayıtlarını da (quiz/js/board.js) quiz/data/scores.json içine biriktirir.
 // Kullanım: node tools/archive_community.mjs   (GitHub Actions'ta 6 saatte bir çalışır)
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, unlinkSync } from "node:fs";
+import { plausible } from "../quiz/js/scorerules.js";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { schnorr, sha256, bytesToHex, hexToBytes } from "../quiz/vendor/nostr-sign.js";
@@ -140,6 +141,15 @@ function publish(url, e) {
 let healed = 0;
 for (const e of heal) if ((await Promise.all(RELAYS.map((u) => publish(u, e)))).some(Boolean)) healed++;
 if (heal.length) console.log(`Rölelere geri yazılan: ${healed}/${heal.length}`);
+// Arşivdeki imzalı kayıtlardan rölelerde hiç karşılığı (aynı kişi + aynı d) kalmayanlar geri yazılır (her çalışmada en çok `max`).
+// Röleler eski kayıtları silse de puanlar, kimlik bağları ve profiller böylece rölelerde de yaşamaya devam eder.
+async function healMissing(label, archived, fetched, max = 40) {
+  const seen = new Set(fetched.filter(Boolean).map((e) => e.pubkey + "|" + dTag(e)));
+  const todo = archived.filter((e) => !seen.has(e.pubkey + "|" + dTag(e))).slice(0, max);
+  let n = 0;
+  for (const e of todo) if ((await Promise.all(RELAYS.map((u) => publish(u, e)))).some(Boolean)) n++;
+  if (todo.length) console.log(`${label}: rölelere geri yazılan ${n}/${todo.length}`);
+}
 
 
 // ---- Engel listesi (quiz/data/blocked.json) ----
@@ -163,10 +173,8 @@ function validScore(e) {
     if (!e.tags.some((t) => t[0] === "t" && t[1] === SCORE_TAG)) return false;
     const c = JSON.parse(e.content);
     if (!c || c.v !== 1 || "jqscore:" + c.q !== d || !Number.isInteger(c.s) || c.s < 0 || c.s > 2000) return false;
-    // sitedeki mantık sınırı (quiz/js/board.js, plausible) ile aynı
-    const cc = Math.max(0, Math.min(10, Number(c.c) | 0)), k = c.q;
-    const ok = /^(t-|daily-)/.test(k) || /^an-(?!op$)/.test(k) ? c.s <= Math.min(1000, cc * 100) : k === "an-op" ? c.s <= 1500 : /^nq-(?![0-9a-f]{16}-)/.test(k) ? c.s <= 300 : c.s <= Math.min(1625, cc * 163);
-    if (!ok) return false;
+    // sitenin kuralları (quiz/js/scorerules.js): en yüksek puan, insan hızı, tarih
+    if (!plausible(c.q, c.s, Math.max(0, Math.min(10, Number(c.c) | 0)), e.created_at)) return false;
     const id = bytesToHex(sha256(enc.encode(JSON.stringify([0, e.pubkey, e.created_at, e.kind, e.tags, e.content]))));
     if (id !== e.id) return false;
     return schnorr.verify(hexToBytes(e.sig), hexToBytes(e.id), hexToBytes(e.pubkey));
@@ -207,6 +215,7 @@ const resS = await Promise.all(RELAYS.map(fetchScores));
 resS.flat().forEach(addS);
 const scoreEvents = [...bestS.values()].sort((a, b) => b.created_at - a.created_at).slice(0, MAX_SCORES);
 console.log(`Puan kayıtları: ${oldS.length} → ${scoreEvents.length}`);
+await healMissing("Puan kayıtları", scoreEvents, resS.flat());
 if (beforeS !== JSON.stringify(scoreEvents.map((e) => e.id).sort()) || !oldS.length) {
   mkdirSync(dirname(SCORES), { recursive: true });
   writeFileSync(SCORES, JSON.stringify({ note: "JinjaQuiz puan sıralaması arşivi (imzalı Nostr kayıtları, oyuncu başına en iyi puan). tools/archive_community.mjs üretir.", events: scoreEvents }) + "\n");
@@ -355,9 +364,11 @@ async function archiveLatest(file, tag, ds, maxLen, note) {
     if (!p || e.created_at > p.created_at) last.set(k, pick(e));
   };
   old.forEach(add);
-  (await Promise.all(RELAYS.map((u) => fetchTag(u, tag, "x" + tag.slice(-3))))).flat().forEach(add);
+  const fetched = (await Promise.all(RELAYS.map((u) => fetchTag(u, tag, "x" + tag.slice(-3))))).flat();
+  fetched.forEach(add);
   const events = [...last.values()].sort((a, b) => b.created_at - a.created_at).slice(0, 20000);
   console.log(`${file}: ${old.length} → ${events.length}`);
+  await healMissing(file, events, fetched);
   if (JSON.stringify(old.map((e) => e.id).sort()) !== JSON.stringify(events.map((e) => e.id).sort())) {
     writeFileSync(path, JSON.stringify({ note, events }) + "\n");
   }

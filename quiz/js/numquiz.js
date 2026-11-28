@@ -1,16 +1,16 @@
 // Sayı Quizi (tek başına): "hangisi daha büyük?" serisi, rekorlar ve ekranı.
-import { myBest, submitScore } from "./board.js?v=5fc5334e";
+import { myBest, submitScore } from "./board.js?v=4881a5df";
 import { NUMCATS, fmtNum, numChain } from "./numdata.js?v=3b722d65";
 import { countPlay } from "./plays.js?v=814d94ca";
-import { animateCounts, confetti, fillBoards } from "./results.js?v=5cc132d0";
+import { animateCounts, confetti, fillBoards } from "./results.js?v=4b4d0354";
 import { sfx } from "./sfx.js?v=6879311b";
 import { bump as statBump } from "./stats.js?v=07f89cd5";
 import { flagUrl } from "./trivia.js?v=407248e6";
-import { $$, app, esc, ic, num, store } from "./ui.js?v=417ddc09";
-import { mode, profile, pushScreen, render, screen, setScreen } from "./main.js?v=08faf711";
-import { addRecent, leaveRoom } from "./tracking.js?v=65cb4762";
-import { guardLeave, inParty } from "./sheets.js?v=c247655e";
-import { numBest } from "./cards.js?v=bacbe7e7";
+import { $$, app, esc, ic, num, store } from "./ui.js?v=b199741b";
+import { mode, profile, pushScreen, render, screen, setScreen } from "./main.js?v=b07dcab8";
+import { addRecent, leaveRoom } from "./tracking.js?v=f928878e";
+import { guardLeave, inParty } from "./sheets.js?v=e2b6a4f8";
+import { numBest } from "./cards.js?v=aec3c322";
 
 // ---------- Sayı Quizi: "hangisi daha büyük?" (solo, seri) ----------
 // Bütün eşleşmeler oyun başında kurulur (numdata.js, numChain): aynı öğe iki kez gelmez, kazanan kalır. Öğeler

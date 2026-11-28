@@ -1,15 +1,15 @@
 // Biten quizlerin kaydı: oynanma sayısı, istatistikler, son oynananlar, günün quizi sonucu ve sıralamaya gönderim.
-import { stopClip } from "./audio.js?v=0e2b4afd";
-import { chatReset } from "./chat.js?v=6f3ea340";
-import { bgRender, finishDaily, trackDaily } from "./home.js?v=8172858f";
+import { stopClip } from "./audio.js?v=6dbb6716";
+import { chatReset } from "./chat.js?v=0ee78cbc";
+import { bgRender, finishDaily, trackDaily } from "./home.js?v=967df8c4";
 import { announceLobby } from "./lobbies.js?v=94d3e8fe";
 import { countPlay, onPlays, plays, playsLoaded } from "./plays.js?v=814d94ca";
 import { profileDirty } from "./pubprofile.js?v=8d67252e";
-import { sheetCtx } from "./sheets.js?v=c247655e";
+import { sheetCtx } from "./sheets.js?v=e2b6a4f8";
 import { bump as statBump } from "./stats.js?v=07f89cd5";
-import { $, fail, ic, num, sheet, store } from "./ui.js?v=417ddc09";
-import { BASE, mode, pid, render, screen, setMode, setScreen, setView } from "./main.js?v=08faf711";
-import { lobby, tabsSync } from "./session.js?v=d3d1e2d4";
+import { $, fail, ic, num, sheet, store } from "./ui.js?v=b199741b";
+import { BASE, mode, pid, render, screen, setMode, setScreen, setView } from "./main.js?v=b07dcab8";
+import { lobby, tabsSync } from "./session.js?v=91e39efa";
 
 // ---------- oynanma sayısı: biten her quiz, oynayan herkesin kendi sayısına eklenir ----------
 const playSeen = { code: "", ids: new Set() };
