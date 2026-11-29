@@ -2,11 +2,11 @@
 import { maskName } from "./badwords.js?v=6a18ca32";
 import { LB_QUESTIONS, LB_TOP, claimMine, isMine, lbKey, loadBoard, myBest, peekBoard, submitScore, syncMine } from "./board.js?v=7f516a3d";
 import { $$, app, esc, ic, num, skRows, store } from "./ui.js?v=246b23b9";
-import { avatar, mode, pid, profile } from "./main.js?v=0780ba1c";
-import { allLists, cover } from "./home.js?v=5cbc4aa2";
-import { isHost, numBest, spinner } from "./cards.js?v=84b32e8f";
-import { bests, kindName } from "./detail.js?v=bf4552d8";
-import { numRecord } from "./numquiz.js?v=6a71a2f9";
+import { avatar, mode, pid, profile } from "./main.js?v=42bb0a09";
+import { allLists, cover } from "./home.js?v=50f66bbb";
+import { isHost, numBest, spinner } from "./cards.js?v=dc8cff35";
+import { bests, kindName } from "./detail.js?v=f6f60997";
+import { numRecord } from "./numquiz.js?v=53c1acd7";
 
 // ---------- puan sıralaması: her quizde ilk 10 + (ilk 10'da değilse) kendi satırın ----------
 export const TEN = "";

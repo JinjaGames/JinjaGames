@@ -1,15 +1,15 @@
 // Lobi içinde quiz seçme, oyun ekranı (soru, şıklar, sonuç) ve canlı sıralama.
-import { ansCountText, isHost, miniHtml, playerMap, resultsHtml, spinner, subsFor, vchip } from "./cards.js?v=84b32e8f";
-import { ITEM_KINDS, fillTracks, kindName, modeChoice, optsHtml, pick, pickBodyHtml, pickTabs, pickTabsHtml } from "./detail.js?v=bf4552d8";
+import { ansCountText, isHost, miniHtml, playerMap, resultsHtml, spinner, subsFor, vchip } from "./cards.js?v=dc8cff35";
+import { ITEM_KINDS, fillTracks, kindName, modeChoice, optsHtml, pick, pickBodyHtml, pickTabs, pickTabsHtml } from "./detail.js?v=f6f60997";
 import { fold } from "./music.js?v=9d038163";
 import { sfxEnabled } from "./sfx.js?v=6879311b";
-import { openSheet, setSheetCtx, sheetCtx } from "./sheets.js?v=24e1cb6b";
-import { numStage, opStage, rankAnswers, rankStage } from "./stages.js?v=b26c3cb9";
+import { openSheet, setSheetCtx, sheetCtx } from "./sheets.js?v=21883eae";
+import { numStage, opStage, rankAnswers, rankStage } from "./stages.js?v=fb4ac9e9";
 import { flagUrl, shapeUrl } from "./trivia.js?v=407248e6";
-import { readyHtml } from "./results.js?v=714e6c45";
+import { readyHtml } from "./results.js?v=cfaefa96";
 import { $, $$, esc, ic, lvl, num } from "./ui.js?v=246b23b9";
-import { avatar, hostNow, mode, render, screen, setLastSig, view } from "./main.js?v=0780ba1c";
-import { cover } from "./home.js?v=5cbc4aa2";
+import { avatar, hostNow, mode, render, screen, setLastSig, view } from "./main.js?v=42bb0a09";
+import { cover } from "./home.js?v=50f66bbb";
 
 // ---------- lobide quiz seçme: ayrı pencere yok, lobinin içinde ----------
 // Türler sekmeli; bir quize dokununca ayarları (soru sayısı, cevap türü…) seçim kutusunun hemen üstünde açılır.
@@ -206,7 +206,7 @@ export function gameHtml(v) {
       : v.solo ? `<p class="waiting" id="autoInfo">${spinner()} Sıradaki soru birazdan</p>` : readyHtml(v)
     : `<p class="waiting">${mine ? `${ic("check")} Cevabın kilitlendi · ` : ""}<span id="ansCount">${v.solo ? "" : ansCountText(v)}</span></p>`;
   return `${mode.lost ? `<div class="banner">${spinner()} Kurucunun bağlantısı koptu, bekleniyor…</div>` : ""}
-    <section class="game ${reveal ? "isReveal" : ""}">${head}${stage}${answers}${foot}${intro}</section>
+    <section class="game ${reveal ? "isReveal" : ""}"${q.text ? ` data-qtr="${esc(q.text)}"` : ""}>${head}${stage}${answers}${foot}${intro}</section>
     <div class="dock split">${rkDock || dock}</div>`;
 }
 

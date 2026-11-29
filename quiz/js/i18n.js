@@ -331,16 +331,16 @@ const RX = [
   [/^Hepsi \((\d+)\)$/, "All ($1)"],
   [/^(\d+)\/(\d+) seçildi$/, "$1/$2 selected"],
   [/^(\d+) soru · sıralamaya girer$/, "$1 questions · counts for the leaderboard"],
-  [/^“(.+)” sıraya eklendi\.$/, "“$1” added to the queue."],
+  [/^“(.+)” sıraya eklendi\.$/, (_, n) => `“${tr1(n) || n}” added to the queue.`],
   [/^(.+) lobiye katıldı\.$/, "$1 joined the lobby."],
   [/^Adın: (.+)\. Sağ üstten istediğin zaman değiştirebilirsin\.$/, "Your name: $1. You can change it anytime from the top right."],
   [/^Lobin listede kilitli görünüyor\. Şifre: (\S+) \(değiştirebilirsin\)$/, "Your lobby shows as locked in the list. Password: $1 (you can change it)"],
-  [/^Sıradaki quiz: (.+)$/, "Next quiz: $1"],
+  [/^Sıradaki quiz: (.+)$/, (_, n) => `Next quiz: ${tr1(n) || n}`],
   [/^(.+) quizlerinde ara…$/, (_, t) => `Search ${tr1(t) || t} quizzes…`],
   [/^Yeni (.+) quizi oluştur$/, (_, k) => `Create a new ${KINDS[k] || k} quiz`],
   [/^Yeni quiz oluştur$/, "Create a new quiz"],
   [/^(.+) için en çok dinlenen 5 şarkıyı 20 şık arasından bul ve doğru sıraya diz\.$/, "Find $1's 5 most-played songs among 20 options and put them in order."],
-  [/^(.+) quizini aç$/, "Open quiz $1"],
+  [/^(.+) quizini aç$/, (_, n) => `Open quiz ${tr1(n) || n}`],
   [/^(.+) lobisine katıl$/, "Join $1's lobby"],
   [/^(.+) lobiden çıkar$/, "Remove $1 from the lobby"],
   [/^(\d+) (\S+) (\S+)$/, (m, d, mo, day) => (MONTHS[mo] && DAYS[day] ? `${DAYS[day]}, ${d} ${MONTHS[mo]}` : null)],
@@ -354,7 +354,7 @@ const RX = [
   [/^Trivia · (.+)$/, (_, c) => `Trivia · ${tr1(c) || c}`],
   [/^(.+) için YouTube'daki gerçek en çok izlenen şarkılar hazırlanıyor\. Liste her gün güncellenir; en geç 1–2 gün içinde oynanabilir\.$/, "$1's real most-watched songs on YouTube are being prepared. The list updates daily; it'll be playable within 1–2 days."],
   [/^"(.+)" yayından kaldırılsın mı\? Başkaları artık göremez\.$/, "Unpublish \"$1\"? Others won't see it anymore."],
-  [/^"(.+)" hazır\. Ayarlarını seçip sıraya ekle\.$/, "\"$1\" is ready. Pick its settings and add it to the queue."],
+  [/^"(.+)" hazır\. Ayarlarını seçip sıraya ekle\.$/, (_, n) => `"${tr1(n) || n}" is ready. Pick its settings and add it to the queue.`],
   [/^Rekorun (.+)$/, "Your record $1"],
   [/^(.+) istiyor: (.+)$/, "$1 wants: $2"],
   [/^Senin cevabın: (.+)$/, "Your answer: $1"],
@@ -378,9 +378,32 @@ const RX = [
   [/^en çok (\d+)$/, "max $1"],
   [/^Başka bir sekmede (\S+) lobisinde kurucusun\.$/, "You're hosting lobby $1 in another tab."],
   [/^Başka bir sekmede (\S+) lobisindesin\.$/, "You're in lobby $1 in another tab."],
+  // oyun ekranı
+  [/^Soru (\d+)$/, "Question $1"],
+  [/^Soru (\d+)\/(\d+)$/, "Question $1/$2"],
+  // anime soruları (anime adları özel isimdir, çevrilmez)
+  [/^(.+): Bu karakter kim\?$/, "$1: Who is this character?"],
+  [/^Japonca adı “(.+)” olan anime hangisi\?$/, "Which anime's Japanese title is “$1”?"],
+  [/^(.+) animesini hangi stüdyo yaptı\?$/, "Which studio made $1?"],
+  [/^(.+) hangi yıl çıktı\?$/, "What year did $1 come out?"],
 ];
+// Quiz içeriği (trivia soruları ve şıkları, quiz adları, Sayı Quizi öğeleri): quiz/data/en.json
+// (tools/build_en.mjs üretir). Yalnızca İngilizce seçiliyken yüklenir; özel isimler sözlükte yoktur, olduğu gibi kalır.
+const CONTENT = new Map();
+let contentP = null;
+function loadContent() {
+  contentP ??= fetch(new URL("../data/en.json", import.meta.url))
+    .then((r) => (r.ok ? r.json() : {}))
+    .then((j) => {
+      for (const [k, v] of Object.entries(j || {})) if (typeof v === "string") CONTENT.set(k, v);
+      if (LANG === "en" && document.body) walk(document.body); // önceden çizilenler de çevrilsin
+    })
+    .catch(() => { contentP = null; });
+  return contentP;
+}
 function tr1(t) {
   if (EN.has(t)) return EN.get(t);
+  if (CONTENT.has(t)) return CONTENT.get(t);
   for (const [re, f] of RX) {
     const m = t.match(re);
     if (!m) continue;
@@ -412,9 +435,16 @@ export function T(text) {
   return r;
 }
 const ATTRS = ["placeholder", "title", "aria-label"];
+// Aynı şık farklı sorularda farklı anlama gelebilir: oyun ekranında önce sorunun Türkçesiyle birlikte aranır
+// (quiz/data/en.json "soru␟şık"; soru metni .game üzerindeki data-qtr'dedir, o çevrilmez).
+function inContext(node, v) {
+  const ctx = CONTENT.size && node.parentElement?.closest("[data-qtr]")?.dataset.qtr;
+  return ctx ? CONTENT.get(ctx.replace(/\s+/g, " ").trim() + "␟" + v.replace(/\s+/g, " ").trim()) ?? null : null;
+}
 function fixText(node) {
   const v = node.nodeValue;
-  const r = T(v);
+  // sonuç etiketindeki "Yanlış" şık değil, hüküm: "False" değil "Wrong"
+  const r = (node.parentElement?.closest(".verdict") && v.trim() === "Yanlış" ? "Wrong" : null) ?? inContext(node, v) ?? T(v);
   if (r != null) {
     const t = v.replace(/\s+/g, " ").trim();
     const nv = v.includes(t) ? v.replace(t, r) : r;
@@ -440,6 +470,7 @@ let obs = null;
 const c0 = window.confirm.bind(window);
 window.confirm = (m) => c0(LANG === "en" ? T(m) ?? m : m);
 function start() {
+  loadContent();
   walk(document.body);
   if (obs) return;
   obs = new MutationObserver((muts) => {
