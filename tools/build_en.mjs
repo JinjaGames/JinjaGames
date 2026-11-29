@@ -94,7 +94,8 @@ if (arg === "--dump") {
   const r = build();
   for (const e of r.errs) console.error("HATA:", e);
   if (r.conflicts.length) console.log(`Uyarı: aynı Türkçe metnin ${r.conflicts.length} farklı çevirisi var (ilki kullanılır):\n  ` + r.conflicts.slice(0, 20).join("\n  "));
-  const cur = existsSync(OUT) ? readFileSync(OUT, "utf8") : "";
+  // Windows'ta git satır sonlarını CRLF'e çevirebilir; karşılaştırma satır sonundan bağımsız
+  const cur = existsSync(OUT) ? readFileSync(OUT, "utf8").replace(/\r\n/g, "\n") : "";
   if (arg === "--check") {
     if (r.errs.length) process.exit(1);
     // her hazır trivia quizinin İngilizcesi olmalı (yeni quiz eklenince çevirisi de tools/en/trivia/ altına yazılır)
