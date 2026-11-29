@@ -1,14 +1,14 @@
 // JinjaQuiz: quiz oluşturma sayfası (/quiz/create/). Sanatçı ve şarkı araması ayrı sekmelerde;
 // sanatçının popüler şarkıları ve tüm albümleri tek tek ya da topluca eklenebilir.
 import { searchArtists, searchTracks, artistInfo, artistTop, artistAlbums, albumTracks, ownTracks, isAlternate, customLists, saveCustom, removeCustom, cleanTracks, fold, cdn } from "./music.js?v=9d038163";
-import { fetchCommunity, loadFull, publishQuiz, removeQuiz, myPubkey, myPubs, MIN_TRACKS, MAX_TRACKS } from "./community.js?v=c5718d28";
+import { fetchCommunity, loadFull, publishQuiz, removeQuiz, myPubkey, myPubs, MIN_TRACKS, MAX_TRACKS } from "./community.js?v=e3e2da7c";
 import { TCATS, TART, EMOJIS, T_MIN, T_MAX, cleanItems, cleanCat, cleanEmoji, isTF, IMG } from "./trivia.js?v=407248e6";
-import { cleanOps, RANK_PTS, OP_PTS } from "./engine.js?v=7fe207de";
+import { cleanOps, RANK_PTS } from "./engine.js?v=eef0773b";
 import { isBadName, isBadText } from "./badwords.js?v=6a18ca32";
 import { quizSlug, slugify } from "./slug.js?v=52460850";
 import { initI18n } from "./i18n.js?v=fde6c7b9";
 import { rankItems } from "./rank.js?v=21c8d514";
-import { OP_MIN } from "./community.js?v=c5718d28";
+import { OP_MIN } from "./community.js?v=e3e2da7c";
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -286,12 +286,12 @@ function opSide() {
     <label class="field"><span>Kısa açıklama <small class="muted">(isteğe bağlı)</small></span><input id="qDesc" maxlength="160" value="${esc(st.desc)}" placeholder="Bu quiz ne hakkında?" autocomplete="off"></label>
     <div class="field"><span>Simge</span><div class="emojiPick">${["📺", "🐉", "🦸", "🧙", "🔥", "⚡", "👾", "🎤", "🎧", "👑"].map((e) => `<button data-emoji="${e}" aria-pressed="${st.emoji === e}" aria-label="Simge ${e}">${e}</button>`).join("")}</div></div>
     ${publishFields()}
-    <div class="rkRules"><span>${ic("tv")}<b>+${OP_PTS.anime}</b> animeyi bilen</span><span>${ic("music")}<b>+${OP_PTS.song}</b> şarkıyı bilen</span><span>${ic("sparkles")}<b>+${OP_PTS.both}</b> ikisini birden bilen</span></div>
+    <div class="rkRules"><span>${ic("tv")}<b>Animeyi bil</b> ya da</span><span>${ic("music")}<b>Şarkıyı bil</b>: oynayan seçer</span></div>
   </div>${saveFoot(n, OP_MIN, "opening")}</div>`;
 }
 function opMain() {
   return `<section class="crMain">
-    <div class="crHint small">${ic("tv")}<p>Her opening için YouTube bağlantısını yapıştır, animenin adını ve şarkının adını ayrı ayrı yaz. Bağlantıda <b>t=</b> varsa opening o saniyeden başlar. Oyuncular şıklardan hem animeyi hem şarkıyı seçer; birini bilmek de puan getirir.</p></div>
+    <div class="crHint small">${ic("tv")}<p>Her opening için YouTube bağlantısını yapıştır, animenin adını ve şarkının adını ayrı ayrı yaz. Bağlantıda <b>t=</b> varsa opening o saniyeden başlar. Oynayan, quizi açarken ya animeyi ya da şarkının adını bilmeyi seçer; şıklar diğer openinglerden gelir.</p></div>
     <div class="opList">${st.ops.map((o, i) => {
       const y = ytParse(o.url);
       return `<div class="opCard" id="op-${i}">
@@ -593,7 +593,7 @@ async function checkPublishNow() {
   if (!taken) {
     try {
       const [{ PRESETS, MIXES }, { TRIVIA }, { RANK_QUIZZES }, { ANIME_QUIZZES }, comm] = await Promise.all([
-        import("./music.js?v=9d038163"), import("./trivia.js?v=407248e6"), import("./rank.js?v=21c8d514"), import("./anime.js?v=f898caad"), fetchCommunity({ ms: 2500 }).catch(() => []),
+        import("./music.js?v=9d038163"), import("./trivia.js?v=407248e6"), import("./rank.js?v=21c8d514"), import("./anime.js?v=fbea8bda"), fetchCommunity({ ms: 2500 }).catch(() => []),
       ]);
       const mineNow = (x) => st.d && x.d === st.d && x.pubkey === (st.pubkey || myPubkey()); // düzenlenen quizin kendisi
       taken = [...PRESETS, ...MIXES, ...TRIVIA, ...RANK_QUIZZES, ...ANIME_QUIZZES, ...comm].some((x) => !mineNow(x) && quizSlug(x) === slug);

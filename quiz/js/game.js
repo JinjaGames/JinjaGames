@@ -1,14 +1,15 @@
 // Lobi içinde quiz seçme, oyun ekranı (soru, şıklar, sonuç) ve canlı sıralama.
-import { ansCountText, isHost, miniHtml, playerMap, resultsHtml, spinner, subsFor, vchip } from "./cards.js?v=aec3c322";
-import { ITEM_KINDS, fillTracks, kindName, modeChoice, optsHtml, pick, pickBodyHtml, pickTabs, pickTabsHtml } from "./detail.js?v=c057e57e";
+import { ansCountText, isHost, miniHtml, playerMap, resultsHtml, spinner, subsFor, vchip } from "./cards.js?v=2a8a443d";
+import { ITEM_KINDS, fillTracks, kindName, modeChoice, optsHtml, pick, pickBodyHtml, pickTabs, pickTabsHtml } from "./detail.js?v=890d171f";
 import { fold } from "./music.js?v=9d038163";
 import { sfxEnabled } from "./sfx.js?v=6879311b";
-import { openSheet, setSheetCtx, sheetCtx } from "./sheets.js?v=e2b6a4f8";
-import { numStage, opAnswers, opStage, rankAnswers, rankStage } from "./stages.js?v=b52f2849";
+import { openSheet, setSheetCtx, sheetCtx } from "./sheets.js?v=4ca2d740";
+import { numStage, opStage, rankAnswers, rankStage } from "./stages.js?v=7a8a9e2e";
 import { flagUrl, shapeUrl } from "./trivia.js?v=407248e6";
-import { $, $$, esc, ic, lvl, num } from "./ui.js?v=b199741b";
-import { avatar, hostNow, mode, render, screen, setLastSig, view } from "./main.js?v=b07dcab8";
-import { cover } from "./home.js?v=967df8c4";
+import { readyHtml } from "./results.js?v=94c44f9e";
+import { $, $$, esc, ic, lvl, num } from "./ui.js?v=246b23b9";
+import { avatar, hostNow, mode, render, screen, setLastSig, view } from "./main.js?v=490afe12";
+import { cover } from "./home.js?v=fd39cedd";
 
 // ---------- lobide quiz seçme: ayrı pencere yok, lobinin içinde ----------
 // Türler sekmeli; bir quize dokununca ayarları (soru sayısı, cevap türü…) seçim kutusunun hemen üstünde açılır.
@@ -166,9 +167,8 @@ export function gameHtml(v) {
   // Sıralama butonları (Temizle / Kilitle) ekranın altındaki sabit çubukta durur: telefonda kaydırmadan basılır.
   let rkDock = "";
   if (q.kind === "rank") { const a = rankAnswers(v, q, reveal); if (!reveal && !q.mine) rkDock = a; else answers = a; }
-  else if (q.kind === "op") answers = opAnswers(v, q, reveal);
   else if (q.kind === "num") answers = "";
-  else if (q.mode === "choice") {
+  else if (q.mode === "choice" || q.kind === "op") {
     answers = `<div class="answers ${v.solo ? "" : "multi"}">${q.options
       .map((o, i) => {
         const right = reveal && o === q.reveal.title;
@@ -203,7 +203,7 @@ export function gameHtml(v) {
   const dock = reveal
     ? host && v.solo
       ? `<button class="btn primary lg wide" data-do="next" id="nextBtn">${v.index + 1 >= set.count ? "Sonuçları gör" : "Sonraki soru"} ${ic("chevron-right")}</button>`
-      : `<p class="waiting" id="autoInfo">${spinner()} Sıradaki soru birazdan</p>`
+      : v.solo ? `<p class="waiting" id="autoInfo">${spinner()} Sıradaki soru birazdan</p>` : readyHtml(v)
     : `<p class="waiting">${mine ? `${ic("check")} Cevabın kilitlendi · ` : ""}<span id="ansCount">${v.solo ? "" : ansCountText(v)}</span></p>`;
   return `${mode.lost ? `<div class="banner">${spinner()} Kurucunun bağlantısı koptu, bekleniyor…</div>` : ""}
     <section class="game ${reveal ? "isReveal" : ""}">${head}${stage}${answers}${foot}${intro}</section>

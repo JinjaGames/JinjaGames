@@ -126,3 +126,81 @@ test("görünüm (view) başka oyuncunun cevabını ve gizli anahtarı sızdırm
   assert.ok(!v.includes("gizli-anahtar"));
   assert.ok(!v.includes(`"answer":"${right(g)}"`), "soru sürerken başkasının cevabı görünmez");
 });
+
+test("lobi: herkes 'Hazırım' derse sonuç ekranı beklemeden sıradaki soruya geçer", () => {
+  const g = host(false);
+  g.join("p2", prof("İki"));
+  g.join("p3", prof("Üç"));
+  g.addSet({ list: trivia, kind: "trivia", items: trivia.items, count: 3, lid: trivia.id });
+  g.handle("h", { type: "start" });
+  openQ(g);
+  assert.doesNotThrow(() => g.handle("p2", { type: "ready" }), "soru sırasında hazır bir şey yapmaz");
+  for (const p of ["h", "p2", "p3"]) g.handle(p, { type: "answer", q: g.question.id, answer: right(g) });
+  assert.equal(g.phase, "reveal");
+  g.handle("h", { type: "ready" });
+  g.handle("p2", { type: "ready" });
+  assert.equal(g.phase, "reveal", "biri daha hazır değil");
+  assert.deepEqual(g.view("p3").ready, ["h", "p2"]);
+  g.handle("p2", { type: "ready", on: false }); // geri alınabilir
+  assert.deepEqual(g.view("p3").ready, ["h"]);
+  g.players.find((p) => p.pid === "p3").online = false; // ayrılan oyuncu beklenmez
+  g.handle("p2", { type: "ready" });
+  assert.equal(g.phase, "question");
+  assert.equal(g.index, 1);
+  assert.deepEqual(g.view("h").ready, [], "yeni soruda hazırlar sıfırlanır");
+});
+
+test("lobi: quiz arasında yarıdan fazlası hazırsa sıradaki quiz başlar (2'de 2, 3'te 2)", () => {
+  const play = (n) => {
+    const g = host(false);
+    for (let i = 2; i <= n; i++) g.join("p" + i, prof("O" + i));
+    for (let k = 0; k < 2; k++) g.addSet({ list: trivia, kind: "trivia", items: trivia.items, count: 1, lid: trivia.id });
+    g.handle("h", { type: "start" });
+    openQ(g);
+    tick(g.seconds * 1000 + 200);
+    tick(5100);
+    assert.equal(g.phase, "ranking");
+    return g;
+  };
+  const g2 = play(2);
+  g2.handle("p2", { type: "ready" });
+  assert.equal(g2.phase, "ranking", "2 kişide 1 hazır yetmez");
+  g2.handle("h", { type: "ready" });
+  assert.equal(g2.phase, "question");
+  assert.equal(g2.set, 1);
+  const g3 = play(3);
+  g3.handle("p2", { type: "ready" });
+  assert.equal(g3.phase, "ranking");
+  assert.equal(g3.view("p2").readyNeed, 2);
+  g3.handle("p3", { type: "ready" });
+  assert.equal(g3.phase, "question", "3 kişide 2 hazır yeter");
+  const g4 = play(3);
+  g4.handle("h", { type: "next" }); // kurucu beklemeden başlatabilir
+  assert.equal(g4.phase, "question");
+});
+
+test("anime opening: ya anime ya şarkı sorulur, tek şık; diğerlerinin seçimleri görünür", () => {
+  const items = Array.from({ length: 6 }, (_, i) => ({ yt: `abcdefghij${i}`, s: 0, anime: `Anime ${i}`, song: `Şarkı ${i}` }));
+  for (const ask of ["anime", "song"]) {
+    const g = host(false);
+    g.join("p2", prof("İki"));
+    g.addSet({ list: { name: "Op" }, kind: "op", items, count: 3, ask, lid: "an-op-" + ask });
+    g.handle("h", { type: "start" });
+    openQ(g);
+    const q = g.question;
+    const target = q.item[ask];
+    assert.equal(q.options.length, 4);
+    assert.ok(q.options.includes(target));
+    assert.ok(q.options.every((o) => o.startsWith(ask === "song" ? "Şarkı" : "Anime")));
+    g.handle("h", { type: "answer", q: q.id, answer: target });
+    assert.equal(g.view("h").question.votes.h, target, "kendi seçimi görünür");
+    assert.ok(q.answers.h.correct && q.answers.h.points >= 99);
+    g.handle("p2", { type: "answer", q: q.id, answer: q.options.find((o) => o !== target) });
+    const v = g.view("p2").question;
+    assert.equal(v.mode, "choice");
+    assert.equal(Object.keys(v.votes).length, 2, "çözümde herkesin seçimi görünür");
+    assert.equal(v.reveal.title, target);
+    assert.equal(v.reveal.song, ask === "song" ? q.item.anime : q.item.song);
+    assert.equal(q.answers.p2.points, 0);
+  }
+});

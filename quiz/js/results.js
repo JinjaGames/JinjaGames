@@ -1,12 +1,12 @@
 // Puan sıralaması tabloları (quiz detayında ve oyun sonunda), quiz sonu sıralama ekranı, rekor kaydı ve kutlama.
 import { maskName } from "./badwords.js?v=6a18ca32";
-import { LB_QUESTIONS, LB_TOP, claimMine, isMine, lbKey, loadBoard, myBest, peekBoard, submitScore, syncMine } from "./board.js?v=4881a5df";
-import { $$, app, esc, ic, num, skRows, store } from "./ui.js?v=b199741b";
-import { avatar, mode, pid, profile } from "./main.js?v=b07dcab8";
-import { allLists, cover } from "./home.js?v=967df8c4";
-import { isHost, numBest, spinner } from "./cards.js?v=aec3c322";
-import { bests, kindName } from "./detail.js?v=c057e57e";
-import { numRecord } from "./numquiz.js?v=22e123d8";
+import { LB_QUESTIONS, LB_TOP, claimMine, isMine, lbKey, loadBoard, myBest, peekBoard, submitScore, syncMine } from "./board.js?v=7f516a3d";
+import { $$, app, esc, ic, num, skRows, store } from "./ui.js?v=246b23b9";
+import { avatar, mode, pid, profile } from "./main.js?v=490afe12";
+import { allLists, cover } from "./home.js?v=fd39cedd";
+import { isHost, numBest, spinner } from "./cards.js?v=2a8a443d";
+import { bests, kindName } from "./detail.js?v=890d171f";
+import { numRecord } from "./numquiz.js?v=285a0a4a";
 
 // ---------- puan sıralaması: her quizde ilk 10 + (ilk 10'da değilse) kendi satırın ----------
 export const TEN = "";
@@ -87,6 +87,23 @@ function lbResult(v, set) {
   return boardHtml(key, { title: "Quiz sıralaması", note });
 }
 
+// "Hazırım" düğmesi (çok oyunculu): sonuç ekranında herkes hazırsa sıradaki soru, quiz arasında
+// bağlı oyuncuların yarısından fazlası hazırsa sıradaki quiz beklemeden başlar.
+export function readyHtml(v) {
+  const on = (v.ready || []).includes(v.me);
+  const online = new Set(v.players.filter((p) => p.online).map((p) => p.pid));
+  const ps = v.players.filter((p) => (v.ready || []).includes(p.pid) && online.has(p.pid));
+  const need = num(v.readyNeed) || online.size;
+  const quiz = v.phase === "ranking";
+  const hostNext = quiz && isHost();
+  const label = on ? "Hazırsın" : quiz ? "Hazırım" : "Hazırım, geçelim";
+  const left = `<span class="rdLeft" id="${quiz ? "rankLeft3" : "autoLeft"}"></span>`;
+  return `<div class="readyBox${hostNext ? " withNext" : ""}" id="readyBox">
+    <button class="btn ${hostNext ? "soft" : "primary"} lg readyBtn${on ? " on" : ""}" data-do="ready" aria-pressed="${on}">${ic(on ? "check" : "zap")}<span>${label}</span>${hostNext ? "" : left}</button>
+    <span class="rdInfo" title="${quiz ? "Yarıdan fazlası hazır olunca sıradaki quiz başlar" : "Herkes hazır olunca sıradaki soruya geçilir"}">${ps.length ? `<span class="rdAvs">${ps.slice(0, 5).map((p) => avatar(p, "xs")).join("")}</span>` : ""}<b>${num(ps.length)}/${need}</b><small>hazır</small></span>
+  </div>`;
+}
+
 export function rankingHtml(v) {
   const final = v.phase === "done";
   const host = isHost();
@@ -153,10 +170,10 @@ export function rankingHtml(v) {
       host
         ? final
           ? `<button class="btn primary lg" data-do="tolobby">${ic("users")}Herkesi lobiye döndür</button><button class="btn ghost lg" data-do="leaveask">${ic("door-open")}Lobiyi kapat</button>`
-          : `<button class="btn primary lg wide nextQuiz" data-do="next"><span>Sıradaki quiz: ${esc(v.queue[v.set + 1]?.name || "")}</span><span class="rankLeft" id="rankLeft"></span>${ic("chevron-right")}</button>`
+          : `${readyHtml(v)}<button class="btn primary lg wide nextQuiz" data-do="next"><span>Sıradaki quiz: ${esc(v.queue[v.set + 1]?.name || "")}</span><span class="rankLeft" id="rankLeft"></span>${ic("chevron-right")}</button>`
         : final
           ? `<p class="waiting">${spinner()} Kurucu lobiye dönünce yeni quizlerle devam edebilirsiniz</p><button class="btn ghost" data-do="leaveask">Ayrıl</button>`
-          : `<p class="waiting">${spinner()} Kurucu başlatınca ya da süre dolunca başlıyor</p>`
+          : readyHtml(v)
     }
   </div>`;
 }

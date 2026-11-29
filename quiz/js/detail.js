@@ -1,19 +1,19 @@
 // Lobide quiz ekleme penceresi, oyun kurulumu (soru sayısı, zorluk, mod) ve quiz detay sayfası.
-import { ERAS, animeItems } from "./anime.js?v=f898caad";
-import { LB_QUESTIONS } from "./board.js?v=4881a5df";
+import { ERAS, animeItems } from "./anime.js?v=fbea8bda";
+import { LB_QUESTIONS } from "./board.js?v=7f516a3d";
 import { dailyResult } from "./daily.js?v=f077d9fe";
-import { NUM_BONUS, OP_PTS, RANK_PTS } from "./engine.js?v=7fe207de";
-import { favCount, favKey, isFav } from "./favs.js?v=0536b828";
+import { NUM_BONUS, RANK_PTS } from "./engine.js?v=eef0773b";
+import { favCount, favKey, isFav } from "./favs.js?v=122d411d";
 import { customLists, fold, loadTracks } from "./music.js?v=9d038163";
 import { rankItems } from "./rank.js?v=21c8d514";
-import { TEN, boardHtml, lbOf } from "./results.js?v=4b4d0354";
-import { $, $$, app, esc, ic, lvl, num, sheet, sheetBody, skRows, store, toast, ui } from "./ui.js?v=b199741b";
-import { BASE, mode, openList, render, screen, setProfile, setScreen, slugOf, topbar, view } from "./main.js?v=b07dcab8";
-import { dtPlaysHtml, playNum, playsTag } from "./tracking.js?v=f928878e";
-import { allLists, cover, renderHome } from "./home.js?v=967df8c4";
-import { closeSheet, normPublished, sheetCtx } from "./sheets.js?v=e2b6a4f8";
-import { TABS, cardSub, inTab, isHost, keepVisible, numBest, resultsHtml, spinner, subsFor } from "./cards.js?v=aec3c322";
-import { inGame } from "./live.js?v=51052b85";
+import { TEN, boardHtml, lbOf } from "./results.js?v=94c44f9e";
+import { $, $$, app, esc, ic, lvl, num, sheet, sheetBody, skRows, store, toast, ui } from "./ui.js?v=246b23b9";
+import { BASE, mode, openList, render, screen, setProfile, setScreen, slugOf, topbar, view } from "./main.js?v=490afe12";
+import { dtPlaysHtml, playNum, playsTag } from "./tracking.js?v=1185640c";
+import { allLists, cover, renderHome } from "./home.js?v=fd39cedd";
+import { closeSheet, normPublished, sheetCtx } from "./sheets.js?v=4ca2d740";
+import { TABS, cardSub, inTab, isHost, keepVisible, numBest, resultsHtml, spinner, subsFor } from "./cards.js?v=2a8a443d";
+import { inGame } from "./live.js?v=b9c5f60b";
 
 // ---------- lobide "Quiz ekle" penceresi: ana sayfadaki türlere ayrılmış (Sayı Quizi hariç; o tek kişilik) ----------
 export const pick = { tab: "Hepsi", cat: "", q: "" };
@@ -137,6 +137,8 @@ function setupFoot(enqueue, disabled = "") {
 }
 // Quiz ayarları (soru sayısı, cevap türü, kesit, şarkı seçimi): hem lobideki pencerede hem detay sayfasında
 export const ITEM_KINDS = ["trivia", "rank", "op", "num"];
+// Opening quizinde ne sorulur: hazır quizlerde sabit (l.ask), topluluk quizlerinde oyuncu seçer
+export const opAsk = (l) => (l?.ask === "song" || (!l?.ask && sheetCtx?.ask === "song") ? "song" : "anime");
 export const kindName = (k) => ({ trivia: "Trivia", rank: "Sıralama quizi", op: "Anime opening quizi", num: "Sayı Quizi" })[k] || "Şarkı quizi";
 export function optsHtml(l) {
   if (l.kind === "num")
@@ -161,10 +163,11 @@ export function optsHtml(l) {
     const n = num(l.items?.length);
     const counts = [5, 10, 15, 20].filter((c) => c < n);
     if (!counts.includes(sheetCtx.count) && sheetCtx.count !== n) sheetCtx.count = Math.min(10, n);
+    const ask = opAsk(l);
     return `<div class="opts">
+        ${l.ask ? "" : `<div class="opt"><span>Soru</span><div class="seg" data-opt="ask"><button data-v="anime" aria-pressed="${ask === "anime"}">${ic("tv")}Animeyi bil</button><button data-v="song" aria-pressed="${ask === "song"}">${ic("music")}Şarkıyı bil</button></div></div>`}
         <div class="opt"><span>Görüntü</span><div class="seg" data-opt="video"><button data-v="0" aria-pressed="${!sheetCtx.video}">${ic("volume-2")}Sadece ses</button><button data-v="1" aria-pressed="${!!sheetCtx.video}">${ic("eye")}Video açık</button></div></div>
         <div class="opt optCount"><span>Soru sayısı</span><div class="seg" data-opt="count">${[...counts, n].map((c) => `<button data-v="${c}" aria-pressed="${sheetCtx.count === c}"${c === LB_QUESTIONS ? TEN : ""}>${c === n ? `Hepsi (${c})` : c}</button>`).join("")}</div></div>
-        <div class="rkRules"><span>${ic("tv")}<b>+${OP_PTS.anime}</b> anime</span><span>${ic("music")}<b>+${OP_PTS.song}</b> şarkı</span><span>${ic("sparkles")}<b>+${OP_PTS.both}</b> ikisi birden</span></div>
       </div>`;
   }
   if (l.kind === "trivia") {
@@ -219,7 +222,7 @@ export async function setupSheet() {
       ${l.desc ? `<p class="muted">${esc(l.desc)}</p>` : ""}
       ${modeChoice(l, true)}
       ${optsHtml(l)}
-      <p class="hint">${l.kind === "rank" ? "Şıklara dokunarak 1'den 5'e sırayla yerleştir, sonra kilitle." : l.kind === "op" ? "Opening çalarken hem animeyi hem şarkıyı seç; birini bilmek de puan getirir." : "Süre bitmeden doğru şıkkı seç; ne kadar hızlıysan o kadar puan. Cevap süresini lobiden değiştirebilirsin."}</p>
+      <p class="hint">${l.kind === "rank" ? "Şıklara dokunarak 1'den 5'e sırayla yerleştir, sonra kilitle." : l.kind === "op" ? (opAsk(l) === "song" ? "Opening çalarken şarkının adını dört şıktan seç; ne kadar hızlıysan o kadar puan." : "Opening çalarken hangi animenin olduğunu dört şıktan seç; ne kadar hızlıysan o kadar puan.") : "Süre bitmeden doğru şıkkı seç; ne kadar hızlıysan o kadar puan. Cevap süresini lobiden değiştirebilirsin."}</p>
       <div class="sheetFoot">${setupFoot(enqueue)}</div>`;
     return;
   }
@@ -287,7 +290,7 @@ export function renderDetail() {
       <div class="dtPanel">
         <span class="kicker">${kindName(l.kind)}</span>
         <h2>${esc(l.name)}</h2>
-        ${l.desc ? `<p class="dtDesc">${esc(l.desc)}</p>` : `<p class="dtDesc">${l.kind === "rank" ? `${esc(l.name)} için en çok dinlenen 5 şarkıyı 20 şık arasından bul ve doğru sıraya diz.` : l.kind === "op" ? "Opening'i dinle; animeyi ve şarkının adını bul. İkisini birden bilen en çok puanı alır." : trivia ? "Dört şıktan doğrusunu süre bitmeden bul; ne kadar hızlıysan o kadar puan." : "Kesiti dinle, şarkının adını herkesten önce bul."}</p>`}
+        ${l.desc ? `<p class="dtDesc">${esc(l.desc)}</p>` : `<p class="dtDesc">${l.kind === "rank" ? `${esc(l.name)} için en çok dinlenen 5 şarkıyı 20 şık arasından bul ve doğru sıraya diz.` : l.kind === "op" ? "Opening'i dinle; dört şıktan animeyi ya da şarkının adını bul." : trivia ? "Dört şıktan doğrusunu süre bitmeden bul; ne kadar hızlıysan o kadar puan." : "Kesiti dinle, şarkının adını herkesten önce bul."}</p>`}
         <div class="dtLabel">Nasıl oynamak istersin?</div>
         <div class="dtChoice" data-opt="play">
           <button data-v="solo" aria-pressed="${sheetCtx.play === "solo"}">${ic("user")}<span><b>Solo</b><small>Tek başına oyna</small></span></button>
@@ -320,7 +323,7 @@ export function setupPayload() {
   if (list.kind === "rank" || list.kind === "op") {
     if (!list.items?.length) throw Error(list.items ? "Bu quiz için soru bulunamadı." : "Sorular hazırlanıyor, birazdan tekrar dene.");
     const ranked = list.kind === "op" && isRanked(list);
-    return { type: "add", kind: list.kind, list: { name: list.name, emoji: list.emoji || "", picture: list.picture || "" }, items: list.items, count: list.kind === "rank" ? list.items.length : ranked ? Math.min(LB_QUESTIONS, list.items.length) : count, mode: list.kind, clip: 0, video: !!sheetCtx.video, lid: lbOf(list), qid: String(list.id || ""), ranked };
+    return { type: "add", kind: list.kind, list: { name: list.name, emoji: list.emoji || "", picture: list.picture || "" }, items: list.items, count: list.kind === "rank" ? list.items.length : ranked ? Math.min(LB_QUESTIONS, list.items.length) : count, mode: list.kind, clip: 0, video: !!sheetCtx.video, ...(list.kind === "op" ? { ask: opAsk(list) } : {}), lid: lbOf(list), qid: String(list.id || ""), ranked };
   }
   if (list.kind === "trivia") {
     const survival = sheetCtx.gmode === "survival" && sheetCtx.play !== "party" && !(mode && mode.role !== "solo");

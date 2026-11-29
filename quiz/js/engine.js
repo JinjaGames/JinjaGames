@@ -17,8 +17,8 @@ const OP_SECS = 30; // anime opening sorusu için süre (en az)
 
 // Sıralama quizi puanları: doğru yerdeki her şarkı 100, ilk 5'te ama yanlış yerde 30, sıranın tamamı doğruysa +300.
 export const RANK_PTS = { exact: 100, near: 30, perfect: 300 };
-// Anime opening: animeyi bilmek 50, şarkıyı bilmek 50, ikisini birden bilmek +50 (hıza göre %60-100 arası)
-export const OP_PTS = { anime: 50, song: 50, both: 50 };
+// Anime opening: tek soru sorulur (ask): ya animenin adı ya şarkının adı. Puan trivia gibi: hıza göre 10–100.
+export const OP_ASKS = ["anime", "song"];
 // Sayı Quizi (lobide): her doğru 100 puan; yanlış bilen elenir. Bitişte sıralama bonusu: son kalan NUM_BONUS alır,
 // diğerleri ne kadar geç elendiyse ona göre (kendinden önce elenen kişi oranında) alır. İlk elenen 0.
 export const NUM_PTS = 100, NUM_BONUS = 300;
@@ -129,6 +129,7 @@ export class Game {
     this.used = {}; // havuz -> daha önce sorulan soruların özetleri (aynı sorular tekrar gelmesin)
     this.sugg = []; // oyuncuların istekleri (oylar): { id, name, picture, emoji, kind, cat, dz, by: [pid] }
     this.question = null;
+    this.ready = []; // sonuç ve quiz arası ekranlarında "Hazırım" diyenler
     this.timer = null;
     this.join(host.pid, host.profile);
   }
@@ -143,6 +144,7 @@ export class Game {
     g.history ??= [];
     g.used ??= {};
     g.sugg = Array.isArray(g.sugg) ? g.sugg : [];
+    g.ready = Array.isArray(g.ready) ? g.ready : [];
     for (const p of g.players) p.online = p.pid === g.hostId;
     if (g.phase === "preparing") g.prepare();
     g.schedule();
@@ -216,7 +218,33 @@ export class Game {
       this.players = this.players.filter((x) => x !== p);
       this.dropVotes(pid);
     }
-    this.checkAllAnswered();
+    if (!this.checkAllAnswered()) this.checkReady();
+  }
+  // ---- "Hazırım": beklemeden geçmek ----
+  // Sorudan soruya: bağlı herkes hazırsa hemen geçilir. Quizden quize: bağlı oyuncuların yarısından fazlası
+  // (2 kişide 2, 3 kişide 2, 4 kişide 3) hazırsa sıradaki quiz başlar. Kurucu yine her an başlatabilir.
+  readyNeed() {
+    const n = this.players.filter((p) => p.online).length;
+    return this.phase === "ranking" ? Math.floor(n / 2) + 1 : n;
+  }
+  readyCount() {
+    const on = new Set(this.players.filter((p) => p.online).map((p) => p.pid));
+    return (this.ready || []).filter((pid) => on.has(pid)).length;
+  }
+  checkReady() {
+    if (this.solo || !["reveal", "ranking"].includes(this.phase)) return false;
+    const n = this.readyCount();
+    if (!n || n < this.readyNeed()) return false;
+    if (this.phase === "reveal") this.advance();
+    else this.begin();
+    return true;
+  }
+  setReady(pid, on) {
+    if (this.solo || !["reveal", "ranking"].includes(this.phase)) return;
+    if (!this.players.some((p) => p.pid === pid)) return;
+    this.ready = (this.ready || []).filter((x) => x !== pid);
+    if (on) this.ready.push(pid);
+    this.checkReady();
   }
   // ---- istekler: oyuncular kuruculara quiz önerir, diğerleri oy verir ----
   dropVotes(pid) {
@@ -251,7 +279,7 @@ export class Game {
 
   // ---- kuyruk ----
   // ranked: Puanlı mod. Soru sayısı sabit (10 ya da quizde daha azı varsa hepsi), şarkı seçimi yok; yalnızca bu oyunlar sıralamaya girer.
-  addSet({ list, tracks, ids, count, mode, clip, kind, items, survival, reverse, video, lid, ranked, qid, numcat }) {
+  addSet({ list, tracks, ids, count, mode, clip, kind, items, survival, reverse, video, lid, ranked, qid, numcat, ask }) {
     lid = lbKeyOf(lid);
     qid = lbKeyOf(qid);
     const pk = qid || lid || "n-" + hash(list?.name || "");
@@ -297,7 +325,8 @@ export class Game {
         emoji: list.emoji ? cleanEmoji(list.emoji) : "",
         tracks: pool,
         questions: kind === "rank" ? shuffle(pool).slice(0, n) : this.fresh(pk, kind, pool, n),
-        mode: kind,
+        mode: kind === "op" ? "choice" : kind,
+        ...(kind === "op" ? { ask: OP_ASKS.includes(ask) ? ask : "anime" } : {}),
         clip: 0,
         video: !!video,
         lid,
@@ -378,6 +407,7 @@ export class Game {
   }
   advance() {
     clearTimeout(this.timer);
+    this.ready = [];
     const set = this.queue[this.set];
     // Hayatta kalma: son soru yanlışsa (ya da süre bittiyse) oyun burada biter.
     if (set.survival && this.index >= 0 && !this.question?.answers[this.hostId]?.correct) this.index = set.questions.length - 1;
@@ -395,7 +425,7 @@ export class Game {
         top: [...this.players].sort((a, b) => b.round - a.round).map((p) => ({ pid: p.pid, name: p.name, pts: p.round })),
         emoji: set.emoji || "",
         qid: set.qid || "",
-        set: { numcat: set.numcat || "", kind: set.kind, emoji: set.emoji, name: set.name, art: set.art, picture: set.picture, tracks: set.tracks, pool: set.questions.length, mode: set.mode, clip: set.clip, reverse: !!set.reverse, video: !!set.video, lid: set.lid || "", qid: set.qid || "", pk: set.pk || "", ranked: !!set.ranked },
+        set: { numcat: set.numcat || "", kind: set.kind, emoji: set.emoji, name: set.name, art: set.art, picture: set.picture, tracks: set.tracks, pool: set.questions.length, mode: set.mode, clip: set.clip, reverse: !!set.reverse, video: !!set.video, ask: set.ask || "", lid: set.lid || "", qid: set.qid || "", pk: set.pk || "", ranked: !!set.ranked },
       });
       if (this.history.length > 10) this.history.shift();
       this.rankAt = this.phase === "ranking" && !this.solo ? Date.now() + NEXT_QUIZ : null;
@@ -416,12 +446,13 @@ export class Game {
     if (set.kind === "op") {
       const item = set.questions[this.index];
       const start = Date.now() + this.lead();
-      const animes = set.tracks.map((t) => t.anime), songs = set.tracks.map((t) => t.song);
+      const key = set.ask === "song" ? "song" : "anime";
+      const target = item[key];
       this.question = {
         id: uid(),
         item,
-        options: shuffle([item.anime, ...distinct(animes, item.anime, 3)]),
-        options2: shuffle([item.song, ...distinct(songs, item.song, 3)]),
+        target,
+        options: shuffle([target, ...distinct(set.tracks.map((t) => t[key]), target, 3)]),
         answers: {},
         start,
         end: start + Math.max(OP_SECS, this.seconds) * 1000,
@@ -546,13 +577,12 @@ export class Game {
       return;
     }
     if (set.kind === "op") {
-      const anime = String(text?.anime ?? ""), song = String(text?.song ?? "");
-      if (!q.options.includes(anime) || !q.options2.includes(song)) throw Error("Hem animeyi hem şarkıyı seç.");
-      const a = anime === q.item.anime, b = song === q.item.song;
-      const base = (a ? OP_PTS.anime : 0) + (b ? OP_PTS.song : 0) + (a && b ? OP_PTS.both : 0);
-      const points = Math.round(base * (0.6 + 0.4 * Math.max(0, left)));
-      const lb = Math.round(base * (0.6 + 0.4 * Math.max(0, 1 - (now - q.start) / LB_REF_OP)) * lbMult(set));
-      q.answers[pid] = { answer: { anime, song }, hit: { anime: a, song: b }, correct: a && b, partial: a || b, points, lb, ms: now - q.start };
+      const answer = String(text ?? "");
+      if (!q.options.includes(answer)) throw Error("Geçerli bir şık seç.");
+      const correct = answer === (q.target ?? q.item.anime);
+      const points = correct ? Math.max(10, Math.min(100, Math.round(10 + 90 * left))) : 0;
+      const lb = correct ? Math.round(Math.max(10, Math.min(100, 10 + 90 * (1 - (now - q.start) / LB_REF_OP))) * lbMult(set)) : 0;
+      q.answers[pid] = { answer, correct, points, lb, ms: now - q.start };
       if (this.solo) this.reveal();
       else if (!this.checkAllAnswered()) this.emit();
       return;
@@ -592,6 +622,7 @@ export class Game {
     if (this.phase !== "question") return;
     const q = this.question;
     this.phase = "reveal";
+    this.ready = [];
     q.autoAt = Date.now() + AUTO_NEXT;
     const cur = this.queue[this.set];
     if (cur?.survival && q.answers[this.hostId]?.correct) cur.streak++;
@@ -682,6 +713,9 @@ export class Game {
       case "next":
         needHost();
         return this.next();
+      case "ready":
+        this.setReady(pid, a.on !== false);
+        break;
       case "skip":
         needHost();
         return this.skip();
@@ -729,6 +763,7 @@ export class Game {
           clip: h.set.clip,
           reverse: !!h.set.reverse,
           video: !!h.set.video,
+          ...(h.set.kind === "op" ? { ask: OP_ASKS.includes(h.set.ask) ? h.set.ask : "anime", mode: "choice" } : {}),
           lid: h.set.lid || "",
           qid: h.set.qid || "",
           pk: h.set.pk || "",
@@ -791,6 +826,7 @@ export class Game {
         clip: s.clip,
         reverse: !!s.reverse,
         video: !!s.video,
+        ask: s.kind === "op" ? s.ask || "anime" : "",
         lid: s.lid || "",
         qid: s.qid || "",
         ranked: !!s.ranked,
@@ -800,6 +836,8 @@ export class Game {
       set: this.set,
       index: this.index,
       rankAt: this.phase === "ranking" ? this.rankAt || null : null,
+      ready: ["reveal", "ranking"].includes(this.phase) && !this.solo ? [...(this.ready || [])] : [],
+      readyNeed: ["reveal", "ranking"].includes(this.phase) && !this.solo ? this.readyNeed() : 0,
       history: this.history.map(({ id, name, art, picture, emoji, count, top, qid }) => ({ id, name, art, picture, emoji: emoji || "", count, top, qid: qid || "" })),
       sugg: (this.sugg || []).map(({ id, name, picture, emoji, kind, cat, by }) => ({ id, name, picture: picture || "", emoji: emoji || "", kind: kind || "song", cat: cat || "", by: [...by] })),
       question:
@@ -807,7 +845,7 @@ export class Game {
           ? {
               id: q.id,
               kind: set.kind || "song",
-              text: set.kind === "trivia" || set.kind === "rank" ? q.item.q : set.kind === "op" ? "Bu opening hangi animenin, şarkının adı ne?" : set.kind === "num" ? set.ask : null,
+              text: set.kind === "trivia" || set.kind === "rank" ? q.item.q : set.kind === "op" ? (set.ask === "song" ? "Bu opening'in şarkısının adı ne?" : "Bu opening hangi animenin?") : set.kind === "num" ? set.ask : null,
               pair: set.kind === "num" ? q.item.map(({ n, f, e, v }) => ({ n, f: f || "", e: e || "", ...(reveal ? { v } : {}) })) : null,
               fmt: set.kind === "num" ? set.fmt : null,
               picture: set.kind === "rank" ? q.item.cover || set.picture : null,
@@ -816,7 +854,7 @@ export class Game {
               yt: set.kind === "op" ? q.item.yt : null,
               ys: set.kind === "op" ? q.item.s : null,
               video: set.kind === "op" ? !!set.video : null,
-              options2: set.kind === "op" ? q.options2 : null,
+              ask: set.kind === "op" ? (set.ask === "song" ? "song" : "anime") : null,
               pic: set.kind === "trivia" && q.item.iw === "q" ? q.item.img : null,
               qflag: set.kind === "trivia" ? q.item.qf || null : null,
               qshape: set.kind === "trivia" ? q.item.qs || null : null,
@@ -824,7 +862,7 @@ export class Game {
               offset: q.offset,
               clip: set.clip,
               reverse: !!set.reverse,
-              mode: set.mode,
+              mode: set.kind === "op" ? "choice" : set.mode,
               start: q.start,
               end: q.end,
               autoAt: reveal ? q.autoAt : null,
@@ -832,13 +870,14 @@ export class Game {
               answered: Object.keys(q.answers),
               mine: mine ? (reveal ? mine : { answer: mine.answer }) : null,
               votes:
-                set.mode === "choice" && (mine || reveal)
+                (set.mode === "choice" || set.kind === "op") && (mine || reveal)
                   ? Object.fromEntries(Object.entries(q.answers).map(([k, v]) => [k, v.answer]))
                   : {},
               reveal: reveal
                 ? {
-                    title: set.kind === "trivia" ? q.item.a[0] : set.kind === "rank" ? q.item.artist : set.kind === "op" ? q.item.anime : set.kind === "num" ? (q.item[0].v >= q.item[1].v ? q.item[0] : q.item[1]).n : q.track.title,
-                    song: set.kind === "op" ? q.item.song : null,
+                    title: set.kind === "trivia" ? q.item.a[0] : set.kind === "rank" ? q.item.artist : set.kind === "op" ? q.target ?? q.item.anime : set.kind === "num" ? (q.item[0].v >= q.item[1].v ? q.item[0] : q.item[1]).n : q.track.title,
+                    // opening: sorulmayan bilgi (şarkı sorulduysa anime, anime sorulduysa şarkı) çözümde yanında görünür
+                    song: set.kind === "op" ? (set.ask === "song" ? q.item.anime : q.item.song) : null,
                     order: set.kind === "rank" ? q.item.top : null,
                     plays: set.kind === "rank" ? q.item.n || null : null,
                     flag: set.kind === "trivia" ? q.item.f || null : null,

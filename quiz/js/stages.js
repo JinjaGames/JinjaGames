@@ -1,14 +1,14 @@
 // Özel soru ekranları: Sayı Quizi (lobide), sıralama sorusu (sürükle-bırak) ve anime opening sorusu (YouTube oynatıcısı).
-import { RANK_PTS } from "./engine.js?v=7fe207de";
+import { RANK_PTS } from "./engine.js?v=eef0773b";
 import { NUMCATS, fmtNum } from "./numdata.js?v=3b722d65";
-import { confetti } from "./results.js?v=4b4d0354";
+import { confetti } from "./results.js?v=94c44f9e";
 import { sfx } from "./sfx.js?v=6879311b";
 import { flagUrl } from "./trivia.js?v=407248e6";
-import { $, esc, ic, num, toast } from "./ui.js?v=b199741b";
-import { hostNow, screen, view } from "./main.js?v=b07dcab8";
-import { act } from "./tracking.js?v=f928878e";
-import { playerMap, vchip } from "./cards.js?v=aec3c322";
-import { gainOf, volume } from "./audio.js?v=6dbb6716";
+import { $, esc, ic, num, toast } from "./ui.js?v=246b23b9";
+import { hostNow, screen, view } from "./main.js?v=490afe12";
+import { act } from "./tracking.js?v=1185640c";
+import { playerMap, vchip } from "./cards.js?v=2a8a443d";
+import { gainOf, volume } from "./audio.js?v=0aa3b8e3";
 
 // ---------- Sayı Quizi sorusu (lobide): iki taraf, büyük olanı seç ----------
 export function numStage(v, q, reveal, cdHtml, set) {
@@ -199,38 +199,18 @@ document.addEventListener("click", (e) => {
 }, true);
 
 // ---------- Anime opening sorusu (YouTube) ----------
-const op = { qid: "", a: null, s: null };
-export function opPicks(q) {
-  if (op.qid !== q.id) Object.assign(op, { qid: q.id, a: null, s: null });
-  return op;
-}
+// Tek soru: ya animenin adı ya şarkının adı (q.ask). Şıklar ve kimin neyi seçtiği normal şıklı sorudaki gibi çizilir.
 export function opStage(v, q, reveal, cdHtml) {
+  const song = q.ask === "song";
+  const r = reveal ? q.reveal.results[v.me] : null;
+  const verdict = !reveal ? "" : r?.correct ? `<span class="verdict good">${ic("check")} +${num(r.points)}</span>` : r ? `<span class="verdict bad">${ic("x")} Yanlış</span>` : `<span class="verdict">${ic("timer")} Süre doldu</span>`;
   return `<div class="opq ${reveal ? "done" : ""}">
     ${reveal ? "" : cdHtml}
-    <span class="tqNo">${ic("tv")} Opening ${num(v.index) + 1}</span>
+    <span class="tqNo">${ic(song ? "music" : "tv")} Opening ${num(v.index) + 1}</span>
     <div class="opScreen" id="ytSlot"></div>
-    ${reveal ? `<div class="tqAns"><span class="tqAnsText"><small>Doğru cevap</small><b>${esc(q.reveal.title)}</b><small>${ic("music")} ${esc(q.reveal.song || "")}</small>${opVerdict(q.reveal.results[v.me])}</span></div>${ytToggleBtn()}` : q.mine ? `<p class="muted opPaused">${ic("pause")} Cevabın kilitlendi, şarkı durduruldu</p>` : `<button class="btn soft sm opTap" data-do="ytplay">${ic("volume-2")}Ses gelmiyor mu? Dokun</button>`}
+    ${reveal ? "" : `<h2 class="tqText opText">${esc(q.text || "")}</h2>`}
+    ${reveal ? `<div class="tqAns"><span class="tqAnsText"><small>Doğru cevap</small><b>${esc(q.reveal.title)}</b>${q.reveal.song ? `<small>${ic(song ? "tv" : "music")} ${esc(q.reveal.song)}</small>` : ""}${verdict}</span></div>${ytToggleBtn()}` : q.mine ? `<p class="muted opPaused">${ic("pause")} Cevabın kilitlendi, şarkı durduruldu</p>` : `<button class="btn soft sm opTap" data-do="ytplay">${ic("volume-2")}Ses gelmiyor mu? Dokun</button>`}
   </div>`;
-}
-function opVerdict(r) {
-  if (!r) return `<span class="verdict">${ic("timer")} Süre doldu</span>`;
-  if (r.correct) return `<span class="verdict good">${ic("sparkles")} İkisi de doğru! +${num(r.points)}</span>`;
-  if (r.partial) return `<span class="verdict mid">${r.hit?.anime ? "Anime doğru" : "Şarkı doğru"} · +${num(r.points)}</span>`;
-  return `<span class="verdict bad">${ic("x")} Yanlış</span>`;
-}
-export function opAnswers(v, q, reveal) {
-  const p = opPicks(q);
-  const mineA = q.mine?.answer && typeof q.mine.answer === "object" ? q.mine.answer : null;
-  const row = (opts, key, title, icon, right, picked) => `<div class="opRow"><h3>${title}</h3><div class="answers ${v.solo ? "" : "multi"}">${(opts || [])
-    .map((o, i) => {
-      const isRight = reveal && o === right;
-      const isPicked = picked === o;
-      const cls = isRight ? "right" : reveal && isPicked ? "wrong" : isPicked ? "picked" : "";
-      return `<button class="ans ${cls}" data-${key}="${i}" ${reveal || mineA ? "disabled" : ""}><kbd>${key === "oa" ? "ABCD"[i] : "1234"[i]}</kbd><span class="ansText">${esc(o)}</span></button>`;
-    })
-    .join("")}</div></div>`;
-  const myA = reveal ? q.reveal.results[v.me]?.answer : mineA;
-  return `<div class="opAns">${row(q.options, "oa", "Anime", "tv", reveal ? q.reveal.title : null, myA?.anime ?? p.a)}${row(q.options2, "os", "Şarkı", "music", reveal ? q.reveal.song : null, myA?.song ?? p.s)}</div>`;
 }
 // YouTube oynatıcı: yeniden çizimlerde kesilmesin diye #app dışında, sabit konumda durur ve soru alanının üstüne hizalanır.
 const YT_ORIGIN = "https://www.youtube-nocookie.com";

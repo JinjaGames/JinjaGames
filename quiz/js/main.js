@@ -1,43 +1,43 @@
 import { PRESETS, MIXES, customLists, loadPresetPictures } from "./music.js?v=9d038163";
 import { sfx } from "./sfx.js?v=6879311b";
 
-import { loadFull, hiddenList } from "./community.js?v=c5718d28";
+import { loadFull, hiddenList } from "./community.js?v=e3e2da7c";
 
 import { slugTable } from "./slug.js?v=52460850";
 
 import { AVATARS, isLetterAvatar } from "./avatars.js?v=7a799e4a";
 import { RANK_QUIZZES, fromYouTube } from "./rank.js?v=21c8d514";
 import { TRIVIA } from "./trivia.js?v=407248e6";
-import { ANIME_QUIZZES, animeOps, animeCounts } from "./anime.js?v=f898caad";
+import { ANIME_QUIZZES, animeOps, animeCounts } from "./anime.js?v=fbea8bda";
 
 import { validCode } from "./net.js?v=89a4c749";
 
-import { loadPlays } from "./plays.js?v=814d94ca";
+import { loadPlays } from "./plays.js?v=e81f036c";
 import { dailyResult } from "./daily.js?v=f077d9fe";
 import { initI18n, LANG } from "./i18n.js?v=fde6c7b9";
 import { initTabs, pidTaken } from "./tabs.js?v=cf76c530";
-import { loadFavs } from "./favs.js?v=0536b828";
-import { linkSoon } from "./identity.js?v=9f719604";
-import { profileSource, profileDirty } from "./pubprofile.js?v=8d67252e";
+import { loadFavs } from "./favs.js?v=122d411d";
+import { linkSoon } from "./identity.js?v=d971443e";
+import { profileSource, profileDirty } from "./pubprofile.js?v=fd1a4b40";
 import { seedStats } from "./stats.js?v=07f89cd5";
 import { initAccount, onAccount } from "./account.js?v=f148791d";
-import { $, COLORS, PHOTO, app, esc, fail, ic, num, sheet, store, toast, uid, ui } from "./ui.js?v=b199741b";
-import { lbOf } from "./results.js?v=4b4d0354";
+import { $, COLORS, PHOTO, app, esc, fail, ic, num, sheet, store, toast, uid, ui } from "./ui.js?v=246b23b9";
+import { lbOf } from "./results.js?v=94c44f9e";
 
-import { chat, chatVis } from "./chat.js?v=0ee78cbc";
-import { volume } from "./audio.js?v=6dbb6716";
-import { renderNumber, setNq } from "./numquiz.js?v=22e123d8";
-import { onPf, openPlayer, openProfilePage, profileSheet, pubContent, renderPlayer, renderProfile, setPfEd } from "./profile.js?v=e6bbe6ed";
-import { loadAnime, loadRank, lobbyNew, optsHtml, pick, renderDetail } from "./detail.js?v=c057e57e";
-import { isHost, renderRoom } from "./cards.js?v=aec3c322";
-import { loadCommunity, openSheet, setSheetCtx, sheetCtx } from "./sheets.js?v=e2b6a4f8";
-import { inLobbyPick, showSetup } from "./game.js?v=081b44bf";
-import { allLists, bgRender, daily, drawLobbies, refreshLobbies, renderHome } from "./home.js?v=967df8c4";
-import { giveLobby, startGuest, startHost, unseal } from "./session.js?v=91e39efa";
+import { chat, chatVis } from "./chat.js?v=7733b5f2";
+import { volume } from "./audio.js?v=0aa3b8e3";
+import { renderNumber, setNq } from "./numquiz.js?v=285a0a4a";
+import { onPf, openPlayer, openProfilePage, profileSheet, pubContent, renderPlayer, renderProfile, setPfEd } from "./profile.js?v=5ca7dac8";
+import { loadAnime, loadRank, lobbyNew, optsHtml, pick, renderDetail } from "./detail.js?v=890d171f";
+import { isHost, renderRoom } from "./cards.js?v=2a8a443d";
+import { loadCommunity, openSheet, setSheetCtx, sheetCtx } from "./sheets.js?v=4ca2d740";
+import { inLobbyPick, showSetup } from "./game.js?v=56219c55";
+import { allLists, bgRender, daily, drawLobbies, refreshLobbies, renderHome } from "./home.js?v=fd39cedd";
+import { giveLobby, startGuest, startHost, unseal } from "./session.js?v=98fb951e";
 
-import { startPaint } from "./live.js?v=51052b85";
+import { startPaint } from "./live.js?v=b9c5f60b";
 // olay dinleyicileri en sonda kaydedilir (diğer modüllerin dinleyicilerinden sonra)
-import "./events.js?v=8dbda4c3";
+import "./events.js?v=df6ec568";
 initI18n();
 
 export let profile = store.get("jqProfile", null);
@@ -75,6 +75,9 @@ let barHtml = "";
 export function setBarHtml(v) { return (barHtml = v); }
 export function topbar() {
   const inRoom = mode && mode.role !== "solo" && screen !== "room"; // solo oyunda "Lobiye dön" yok
+  // quiz başladıktan sonra profil düğmesi gizli: oyun sırasında ad / görünüm değiştirilemez
+  const playing = !!mode && screen === "room" && !!view && view.phase !== "lobby";
+  document.body.classList.toggle("inPlay", playing);
   const html = `
     ${screen === "home" ? `<a class="jg-back" href="/" title="JinjaGames ana sayfasına dön" aria-label="JinjaGames ana sayfasına dön"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg><img src="/favicon-j-shuriken-32.png" width="20" height="20" alt=""></a>` : `<button class="jg-back" data-go="home" title="JinjaQuiz ana sayfasına dön" aria-label="JinjaQuiz ana sayfasına dön"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg><img src="/favicon-j-shuriken-32.png" width="20" height="20" alt=""></button>`}
     <button class="brand" data-go="home" aria-label="JinjaQuiz ana sayfa"><span class="mark"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="jqG" x1="8" y1="6" x2="40" y2="42" gradientUnits="userSpaceOnUse"><stop stop-color="#ff3b2f"/><stop offset=".6" stop-color="#e3171f"/><stop offset="1" stop-color="#ff6a3d"/></linearGradient></defs><path d="M36.4 9.6A19.5 19.5 0 1 0 43.3 30" fill="none" stroke="url(#jqG)" stroke-width="3.6" stroke-linecap="round"/><path d="M12.2 13.1A16 16 0 0 0 20 39.5" fill="none" stroke="#ff3b2f" stroke-width="1.1" stroke-linecap="round" opacity=".45"/><g class="eq" stroke="#ff8a5c" stroke-width="2.4" stroke-linecap="round"><path d="M40.2 12.6v3.4"/><path d="M43.6 15.2v5.2"/><path d="M46.6 18.6v2.6"/></g><path d="M19.4 10L38 7.4l-3.3 6-6.7.6-1.8 14.6c-.7 5.6-4.6 8.4-9.2 8-3.9-.4-5.9-3.2-5.4-6.9l5.8-.6c-.1 2 .8 2.9 2.1 2.8 1.3-.1 2-1.2 2.2-3.2l1.7-14-5.4.6z" fill="url(#jqG)" stroke="#1a0606" stroke-width=".8" stroke-linejoin="round"/><path d="M25.2 14.6l-1.6 13.2M21.2 11l11.6-1.6" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity=".92"/><g transform="rotate(14 32.5 32)"><path d="M32.5 22.5l2.3 7.2 7.2 2.3-7.2 2.3-2.3 7.2-2.3-7.2-7.2-2.3 7.2-2.3z" fill="#18161b" stroke="#f6f1ef" stroke-width="1.2" stroke-linejoin="round"/><path d="M32.5 22.5l2.3 7.2-2.3 2.3zM42 32l-7.2 2.3-2.3-2.3zM32.5 41.5l-2.3-7.2 2.3-2.3zM23 32l7.2-2.3 2.3 2.3z" fill="#3a3640"/></g><circle cx="32.5" cy="32" r="2.1" fill="#f6f1ef"/><circle cx="32.5" cy="32" r=".9" fill="#18161b"/></svg></span><b lang="en">JINJA</b><span lang="en">QUIZ</span></button>
@@ -93,7 +96,7 @@ export function topbar() {
       ${screen !== "room" && hiddenList().length ? `<button class="icon hidBtn" data-sheet="hidden" title="Gizlenen quizler (${hiddenList().length})" aria-label="Gizlenen quizler">${ic("eye-off")}<small>${hiddenList().length}</small></button>` : ""}
       <button class="langBtn themeBtn" data-theme-to="${isLight() ? "dark" : "light"}" title="${isLight() ? "Koyu tema" : "Açık tema"}" aria-label="${isLight() ? "Koyu temaya geç" : "Açık temaya geç"}">${ic(isLight() ? "moon" : "sun")}</button>
       <button class="langBtn" data-lang="${LANG === "en" ? "tr" : "en"}" title="${LANG === "en" ? "Türkçe" : "English"}" aria-label="${LANG === "en" ? "Türkçe arayüz" : "English interface"}" data-noi18n>${LANG === "en" ? "TR" : "EN"}</button>
-      <button class="meBtn" ${profile ? 'data-do="profilePage"' : 'data-sheet="profile"'} aria-label="Profilin">${avatar(profile || {})}<span data-noi18n>${esc(profile?.name || "Profil")}</span></button>
+      ${playing ? "" : `<button class="meBtn" ${profile ?'data-do="profilePage"' : 'data-sheet="profile"'} aria-label="Profilin">${avatar(profile || {})}<span data-noi18n>${esc(profile?.name || "Profil")}</span></button>`}
     </div>`;
   // Yalnızca değiştiğinde yeniden çiz: ses sürgüsü sürüklenirken ya da düğmeye basılırken kaybolmasın.
   if (html !== barHtml) {
@@ -293,7 +296,11 @@ async function boot() {
   communityP = loadCommunity();
   animeCounts().then((ok) => { if (ok && screen === "home" && !mode) bgRender(); });
   // opening quizinin kartında da sayı görünsün (küçük dosya)
-  animeOps().then((items) => { const l = ANIME_QUIZZES.find((x) => x.opsrc); if (l && items.length && !l.items?.length) { l.items = items; if (screen === "home" && !mode) bgRender(); } });
+  animeOps().then((items) => {
+    const ls = ANIME_QUIZZES.filter((x) => x.opsrc && !x.items?.length);
+    for (const l of ls) l.items = items;
+    if (ls.length && items.length && screen === "home" && !mode) bgRender();
+  });
   loadFavs();
   loadPlays();
   refreshLobbies();

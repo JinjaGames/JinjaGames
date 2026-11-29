@@ -4316,3 +4316,49 @@ button.pfQ:hover { background: var(--s2); }
 .pfQ .pfQc.numCov > img { position: absolute; width: 60%; height: auto; }
 .pfQ .pfQc.noart.mono { font-size: 17px; }
 .pfQ .pfQc.noart.mono.emo { font-size: 24px; text-shadow: 0 3px 10px #0005; }
+
+/* ---------- açılış kartı + sohbet (geniş ekran): kart bütün ekranı örter, sohbet üstünde yüzer ---------- */
+/* (önceden kart sağdaki 352 px'i boş bırakıyordu; üst çubuğun yarısı ve sohbet kopuk görünüyordu) */
+@media (min-width: 1100px) {
+  body.hasChat .introCard { right: 0; padding-right: calc(24px + 352px); }
+  body.hasChat:has(.introCard):has(.countdown.on) .chatBox { top: 16px; border-color: #ffffff1f; background: color-mix(in srgb, var(--s1) 88%, transparent); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+}
+
+/* ---------- canlı sıralama çubuğu: tek parça; bu sorunun puanı aynı çubuğun ucunda yumuşak geçişle ---------- */
+.board .meter { position: relative; height: 8px; border-radius: 999px; overflow: hidden; background: var(--s3); }
+.board .meter span { position: absolute; top: 0; bottom: 0; left: 0; display: block; border-radius: 999px; }
+.board .meter span:first-child { background: linear-gradient(90deg, #ff5b3a, #ff8a5c); }
+.board .row.me .meter span:first-child { background: linear-gradient(90deg, #ffc23d, #ff8a5c); }
+.board .meter:has(.gain) span:first-child { border-radius: 999px 0 0 999px; }
+.board .meter .gain {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--good) 35%, #ff8a5c), var(--good));
+  box-shadow: none;
+  border-radius: 0 999px 999px 0;
+  transform-origin: left center;
+  animation: gainIn 0.8s 0.25s var(--ease) backwards;
+}
+@keyframes gainIn { from { transform: scaleX(0); opacity: 0.4; } }
+@media (prefers-reduced-motion: reduce) { .board .meter .gain { animation: none; } }
+
+/* ---------- opening sorusu: soru metni ---------- */
+.opq .opText { font-size: clamp(18px, 2.4vw, 24px); margin: 0; }
+
+/* ---------- "Hazırım" (çok oyunculu sonuç ve quiz arası) ---------- */
+.readyBox { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
+.readyBox .readyBtn { flex: 1; justify-content: center; gap: 8px; }
+.readyBox.withNext { flex: 0 1 auto; }
+.readyBox.withNext .readyBtn { flex: 0 0 auto; }
+.readyBtn .rdLeft { font-variant-numeric: tabular-nums; opacity: 0.75; font-weight: 600; }
+.readyBtn .rdLeft:empty { display: none; }
+.readyBtn .rdLeft::before { content: "· "; }
+.readyBtn.on { background: color-mix(in srgb, var(--good) 22%, var(--s2)); color: var(--good); border-color: color-mix(in srgb, var(--good) 45%, transparent); box-shadow: none; }
+.rdInfo { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); white-space: nowrap; }
+.rdInfo b { color: var(--ink); font: 800 16px var(--display); font-variant-numeric: tabular-nums; }
+.rdInfo small { font-size: 12px; font-weight: 700; }
+.rdAvs { display: inline-flex; }
+.rdAvs .av { margin-left: -6px; box-shadow: 0 0 0 2px var(--bg); }
+.rdAvs .av:first-child { margin-left: 0; }
+@media (max-width: 560px) {
+  .readyBox.withNext { flex: 1 1 100%; }
+  .readyBox.withNext .readyBtn { flex: 1; }
+}

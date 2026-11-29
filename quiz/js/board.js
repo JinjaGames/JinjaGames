@@ -3,8 +3,8 @@
 // Herkese açık röleler eski kayıtları silebilir; tools/archive_community.mjs bu kayıtları da
 // quiz/data/scores.json içine biriktirir. Site ikisini birleştirir, her oyuncunun en iyi puanını sayar.
 // Sıralamaya yalnızca 10 soruluk oyunlar girer; puan, süre ayarından bağımsız hesaplanır (engine.js, lbPoints).
-import { sign, valid, relayCall, sendToRelays, RELAYS, myPubkey, myPubs, blocked, relayRead } from "./community.js?v=c5718d28";
-import { canon, loadAliases, keysOf } from "./identity.js?v=9f719604";
+import { sign, valid, relayCall, sendToRelays, RELAYS, myPubkey, myPubs, blocked, relayRead } from "./community.js?v=e3e2da7c";
+import { canon, loadAliases, keysOf } from "./identity.js?v=d971443e";
 
 export const LB_TOP = 20;
 export const LB_TAG = "jinjaquiz-score";

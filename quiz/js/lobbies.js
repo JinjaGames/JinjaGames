@@ -4,7 +4,7 @@
 // Her lobi kendi rastgele anahtarıyla imzalanır: duyuru kurucunun topluluk quizleriyle ilişkilendirilemez.
 // Özel lobiler hiç duyurulmaz. Sohbet ve oyun verisi duyuruya girmez.
 import { schnorr, sha256, bytesToHex } from "../vendor/nostr-sign.js?v=14ca8b21";
-import { relayCall, sendToRelays, RELAYS, valid } from "./community.js?v=c5718d28";
+import { relayCall, sendToRelays, RELAYS, valid } from "./community.js?v=e3e2da7c";
 
 const KIND = 30078;
 const TAG = "jinjaquiz-lobby";

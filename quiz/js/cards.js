@@ -1,23 +1,23 @@
 // Ana sayfa sekmeleri, raflar ve quiz kartları (Sayı Quizi kartları dahil), arama sonuçları, lobi ekranı.
-import { ANIME_QUIZZES } from "./anime.js?v=f898caad";
-import { prime, stopClip } from "./audio.js?v=6dbb6716";
+import { ANIME_QUIZZES } from "./anime.js?v=fbea8bda";
+import { prime, stopClip } from "./audio.js?v=0aa3b8e3";
 import { maskName } from "./badwords.js?v=6a18ca32";
-import { drawTracks, kindName, pick } from "./detail.js?v=c057e57e";
-import { MAX_PLAYERS } from "./engine.js?v=7fe207de";
-import { isFav } from "./favs.js?v=0536b828";
-import { paint } from "./live.js?v=51052b85";
+import { drawTracks, kindName, pick } from "./detail.js?v=890d171f";
+import { MAX_PLAYERS } from "./engine.js?v=eef0773b";
+import { isFav } from "./favs.js?v=122d411d";
+import { paint } from "./live.js?v=b9c5f60b";
 import { MIXES, customLists, realPic } from "./music.js?v=9d038163";
 import { NUMCATS } from "./numdata.js?v=3b722d65";
 import { RANK_CATS, RANK_QUIZZES } from "./rank.js?v=21c8d514";
-import { animateCounts, rankingHtml } from "./results.js?v=4b4d0354";
+import { animateCounts, rankingHtml, readyHtml } from "./results.js?v=94c44f9e";
 import { TART, TCATS, TRIVIA } from "./trivia.js?v=407248e6";
-import { $, app, esc, ic, lvl, num, skCards, skRows, store, ui } from "./ui.js?v=b199741b";
-import { avatar, lastCore, lastSig, mode, setLastCore, setLastSig, view } from "./main.js?v=b07dcab8";
-import { suggHtml } from "./session.js?v=91e39efa";
-import { playsTag } from "./tracking.js?v=f928878e";
-import { NUM_LISTS, allLists, cover, favBtn, hue } from "./home.js?v=967df8c4";
-import { boardFlip, boardPos, gameHtml, historyHtml, keepInputs, liveBoardHtml, lobPickHtml, lobSel } from "./game.js?v=081b44bf";
-import { sheetCtx } from "./sheets.js?v=e2b6a4f8";
+import { $, app, esc, ic, lvl, num, skCards, skRows, store, ui } from "./ui.js?v=246b23b9";
+import { avatar, lastCore, lastSig, mode, setLastCore, setLastSig, view } from "./main.js?v=490afe12";
+import { suggHtml } from "./session.js?v=98fb951e";
+import { playsTag } from "./tracking.js?v=1185640c";
+import { NUM_LISTS, allLists, cover, favBtn, hue } from "./home.js?v=fd39cedd";
+import { boardFlip, boardPos, gameHtml, historyHtml, keepInputs, liveBoardHtml, lobPickHtml, lobSel } from "./game.js?v=56219c55";
+import { sheetCtx } from "./sheets.js?v=4ca2d740";
 
 // ---------- Sayı Quizi kartları ----------
 export const numBest = (id) => num(store.get("jqNumBest", {})[id]);
@@ -200,7 +200,13 @@ export function renderRoom() {
   if (sig === lastSig) return paint();
   // Soru sürerken başkası cevaplayınca yalnızca küçük parçaları güncelle; düğmeleri baştan çizme
   // (aksi halde o an basılan şık kaybolabiliyor).
-  const core = JSON.stringify({ ...v, now: 0, lost: mode.lost, players: v.players.map((p) => ({ ...p, online: 0 })), question: v.question ? { ...v.question, answered: 0, votes: 0 } : null });
+  const core = JSON.stringify({ ...v, now: 0, ready: 0, readyNeed: 0, lost: mode.lost, players: v.players.map((p) => ({ ...p, online: 0 })), question: v.question ? { ...v.question, answered: 0, votes: 0 } : null });
+  // Sonuç / quiz arası ekranında yalnızca "Hazırım" diyenler değiştiyse: sayfayı (ve animasyonları) baştan çizme
+  if (core === lastCore && (v.phase === "reveal" || v.phase === "ranking") && $("#readyBox")) {
+    setLastSig(sig);
+    $("#readyBox").outerHTML = readyHtml(v);
+    return paint();
+  }
   if (core === lastCore && v.phase === "question" && !v.question?.mine && $("#ansCount")) {
     setLastSig(sig);
     $(".gEnd .mini").innerHTML = miniHtml(v);

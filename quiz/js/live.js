@@ -1,14 +1,14 @@
 // Oyun sırasında canlı boyama (geri sayım, dinleme halkası, otomatik geçiş sayacı) ve oyundan yanlışlıkla çıkmayı önleme.
-import { listen, player, playsUsed, prime, reversedClip } from "./audio.js?v=6dbb6716";
+import { listen, player, playsUsed, prime, reversedClip } from "./audio.js?v=0aa3b8e3";
 import { cdn } from "./music.js?v=9d038163";
-import { nq } from "./numquiz.js?v=22e123d8";
-import { openPlayer, openProfilePage } from "./profile.js?v=e6bbe6ed";
+import { nq } from "./numquiz.js?v=285a0a4a";
+import { openPlayer, openProfilePage } from "./profile.js?v=5ca7dac8";
 import { sfx } from "./sfx.js?v=6879311b";
-import { ytPaint } from "./stages.js?v=b52f2849";
-import { $, $$, sheet, store } from "./ui.js?v=b199741b";
-import { hostNow, mode, openList, render, screen, setHomeY, showHomeFromHistory, view } from "./main.js?v=b07dcab8";
-import { openSheet, sheetCtx } from "./sheets.js?v=e2b6a4f8";
-import { spinner } from "./cards.js?v=aec3c322";
+import { ytPaint } from "./stages.js?v=7a8a9e2e";
+import { $, $$, sheet, store } from "./ui.js?v=246b23b9";
+import { hostNow, mode, openList, render, screen, setHomeY, showHomeFromHistory, view } from "./main.js?v=490afe12";
+import { openSheet, sheetCtx } from "./sheets.js?v=4ca2d740";
+import { spinner } from "./cards.js?v=2a8a443d";
 
 // ---------- canlı boyama (zamanlayıcılar, dinleme halkası) ----------
 export let autoPlayedFor = null;
@@ -16,7 +16,7 @@ export function paint() {
   // Quiz arası: sıradaki quize geri sayım (çok oyunculu)
   if (screen === "room" && view?.phase === "ranking" && view.rankAt) {
     const t = `${Math.max(0, Math.ceil((view.rankAt - hostNow()) / 1000))} sn`;
-    for (const id of ["rankLeft", "rankLeft2"]) {
+    for (const id of ["rankLeft", "rankLeft2", "rankLeft3"]) {
       const el = document.getElementById(id);
       if (el) el.textContent = t;
     }
@@ -98,6 +98,8 @@ export function paint() {
       if (playsUsed(q.id) === 0) listen(true);
     }
   } else if (view.phase === "reveal") {
+    const al = $("#autoLeft");
+    if (al && q.autoAt) { const t = `${Math.max(0, Math.ceil((q.autoAt - now) / 1000))} sn`; if (al.textContent !== t) al.textContent = t; }
     const n = $("#nextBtn") || $("#autoInfo");
     if (n && q.autoAt) {
       const s = Math.max(0, Math.ceil((q.autoAt - now) / 1000));
