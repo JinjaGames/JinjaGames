@@ -1,33 +1,33 @@
 // Olaylar: tıklama, klavye, form ve sayfa olayları; düğmelerin eylemleri (doAction). Yalnızca dinleyici kaydeder;
 // main.js diğer modüllerden sonra içe aktarır (dinleyicilerin sırası eskisi gibi kalsın).
 import { account, push as pushAccount, signOut } from "./account.js?v=f148791d";
-import { audio, gainOf, listen, rgain } from "./audio.js?v=0aa3b8e3";
+import { audio, gainOf, listen, rgain } from "./audio.js?v=f3e07240";
 import { isMine, peekBoard } from "./board.js?v=7f516a3d";
-import { resultsHtml, spinner } from "./cards.js?v=2a8a443d";
-import { chatBuild, chatMinimize, chatSend, emoOpen } from "./chat.js?v=7733b5f2";
+import { resultsHtml, spinner } from "./cards.js?v=84b32e8f";
+import { chatBuild, chatMinimize, chatSend, emoOpen } from "./chat.js?v=e178e48e";
 import { hiddenList, myPubkey, unhideQuiz } from "./community.js?v=e3e2da7c";
 import { dailyResult } from "./daily.js?v=f077d9fe";
-import { clipSeg, drawPick, drawTracks, loadAnime, pick, pickCreate, pickerSheet, setupPayload } from "./detail.js?v=890d171f";
+import { clipSeg, drawPick, drawTracks, loadAnime, pick, pickCreate, pickerSheet, setupPayload } from "./detail.js?v=bf4552d8";
 import { toggleFav } from "./favs.js?v=122d411d";
-import { setLobSel, showSetup } from "./game.js?v=56219c55";
-import { allLists, bgRender, daily, dailyShareText, drawLobbies, favPaint, refreshLobbies, renderHome } from "./home.js?v=fd39cedd";
+import { setLobSel, showSetup } from "./game.js?v=79ae1d6d";
+import { allLists, bgRender, daily, dailyShareText, drawLobbies, favPaint, refreshLobbies, renderHome } from "./home.js?v=5cbc4aa2";
 import { applyLang } from "./i18n.js?v=fde6c7b9";
-import { inGame } from "./live.js?v=b9c5f60b";
+import { inGame } from "./live.js?v=feb50bc3";
 import { PRESETS, fold, saveCustom, searchArtists } from "./music.js?v=9d038163";
 import { randomName } from "./names.js?v=cd76f969";
 import { validCode } from "./net.js?v=89a4c749";
-import { nq, numPick, startNumber } from "./numquiz.js?v=285a0a4a";
-import { edName, googleSignIn, onPf, openPlayer, openProfilePage, profEd, profRedraw, renderProfile, resizePhoto } from "./profile.js?v=5ca7dac8";
+import { nq, numPick, startNumber } from "./numquiz.js?v=6a71a2f9";
+import { edName, googleSignIn, onPf, openPlayer, openProfilePage, profEd, profRedraw, renderProfile, resizePhoto } from "./profile.js?v=b7497de4";
 import { profileDirty } from "./pubprofile.js?v=fd1a4b40";
-import { adoptLobby, lobbyAnnounce, persist, startGuest, startHost } from "./session.js?v=98fb951e";
+import { adoptLobby, lobbyAnnounce, persist, startGuest, startHost } from "./session.js?v=07087462";
 import { setSfx, setSfxVolume, sfx, sfxEnabled } from "./sfx.js?v=6879311b";
-import { autoProfile, closeSheet, editQuiz, guardLeave, inParty, loadCommunity, openSheet, rmConfirm, setSheetCtx, setVis, sheetCtx } from "./sheets.js?v=4ca2d740";
-import { rankRedraw, rk, rkFilled, rkPicks, rkPlace, rkRemove, yt, ytPause, ytPlay, ytState, ytVolume } from "./stages.js?v=7a8a9e2e";
+import { autoProfile, closeSheet, editQuiz, guardLeave, inParty, loadCommunity, openSheet, rmConfirm, setSheetCtx, setVis, sheetCtx } from "./sheets.js?v=24e1cb6b";
+import { rankRedraw, rk, rkFilled, rkPicks, rkPlace, rkRemove, yt, ytPause, ytPlay, ytState, ytVolume } from "./stages.js?v=b26c3cb9";
 import { lobbyElsewhere, takeLobby } from "./tabs.js?v=cf76c530";
-import { act, hostAlone, inviteLink, leaveRoom } from "./tracking.js?v=1185640c";
+import { act, hostAlone, inviteLink, leaveRoom } from "./tracking.js?v=b231556f";
 import { TRIVIA } from "./trivia.js?v=407248e6";
 import { $, $$, fail, num, sheet, sheetBody, store, toast, ui } from "./ui.js?v=246b23b9";
-import { askPw, backHome, copy, hostNow, mode, openList, pid, profile, pwAsk, quizUrl, render, screen, setBarHtml, setLastCore, setLastSig, setProfile, setPwAsk, setScreen, setTheme, topbar, view } from "./main.js?v=490afe12";
+import { askPw, backHome, copy, hostNow, mode, openList, pid, profile, pwAsk, quizUrl, render, screen, setBarHtml, setLastCore, setLastSig, setProfile, setPwAsk, setScreen, setTheme, topbar, view } from "./main.js?v=0780ba1c";
 
 // ---------- olaylar ----------
 async function doAction(a, el) {
@@ -343,6 +343,8 @@ document.addEventListener("click", async (e) => {
     if (d.go) {
       // Ana sayfaya dönmek oyunu ya da lobiyi bitirecekse önce onay paneli
       if (d.go === "home" && screen === "number" && inGame()) return openSheet("numLeave");
+      // tek başına oyun bittiyse (sonuç kaydedildi) sormadan çık
+      if (d.go === "home" && screen === "room" && mode?.role === "solo" && view?.phase === "done") { closeSheet(); return leaveRoom(); }
       if (d.go === "home" && screen === "room" && mode && (inGame() || mode.role === "solo" || hostAlone())) return openSheet("leave");
       if (d.go === "home" && !mode && screen !== "home") return backHome();
       setScreen(d.go === "room" && mode ? "room" : "home");

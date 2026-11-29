@@ -1,7 +1,7 @@
 // Ana sayfa: açık lobiler, sıralama ölçütü, favoriler, günün quizi, kapaklar ve dönen plak.
 import { ANIME_QUIZZES } from "./anime.js?v=fbea8bda";
 import { maskName, maskText } from "./badwords.js?v=6a18ca32";
-import { TABS, acard, card, communityState, inTab, keepVisible, numRail, qcard, rail, resultsHtml, subsFor, tabCount, triviaRail } from "./cards.js?v=2a8a443d";
+import { TABS, acard, card, communityState, inTab, keepVisible, numRail, qcard, rail, resultsHtml, subsFor, tabCount, triviaRail } from "./cards.js?v=84b32e8f";
 import { mixPics } from "./community.js?v=e3e2da7c";
 import { dailyDate, dailyLabel, dailyLeft, dailyQuiz, dailyResult, dailyStreak, saveDaily } from "./daily.js?v=f077d9fe";
 import { favCount, favKey, favList, isFav, loadFavs, onFavs } from "./favs.js?v=122d411d";
@@ -13,8 +13,8 @@ import { RANK_QUIZZES } from "./rank.js?v=21c8d514";
 import { lobbyElsewhere } from "./tabs.js?v=cf76c530";
 import { EMOJIS, TART, TRIVIA, flagUrl } from "./trivia.js?v=407248e6";
 import { $, $$, app, esc, ic, num, sheet, store, toast, ui } from "./ui.js?v=246b23b9";
-import { avatar, mode, screen } from "./main.js?v=490afe12";
-import { playNum } from "./tracking.js?v=1185640c";
+import { avatar, mode, screen } from "./main.js?v=0780ba1c";
+import { playNum } from "./tracking.js?v=b231556f";
 
 // ---------- ana sayfa: açık lobiler ----------
 ui.lobbies = null; // null: yükleniyor
