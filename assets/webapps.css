@@ -26,6 +26,10 @@
 .app-item.feat b{font-size:17px}
 .apps-all{display:flex!important;align-items:center;justify-content:space-between;margin-top:8px;padding:12px 12px 6px!important;border-top:1px solid var(--line);border-radius:0!important;color:var(--ink-2)!important;font-size:13.5px;font-weight:600}
 .apps-all:hover{color:var(--brand)!important;background:transparent!important}
+.apps-pop-sec{margin-top:10px;padding:12px 10px 4px;border-top:1px solid var(--line);color:var(--ink-3);font-family:var(--f-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.apps-all+.apps-pop-sec{margin-top:6px}
+.app-item.soon .tag{color:var(--ink-2);background:color-mix(in srgb,var(--a) 20%,transparent)}
+html[data-theme="dark"] .app-item.soon .tag{color:var(--a)}
 @media (prefers-reduced-motion:reduce){.app-item .tag.live::before{animation:none}}
 @media(max-width:1060px){.apps-menu{display:none}}
 /* telefon alt çubuğu: Apps */

@@ -2,20 +2,19 @@
 <html lang="en" data-lang="en" data-theme="light">
 <head>
 <meta charset="utf-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
-<title>JinjaCut | Video editor with on device AI</title>
-<meta name="description" content="JinjaCut: Windows video editor. Edit with a sentence, compile game moments, cut to the beat. AI runs on your PC. Cümleyle düzenleyen, yapay zekâsı bilgisayarında çalışan video düzenleyici." />
+<title>JinjaCut | Video editor with on device AI, coming soon</title>
+<meta name="description" content="JinjaCut: a Windows video editor coming soon. Edit with a sentence, compile game moments, cut to the beat. AI runs on your PC. Cümleyle düzenleyen, yapay zekâsı bilgisayarında çalışan video düzenleyici; çok yakında." />
 <meta name="robots" content="index,follow" />
 <link rel="canonical" href="https://jinjagames.com/jinjacut/" />
 <meta name="theme-color" content="#FCFAF8" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#0E0C0D" media="(prefers-color-scheme: dark)" />
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-j-shuriken-32.png?v=2" />
-<link rel="icon" type="image/png" sizes="48x48" href="/favicon-j-shuriken-48.png?v=2" />
+<link rel="icon" type="image/svg+xml" href="/assets/img/apps/jinjacut.svg" />
 <link rel="apple-touch-icon" href="/favicon-j-shuriken-180.png?v=2" />
 <meta property="og:title" content="JinjaCut | Video editor with on device AI" />
-<meta property="og:description" content="Edit with a sentence. Game moments, music montage, subtitles. AI runs on your PC." />
+<meta property="og:description" content="Edit with a sentence. Game moments, music montage, subtitles. AI runs on your PC. Coming soon for Windows." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://jinjagames.com/jinjacut/" />
 <meta property="og:image" content="https://jinjagames.com/JinjaGamesBanner.png" />
@@ -23,10 +22,10 @@
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin-400.woff2" crossorigin />
 <link rel="stylesheet" href="/assets/fonts.css?v=20261012d" />
 <script src="/jinjacut/boot.js?v=1"></script>
-<link rel="stylesheet" href="/jinjacut/jc.css?v=1" />
+<link rel="stylesheet" href="/jinjacut/jc.css?v=2" />
 </head>
 <body>
-<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+<a class="skip" href="#main"><span class="en">Skip to content</span><span class="tr">İçeriğe geç</span></a>
 
 <header class="top" id="top">
   <div class="top-in">
@@ -35,14 +34,11 @@
       <span class="brand-name">JinjaGames</span>
     </a>
     <span class="slash" aria-hidden="true">/</span>
-    <a class="product" href="/jinjacut/" aria-label="JinjaCut"><b>Jinja</b><i>Cut</i></a>
-    <div class="nav-links" role="navigation" aria-label="JinjaCut">
-      <a href="/jinjacut/#paketler" data-i18n="navPricing">Pricing</a>
-      <a href="/jinjacut/hesap/" data-i18n="navAccount">My account</a>
-    </div>
+    <a class="product" href="/jinjacut/" aria-label="JinjaCut"><img src="/assets/img/apps/jinjacut.svg" alt="" width="26" height="26" /><b>Jinja</b><i>Cut</i></a>
+    <span class="soon-pill"><span class="pulse" aria-hidden="true"></span><span class="en">Coming soon</span><span class="tr">Çok yakında</span></span>
     <div class="top-end">
-      <button class="langbtn" id="btn-lang" type="button" data-i18n-attr="aria-label:langSwitch,title:langSwitch"><span id="lang-cur">EN</span></button>
-      <button class="iconbtn" id="btn-theme" type="button" data-i18n-attr="aria-label:themeSwitch,title:themeSwitch">
+      <button class="langbtn" id="btn-lang" type="button" aria-label="Switch language" title="Switch language"><span id="lang-cur">EN</span></button>
+      <button class="iconbtn" id="btn-theme" type="button" aria-label="Switch theme" title="Switch theme">
         <svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
         <svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2 12h2.4M19.6 12H22M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/></svg>
       </button>
@@ -50,72 +46,209 @@
   </div>
 </header>
 
-<main id="main" class="wrap">
+<main id="main">
+  <!-- HERO -->
   <section class="hero">
-    <p class="eyebrow" data-i18n="eyebrow">Video editor for Windows</p>
-    <h1 data-i18n="h1">Edit with a sentence, JinjaCut does the rest.</h1>
-    <p class="lead" data-i18n="lead"></p>
-    <div class="actions">
-      <a class="btn p" id="dl" href="#" data-i18n="ctaSoon">Download coming soon</a>
-      <a class="btn" href="#paketler" data-i18n="ctaPricing">See plans</a>
+    <div class="glow" aria-hidden="true"></div>
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="en">Video editor for Windows 10 and 11</span><span class="tr">Windows 10 ve 11 için video düzenleyici</span></p>
+        <h1>
+          <span class="en">Type a sentence.<br /><span class="hl">Get the edit.</span></span>
+          <span class="tr">Bir cümle yaz.<br /><span class="hl">Kurgu hazır.</span></span>
+        </h1>
+        <p class="lead en">A full multi layer editor with AI that runs on your own PC. It finds the best moments in your gameplay, cuts to the beat of a song and writes the subtitles. Your videos never leave your computer.</p>
+        <p class="lead tr">Çok katmanlı, tam bir kurgu programı; üstüne kendi bilgisayarında çalışan yapay zekâ. Oyun kaydındaki en iyi anları bulur, şarkının vuruşuna göre keser, altyazıyı yazar. Videoların bilgisayarından çıkmaz.</p>
+        <div class="actions">
+          <span class="btn p is-soon" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span class="en">Coming soon</span><span class="tr">Çok yakında</span></span>
+          <a class="btn" href="#neler"><span class="en">See what it does</span><span class="tr">Neler yaptığını gör</span> <span aria-hidden="true">&darr;</span></a>
+        </div>
+        <ul class="facts">
+          <li><b>100%</b><span class="en">on device AI</span><span class="tr">yerel yapay zekâ</span></li>
+          <li><b>0</b><span class="en">uploads, no cloud</span><span class="tr">yükleme yok, bulut yok</span></li>
+          <li><b>4K</b><span class="en">hardware export</span><span class="tr">donanımla dışa aktarma</span></li>
+        </ul>
+      </div>
+
+      <!-- Editor mock (decorative) -->
+      <div class="mock" aria-hidden="true">
+        <div class="mock-bar"><i></i><i></i><i></i><span>JinjaCut · <span class="en">Studio</span><span class="tr">Stüdyo</span></span></div>
+        <div class="mock-prev">
+          <div class="scene">
+            <span class="sun"></span><span class="hill h1"></span><span class="hill h2"></span>
+            <span class="feed"><b>YOU</b> <i>&#x2316;</i> <em>ENEMY</em></span>
+            <span class="badge-ai"><span class="en">Kill found · 00:42</span><span class="tr">Öldürme bulundu · 00:42</span></span>
+            <span class="karaoke"><span class="en"><b>what a</b> clutch</span><span class="tr"><b>ne güzel</b> clutch</span></span>
+          </div>
+        </div>
+        <div class="mock-cmd">
+          <svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.9L19 9.7l-5.2 1.8L12 16.4l-1.8-4.9L5 9.7l5.2-1.8z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2-2.2-.8 2.2-.8z"/></svg>
+          <span class="typed"><span class="en">edit with only the headshot moments</span><span class="tr">sadece headshot anlarıyla edit yap</span></span>
+          <kbd>Enter</kbd>
+        </div>
+        <div class="mock-tl">
+          <div class="ruler"><span>0:00</span><span>0:15</span><span>0:30</span><span>0:45</span></div>
+          <div class="track t-text"><span class="lbl">T</span><div class="lane"><i class="c c1"></i><i class="c c2"></i></div></div>
+          <div class="track t-vid"><span class="lbl">V</span><div class="lane"><i class="c v1"></i><i class="c v2"></i><i class="c v3"></i><i class="c v4"></i><b class="mk m1"></b><b class="mk m2"></b><b class="mk m3"></b></div></div>
+          <div class="track t-aud"><span class="lbl">&#x266A;</span><div class="lane"><svg class="wave" viewBox="0 0 600 32" preserveAspectRatio="none"><path d="M1 14.5v3.0M6 9.3v13.4M11 7.0v18.0M16 8.9v14.2M21 10.6v10.8M26 9.0v13.9M31 5.8v20.4M36 5.6v20.9M41 10.4v11.3M46 14.5v3.0M51 11.5v9.0M56 12.8v6.3M61 14.5v3.0M66 14.5v3.0M71 12.9v6.2M76 11.6v8.8M81 14.5v3.0M86 9.7v12.5M91 4.3v23.4M96 3.7v24.6M101 6.1v19.8M106 6.9v18.2M111 4.4v23.3M116 3.0v26.0M121 3.2v25.6M126 9.4v13.1M131 14.5v3.0M136 13.7v4.6M141 14.5v3.0M146 14.5v3.0M151 14.5v3.0M156 11.6v8.8M161 11.0v10.0M166 14.5v3.0M171 9.7v12.5M176 6.0v20.0M181 7.0v18.0M186 9.5v13.1M191 9.2v13.6M196 6.1v19.8M201 4.5v23.1M206 7.8v16.3M211 14.5v3.0M216 11.2v9.5M221 10.1v11.9M226 11.8v8.4M231 11.9v8.2M236 8.6v14.8M241 5.1v21.9M246 5.8v20.4M251 11.3v9.4M256 14.5v3.0M261 12.4v7.2M266 14.2v3.6M271 14.5v3.0M276 14.1v3.9M281 10.5v11.0M286 9.9v12.2M291 14.5v3.0M296 10.4v11.2M301 6.1v19.8M306 6.3v19.4M311 8.0v16.0M316 6.9v18.2M321 3.0v26.0M326 3.0v26.0M331 3.0v26.0M336 9.4v13.2M341 14.5v3.0M346 14.5v3.0M351 14.2v3.5M356 14.2v3.6M361 14.4v3.3M366 10.5v10.9M371 10.9v10.2M376 14.5v3.0M381 9.5v12.9M386 7.1v17.8M391 8.6v14.9M396 9.8v12.3M401 7.7v16.6M406 3.7v24.7M411 3.0v26.0M416 6.8v18.3M421 13.8v4.4M426 13.6v4.7M431 13.5v5.0M436 14.5v3.0M441 13.0v6.0M446 8.3v15.3M451 4.9v22.2M456 6.6v18.8M461 12.4v7.1M466 14.5v3.1M471 13.6v4.8M476 14.5v3.0M481 14.5v3.0M486 12.3v7.5M491 8.3v15.3M496 8.6v14.8M501 14.0v4.0M506 11.5v9.0M511 8.5v15.0M516 9.3v13.4M521 9.9v12.2M526 6.9v18.1M531 3.0v26.0M536 3.0v26.0M541 3.2v25.6M546 9.5v13.1M551 13.6v4.8M556 13.5v5.0M561 12.2v7.7M566 13.7v4.5M571 13.5v5.0M576 9.8v12.4M581 11.2v9.5M586 14.5v3.0M591 9.9v12.3M596 8.7v14.5"/></svg><div class="beats"></div></div></div>
+          <span class="playhead"></span>
+        </div>
+      </div>
     </div>
-    <ul class="chips">
-      <li data-i18n="chip1">Start free</li>
-      <li data-i18n="chip2">Sign in with Google</li>
-      <li data-i18n="chip3">AI runs on your PC</li>
-    </ul>
   </section>
 
+  <!-- COMMANDS -->
+  <section class="section" id="neler">
+    <div class="wrap split">
+      <div>
+        <p class="kicker"><span class="en">Edit by sentence</span><span class="tr">Cümleyle kurgu</span></p>
+        <h2><span class="en">Say what you want. It knows the steps.</span><span class="tr">Ne istediğini söyle. Adımları o bilir.</span></h2>
+        <p class="sub en">Type a plain sentence, or say it out loud, and JinjaCut turns it into cuts, effects and text on the timeline. Everything it does stays editable by hand.</p>
+        <p class="sub tr">Düz bir cümle yaz ya da sesli söyle; JinjaCut bunu zaman çizelgesinde kesime, efekte ve yazıya çevirsin. Yaptığı her şeyi elle de düzenleyebilirsin.</p>
+      </div>
+      <ul class="cmds">
+        <li><span class="grp"><span class="en">Cut</span><span class="tr">Kesme</span></span><q class="en">cut from second 5 to 8</q><q class="tr">5 ile 8. saniye arasını kes</q></li>
+        <li><span class="grp"><span class="en">Cut</span><span class="tr">Kesme</span></span><q class="en">close the gaps</q><q class="tr">boşlukları kapat</q></li>
+        <li><span class="grp"><span class="en">Image</span><span class="tr">Görüntü</span></span><q class="en">make it 9:16</q><q class="tr">9:16 yap</q></li>
+        <li><span class="grp"><span class="en">Speed</span><span class="tr">Hız</span></span><q class="en">speed it up two times</q><q class="tr">iki kat hızlandır</q></li>
+        <li><span class="grp"><span class="en">Text</span><span class="tr">Metin</span></span><q class="en">write hello in the middle</q><q class="tr">ortaya merhaba yaz</q></li>
+        <li><span class="grp"><span class="en">Text</span><span class="tr">Metin</span></span><q class="en">put the text behind the person</q><q class="tr">yazıyı kişinin arkasına koy</q></li>
+        <li><span class="grp"><span class="en">Moments</span><span class="tr">Anlar</span></span><q class="en">edit with only the kill moments</q><q class="tr">sadece kill anlarıyla edit yap</q></li>
+        <li><span class="grp"><span class="en">Sports</span><span class="tr">Spor</span></span><q class="en">compile the goals</q><q class="tr">golleri derle</q></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- AI BENTO -->
   <section class="section">
-    <h2 data-i18n="featH">What it does</h2>
-    <div class="grid3">
-      <div class="feat"><h3 data-i18n="f1h"></h3><p data-i18n="f1"></p></div>
-      <div class="feat"><h3 data-i18n="f2h"></h3><p data-i18n="f2"></p></div>
-      <div class="feat"><h3 data-i18n="f3h"></h3><p data-i18n="f3"></p></div>
-      <div class="feat"><h3 data-i18n="f4h"></h3><p data-i18n="f4"></p></div>
-      <div class="feat"><h3 data-i18n="f5h"></h3><p data-i18n="f5"></p></div>
-      <div class="feat"><h3 data-i18n="f6h"></h3><p data-i18n="f6"></p></div>
+    <div class="wrap">
+      <p class="kicker"><span class="en">JinjaAI</span><span class="tr">JinjaAI</span></p>
+      <h2><span class="en">The boring parts, done for you</span><span class="tr">Sıkıcı kısımları o yapsın</span></h2>
+      <p class="sub en">Small models we trained ourselves and selected open source models, all running on your PC.</p>
+      <p class="sub tr">Kendi eğittiğimiz küçük modeller ve seçilmiş açık kaynak modeller; hepsi senin bilgisayarında çalışır.</p>
+
+      <div class="bento">
+        <article class="tile wide games">
+          <div class="tile-txt">
+            <h3><span class="en">Game moments</span><span class="tr">Oyun anları</span></h3>
+            <p class="en">Drop in a long recording. JinjaCut watches it, finds the kills, goals and shots, and compiles them into one edit.</p>
+            <p class="tr">Uzun bir kaydı at. JinjaCut izler; öldürme, gol ve şut anlarını bulup tek bir kurguda derler.</p>
+          </div>
+          <ul class="gamelist">
+            <li>Valorant</li><li>CS2</li><li>Fortnite</li><li>Apex Legends</li><li>Overwatch 2</li><li>PUBG</li><li>EA FC</li><li>Rocket League</li>
+          </ul>
+        </article>
+
+        <article class="tile beat">
+          <div class="viz" aria-hidden="true"><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="cuts"><i></i><i></i><i></i><i></i></div></div>
+          <h3><span class="en">Cut to the music</span><span class="tr">Şarkıyla montaj</span></h3>
+          <p class="en">Cuts land on the beat, with slow motion and transitions on the strong hits. Lyrics appear where the vocal really starts.</p>
+          <p class="tr">Kesimler vuruşa oturur, güçlü anlarda yavaş çekim ve geçiş gelir. Sözler vokalin gerçekten başladığı anda çıkar.</p>
+        </article>
+
+        <article class="tile subs">
+          <div class="viz" aria-hidden="true"><span class="kara"><span class="en"><b>this is</b> <b>where</b> it starts</span><span class="tr"><b>işte</b> <b>şimdi</b> başlıyor</span></span></div>
+          <h3><span class="en">Automatic subtitles</span><span class="tr">Otomatik altyazı</span></h3>
+          <p class="en">Speech becomes word by word subtitles. Vocals can be separated from the music.</p>
+          <p class="tr">Konuşma kelime kelime altyazıya döner. Vokal müzikten ayrılabilir.</p>
+        </article>
+
+        <article class="tile behind">
+          <div class="viz" aria-hidden="true"><span class="big">GG</span><span class="person"></span></div>
+          <h3><span class="en">Text behind people</span><span class="tr">Yazı kişinin arkasında</span></h3>
+          <p class="en">Separates people from the background, so a title can sit behind you.</p>
+          <p class="tr">Kişiyi arka plandan ayırır; başlık senin arkanda durabilir.</p>
+        </article>
+
+        <article class="tile shorts">
+          <div class="viz" aria-hidden="true"><span class="wide-frame"><span class="tall"><span class="face"></span></span></span></div>
+          <h3><span class="en">Shorts from long videos</span><span class="tr">Uzun videodan short</span></h3>
+          <p class="en">Finds short clips worth posting, turns them 9:16 and follows the face so it stays in frame.</p>
+          <p class="tr">Paylaşmaya değer kısa parçaları bulur, 9:16 yapar ve yüzü takip edip kadrajda tutar.</p>
+        </article>
+
+        <article class="tile full silence">
+          <div class="viz" aria-hidden="true"><svg viewBox="0 0 360 28" preserveAspectRatio="none"><path d="M1 12.0v4.0M5 5.7v16.6M9 7.4v13.1M13 8.7v10.5M17 3.8v20.3M21 5.4v17.2M25 12.0v4.0M29 8.4v11.3M33 10.6v6.7M37 6.8v14.4M41 1.5v25.0M45 7.1v13.9M49 12.0v4.0M53 12.0v4.0M57 12.0v4.1M61 4.1v19.8M65 1.6v24.8M69 9.2v9.7M73 12.0v4.0M77 11.6v4.8M81 11.2v5.6M85 2.4v23.1M89 13.2v1.6M93 13.2v1.6M97 13.2v1.6M101 13.2v1.6M105 13.2v1.6M109 13.2v1.6M113 13.2v1.6M117 13.2v1.6M121 13.2v1.6M125 13.2v1.6M129 13.2v1.6M133 13.2v1.6M137 9.1v9.7M141 6.0v16.0M145 3.2v21.5M149 11.2v5.6M153 8.7v10.5M157 9.8v8.3M161 9.4v9.2M165 2.8v22.4M169 3.4v21.1M173 12.0v4.0M177 11.7v4.7M181 12.0v4.0M185 7.7v12.6M189 1.1v25.8M193 5.5v17.0M197 12.0v4.0M201 12.0v4.0M205 12.0v4.0M209 5.4v17.1M213 1.8v24.4M217 8.0v12.1M221 10.4v7.1M225 8.3v11.4M229 12.0v4.0M233 13.2v1.6M237 13.2v1.6M241 13.2v1.6M245 13.2v1.6M249 13.2v1.6M253 13.2v1.6M257 13.2v1.6M261 13.2v1.6M265 8.1v11.7M269 3.3v21.4M273 6.9v14.3M277 11.0v5.9M281 8.7v10.7M285 10.6v6.8M289 5.6v16.9M293 1.6v24.8M297 8.8v10.5M301 11.9v4.2M305 12.0v4.0M309 11.0v6.0M313 2.9v22.2M317 2.4v23.2M321 10.5v7.1M325 12.0v4.0M329 11.7v4.5M333 9.6v8.9M337 1.8v24.4M341 5.0v18.0M345 10.5v7.0M349 8.9v10.3M353 10.4v7.1M357 7.6v12.8"/></svg><span class="gap g1"></span><span class="gap g2"></span></div>
+          <h3><span class="en">Silences and breaths, gone</span><span class="tr">Sessizlik ve nefes kesme</span></h3>
+          <p class="en">Detects pauses and breaths in your voice and removes them in one go.</p>
+          <p class="tr">Konuşmandaki duraklamaları ve nefesleri bulur, tek seferde temizler.</p>
+        </article>
+      </div>
     </div>
   </section>
 
-  <section class="section" id="paketler">
-    <h2 data-i18n="pricingH">Plans</h2>
-    <p class="sub" data-i18n="pricingSub"></p>
-    <div class="tiers seg" role="tablist">
-      <button type="button" class="on" data-tier="pro" data-i18n="tierPro">Pro</button>
-      <button type="button" data-tier="pro_plus" data-i18n="tierPlus">Pro+</button>
-    </div>
-    <div class="plans" id="plans"></div>
-    <label class="consent"><input type="checkbox" id="consent" /> <span data-i18n="consent"></span> <a href="/jinjacut/yasal/" data-i18n="consentLink">Read</a></label>
-    <p class="hint" data-i18n="vat"></p>
-
-    <h3 data-i18n="cmpH">Compare</h3>
-    <div class="tablewrap">
-      <table class="cmp">
-        <thead><tr><th data-i18n="cmpFeature">Feature</th><th class="c" data-i18n="cmpFree">Free</th><th class="c">Pro</th><th class="c">Pro+</th></tr></thead>
-        <tbody id="cmp"></tbody>
-      </table>
-    </div>
-  </section>
-
+  <!-- STUDIO -->
   <section class="section">
-    <h2 data-i18n="faqH">FAQ</h2>
-    <h3 data-i18n="q1"></h3><p class="sub" data-i18n="a1"></p>
-    <h3 data-i18n="q2"></h3><p class="sub" data-i18n="a2"></p>
-    <h3 data-i18n="q3"></h3><p class="sub" data-i18n="a3"></p>
-    <h3 data-i18n="q4"></h3><p class="sub" data-i18n="a4"></p>
+    <div class="wrap">
+      <p class="kicker"><span class="en">Studio</span><span class="tr">Stüdyo</span></p>
+      <h2><span class="en">A real editing desk underneath</span><span class="tr">Altında gerçek bir kurgu masası</span></h2>
+      <p class="sub en">AI helps, but you stay in control. Everything is on a timeline you can edit frame by frame.</p>
+      <p class="sub tr">Yapay zekâ yardım eder, kontrol sende kalır. Her şey kare kare düzenleyebildiğin bir zaman çizelgesinde.</p>
+      <ul class="studio">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><rect x="3" y="10" width="12" height="4" rx="1.5"/><rect x="3" y="16" width="15" height="4" rx="1.5"/></svg>
+          <b><span class="en">Multi layer timeline</span><span class="tr">Çok katmanlı zaman çizelgesi</span></b>
+          <span class="en">Video, audio, text, sticker and effect layers with snapping, ripple delete and undo.</span><span class="tr">Video, ses, metin, çıkartma ve efekt katmanları; yapışma, ripple silme, geri al.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18c4 0 5-12 9-12s5 12 9 12"/><path d="m12 3 2 3-2 3-2-3z"/></svg>
+          <b><span class="en">Keyframes and curves</span><span class="tr">Anahtar kare ve eğriler</span></b>
+          <span class="en">Animate position, scale, rotation and opacity with a bezier curve editor.</span><span class="tr">Konum, ölçek, döndürme ve opaklığı bezier eğri düzenleyiciyle canlandır.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 13 17 8"/><path d="M3.5 17a9 9 0 1 1 17 0"/></svg>
+          <b><span class="en">Speed from 0.25× to 4×</span><span class="tr">0,25× ile 4× arası hız</span></b>
+          <span class="en">Plus freeze frame, reverse, stabilization and audio fades.</span><span class="tr">Ayrıca dondurma, ters çevirme, stabilizasyon ve ses geçişleri.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="10" r="5.5"/><circle cx="15" cy="10" r="5.5"/><circle cx="12" cy="15" r="5.5"/></svg>
+          <b><span class="en">Transitions, colour, text styles</span><span class="tr">Geçiş, renk, yazı stilleri</span></b>
+          <span class="en">Colour settings and ready filters, text effects, stickers and templates.</span><span class="tr">Renk ayarları ve hazır filtreler, metin efektleri, çıkartmalar ve şablonlar.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 4v16M4 9h5M4 15h5M15 9l3 3-3 3"/></svg>
+          <b><span class="en">Fast, hardware export</span><span class="tr">Hızlı, donanımla dışa aktarma</span></b>
+          <span class="en">Uses NVENC, Quick Sync or AMF when your graphics card has them, and keeps going in the background.</span><span class="tr">Ekran kartında varsa NVENC, Quick Sync ya da AMF kullanır; arka planda sürmeye devam eder.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          <b><span class="en">Smooth with long videos</span><span class="tr">Uzun videoda akıcı</span></b>
+          <span class="en">Long footage gets a light preview copy; the export always uses your original file.</span><span class="tr">Uzun kayıtlar için hafif bir önizleme kopyası hazırlanır; dışa aktarma her zaman orijinal dosyayı kullanır.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PRIVACY -->
+  <section class="section">
+    <div class="wrap">
+      <div class="privacy">
+        <div class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/><circle cx="12" cy="15.5" r="1.4"/></svg></div>
+        <div>
+          <h2><span class="en">No cloud. Your footage stays home.</span><span class="tr">Bulut yok. Görüntülerin evde kalır.</span></h2>
+          <ul class="ticks">
+            <li><span class="en">Every AI model runs on your computer. No video, audio or text is sent out.</span><span class="tr">Bütün yapay zekâ modelleri bilgisayarında çalışır. Hiçbir video, ses ya da metin dışarı gönderilmez.</span></li>
+            <li><span class="en">AI features come as add on packs you can install, turn off or remove.</span><span class="tr">Yapay zekâ özellikleri istediğin gibi kurup kapatıp kaldırabildiğin eklenti paketleridir.</span></li>
+            <li><span class="en">They use at most half of your processor and memory, so your PC stays usable.</span><span class="tr">İşlemcinin ve belleğin en fazla yarısını kullanır; bilgisayarın kullanılabilir kalır.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOON -->
+  <section class="section last">
+    <div class="wrap">
+      <div class="soon">
+        <img src="/assets/img/apps/jinjacut.svg" alt="" width="72" height="72" />
+        <h2><span class="en">JinjaCut is coming soon</span><span class="tr">JinjaCut çok yakında</span></h2>
+        <p class="en">For Windows 10 and 11. When it is ready, the download will be right here on this page.</p>
+        <p class="tr">Windows 10 ve 11 için. Hazır olduğunda indirme bağlantısı tam burada, bu sayfada olacak.</p>
+        <p class="note en">The app's interface is in Turkish.</p>
+        <div class="actions center">
+          <a class="btn" href="/apps/"><span class="en">Try our web apps meanwhile</span><span class="tr">Bu arada web uygulamalarımızı dene</span> <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+    </div>
   </section>
 </main>
 
 <footer class="foot">
   <div class="wrap foot-in">
+    <span>© JinjaGames</span>
     <a href="/">jinjagames.com</a>
-    <a href="/jinjacut/yasal/" data-i18n="footLegal">Sales agreement and refunds</a>
-    <a href="/privacy/" data-i18n="footPrivacy">Privacy</a>
-    <span data-i18n="footNote"></span>
+    <a href="/apps/"><span class="en">Web apps</span><span class="tr">Web uygulamaları</span></a>
+    <a href="/privacy/"><span class="en">Privacy</span><span class="tr">Gizlilik</span></a>
   </div>
 </footer>
-<div id="toasts" class="toasts" aria-live="polite" role="status"></div>
-<script type="module" src="/jinjacut/home.js?v=1"></script>
+<script type="module" src="/jinjacut/home.js?v=2"></script>
 </body>
 </html>

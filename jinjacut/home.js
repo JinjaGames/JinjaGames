@@ -1,29 +1,13 @@
-import { DOWNLOAD_URL } from './config.js';
-import { apply, wire } from './i18n.js';
-import { loadPlans, renderCompare, renderPlans } from './pricing.js';
+import { wire } from './i18n.js';
 
-let tier = 'pro';
+wire();
 
-function draw() {
-  renderPlans(document.getElementById('plans'), tier);
-  renderCompare(document.getElementById('cmp'));
+/* Bölümler ekrana girerken hafifçe belirsin (hareket azaltma açıksa CSS bunu kapatır). */
+const items = document.querySelectorAll('.tile, .studio li, .cmds li, .privacy, .soon');
+if ('IntersectionObserver' in window) {
+  items.forEach((el) => el.classList.add('rv'));
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -8% 0px' });
+  items.forEach((el) => io.observe(el));
 }
-
-const dl = document.getElementById('dl');
-if (DOWNLOAD_URL) {
-  dl.href = DOWNLOAD_URL;
-  dl.setAttribute('data-i18n', 'ctaDownload');
-} else {
-  dl.removeAttribute('href');
-  dl.setAttribute('aria-disabled', 'true');
-}
-
-document.querySelectorAll('[data-tier]').forEach((b) => b.addEventListener('click', () => {
-  tier = b.getAttribute('data-tier');
-  document.querySelectorAll('[data-tier]').forEach((x) => x.classList.toggle('on', x === b));
-  draw();
-}));
-
-wire(draw);
-apply();
-loadPlans().then(draw);
