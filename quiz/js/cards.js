@@ -1,24 +1,24 @@
 // Ana sayfa sekmeleri, raflar ve quiz kartları (Sayı Quizi kartları dahil), arama sonuçları, lobi ekranı.
 import { ANIME_QUIZZES } from "./anime.js?v=fbea8bda";
-import { prime, stopClip } from "./audio.js?v=4ba6d657";
+import { prime, stopClip } from "./audio.js?v=bc273e7a";
 import { maskName } from "./badwords.js?v=6a18ca32";
-import { drawTracks, kindName, pick } from "./detail.js?v=4158764d";
+import { drawTracks, kindName, pick } from "./detail.js?v=95642fb7";
 import { MAX_PLAYERS } from "./engine.js?v=98b84e63";
 import { isFav } from "./favs.js?v=b3c9dccd";
-import { paint } from "./live.js?v=decebd16";
+import { paint } from "./live.js?v=63550be1";
 import { MIXES, customLists, realPic } from "./music.js?v=9d038163";
 import { NUMCATS } from "./numdata.js?v=3b722d65";
-import { PERSONAS } from "./persona-data.js?v=eb406d2b";
+import { PERSONAS } from "./persona-data.js?v=69d908c7";
 import { RANK_CATS, RANK_QUIZZES } from "./rank.js?v=21c8d514";
-import { animateCounts, rankingHtml, readyHtml } from "./results.js?v=a2cbe271";
+import { animateCounts, rankingHtml, readyHtml } from "./results.js?v=51b9a9f0";
 import { TART, TCATS, TRIVIA } from "./trivia.js?v=407248e6";
 import { $, app, esc, ic, lvl, num, skCards, skRows, store, ui } from "./ui.js?v=16ba48e1";
-import { avatar, lastCore, lastSig, mode, setLastCore, setLastSig, view } from "./main.js?v=6ec6cf2c";
-import { suggHtml } from "./session.js?v=c0a16ce8";
-import { playsTag } from "./tracking.js?v=d48a0a5c";
-import { NUM_LISTS, allLists, cover, favBtn, hue } from "./home.js?v=a1eb4f57";
-import { boardFlip, boardPos, gameHtml, historyHtml, keepInputs, liveBoardHtml, lobPickHtml, lobSel } from "./game.js?v=092df229";
-import { sheetCtx } from "./sheets.js?v=17456743";
+import { avatar, lastCore, lastSig, mode, setLastCore, setLastSig, view } from "./main.js?v=92c1f95b";
+import { suggHtml } from "./session.js?v=a91a30fb";
+import { playsTag } from "./tracking.js?v=b8fb43cf";
+import { NUM_LISTS, allLists, cover, favBtn, hue } from "./home.js?v=d8d5fda7";
+import { boardFlip, boardPos, gameHtml, historyHtml, keepInputs, liveBoardHtml, lobPickHtml, lobSel } from "./game.js?v=8e69e717";
+import { sheetCtx } from "./sheets.js?v=58681235";
 
 // ---------- Sayı Quizi kartları ----------
 export const numBest = (id) => num(store.get("jqNumBest", {})[id]);
@@ -41,12 +41,12 @@ export function keepVisible(sel, root = app) {
 export const TABS = [
   ["Keşfet", "compass", "Ne oynamak istersin?", "Her türden seçmeler", "#ff5b3a"],
   ["Müzik", "music", "Ne dinlemek istersin?", "Kesitten şarkıyı bil", "#ff8a3d"],
-  ["Sıralama", "list-ordered", "En çok dinlenenleri doğru sırala", "İlk 5'i doğru diz", "#ffc23d"],
-  ["Tersten", "rewind", "Tersten dinle, şarkıyı bil", "Şarkı tersten çalar", "#c46bff"],
-  ["Anime", "tv", "Anime'yi ne kadar biliyorsun?", "Karakter, kapak, opening", "#ff4f8b"],
   ["Trivia", "circle-help", "Ne kadar biliyorsun?", "Bilgi yarışması", "#3dc7ff"],
-  ["Sayı", "hash", "Hangisi daha büyük?", "Hangisi büyük, seriyi bozma", "#2fd3a6"],
   ["Kişilik", "smile-plus", "Kişilik testleri", "Her cevap sonucu değiştirir", "#ff9ad5"],
+  ["Tersten", "rewind", "Tersten dinle, şarkıyı bil", "Şarkı tersten çalar", "#c46bff"],
+  ["Sıralama", "list-ordered", "En çok dinlenenleri doğru sırala", "İlk 5'i doğru diz", "#ffc23d"],
+  ["Sayı", "hash", "Hangisi daha büyük?", "Hangisi büyük, seriyi bozma", "#2fd3a6"],
+  ["Anime", "tv", "Anime'yi ne kadar biliyorsun?", "Karakter, kapak, opening", "#ff4f8b"],
   ["Topluluk", "users", "Topluluğun quizleri", "Oyuncuların yaptıkları", "#8aa4ff"],
   ["Favoriler", "heart", "Favorilerin", "Kalplediğin quizler", "#ff4f6d"],
   ["Senin", "bookmark", "Senin quizlerin", "Kaydettiklerin", "#b8b3c4"],

@@ -6,7 +6,7 @@ import { TCATS, TART, EMOJIS, T_MIN, T_MAX, cleanItems, cleanCat, cleanEmoji, is
 import { cleanOps, RANK_PTS } from "./engine.js?v=98b84e63";
 import { isBadName, isBadText } from "./badwords.js?v=6a18ca32";
 import { quizSlug, slugify } from "./slug.js?v=52460850";
-import { initI18n } from "./i18n.js?v=164398d0";
+import { initI18n } from "./i18n.js?v=9add520b";
 import { rankItems } from "./rank.js?v=21c8d514";
 import { OP_MIN } from "./community.js?v=6a3b6e91";
 

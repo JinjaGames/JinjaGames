@@ -1,16 +1,32 @@
 // Kişilik testleri ekranı (tek kişilik; lobide oynanmaz, sıralaması yok). Veriler ve puanlama: persona-data.js.
 // İçerik iki dilli yazıldığı için seçili dilde doğrudan çizilir ([data-noi18n]); arayüz metinleri i18n sözlüğünden.
-import { AXES, PERSONAS, personaResult } from "./persona-data.js?v=eb406d2b";
-import { LANG } from "./i18n.js?v=164398d0";
+// Görseller: Google Noto hareketli emojileri (fonts.gstatic.com, CC BY 4.0); yüklenemezse düz emoji kalır.
+// Soru ekranında hiçbir şey yer değiştirmez: görsel, soru ve şık kutularının ölçüleri sabittir.
+import { AXES, PERSONAS, personaResult } from "./persona-data.js?v=69d908c7";
+import { LANG } from "./i18n.js?v=9add520b";
 import { sfx } from "./sfx.js?v=6879311b";
 import { app, esc, ic, store, toast } from "./ui.js?v=16ba48e1";
-import { pushScreen, render, screen, setScreen } from "./main.js?v=6ec6cf2c";
+import { pushScreen, render, screen, setScreen } from "./main.js?v=92c1f95b";
+import { allLists, cover } from "./home.js?v=d8d5fda7";
+import { plays } from "./plays.js?v=1cb9ce5a";
+import { confetti } from "./results.js?v=51b9a9f0";
 
-export let pz = null; // { t, at, ans, phase: "intro" | "q" | "done" }
+export let pz = null; // { t, at, ans, phase: "intro" | "q" | "done", fresh }
 export const setPz = (v) => (pz = v);
 const L = (pair) => (LANG === "en" ? pair[1] || pair[0] : pair[0]);
 const N = (s) => `<span data-noi18n>${esc(s)}</span>`;
 const pct = (v) => (Number.isInteger(v) ? v : v.toFixed(1)).toString().replace(".", LANG === "en" ? "." : ",");
+const pctTxt = (v) => (LANG === "en" ? `${pct(v)}%` : `%${pct(v)}`);
+
+// ---------- hareketli emoji ----------
+const code = (e) => [...e].map((c) => c.codePointAt(0).toString(16)).filter((h) => h !== "fe0f").join("_");
+/** Hareketli emoji (sabit boyutlu kutu; resim gelmezse aynı yerde düz emoji görünür). */
+export const anim = (e, size = 96, cls = "") =>
+  `<span class="pzA ${cls}" style="--s:${size}px" aria-hidden="true"><img src="https://fonts.gstatic.com/s/e/notoemoji/latest/${code(e)}/512.webp" alt="" width="${size}" height="${size}" decoding="async" data-e="${esc(e)}"></span>`;
+document.addEventListener("error", (ev) => {
+  const img = ev.target;
+  if (img?.tagName === "IMG" && img.parentElement?.classList.contains("pzA")) img.replaceWith(Object.assign(document.createElement("b"), { textContent: img.dataset.e || "" }));
+}, true);
 
 /** Bu tarayıcıda en son çıkan sonuç (kartta "Sonucun: …" olarak görünür). */
 export const lastPersona = (id) => {
@@ -22,7 +38,7 @@ export const lastPersona = (id) => {
 export function personaCard(t, k = 0) {
   const last = lastPersona(t.id);
   return `<button class="pzCard" data-persona="${esc(t.id)}" style="--i:${Math.min(k, 20)};--h:${t.hue}">
-    <span class="pzCardArt"><span class="pzEmo">${t.emoji}</span></span>
+    <span class="pzCardArt">${anim(t.emoji, 40)}</span>
     <span class="pzCardTxt"><b data-noi18n>${esc(L(t.name))}</b><small>${last ? `${ic("check")}Sonucun: ${N(`${last.e} ${L(last.n)}`)}` : "10 soru · tek kişilik"}</small></span>
   </button>`;
 }
@@ -38,26 +54,39 @@ export function startPersona(id) {
   scrollTo({ top: 0 });
 }
 
+let busy = false; // seçilen şık kısa bir an işaretli görünsün, çift dokunuş iki soruyu atlamasın
 export function personaAct(a, v) {
-  if (!pz) return;
+  if (!pz || busy) return;
+  const phase = pz.phase;
   if (a === "begin") { pz.phase = "q"; pz.at = 0; pz.ans = []; }
   else if (a === "ans") {
     pz.ans[pz.at] = Number(v);
     sfx("tick");
-    if (pz.at < pz.t.q.length - 1) pz.at++;
-    else {
-      pz.phase = "done";
-      const res = personaResult(pz.t, pz.ans);
-      const all = store.get("jqPersona", {});
-      all[pz.t.id] = { i: res.ranked[0].i, at: Date.now() };
-      store.set("jqPersona", all);
-      sfx("go");
-    }
+    busy = true;
+    document.querySelectorAll(".pzOpt").forEach((b, i) => b.classList.toggle("on", i === Number(v)));
+    setTimeout(() => {
+      busy = false;
+      if (!pz) return;
+      if (pz.at < pz.t.q.length - 1) pz.at++;
+      else {
+        pz.phase = "done";
+        pz.fresh = true;
+        const res = personaResult(pz.t, pz.ans);
+        const all = store.get("jqPersona", {});
+        all[pz.t.id] = { i: res.ranked[0].i, at: Date.now() };
+        store.set("jqPersona", all);
+        sfx("go");
+        scrollTo({ top: 0 });
+      }
+      render();
+    }, 240);
+    return;
   } else if (a === "back") { if (pz.at > 0) pz.at--; else pz.phase = "intro"; }
+  else if (a === "jump") { if (Number(v) <= pz.ans.length) pz.at = Number(v); }
   else if (a === "again") { pz.phase = "q"; pz.at = 0; pz.ans = []; }
   else if (a === "share") return share();
   render();
-  scrollTo({ top: 0 });
+  if (pz.phase !== phase) scrollTo({ top: 0 });
 }
 
 function share() {
@@ -69,16 +98,50 @@ function share() {
   navigator.clipboard?.writeText(txt).then(() => toast("Sonucun kopyalandı."), () => toast(txt));
 }
 
-const pctTxt = (v) => (LANG === "en" ? `${pct(v)}%` : `%${pct(v)}`);
+// ---------- yan paneller (geniş ekranda) ----------
+function leftPanel(t) {
+  const steps = t.q.map((q, i) => {
+    const a = pz.ans[i];
+    const st = pz.phase === "done" || a != null ? "done" : "";
+    const cur = pz.phase === "q" && i === pz.at ? " cur" : "";
+    const can = pz.phase === "q" && i <= pz.ans.length && i !== pz.at;
+    return `<li class="${st}${cur}"><button ${can ? `data-pz="jump" data-v="${i}"` : "disabled"}><span class="pzDot">${a != null ? "ABCD"[a] : i + 1}</span><span class="pzStepQ" data-noi18n>${esc(L(q))}</span></button></li>`;
+  }).join("");
+  return `<aside class="pzSide pzLeft">
+    <div class="pzSideCard"><span class="pzSideHead">${anim(t.emoji, 44)}<b data-noi18n>${esc(L(t.name))}</b></span>
+      <ol class="pzSteps">${steps}</ol>
+      <p class="pzSideNote">${ic("sliders-horizontal")}<span>Her cevap sonucu değiştirir</span></p>
+    </div>
+  </aside>`;
+}
+function pickQuizzes(t) {
+  // tekrar çizimlerde aynı kalsın: en çok oynananlardan, teste göre sabit bir kaydırmayla
+  const ls = allLists().filter((l) => !l.daily && l.genre !== "Senin" && l.genre !== "Topluluk").sort((a, b) => plays(b.id) - plays(a.id)).slice(0, 24);
+  if (!ls.length) return [];
+  const k = [...t.id].reduce((s, c) => s + c.charCodeAt(0), 0);
+  return Array.from({ length: Math.min(4, ls.length) }, (_, i) => ls[(k + i * 5) % ls.length]);
+}
+function rightPanel(t) {
+  const others = PERSONAS.filter((x) => x.id !== t.id).slice(0, 6);
+  const qs = pickQuizzes(t);
+  return `<aside class="pzSide pzRight">
+    <div class="pzSideCard"><h3>${ic("smile-plus")}Diğer kişilik testleri</h3>
+      ${others.map((x) => `<button class="pzMini" data-persona="${esc(x.id)}" style="--h:${x.hue}">${anim(x.emoji, 30)}<span data-noi18n>${esc(L(x.name))}</span></button>`).join("")}
+    </div>
+    ${qs.length ? `<div class="pzSideCard"><h3>${ic("sparkles")}Bunları da dene</h3>
+      ${qs.map((l) => `<button class="pzMini quiz" data-list="${esc(l.id)}">${cover(l, "pzMiniImg")}<span data-noi18n>${esc(l.name)}</span></button>`).join("")}
+    </div>` : ""}
+  </aside>`;
+}
 
 export function renderPersona() {
   if (!pz) return setScreen("home"), render();
   const t = pz.t;
-  const head = `<div class="pzTop"><button class="icon" data-go="home" aria-label="Ana sayfa">${ic("x")}</button><span class="pzTitle">${t.emoji} ${N(L(t.name))}</span>${pz.phase === "q" ? `<span class="pzStep"><b>${pz.at + 1}</b>/${t.q.length}</span>` : "<span></span>"}</div>`;
+  const head = `<div class="pzTop"><button class="icon" data-go="home" aria-label="Ana sayfa">${ic("x")}</button><span class="pzTitle">${N(L(t.name))}</span><span class="pzStep">${pz.phase === "q" ? `<b>${pz.at + 1}</b>/${t.q.length}` : ""}</span></div>`;
   let body = "";
   if (pz.phase === "intro") {
     body = `<div class="pzIntro">
-      <span class="pzBig">${t.emoji}</span>
+      ${anim(t.emoji, 120, "float")}
       <h1 data-noi18n>${esc(L(t.name))}</h1>
       <p data-noi18n>${esc(L(t.intro))}</p>
       <ul class="pzRules">
@@ -91,18 +154,24 @@ export function renderPersona() {
   } else if (pz.phase === "q") {
     const q = t.q[pz.at];
     body = `<div class="pzQ">
-      <div class="pzBar" role="progressbar" aria-valuemin="0" aria-valuemax="${t.q.length}" aria-valuenow="${pz.at}"><i style="width:${(pz.at / t.q.length) * 100}%"></i></div>
-      <h2 data-noi18n>${esc(L(q))}</h2>
-      <div class="pzOpts">${q[2].map((o, i) => `<button class="pzOpt${pz.ans[pz.at] === i ? " on" : ""}" data-pz="ans" data-v="${i}"><span class="pzKey">${"ABCD"[i]}</span><span data-noi18n>${esc(L(o))}</span></button>`).join("")}</div>
-      <button class="btn ghost sm pzBack" data-pz="back">${ic("arrow-left")}${pz.at ? "Önceki soru" : "Başa dön"}</button>
+      <div class="pzBar" role="progressbar" aria-valuemin="0" aria-valuemax="${t.q.length}" aria-valuenow="${pz.at}"><i style="width:${((pz.at + 1) / t.q.length) * 100}%"></i></div>
+      <div class="pzStage">
+        <div class="pzVis">${anim(q[3] || t.emoji, 92, "pop")}</div>
+        <h2 data-noi18n>${esc(L(q))}</h2>
+      </div>
+      <div class="pzOpts">${q[2].map((o, i) => `<button class="pzOpt${pz.ans[pz.at] === i ? " on" : ""}" data-pz="ans" data-v="${i}"><span class="pzKey">${"ABCD"[i]}</span><span class="pzOptT" data-noi18n>${esc(L(o))}</span></button>`).join("")}</div>
+      <div class="pzNav"><button class="btn ghost sm" data-pz="back">${ic("arrow-left")}${pz.at ? "Önceki soru" : "Başa dön"}</button></div>
     </div>`;
   } else {
     const res = personaResult(t, pz.ans);
     const [top, ...rest] = res.ranked;
+    const fresh = pz.fresh;
+    pz.fresh = false;
     body = `<div class="pzRes">
-      <div class="pzHero" style="--h:${t.hue}">
+      ${fresh ? confetti() : ""}
+      <div class="pzHero">
         <span class="kicker">Sonucun</span>
-        <span class="pzBig">${top.r.e}</span>
+        ${anim(top.r.e, 128, "float")}
         <h1 data-noi18n>${esc(L(top.r.n))}</h1>
         <span class="pzMatch"><span data-noi18n>${pctTxt(top.match)}</span> <span>eşleşme</span></span>
         <p data-noi18n>${esc(L(top.r.d))}</p>
@@ -114,7 +183,12 @@ export function renderPersona() {
         ${rest.map((x) => `<div class="pzNear"><span>${x.r.e} ${N(L(x.r.n))}</span><span class="pzNearBar"><i style="width:${x.match}%"></i></span><em>${pctTxt(x.match)}</em></div>`).join("")}
       </section>
       <div class="pzBtns"><button class="btn primary lg" data-pz="again">${ic("rotate-ccw")}Tekrar çöz</button><button class="btn soft lg" data-pz="share">${ic("copy")}Sonucu kopyala</button><button class="btn ghost lg" data-do="personaHome">Diğer testler</button></div>
+      <section class="pzMore"><h3>${ic("smile-plus")}Başka bir test çöz</h3><div class="pzGrid">${PERSONAS.filter((x) => x.id !== t.id).map(personaCard).join("")}</div></section>
     </div>`;
   }
-  app.innerHTML = `<section class="pz" style="--h:${t.hue}">${head}${body}</section>`;
+  app.innerHTML = `<section class="pzWrap" style="--h:${t.hue}">
+    ${leftPanel(t)}
+    <section class="pz">${head}${body}</section>
+    ${rightPanel(t)}
+  </section>`;
 }
