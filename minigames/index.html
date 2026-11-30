@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: https://lh3.googleusercontent.com; font-src 'self'; frame-src https://accounts.google.com/gsi/; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://accounts.google.com/gsi/ wss://relay.damus.io wss://nos.lol wss://relay.primal.net wss://nostr.mom wss://offchain.pub; media-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="referrer" content="no-referrer" />
+<title>JinjaMiniGames | 10 mini games to play with friends</title>
+<meta name="description" content="JinjaMiniGames: 10 turn based mini games in lobbies for 2 to 4 players: public or private, with a room code, or on one device. Fleet Hunt, Drop Four, Triad, Diagonal Draughts, Box Claim, Flipside, Stone Pits, Five Line, Island and Last Stone. Free, account optional. Arkadaşlarınla 2-4 kişilik lobilerde 10 mini oyun." />
+<meta name="robots" content="index,follow" />
+<link rel="canonical" href="https://jinjagames.com/minigames/" />
+<meta name="theme-color" content="#FCFAF8" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0E0C0D" media="(prefers-color-scheme: dark)" />
+<link rel="icon" type="image/svg+xml" href="/assets/img/apps/jinjaminigames.svg" />
+<link rel="apple-touch-icon" href="../favicon-j-shuriken-180.png?v=2" />
+<meta property="og:title" content="JinjaMiniGames | 10 mini games for 2 to 4 players" />
+<meta property="og:description" content="Mini games for you and your friends: public or private lobbies for 2 to 4 players, or one device. Account optional." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://jinjagames.com/minigames/" />
+<meta property="og:image" content="https://jinjagames.com/JinjaGamesBanner.png" />
+<link rel="preload" as="font" type="font/woff2" href="../assets/fonts/space-grotesk-latin-700.woff2" crossorigin />
+<link rel="preload" as="font" type="font/woff2" href="../assets/fonts/inter-latin-400.woff2" crossorigin />
+<link rel="stylesheet" href="../assets/fonts.css?v=20261012d" />
+<script src="boot.js?v=1"></script>
+<link rel="stylesheet" href="mg.css?v=2" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"JinjaMiniGames","url":"https://jinjagames.com/minigames/","applicationCategory":"GameApplication","operatingSystem":"Any","inLanguage":["en","tr"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"JinjaGames","url":"https://jinjagames.com/"}}
+</script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+<header class="top" id="top">
+  <div class="top-in">
+    <a class="brand" href="/" aria-label="JinjaGames">
+      <img class="brand-logo" src="../brand-mark.png" alt="" width="30" height="30" />
+      <span class="brand-name">JinjaGames</span>
+    </a>
+    <span class="slash" aria-hidden="true">/</span>
+    <a class="product" href="./" aria-label="JinjaMiniGames"><img src="/assets/img/apps/jinjaminigames.svg" alt="" width="28" height="28"><b>Jinja</b><i>MiniGames</i></a>
+    <div class="top-end">
+      <button class="acctbtn" id="btn-acct" type="button" data-i18n-attr="aria-label:account,title:account"><span class="av" id="acct-av"></span><span class="acct-lbl" id="acct-lbl" data-i18n="signIn">Sign in</span></button>
+      <button class="langbtn" id="btn-lang" type="button" data-i18n-attr="aria-label:langSwitch,title:langSwitch"><span id="lang-cur">EN</span></button>
+      <button class="iconbtn" id="btn-theme" type="button" data-i18n-attr="aria-label:themeSwitch,title:themeSwitch">
+        <svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2 12h2.4M19.6 12H22M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <noscript><p class="notice">JinjaMiniGames needs JavaScript. / JinjaMiniGames için JavaScript gerekir.</p></noscript>
+
+  <section class="hero" id="hero">
+    <p class="eyebrow" data-i18n="eyebrow">Web · two players · nothing to install</p>
+    <h1 data-i18n="h1">10 head to head mini games for you and a friend.</h1>
+    <p class="lead" data-i18n="lead">Pick a game, open a room and send the code to a friend.</p>
+    <ul class="chips">
+      <li data-i18n="chip1">Online or on one device</li>
+      <li data-i18n="chip2">No account, no ads</li>
+      <li data-i18n="chip3">Comfortable on phones</li>
+    </ul>
+  </section>
+
+  <!-- HOME -->
+  <section id="view-home" class="view">
+    <form class="joinbar" id="join-form" autocomplete="off">
+      <label for="join-code" data-i18n="joinTitle">Got a room code?</label>
+      <div class="joinrow">
+        <input id="join-code" class="codein" type="text" maxlength="12" spellcheck="false" autocapitalize="characters" inputmode="text" data-i18n-attr="placeholder:joinPh" />
+        <button class="btn p" type="submit" data-i18n="joinGo">Join</button>
+      </div>
+      <p class="err" id="join-err" hidden role="alert"></p>
+    </form>
+    <section class="lobbies" aria-labelledby="lb-title">
+      <div class="sec-head"><h2 class="sec" id="lb-title" data-i18n="openLobbies">Open lobbies</h2>
+        <button class="btn g sm" id="lb-refresh" type="button" data-i18n="refresh">Refresh</button></div>
+      <div class="lblist" id="lb-list" aria-live="polite"></div>
+    </section>
+    <h2 class="sec" data-i18n="gamesTitle">Games</h2>
+    <div class="ggrid" id="games"></div>
+  </section>
+
+  <!-- SETUP -->
+  <section id="view-setup" class="view" hidden>
+    <div class="card">
+      <div class="setup-head" id="setup-head"></div>
+      <label class="field"><span data-i18n="nameLabel">Your name</span><input id="name1" type="text" maxlength="24" autocomplete="nickname" /></label>
+      <div class="opts">
+        <div class="field"><span data-i18n="capLabel">Number of players</span><div class="seg" id="cap-seg" role="group"></div>
+          <small class="hint" id="cap-hint"></small></div>
+        <label class="switch"><input type="checkbox" id="opt-pub" /><span class="sw" aria-hidden="true"></span><span><b data-i18n="pubLabel">Public lobby</b><small data-i18n="pubHint">Listed on this page so anyone can join.</small></span></label>
+        <label class="field"><span data-i18n="pwLabel">Password (optional)</span><input id="opt-pw" type="password" maxlength="40" autocomplete="new-password" data-i18n-attr="placeholder:pwPh" /></label>
+      </div>
+      <div class="paths">
+        <button class="path primary" id="go-online" type="button">
+          <span class="path-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="12" r="3"/><path d="M9 12h6"/></svg></span>
+          <b data-i18n="setupOnline">Open a lobby</b><span data-i18n="setupOnlineD">Invite friends with the code or link.</span>
+        </button>
+        <button class="path" id="go-local" type="button">
+          <span class="path-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span>
+          <b data-i18n="setupLocal">Play on this device</b><span data-i18n="setupLocalD">Take turns on one screen.</span>
+        </button>
+      </div>
+      <h3 class="sub" data-i18n="rulesTitle">Rules</h3>
+      <ol class="rules" id="setup-rules"></ol>
+      <div class="actions"><button class="btn g" id="setup-back" type="button" data-i18n="back">Back</button></div>
+    </div>
+  </section>
+
+  <!-- LOBBY -->
+  <section id="view-lobby" class="view" hidden>
+    <div class="card lobby">
+      <div class="lb-top">
+        <div class="lb-game" id="lb-game"></div>
+        <button class="btn sm" id="lb-pick" type="button" data-i18n="changeGame">Change game</button>
+      </div>
+      <div class="lb-code">
+        <div><p class="eyebrow" data-i18n="roomCode">Lobby code</p><output class="bigcode mono" id="lb-code" aria-live="polite"></output></div>
+        <div class="actions">
+          <button class="btn p" id="lb-copy" type="button" data-i18n="copyCode">Copy code</button>
+          <button class="btn" id="lb-link" type="button" data-i18n="copyLink">Copy link</button>
+          <button class="btn" id="lb-share" type="button" hidden data-i18n="share">Share</button>
+        </div>
+      </div>
+      <div class="lb-tags" id="lb-tags"></div>
+      <h3 class="sub"><span data-i18n="players">Players</span> <span class="mono" id="lb-count"></span></h3>
+      <ul class="members" id="lb-members"></ul>
+      <div class="lb-host" id="lb-host">
+        <div class="field"><span data-i18n="capLabel">Number of players</span><div class="seg" id="lb-cap" role="group"></div></div>
+        <label class="switch"><input type="checkbox" id="lb-pub" /><span class="sw" aria-hidden="true"></span><span><b data-i18n="pubLabel">Public lobby</b><small data-i18n="pubHint">Listed so anyone can join.</small></span></label>
+      </div>
+      <p class="status" id="lb-status" aria-live="polite"></p>
+      <div class="actions">
+        <button class="btn p" id="lb-start" type="button" data-i18n="start">Start</button>
+        <button class="btn g" id="lb-leave" type="button" data-i18n="leave">Leave lobby</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GUEST JOIN -->
+  <section id="view-join" class="view" hidden>
+    <form class="card center" id="jn-form" autocomplete="off">
+      <h2 data-i18n="joinRoom">Join the room</h2>
+      <output class="bigcode mono" id="jn-code"></output>
+      <p class="hint" data-i18n="joinRoomHint">A friend invited you to a game.</p>
+      <label class="field narrow"><span data-i18n="nameLabel">Your name</span><input id="jn-name" type="text" maxlength="24" autocomplete="nickname" /></label>
+      <label class="field narrow" id="jn-pw-wrap" hidden><span data-i18n="pwNeeded">This lobby has a password</span><input id="jn-pw" type="password" maxlength="40" autocomplete="off" /></label>
+      <div class="actions mid">
+        <button class="btn p" id="jn-go" type="submit" data-i18n="joinGo">Join</button>
+        <button class="btn g" id="jn-cancel" type="button" data-i18n="cancel">Cancel</button>
+      </div>
+      <p class="status" id="jn-status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <!-- PLAY -->
+  <section id="view-play" class="view" hidden>
+    <div class="pl-top">
+      <div class="pl-game" id="pl-game"></div>
+      <span class="conn" id="conn" hidden></span>
+    </div>
+    <div class="players" id="players"></div>
+    <p class="watchers" id="watchers"></p>
+    <p class="status" id="status" aria-live="polite"></p>
+    <p class="note" id="note" aria-live="polite"></p>
+    <div class="stage">
+      <div class="board" id="board"></div>
+      <div class="curtain" id="curtain" hidden>
+        <b id="curtain-title"></b>
+        <p id="curtain-hint"></p>
+        <button class="btn p" id="curtain-go" type="button" data-i18n="curtainGo">Ready, show me</button>
+      </div>
+    </div>
+    <div class="actions mid pl-acts">
+      <button class="btn p" id="btn-rematch" type="button" hidden data-i18n="rematch">Rematch</button>
+      <button class="btn" id="btn-lobby" type="button" hidden data-i18n="toLobby">Back to lobby</button>
+      <button class="btn" id="btn-switch" type="button" data-i18n="switchGame">Change game</button>
+      <button class="btn g" id="btn-leave" type="button" data-i18n="leave">Leave room</button>
+    </div>
+    <details class="card rulesbox">
+      <summary data-i18n="rules">Rules</summary>
+      <ol class="rules" id="pl-rules"></ol>
+    </details>
+  </section>
+
+  <section class="info" id="info">
+    <h2 data-i18n="infoHow">How it works</h2>
+    <ol class="how">
+      <li data-i18n="how1">Pick a game and press "Invite a friend".</li>
+      <li data-i18n="how2">Your friend types the code or opens the link.</li>
+      <li data-i18n="how3">When a game ends, play a rematch or switch games.</li>
+    </ol>
+    <h2 data-i18n="infoNet">Privacy</h2>
+    <p data-i18n="netText">We run no server.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a href="/" data-i18n="footHome">jinjagames.com</a>
+    <a href="/apps/" data-i18n="footApps">All web apps</a>
+    <a href="/privacy/" data-i18n="footPrivacy">Privacy</a>
+    <span data-i18n="footNote">JinjaMiniGames · no cookies, no tracking.</span>
+  </div>
+</footer>
+
+<dialog id="pick" aria-labelledby="pick-title">
+  <div class="dlg">
+    <div class="card-head"><h2 id="pick-title" data-i18n="pickGame">Pick a game</h2>
+      <button class="iconbtn" id="pick-close" type="button" data-i18n-attr="aria-label:close,title:close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <p class="hint" data-i18n="pickHint">The game you pick starts right away for both of you.</p>
+    <div class="ggrid one" id="pick-list"></div>
+  </div>
+</dialog>
+
+<dialog id="acct" aria-labelledby="acct-title">
+  <div class="dlg">
+    <div class="card-head"><h2 id="acct-title" data-i18n="account">Account</h2>
+      <button class="iconbtn" id="acct-close" type="button" data-i18n-attr="aria-label:close,title:close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div id="acct-out">
+      <p class="hint" data-i18n="acctWhy">Optional.</p>
+      <div class="gbtn" id="acct-google"></div>
+      <p class="err" id="acct-err" hidden></p>
+    </div>
+    <div id="acct-in" hidden>
+      <div class="who"><span class="av big" id="acct-photo"></span><div><b id="acct-name"></b><small class="hint" data-i18n="acctSynced">Signed in with Google.</small></div></div>
+    </div>
+    <label class="field"><span data-i18n="nameLabel">Your name</span><input id="acct-nm" type="text" maxlength="24" autocomplete="nickname" /></label>
+    <h3 class="sub" data-i18n="statsTitle">Your stats</h3>
+    <div class="stats" id="acct-stats"></div>
+    <p class="hint" data-i18n="acctPrivacy">Only your name and stats are stored.</p>
+    <div class="actions"><button class="btn g" id="acct-signout" type="button" hidden data-i18n="signOut">Sign out</button></div>
+  </div>
+</dialog>
+
+<div id="toasts" class="toasts" aria-live="polite" role="status"></div>
+<script type="module" src="js/app.js?v=2"></script>
+</body>
+</html>

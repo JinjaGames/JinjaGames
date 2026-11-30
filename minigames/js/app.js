@@ -1,0 +1,819 @@
+// JinjaMiniGames: oyun seçimi, 2-4 kişilik lobiler (özel / herkese açık / şifreli), aynı cihazda oyun, hesap.
+import { GAMES, byId } from "./games/index.js";
+import { hostRoom, guestRoom, newCode, validCode, cleanCode, cleanName, cleanPhoto, myPid, PID } from "./net.js";
+import { announceLobby, listLobbies } from "./lobbies.js";
+import { initAccount, onAccount, account, googleButton, signOut, record, totals, localName, setName, photo } from "./account.js";
+import { t, L, getLang, setLangCode, applyI18n } from "./i18n.js";
+import { h } from "./games/util.js";
+
+const $ = (id) => document.getElementById(id);
+const root = document.documentElement;
+const store = (st) => ({
+  get(k) { try { return st.getItem(k); } catch { return null; } },
+  set(k, v) { try { v == null ? st.removeItem(k) : st.setItem(k, v); } catch {} },
+});
+const ls = store(window.localStorage);
+const ss = store(window.sessionStorage);
+const rand32 = () => crypto.getRandomValues(new Uint32Array(1))[0];
+const myName = () => localName() || "";
+
+/* ---------- dil / tema ---------- */
+function setLang(l) {
+  setLangCode(l);
+  root.setAttribute("data-lang", getLang());
+  root.lang = getLang();
+  ls.set("jg_lang", getLang());
+  $("lang-cur").textContent = getLang().toUpperCase();
+  applyI18n();
+  renderHome();
+  renderAcctBtn();
+  if (pick) renderSetup();
+  if (S) renderAll();
+  if ($("acct").open) renderAcct();
+}
+const setTheme = (th) => { root.setAttribute("data-theme", th); ls.set("jg_theme", th); };
+$("btn-lang").addEventListener("click", () => setLang(getLang() === "tr" ? "en" : "tr"));
+$("btn-theme").addEventListener("click", () => setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark"));
+
+/* ---------- yardımcılar ---------- */
+function toast(msg) {
+  const e = h("div.toast", { text: msg });
+  $("toasts").append(e);
+  setTimeout(() => e.classList.add("out"), 2800);
+  setTimeout(() => e.remove(), 3300);
+}
+async function copy(text, btn) {
+  try { await navigator.clipboard.writeText(text); }
+  catch {
+    const ta = h("textarea", { style: "position:fixed;opacity:0" });
+    ta.value = text;
+    document.body.append(ta); ta.select();
+    try { document.execCommand("copy"); } catch {}
+    ta.remove();
+  }
+  if (btn) { const o = btn.textContent; btn.textContent = t("copied"); setTimeout(() => (btn.textContent = o), 1500); }
+}
+const VIEWS = ["view-home", "view-setup", "view-lobby", "view-join", "view-play"];
+function show(v) {
+  const was = document.body.dataset.view;
+  for (const id of VIEWS) $(id).hidden = id !== v;
+  document.body.dataset.view = v;
+  $("hero").hidden = v !== "view-home";
+  $("info").hidden = v !== "view-home";
+  if (was !== v) window.scrollTo({ top: 0 });
+  if (v === "view-home") { if (was !== v) refreshLobbies(); } else clearInterval(lbTimer);
+}
+const iconEl = (G) => { const e = h("span.gic", { style: `--a:${G.accent}` }); e.innerHTML = G.icon; return e; };
+const npText = (G) => (G.players[0] === G.players[1] ? "2" : `${G.players[0]}-${G.players[1]}`);
+// Oyuncu simgesi: Google fotoğrafı ya da adın baş harfi
+function avatar(name, ph, cls = "") {
+  const e = h("span.av" + cls);
+  if (cleanPhoto(ph)) e.append(h("img", { src: ph, alt: "", referrerpolicy: "no-referrer", loading: "lazy" }));
+  else e.textContent = (name || "?").trim().charAt(0).toLocaleUpperCase() || "?";
+  return e;
+}
+function seg(el, values, cur, disabledFn, onPick) {
+  el.replaceChildren(...values.map((v) => h("button" + (v === cur ? ".on" : ""), {
+    type: "button", disabled: disabledFn?.(v) || false, "aria-pressed": String(v === cur), onclick: () => onPick(v),
+  }, String(v))));
+}
+
+/* ---------- hesap ---------- */
+function renderAcctBtn() {
+  const u = account();
+  const av = avatar(myName() || "?", photo());
+  av.id = "acct-av";
+  av.hidden = !u;
+  $("acct-av").replaceWith(av);
+  $("acct-lbl").textContent = u ? myName() || t("account") : t("signIn");
+  $("btn-acct").classList.toggle("in", !!u);
+}
+function renderAcct() {
+  const u = account();
+  $("acct-out").hidden = !!u;
+  $("acct-in").hidden = !u;
+  $("acct-signout").hidden = !u;
+  $("acct-nm").value = myName();
+  if (u) {
+    const av = avatar(myName(), photo(), ".big");
+    av.id = "acct-photo";
+    $("acct-photo").replaceWith(av);
+    $("acct-name").textContent = myName() || u.name;
+  } else {
+    $("acct-err").hidden = true;
+    const fail = () => { $("acct-err").textContent = t("googleFail"); $("acct-err").hidden = false; };
+    googleButton($("acct-google"), { light: root.getAttribute("data-theme") !== "dark", lang: getLang(), fail }).catch(fail);
+  }
+  const tot = totals();
+  const rows = GAMES.filter((G) => tot[G.id]).map((G) => h("tr", null,
+    h("th", { scope: "row" }, iconEl(G), h("span", { text: L(G.name) })),
+    h("td", { text: String(tot[G.id].w) }), h("td", { text: String(tot[G.id].l) }), h("td", { text: String(tot[G.id].d) })));
+  $("acct-stats").replaceChildren(rows.length
+    ? h("table", null, h("thead", null, h("tr", null, h("th", { scope: "col" }),
+        h("th", { scope: "col", title: t("stWl"), text: t("stW") }), h("th", { scope: "col", title: t("stLl"), text: t("stL") }), h("th", { scope: "col", title: t("stDl"), text: t("stD") }))), h("tbody", null, rows))
+    : h("p.hint", { text: t("statsNone") }));
+}
+$("btn-acct").addEventListener("click", () => { renderAcct(); $("acct").showModal(); });
+$("acct-close").addEventListener("click", () => $("acct").close());
+$("acct-signout").addEventListener("click", () => signOut().then(() => { renderAcct(); renderAcctBtn(); }));
+$("acct-nm").addEventListener("change", () => {
+  setName($("acct-nm").value);
+  renderAcctBtn();
+  announceName();
+});
+function announceName() {
+  if (S?.mode === "guest") S.net?.send({ t: "req", k: "name", name: myName() });
+  if (S?.mode === "host") { const m = member(myPid); if (m && myName()) { m.name = myName(); hostSync(); } }
+}
+onAccount(() => {
+  renderAcctBtn();
+  if ($("acct").open) renderAcct();
+  if (pick) $("name1").value = myName();
+});
+
+/* ---------- ana sayfa ---------- */
+let pick = null;
+function renderHome() {
+  $("games").replaceChildren(...GAMES.map((G) => h("button.gcard", { type: "button", style: `--a:${G.accent}`, onclick: () => openSetup(G.id) },
+    iconEl(G),
+    h("span.gtx", null, h("b", { text: L(G.name) }), h("small", { text: L(G.tag) })),
+    h("span.np", { text: npText(G), title: t("capLabel") }),
+    h("i.go", { "aria-hidden": "true", text: "→" }))));
+  renderLobbyList();
+}
+let lbData = null, lbBusy = false, lbTimer = 0;
+function renderLobbyList() {
+  const el = $("lb-list");
+  if (!lbData) { el.replaceChildren(h("p.hint", { text: t("lbLoading") })); return; }
+  const rows = lbData.map((l) => {
+    const G = byId(l.game);
+    if (!G) return null;
+    const full = l.players >= l.max;
+    return h("div.lbrow" + (full ? ".full" : ""), { style: `--a:${G.accent}` },
+      iconEl(G),
+      h("span.gtx", null, h("b", { text: L(G.name) }), h("small", { text: t("lbHost", { n: l.host }) })),
+      h("span.tags", null,
+        l.lock ? h("span.tag", { text: t("lbLock") }) : null,
+        l.phase === "game" ? h("span.tag", { text: t("lbInGame") }) : null,
+        h("span.cnt.mono", { text: `${l.players}/${l.max}` })),
+      full ? h("span.tag.full", { text: t("lbFull") })
+        : h("button.btn.p.sm", { type: "button", onclick: () => { joinLock = l.lock; location.hash = l.code; } }, t("lbJoin")));
+  }).filter(Boolean);
+  el.replaceChildren(...(rows.length ? rows : [h("p.hint", { text: t("lbEmpty") })]));
+}
+function refreshLobbies() {
+  clearInterval(lbTimer);
+  lbTimer = setInterval(() => { if (!document.hidden && document.body.dataset.view === "view-home") loadLobbies(); }, 20000);
+  loadLobbies();
+}
+async function loadLobbies() {
+  if (lbBusy) return;
+  lbBusy = true;
+  $("lb-refresh").disabled = true;
+  try { lbData = await listLobbies(); } catch { lbData = []; }
+  lbBusy = false;
+  $("lb-refresh").disabled = false;
+  renderLobbyList();
+}
+$("lb-refresh").addEventListener("click", loadLobbies);
+let joinLock = false;
+$("join-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const c = cleanCode($("join-code").value);
+  if (!validCode(c)) { $("join-err").textContent = t("badCode"); $("join-err").hidden = false; return; }
+  joinLock = false;
+  location.hash = c;
+});
+$("join-code").addEventListener("input", () => { $("join-err").hidden = true; });
+
+/* ---------- kurulum ---------- */
+let setupCap = 2;
+function openSetup(id) {
+  pick = byId(id);
+  setupCap = Math.min(Math.max(setupCap, pick.players[0]), 4);
+  renderSetup();
+  show("view-setup");
+}
+function renderSetup() {
+  const G = pick;
+  $("setup-head").replaceChildren(iconEl(G), h("div", null,
+    h("p.eyebrow", { text: G.players[1] === 2 ? t("players2") : `${npText(G)} ${getLang() === "tr" ? "kişi" : "players"}` }),
+    h("h2", { text: L(G.name) }), h("p.hint", { text: L(G.tag) })));
+  $("setup-rules").replaceChildren(...L(G.rules).map((r) => h("li", { text: r })));
+  $("name1").value = myName();
+  seg($("cap-seg"), [2, 3, 4], setupCap, null, (v) => { setupCap = v; renderSetup(); });
+  $("cap-hint").textContent = G.players[1] === 2 ? (setupCap > 2 ? t("capHint2") : "") : t("capHintN", { a: G.players[0], b: G.players[1] });
+}
+$("name1").addEventListener("change", () => { setName($("name1").value); renderAcctBtn(); });
+$("setup-back").addEventListener("click", () => { pick = null; show("view-home"); });
+$("go-local").addEventListener("click", () => { setName($("name1").value); startLocal(pick.id, Math.min(setupCap, pick.players[1])); });
+$("go-online").addEventListener("click", () => {
+  setName($("name1").value);
+  startHost({ g: pick.id, cap: setupCap, pub: $("opt-pub").checked, pw: $("opt-pw").value.slice(0, 40) });
+  $("opt-pw").value = "";
+});
+
+/* ---------- oturum ----------
+   Çevrimiçi lobi (kurucuda yetkili kopya, misafirlerde kurucudan gelen görünüm):
+   lob = { code, cap, pub, lock, host, members: [{ id, name, photo, on }], game, results: [{ g, w, seats }], want: [pid] }
+   round = { g, seed, first, n, seats: [pid...], moves: [[hamle, koltuk], ...] }   (koltuk = oyundaki oyuncu sırası)
+   Aynı cihazda: lob yok; round.seats = ["L0", "L1", ...], adlar S.names'te. */
+let S = null;
+
+const member = (id) => S?.lob?.members.find((m) => m.id === id) || null;
+function seatNames() {
+  if (!S?.round) return [];
+  if (S.mode === "local") return S.names.slice(0, S.round.seats.length);
+  return S.round.seats.map((id) => member(id)?.name || t("defName"));
+}
+function save() {
+  if (!S) return ss.set("jmgSess", null);
+  const keep = { mode: S.mode, code: S.code, lob: S.lob, round: S.round, names: S.names, results: S.results, priv: S.priv, privKey: S.privKey, recorded: S.recorded, lastN: S.lastN, prevSeats: S.prevSeats };
+  if (S.mode === "host") Object.assign(keep, { pw: S.pw, keys: S.keys, kicked: S.kicked });
+  ss.set("jmgSess", JSON.stringify(keep));
+}
+const loadSaved = () => { try { return JSON.parse(ss.get("jmgSess") || "null"); } catch { return null; } };
+
+/** round'dan oyun durumunu kurar */
+function rebuild() {
+  if (!S.round) { S.G = null; S.s = null; S.seat = -1; return; }
+  const G = byId(S.round.g);
+  S.G = G;
+  const n = S.round.seats.length;
+  let s = G.init(S.round.seed, S.round.first, n);
+  for (const [m, p] of S.round.moves) s = G.apply(s, m, p);
+  S.s = s;
+  S.seat = S.mode === "local" ? null : S.round.seats.indexOf(myPid);
+  const key = S.code + ":" + S.round.g + ":" + S.round.n + ":" + S.round.seed;
+  if (S.privKey !== key) {
+    S.privKey = key;
+    S.priv = Array(n).fill(null);
+    if (G.privInit) for (const p of S.mode === "local" ? [...Array(n).keys()] : S.seat >= 0 ? [S.seat] : []) S.priv[p] = G.privInit();
+    S.sent = new Set();
+    S.mem = {};
+    S.viewer = -1;
+  }
+  S.priv ||= Array(n).fill(null);
+  S.sent ||= new Set();
+  S.mem ||= {};
+}
+
+/* ---------- aynı cihaz ---------- */
+function startLocal(g, n) {
+  closeNet();
+  const tr = getLang() === "tr";
+  S = { mode: "local", code: null, lob: null, names: [myName() || t("p1"), t("p2"), tr ? "Oyuncu 3" : "Player 3", tr ? "Oyuncu 4" : "Player 4"], round: null, results: [] };
+  localRound(g, n);
+  show("view-play");
+}
+function localRound(g, n) {
+  const prev = S.round;
+  if (prev && S.s?.over) S.results.push({ g: prev.g, w: S.s.over.w >= 0 ? "L" + S.s.over.w : null });
+  const G = byId(g);
+  n = Math.max(G.players[0], Math.min(G.players[1], n ?? prev?.seats.length ?? 2));
+  const num = (prev?.n || 0) + 1;
+  S.round = { g, seed: rand32(), first: (num - 1) % n, n: num, seats: Array.from({ length: n }, (_, i) => "L" + i), moves: [] };
+  S.waiting = false;
+  rebuild();
+  save();
+  renderAll();
+}
+
+/* ---------- kurucu ---------- */
+const gone = new Map();
+function startHost(opt, resume) {
+  closeNet();
+  if (resume) {
+    S = { ...resume, mode: "host", kicked: resume.kicked || [], keys: resume.keys || {} };
+    for (const m of S.lob.members) m.on = m.id === myPid;
+  } else {
+    const code = newCode();
+    S = {
+      mode: "host", code, pw: opt.pw || "", keys: {}, kicked: [], lastN: 0, prevSeats: null,
+      lob: { code, cap: opt.cap, pub: !!opt.pub, lock: !!opt.pw, host: myPid, members: [{ id: myPid, name: myName() || t("defName"), photo: photo(), on: true }], game: opt.g, results: [], want: [] },
+      round: null,
+    };
+  }
+  rebuild();
+  history.replaceState(null, "", "#" + S.code);
+  S.net = hostRoom(S.code, {
+    onHello(x) {
+      if (S.kicked.includes(x.pid)) return { err: "kicked" };
+      let m = member(x.pid);
+      if (m) {
+        if (S.keys[x.pid] && S.keys[x.pid] !== x.key) return { err: "taken" };
+      } else {
+        if (S.pw && x.pw !== S.pw) return { err: x.pw ? "badpw" : "pw" };
+        if (S.lob.members.length >= S.lob.cap) return { err: "full" };
+        m = { id: x.pid, name: x.name || t("guestName"), photo: "", on: true };
+        S.lob.members.push(m);
+        toast(t("joined", { n: m.name }));
+      }
+      S.keys[x.pid] = x.key;
+      m.on = true;
+      if (x.name) m.name = x.name;
+      m.photo = x.photo;
+      clearTimeout(gone.get(x.pid));
+      return null;
+    },
+    onJoined() { hostSync(); runAuto(); },
+    onMsg(pid, m) { hostMsg(pid, m); },
+    onLeave(pid) {
+      const m = member(pid);
+      if (!m) return;
+      m.on = false;
+      hostSync();
+      // uzun süre dönmeyen ve oyunda olmayan oyuncu lobiden düşer (yeri boşalır)
+      clearTimeout(gone.get(pid));
+      gone.set(pid, setTimeout(() => { const x = member(pid); if (S?.mode === "host" && x && !x.on && !seatedLive(pid)) removeMember(pid); }, 90000));
+    },
+    snapshot: () => ({ ...S.lob, round: S.round }), // şifre ve anahtarlar asla gitmez
+  });
+  save();
+  announce(true);
+  show(S.round ? "view-play" : "view-lobby");
+  renderAll();
+}
+const seatedLive = (pid) => !!(S.round && S.s && !S.s.over && S.round.seats.includes(pid));
+function hostSync() {
+  save();
+  S.net?.snapAll();
+  renderAll();
+  announceSoon();
+}
+let annT = 0;
+function announceSoon() { clearTimeout(annT); annT = setTimeout(() => announce(), 2500); }
+function announce(force) {
+  if (!S || S.mode !== "host") return;
+  if (!S.lob.pub && !S.annWas) return;
+  if (!S.lob.pub) S.annWas = false; else S.annWas = true;
+  void force;
+  announceLobby(S.code, {
+    open: S.lob.pub, lock: S.lob.lock, phase: S.round && S.s && !S.s.over ? "game" : "lobby", game: S.round?.g || S.lob.game,
+    host: member(myPid)?.name, players: S.lob.members.length, max: S.lob.cap,
+  });
+}
+setInterval(() => { if (S?.mode === "host" && S.lob.pub) announce(true); }, 60000);
+
+function removeMember(pid) {
+  const m = member(pid);
+  if (!m || pid === myPid) return;
+  S.lob.members = S.lob.members.filter((x) => x.id !== pid);
+  S.lob.want = (S.lob.want || []).filter((x) => x !== pid);
+  delete S.keys[pid];
+  if (seatedLive(pid)) { toast(t("abandoned", { n: m.name })); endRound(); show("view-lobby"); }
+  else toast(t("left", { n: m.name }));
+  hostSync();
+}
+function hostMsg(pid, m) {
+  if (m.t === "mv") {
+    if (!S.round || !S.s) return;
+    const seat = S.round.seats.indexOf(pid);
+    if (seat < 0) return S.net.send({ t: "err" }, pid);
+    let ns;
+    try { ns = S.G.apply(S.s, m.m, seat); } catch { return S.net.send({ t: "err" }, pid); }
+    commit(m.m, seat, ns);
+  } else if (m.t === "req") {
+    if (m.k === "rematch" && S.s?.over) {
+      if (!(S.lob.want || []).includes(pid)) toast(t("rematchWant", { n: member(pid)?.name || "" }));
+      S.lob.want = [...new Set([...(S.lob.want || []), pid])];
+      hostSync();
+    } else if (m.k === "name") {
+      const x = member(pid), n = cleanName(m.name);
+      if (x && n && n !== x.name) { x.name = n; hostSync(); }
+    } else if (m.k === "snap") S.net.snapAll();
+  } else if (m.t === "leave") removeMember(pid);
+}
+// koltuk seçimi: kazanan kalır, bekleyenler girer, kalanlar sıraya geçer; bağlı olanlar önce
+function pickSeats(G) {
+  const ids = S.lob.members.map((m) => m.id);
+  const k = Math.min(G.players[1], ids.length);
+  let q = ids;
+  if (S.prevSeats) {
+    const last = S.lob.results.at(-1);
+    const w = last && last.w && ids.includes(last.w) && S.prevSeats.includes(last.w) ? last.w : null;
+    const waiting = ids.filter((id) => !S.prevSeats.includes(id));
+    const seated = S.prevSeats.filter((id) => ids.includes(id) && id !== w);
+    q = [...(w ? [w] : []), ...waiting, ...seated];
+  }
+  const on = (id) => member(id)?.on;
+  q = [...q.filter(on), ...q.filter((id) => !on(id))];
+  return q.slice(0, k);
+}
+function endRound() {
+  if (!S.round) return;
+  if (S.s?.over) S.lob.results = [...S.lob.results, { g: S.round.g, w: S.s.over.w >= 0 ? S.round.seats[S.s.over.w] : null, seats: S.round.seats }].slice(-80);
+  S.prevSeats = S.round.seats;
+  S.round = null;
+  rebuild();
+}
+function hostStart(g) {
+  const G = byId(g);
+  if (S.lob.members.filter((m) => m.on).length < G.players[0]) { toast(t("needMore", { n: G.players[0] })); return; }
+  endRound();
+  const seats = pickSeats(G);
+  S.lastN = (S.lastN || 0) + 1;
+  S.round = { g, seed: rand32(), first: (S.lastN - 1) % seats.length, n: S.lastN, seats, moves: [] };
+  S.lob.game = g;
+  S.lob.want = [];
+  S.waiting = false;
+  rebuild();
+  show("view-play");
+  hostSync();
+  runAuto();
+}
+function hostToLobby() {
+  endRound();
+  S.lob.want = [];
+  show("view-lobby");
+  hostSync();
+}
+
+/* ---------- misafir ---------- */
+let joinCode = null;
+function openJoin(code) {
+  closeNet();
+  S = null;
+  joinCode = code;
+  $("jn-code").textContent = code;
+  $("jn-name").value = myName();
+  $("jn-pw").value = "";
+  $("jn-pw-wrap").hidden = !joinLock;
+  $("jn-status").textContent = "";
+  $("jn-status").className = "status";
+  $("jn-go").disabled = false;
+  show("view-join");
+}
+$("jn-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  setName($("jn-name").value);
+  renderAcctBtn();
+  const pw = $("jn-pw").value.slice(0, 40);
+  if (S?.mode === "guest" && S.net && !S.lob) { S.net.retry({ name: myName() || t("guestName"), pw }); setJoinStatus(t("connecting"), true); return; }
+  startGuest(joinCode, null, pw);
+});
+$("jn-cancel").addEventListener("click", () => leave());
+function setJoinStatus(msg, wait) {
+  $("jn-status").textContent = msg;
+  $("jn-status").className = "status" + (wait ? " wait" : " err");
+}
+
+function startGuest(code, resume, pw = "") {
+  closeNet();
+  S = resume ? { ...resume, mode: "guest" } : { mode: "guest", code, lob: null, round: null };
+  S.conn = false;
+  S.waiting = false;
+  if (S.lob) { rebuild(); show(S.round ? "view-play" : "view-lobby"); renderAll(); }
+  else {
+    show("view-join");
+    setJoinStatus(t("connecting"), true);
+    clearTimeout(S.slow);
+    S.slow = setTimeout(() => { if (S && !S.lob && S.mode === "guest") setJoinStatus(t("slowConn"), true); }, 20000);
+  }
+  history.replaceState(null, "", "#" + code);
+  S.net = guestRoom(code, { name: myName() || t("guestName"), photo: photo(), pw }, {
+    onSnap(v) { guestSnap(v); },
+    onMsg(m) {
+      if (m.t === "mv") {
+        if (!S.round || m.n !== S.round.n) return void S.net.send({ t: "req", k: "snap" });
+        if (m.i < S.round.moves.length) return;
+        if (m.i > S.round.moves.length) return void S.net.send({ t: "req", k: "snap" });
+        let ns;
+        try { ns = S.G.apply(S.s, m.m, m.p | 0); } catch { return void S.net.send({ t: "req", k: "snap" }); }
+        S.waiting = false;
+        commit(m.m, m.p | 0, ns);
+      } else if (m.t === "err") { S.waiting = false; S.ghost = null; toast(t("illegal")); renderAll(); }
+    },
+    onDenied(r) {
+      const key = "den_" + r;
+      const msg = t(key) === key ? t("bye") : t(key);
+      if (S.lob) { toast(msg); return leave(true); }
+      clearTimeout(S.slow);
+      setJoinStatus(msg, false);
+      if (r === "pw" || r === "badpw") { $("jn-pw-wrap").hidden = false; $("jn-pw").focus(); }
+    },
+    onHostLost() { S.conn = false; renderAll(); },
+    onBye() { toast(t("bye")); leave(true); },
+  });
+}
+// kurucudan gelen lobi durumunu doğrulayıp alır
+function guestSnap(v) {
+  if (!v || typeof v !== "object" || v.code !== S.code || !Array.isArray(v.members)) return;
+  const members = v.members.slice(0, 4).filter((m) => m && PID.test(m.id)).map((m) => ({ id: m.id, name: cleanName(m.name) || t("defName"), photo: cleanPhoto(m.photo), on: !!m.on }));
+  if (!members.some((m) => m.id === myPid)) return;
+  let round = null;
+  const r = v.round, G = r && byId(r.g);
+  if (G && Array.isArray(r.seats) && Array.isArray(r.moves) && r.seats.every((id) => PID.test(id)) && r.seats.length >= G.players[0] && r.seats.length <= G.players[1]) {
+    round = { g: r.g, seed: r.seed >>> 0, first: Math.max(0, Math.min(r.seats.length - 1, r.first | 0)), n: r.n | 0, seats: r.seats, moves: r.moves.filter(Array.isArray).map(([m, p]) => [m, p | 0]) };
+  }
+  const prevN = S.round?.n;
+  S.lob = {
+    code: v.code, cap: Math.max(2, Math.min(4, v.cap | 0)), pub: !!v.pub, lock: !!v.lock, host: PID.test(v.host) ? v.host : "",
+    members, game: byId(v.game) ? v.game : "triad",
+    results: (Array.isArray(v.results) ? v.results : []).slice(-80).map((x) => ({ g: x?.g, w: PID.test(x?.w) ? x.w : null })),
+    want: (Array.isArray(v.want) ? v.want : []).filter((x) => PID.test(x)),
+  };
+  S.round = round;
+  try { rebuild(); } catch { S.round = null; rebuild(); }
+  S.conn = true;
+  S.waiting = false;
+  S.ghost = null;
+  clearTimeout(S.slow);
+  save();
+  const want = round ? "view-play" : "view-lobby";
+  if (document.body.dataset.view !== want || (round && prevN !== round.n)) show(want);
+  renderAll();
+  runAuto();
+}
+
+function closeNet() {
+  if (S?.net) { try { S.net.close({ quiet: true }); } catch {} }
+  if (S) S.net = null;
+}
+function leave(quiet) {
+  if (S?.mode === "host" && S.lob?.pub) announceLobby(S.code, { open: false, game: S.lob.game, players: 1, max: S.lob.cap });
+  if (S?.net) { try { S.net.close({ quiet: !!quiet }); } catch {} S.net = null; }
+  S = null;
+  joinCode = null;
+  save();
+  history.replaceState(null, "", location.pathname);
+  pick = null;
+  show("view-home");
+}
+
+/* ---------- hamleler ---------- */
+// Bu cihazda şu an kim oynuyor: aynı cihazda sırası gelen; çevrimiçi kendi koltuğum (izleyicide -1)
+function viewer() {
+  if (S.mode !== "local") return S.seat;
+  const a = S.G.actor ? S.G.actor(S.s) : S.s.turn;
+  return a ?? (S.viewer >= 0 ? S.viewer : 0);
+}
+function canAct() {
+  const s = S.s;
+  if (!s || s.over) return false;
+  if (S.mode === "local") return !curtainUp();
+  if (S.seat < 0 || S.waiting) return false;
+  if (S.mode === "guest" && !S.conn) return false;
+  return S.G.canAct ? S.G.canAct(s, S.seat) : s.turn === S.seat;
+}
+function act(m) {
+  if (!S || !canAct()) return;
+  const p = viewer();
+  let ns;
+  try { ns = S.G.apply(S.s, m, p); } catch { toast(t("illegal")); return; }
+  if (S.mode === "guest") {
+    if (!S.net.send({ t: "mv", m })) { toast(t("notConn")); return; }
+    S.waiting = true;
+    S.ghost = ns;
+    renderPlay();
+    return;
+  }
+  commit(m, p, ns);
+}
+function commit(m, p, ns) {
+  S.round.moves.push([m, p]);
+  S.s = ns;
+  S.ghost = null;
+  S.mem = {};
+  if (S.mode === "host") {
+    S.net.send({ t: "mv", n: S.round.n, i: S.round.moves.length - 1, m, p });
+    if (ns.over) announceSoon();
+  }
+  // istatistik: çevrimiçi oyunda oynayan için, tur başına bir kez
+  if (ns.over && S.mode !== "local" && S.seat >= 0) {
+    const key = S.code + ":" + S.round.n + ":" + S.round.seed;
+    if (S.recorded !== key) { S.recorded = key; record(S.round.g, ns.over.w === -1 ? "d" : ns.over.w === S.seat ? "w" : "l"); }
+  }
+  save();
+  renderPlay();
+  runAuto();
+}
+// Oyuncunun cihazının kendiliğinden yaptığı hamleler (ör. Deniz Savaşı'nda atışa yanıt)
+function runAuto() {
+  if (!S?.G?.auto || !S.s) return;
+  const ps = S.mode === "local" ? [...Array(S.round.seats.length).keys()] : S.seat >= 0 ? [S.seat] : [];
+  for (const p of ps) {
+    const m = S.G.auto(S.s, S.priv[p], p);
+    if (!m) continue;
+    const key = S.round.n + ":" + S.round.moves.length + ":" + p;
+    if (S.sent.has(key)) continue;
+    S.sent.add(key);
+    if (S.mode === "guest") { if (!S.net.send({ t: "mv", m })) S.sent.delete(key); return; }
+    let ns;
+    try { ns = S.G.apply(S.s, m, p); } catch { return; }
+    commit(m, p, ns);
+    return;
+  }
+}
+function setPriv(v) {
+  const p = viewer();
+  if (p < 0 || (S.G.canAct && !S.G.canAct(S.s, p))) return;
+  S.priv[p] = v;
+  save();
+  renderPlay();
+}
+
+/* ---------- ekranlar ---------- */
+function renderAll() {
+  if (!S) return;
+  if (S.lob) renderLobby();
+  if (S.round) renderPlay();
+}
+function wins(id) {
+  const rs = S.mode === "local" ? S.results || [] : S.lob.results;
+  let n = rs.filter((r) => r.w === id).length;
+  if (S.s?.over && S.s.over.w >= 0 && S.round.seats[S.s.over.w] === id) n++;
+  return n;
+}
+
+function renderLobby() {
+  const lob = S.lob, host = S.mode === "host";
+  const G = byId(lob.game);
+  $("lb-game").replaceChildren(iconEl(G), h("div", null, h("p.eyebrow", { text: G.players[1] === 2 ? t("players2") : `${npText(G)} ${getLang() === "tr" ? "kişi" : "players"}` }), h("h2", { text: L(G.name) })));
+  $("lb-pick").hidden = !host;
+  $("lb-code").textContent = S.code;
+  const link = location.origin + location.pathname + "#" + S.code;
+  $("lb-copy").onclick = (e) => copy(S.code, e.currentTarget);
+  $("lb-link").onclick = (e) => copy(link, e.currentTarget);
+  $("lb-share").hidden = !navigator.share;
+  $("lb-share").onclick = () => navigator.share({ title: "JinjaMiniGames", text: `${L(G.name)} · ${S.code}`, url: link }).catch(() => {});
+  $("lb-tags").replaceChildren(...[h("span.tag", { text: lob.pub ? t("tagPublic") : t("tagPrivate") }), lob.lock ? h("span.tag", { text: t("tagLock") }) : null,
+    S.mode === "guest" && !S.conn ? h("span.tag.warn", { text: t("hostLost") }) : null].filter(Boolean));
+  $("lb-count").textContent = `${lob.members.length}/${lob.cap}`;
+  const items = lob.members.map((m) => h("li.mem" + (m.on ? "" : ".off"), null,
+    avatar(m.name, m.photo),
+    h("span.nm", null, h("b", { text: m.name }),
+      m.id === lob.host ? h("small.role", { text: t("host") }) : null,
+      m.id === myPid ? h("small", { text: "(" + t("you") + ")" }) : null,
+      !m.on ? h("small.offl", { text: t("offline") }) : null),
+    h("span.sc", { title: t("score"), text: String(wins(m.id)) }),
+    host && m.id !== myPid ? h("button.btn.g.sm", { type: "button", onclick: () => {
+      if (!confirm(t("kickConfirm", { n: m.name }))) return;
+      S.kicked.push(m.id);
+      S.net.drop(m.id, "kicked");
+      removeMember(m.id);
+    } }, t("kick")) : null));
+  for (let i = lob.members.length; i < lob.cap; i++) items.push(h("li.mem.empty", null, h("span.av", { text: "+" }), h("span.nm", null, h("small", { text: t("slotEmpty") }))));
+  $("lb-members").replaceChildren(...items);
+  $("lb-host").hidden = !host;
+  if (host) {
+    seg($("lb-cap"), [2, 3, 4], lob.cap, (v) => v < lob.members.length, (v) => { lob.cap = v; hostSync(); });
+    $("lb-pub").checked = lob.pub;
+  }
+  const online = lob.members.filter((m) => m.on).length;
+  const seated = host ? pickSeats(G) : lob.members.slice(0, G.players[1]).map((m) => m.id);
+  const extra = lob.members.filter((m) => !seated.includes(m.id)).map((m) => m.name);
+  $("lb-start").hidden = !host;
+  $("lb-start").disabled = online < G.players[0];
+  $("lb-leave").textContent = host ? t("leaveHost") : t("leave");
+  $("lb-status").textContent = online < G.players[0] ? t("needMore", { n: G.players[0] })
+    : host ? (extra.length ? t("willWatch", { n: extra.join(", ") }) : t("readyStart")) : t("waitHost");
+  $("lb-status").className = "status" + (!host && online >= G.players[0] ? " wait" : "");
+}
+$("lb-pub").addEventListener("change", () => { if (S?.mode !== "host") return; S.lob.pub = $("lb-pub").checked; S.annWas = true; hostSync(); announce(true); });
+$("lb-start").addEventListener("click", () => { if (S?.mode === "host") hostStart(S.lob.game); });
+$("lb-leave").addEventListener("click", () => { if (S?.mode === "host" && S.lob.members.length > 1 && !confirm(t("closeConfirm"))) return; leave(); });
+$("lb-pick").addEventListener("click", () => openPicker(S.lob.game, (g) => { S.lob.game = g; hostSync(); }));
+
+function curtainUp() {
+  return S.mode === "local" && S.G.hidden && !S.s.over && viewer() !== S.viewer;
+}
+$("curtain-go").addEventListener("click", () => { S.viewer = viewer(); renderPlay(); });
+
+function statusText(s, ui) {
+  const custom = S.G.status?.(s, ui);
+  if (custom) return custom;
+  const names = ui.names;
+  if (s.over) {
+    if (s.over.w === -1) return t("draw");
+    if (S.mode === "local" || S.seat < 0) return t("wins", { n: names[s.over.w] });
+    return s.over.w === S.seat ? t("win") : t("lose");
+  }
+  if (S.mode === "local") return t("turnOf", { n: names[viewer()] });
+  if (S.waiting) return t("sending");
+  if (S.seat >= 0 && (S.G.canAct ? S.G.canAct(s, S.seat) : s.turn === S.seat)) return t("yourTurn");
+  return t("theirTurn", { n: names[s.turn] ?? "" });
+}
+
+function renderPlay() {
+  if (!S?.round || !S.G) return;
+  const G = S.G;
+  const s = S.ghost && S.waiting ? S.ghost : S.s;
+  const me = viewer();
+  const names = seatNames();
+  const n = S.round.seats.length;
+  const online = S.mode !== "local";
+  const ui = {
+    me: me < 0 ? 0 : me, n, local: !online, spectator: online && S.seat < 0,
+    flip: online && n === 2 && S.seat === 1,
+    can: canAct(), act, L, t, lang: getLang(), names, mem: S.mem, redraw: renderPlay,
+    priv: me >= 0 ? S.priv?.[me] || null : null, setPriv,
+  };
+  $("pl-game").replaceChildren(iconEl(G), h("div", null, h("h2", { text: L(G.name) }), h("p.eyebrow", { text: t("round", { n: S.round.n }) })));
+  const info = G.info ? G.info(s) : null;
+  const able = G.canAct ? [...Array(n).keys()].filter((p) => G.canAct(s, p)) : [s.turn];
+  const active = s.over ? -1 : !online ? me : able.length === 1 ? able[0] : -1;
+  $("players").dataset.n = n;
+  $("players").replaceChildren(...S.round.seats.map((id, p) => {
+    const mm = online ? member(id) : null;
+    return h("div.chip.p" + p + (active === p ? ".on" : "") + (s.over && s.over.w === p ? ".won" : "") + (s.out?.[p] ? ".out" : "") + (mm && !mm.on ? ".off" : ""), null,
+      h("span.pc.p" + p),
+      h("span.nm", null, h("b", { text: names[p] }), online && id === myPid ? h("small", { text: " (" + t("you") + ")" }) : null),
+      info ? h("span.cnt", { text: String(info[p]) }) : null,
+      h("span.sc", { title: t("score"), text: String(wins(id)) }));
+  }));
+  const watchers = online ? S.lob.members.filter((m) => !S.round.seats.includes(m.id)).map((m) => m.name) : [];
+  $("watchers").textContent = watchers.length ? t("watching", { n: watchers.join(", ") }) : "";
+  const st = $("status");
+  st.textContent = ui.spectator && !s.over ? t("spectating") + " · " + statusText(s, ui) : statusText(s, ui);
+  st.className = "status" + (s.over ? (s.over.w === -1 ? " draw" : !online || S.seat < 0 || s.over.w === S.seat ? " win" : " lose") : ui.can ? " go" : "");
+  const want = online ? (S.lob.want || []).map((id) => member(id)?.name).filter(Boolean) : [];
+  $("note").textContent = s.over && want.length ? t("rematchWant", { n: want.join(", ") }) : G.note ? G.note(s, ui) : "";
+
+  const pill = $("conn");
+  if (!online) pill.hidden = true;
+  else {
+    pill.hidden = false;
+    const ok = S.mode === "host" || S.conn;
+    const off = S.round.seats.map((id) => member(id)).filter((m) => m && !m.on).map((m) => m.name);
+    pill.className = "conn " + (ok && !off.length ? "ok" : "bad");
+    pill.textContent = !ok ? t("hostLost") : off.length ? `${off.join(", ")}: ${t("offline")}` : t("connOk") + " · " + S.code;
+  }
+
+  const board = $("board");
+  board.replaceChildren();
+  board.className = "board g-" + G.id + " n" + n;
+  const cur = curtainUp();
+  $("curtain").hidden = !cur;
+  if (cur) {
+    $("curtain-title").textContent = t("curtain", { n: names[me] });
+    $("curtain-hint").textContent = t("curtainHint", { n: names[me] });
+  } else {
+    G.render(board, s, ui);
+    if (!online && G.hidden) S.viewer = me;
+  }
+  const host = S.mode === "host", guest = S.mode === "guest";
+  $("btn-rematch").hidden = !s.over || (guest && S.seat < 0);
+  $("btn-rematch").textContent = guest ? t("rematchAsk") : t("rematch");
+  $("btn-lobby").hidden = !host;
+  $("btn-switch").hidden = online;
+  $("btn-leave").textContent = !online ? t("leaveLocal") : host ? t("leaveHost") : t("leave");
+  $("pl-rules").replaceChildren(...L(G.rules).map((r) => h("li", { text: r })));
+}
+
+$("btn-rematch").addEventListener("click", () => {
+  if (!S) return;
+  if (S.mode === "guest") { toast(S.net.send({ t: "req", k: "rematch" }) ? t("rematchSent") : t("notConn")); return; }
+  if (S.mode === "host") return hostStart(S.round.g);
+  localRound(S.round.g);
+});
+$("btn-lobby").addEventListener("click", () => {
+  if (S?.mode !== "host") return;
+  if (S.s && !S.s.over && S.round.moves.length && !confirm(t("toLobbyConfirm"))) return;
+  hostToLobby();
+});
+$("btn-leave").addEventListener("click", () => {
+  if (!S) return;
+  if (S.mode === "host" && S.lob.members.length > 1 && !confirm(t("closeConfirm"))) return;
+  if (S.mode === "local" && S.s && !S.s.over && S.round.moves.length && !confirm(t("leaveConfirm"))) return;
+  if (S.mode === "guest" && S.seat >= 0 && S.s && !S.s.over && S.round.moves.length && !confirm(t("leaveConfirm"))) return;
+  leave();
+});
+function openPicker(cur, onPick) {
+  $("pick-list").replaceChildren(...GAMES.map((G) => h("button.gcard.sm" + (G.id === cur ? ".cur" : ""), {
+    type: "button", style: `--a:${G.accent}`,
+    onclick: () => { $("pick").close(); onPick(G.id); },
+  }, iconEl(G), h("span.gtx", null, h("b", { text: L(G.name) }), h("small", { text: L(G.tag) })), h("span.np", { text: npText(G) }))));
+  $("pick").showModal();
+}
+$("btn-switch").addEventListener("click", () => openPicker(S.round.g, (g) => localRound(g, S.round.seats.length)));
+$("pick-close").addEventListener("click", () => $("pick").close());
+
+/* ---------- açılış ---------- */
+function route() {
+  const c = cleanCode(decodeURIComponent(location.hash.slice(1)));
+  if (location.hash.length > 1 && validCode(c)) {
+    if (S && S.code === c) return;
+    const saved = loadSaved();
+    if (saved && saved.code === c && saved.mode === "host" && saved.lob) return startHost(null, saved);
+    if (saved && saved.code === c && saved.mode === "guest" && saved.lob) return startGuest(c, saved);
+    return openJoin(c);
+  }
+  if (S && S.mode !== "local") return;
+  if (!S) {
+    const saved = loadSaved();
+    if (saved && saved.mode === "local" && saved.round && byId(saved.round.g)) {
+      S = { ...saved, results: saved.results || [] };
+      rebuild();
+      show("view-play");
+      return renderPlay();
+    }
+    show("view-home");
+  }
+}
+window.addEventListener("hashchange", route);
+
+initAccount();
+setLang(root.getAttribute("data-lang") === "tr" ? "tr" : "en");
+setTheme(root.getAttribute("data-theme") || "light");
+route();

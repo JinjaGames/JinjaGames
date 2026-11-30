@@ -1,6 +1,6 @@
 import { DOWNLOAD_URL, PADDLE_CLIENT_TOKEN } from './config.js';
 import { wire } from './i18n.js';
-import { loadStatic, renderCompare, renderPlans } from './pricing.js';
+import { loadStatic, renderCompare, renderPlans } from './pricing.js?v=2';
 
 /* İndirme hazırsa "çok yakında" yerine indirme düğmesi */
 if (DOWNLOAD_URL && /^https:\/\//.test(DOWNLOAD_URL)) {

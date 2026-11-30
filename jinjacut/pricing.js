@@ -62,7 +62,6 @@ export function renderPlans(el, data, tier, buy) {
 const ROWS = [
   ['export_max_height', 'Dışa aktarma kalitesi', 'Export quality'],
   ['export_watermark', 'Filigransız dışa aktarma', 'Export without watermark'],
-  ['devices', 'Cihaz sayısı', 'Devices'],
   ['auto_edits_month', 'Otomatik kurgu (aylık)', 'Automatic edits (per month)'],
   ['moments_games', 'Oyun anları derlemesi', 'Game moment compilations'],
   ['ai_commands_month', 'JinjaAI+ komutları (aylık)', 'JinjaAI+ commands (per month)'],

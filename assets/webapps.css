@@ -26,11 +26,24 @@
 .app-item.feat b{font-size:17px}
 .apps-all{display:flex!important;align-items:center;justify-content:space-between;margin-top:8px;padding:12px 12px 6px!important;border-top:1px solid var(--line);border-radius:0!important;color:var(--ink-2)!important;font-size:13.5px;font-weight:600}
 .apps-all:hover{color:var(--brand)!important;background:transparent!important}
-.apps-pop-sec{margin-top:10px;padding:12px 10px 4px;border-top:1px solid var(--line);color:var(--ink-3);font-family:var(--f-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase}
-.apps-all+.apps-pop-sec{margin-top:6px}
-.app-item.soon .tag{color:var(--ink-2);background:color-mix(in srgb,var(--a) 20%,transparent)}
-html[data-theme="dark"] .app-item.soon .tag{color:var(--a)}
 @media (prefers-reduced-motion:reduce){.app-item .tag.live::before{animation:none}}
-@media(max-width:1060px){.apps-menu{display:none}}
+/* JinjaGames Hakkında açılır menüsü + telefon alt çubuğundaki karşılığı */
+.dd-pop{width:340px;padding:8px}
+.dd-link{display:grid!important;grid-template-columns:1fr 18px;align-items:center;gap:12px;padding:11px 12px!important;border-radius:12px!important;color:var(--ink)!important;text-decoration:none;transition:background .2s}
+.dd-link+.dd-link{margin-top:2px}
+.dd-link:hover,.dd-link:focus-visible{background:var(--bg-soft)!important;outline:none}
+.dd-link[aria-current="page"] b{color:var(--brand)}
+.dd-link b{display:block;font-family:var(--f-display);font-size:15px;font-weight:700;letter-spacing:-.01em}
+.dd-link small{display:block;color:var(--ink-3);font-size:12.5px;line-height:1.4;margin-top:2px}
+.dd-link .go{font-style:normal;color:var(--ink-3);font-size:15px;transition:transform .2s var(--ease),color .2s}
+.dd-link:hover .go{transform:translateX(3px);color:var(--brand)}
+.dock-sheet{display:none}
+.dock a.dock-dd.open{color:var(--brand);background:var(--brand-soft)}
+@media(max-width:1060px){
+  .apps-menu{display:none}
+  .dock-sheet:not([hidden]){display:block;position:fixed;z-index:111;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(440px,calc(100% - 24px));max-height:calc(100vh - 140px);overflow:auto;padding:8px;background:var(--nav-bg-solid,var(--surface));border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 40px rgba(0,0,0,.18);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);animation:ddUp .22s var(--ease)}
+}
+@keyframes ddUp{from{opacity:0;transform:translate(-50%,8px)}}
+@media (prefers-reduced-motion:reduce){.dock-sheet{animation:none!important}}
 /* telefon alt çubuğu: Apps */
 .dock a.apps-dock svg{stroke:currentColor}
