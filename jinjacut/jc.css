@@ -261,6 +261,92 @@ a.btn:hover{border-color:var(--ink-3);transform:translateY(-1px)}
 .foot a{min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:3px}
 .foot a:hover{color:var(--ink)}
 
+/* ---------------- satış, hesap ve yasal sayfalar ---------------- */
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.nav-links{display:flex;gap:2px;margin-left:10px}
+.nav-links a{min-height:44px;display:inline-flex;align-items:center;padding:0 10px;border-radius:10px;font-size:14.5px;font-weight:600;color:var(--ink-2)}
+.nav-links a:hover,.nav-links a[aria-current="page"]{color:var(--ink);background:var(--bg-soft)}
+@media(max-width:760px){.soon-pill{display:none}}
+@media(max-width:560px){.product b,.product i{display:none}.nav-links{margin-left:0}}
+@media(max-width:420px){.nav-links a{padding:0 7px;font-size:13.5px}}
+
+.seg{display:inline-flex;gap:4px;padding:4px;margin-top:26px;border-radius:12px;background:var(--bg-soft);border:1px solid var(--line)}
+.seg button{min-height:40px;min-width:76px;padding:0 16px;border:0;border-radius:9px;background:transparent;font-weight:700;cursor:pointer;color:var(--ink-2)}
+.seg button.on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-1)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:18px}
+.plan{position:relative;display:flex;flex-direction:column;gap:6px;padding:22px 20px 20px;border-radius:18px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-1)}
+.plan.best{border-color:var(--jc);box-shadow:0 0 0 1px var(--jc),var(--shadow-1)}
+.plan .tag{position:absolute;top:-11px;left:18px;padding:3px 10px;border-radius:999px;background:var(--jc);color:var(--on-jc);font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.plan .dur{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.plan .price{font-family:var(--f-display);font-size:30px;font-weight:700;letter-spacing:-.03em}
+.plan .per{font-size:13.5px;color:var(--ink-2);min-height:21px}
+.plan .btn{margin-top:12px;width:100%}
+.btn:disabled{opacity:.6;cursor:default}
+button.btn:not(:disabled):hover{border-color:var(--ink-3);transform:translateY(-1px)}
+.fine{font-size:13.5px;color:var(--ink-3);max-width:760px;margin-top:16px}
+.fine a,.legal a,.faq a,.card a.link{color:var(--jc);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.tablewrap{margin-top:34px;overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.cmp{width:100%;border-collapse:collapse;font-size:14.5px;min-width:520px}
+.cmp th,.cmp td{padding:12px 16px;border-bottom:1px solid var(--line);text-align:center}
+.cmp thead th{font-family:var(--f-display);font-size:15px;background:var(--surface-2)}
+.cmp th[scope="row"],.cmp thead th:first-child{text-align:left;font-weight:500;color:var(--ink-2)}
+.cmp tr:last-child>*{border-bottom:0}
+.cmp td:last-child,.cmp thead th:last-child{color:var(--jc);font-weight:600}
+
+.faq details{border-bottom:1px solid var(--line);padding:4px 0}
+.faq details:first-of-type{margin-top:20px;border-top:1px solid var(--line)}
+.faq summary{min-height:52px;display:flex;align-items:center;cursor:pointer;font-weight:600;font-size:16px;list-style:none;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";margin-left:auto;font-family:var(--f-mono);color:var(--ink-3);font-size:18px}
+.faq details[open] summary::after{content:"2"}
+.faq details p{color:var(--ink-2);max-width:760px;padding:0 0 16px}
+
+/* sayfa başlığı (hesap, ödeme, yasal) */
+.page{padding:48px 0 80px}
+.page h1{font-size:clamp(32px,5vw,48px);margin:10px 0 12px}
+.page .lead{max-width:640px}
+
+/* hesap */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:30px}
+.card{padding:22px;border-radius:18px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-1)}
+.card h2{font-size:20px;margin-bottom:6px}
+.card .big{font-family:var(--f-display);font-size:28px;font-weight:700;letter-spacing:-.03em}
+.card .muted{color:var(--ink-3);font-size:14px}
+.card.wide{grid-column:1/-1}
+.rows{list-style:none;margin-top:10px}
+.rows li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.rows li:last-child{border-bottom:0}
+.rows li>div{display:flex;flex-direction:column;min-width:0}
+.rows li small{color:var(--ink-3);font-size:13px}
+.rows li .btn{margin-left:auto;min-height:40px;padding:0 14px;font-size:14px}
+.redeem{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.redeem input{flex:1;min-width:0;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg);color:var(--ink);font:inherit;font-family:var(--f-mono);font-size:14px;letter-spacing:.04em}
+.redeem input:focus{outline:2px solid var(--jc);outline-offset:1px}
+.notice{margin-top:22px;padding:14px 16px;border-radius:12px;background:var(--jc-soft);border:1px solid var(--jc-line);color:var(--ink);font-size:14.5px;max-width:760px}
+.signin{margin-top:28px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.gbtn svg{width:18px;height:18px}
+
+/* ödeme sonucu */
+.result{max-width:640px;margin:0 auto;text-align:center;padding:40px 22px;border-radius:24px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-1)}
+.result .mark{width:64px;height:64px;margin:0 auto 6px;border-radius:50%;display:grid;place-items:center;background:var(--jc-soft);color:var(--jc);font-size:30px;font-weight:700}
+.result.bad .mark{background:var(--bg-soft);color:var(--brand)}
+.result .actions{justify-content:center}
+.spin{width:28px;height:28px;margin:8px auto;border-radius:50%;border:3px solid var(--line-2);border-top-color:var(--jc);animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* yasal metinler */
+.legal{max-width:780px}
+.legal h2{font-size:22px;margin:34px 0 8px}
+.legal p,.legal li{color:var(--ink-2);margin-top:8px}
+.legal ul{padding-left:20px}
+.legal .meta{font-family:var(--f-mono);font-size:12.5px;color:var(--ink-3);margin-top:6px}
+
+/* bildirim */
+.toasts{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);display:flex;flex-direction:column;gap:8px;z-index:200;width:min(440px,calc(100% - 32px))}
+.toast{padding:12px 16px;border-radius:12px;background:var(--ink);color:var(--bg);font-size:14.5px;box-shadow:var(--shadow-1)}
+.toast.bad{background:var(--brand);color:#fff}
+
 /* reveal */
 .rv{opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
 .rv.in{opacity:1;transform:none}

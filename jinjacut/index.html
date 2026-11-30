@@ -22,7 +22,7 @@
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin-400.woff2" crossorigin />
 <link rel="stylesheet" href="/assets/fonts.css?v=20261012d" />
 <script src="/jinjacut/boot.js?v=1"></script>
-<link rel="stylesheet" href="/jinjacut/jc.css?v=2" />
+<link rel="stylesheet" href="/jinjacut/jc.css?v=4" />
 </head>
 <body>
 <a class="skip" href="#main"><span class="en">Skip to content</span><span class="tr">İçeriğe geç</span></a>
@@ -35,7 +35,11 @@
     </a>
     <span class="slash" aria-hidden="true">/</span>
     <a class="product" href="/jinjacut/" aria-label="JinjaCut"><img src="/assets/img/apps/jinjacut.svg" alt="" width="26" height="26" /><b>Jinja</b><i>Cut</i></a>
-    <span class="soon-pill"><span class="pulse" aria-hidden="true"></span><span class="en">Coming soon</span><span class="tr">Çok yakında</span></span>
+    <span class="soon-pill" id="soon-pill"><span class="pulse" aria-hidden="true"></span><span class="en">Coming soon</span><span class="tr">Çok yakında</span></span>
+    <nav class="nav-links" aria-label="JinjaCut">
+      <a href="/jinjacut/#paketler"><span class="en">Pricing</span><span class="tr">Paketler</span></a>
+      <a href="/jinjacut/hesap/"><span class="en">Account</span><span class="tr">Hesabım</span></a>
+    </nav>
     <div class="top-end">
       <button class="langbtn" id="btn-lang" type="button" aria-label="Switch language" title="Switch language"><span id="lang-cur">EN</span></button>
       <button class="iconbtn" id="btn-theme" type="button" aria-label="Switch theme" title="Switch theme">
@@ -60,7 +64,8 @@
         <p class="lead en">A full multi layer editor with AI that runs on your own PC. It finds the best moments in your gameplay, cuts to the beat of a song and writes the subtitles. Your videos never leave your computer.</p>
         <p class="lead tr">Çok katmanlı, tam bir kurgu programı; üstüne kendi bilgisayarında çalışan yapay zekâ. Oyun kaydındaki en iyi anları bulur, şarkının vuruşuna göre keser, altyazıyı yazar. Videoların bilgisayarından çıkmaz.</p>
         <div class="actions">
-          <span class="btn p is-soon" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span class="en">Coming soon</span><span class="tr">Çok yakında</span></span>
+          <a class="btn p" id="dl" href="#" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span class="en">Download for Windows</span><span class="tr">Windows için indir</span></a>
+          <span class="btn p is-soon" id="dl-soon" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span class="en">Coming soon</span><span class="tr">Çok yakında</span></span>
           <a class="btn" href="#neler"><span class="en">See what it does</span><span class="tr">Neler yaptığını gör</span> <span aria-hidden="true">&darr;</span></a>
         </div>
         <ul class="facts">
@@ -224,6 +229,54 @@
     </div>
   </section>
 
+  <!-- PRICING -->
+  <section class="section" id="paketler">
+    <div class="wrap">
+      <p class="kicker"><span class="en">Plans</span><span class="tr">Paketler</span></p>
+      <h2><span class="en">Start free. Upgrade when you need more.</span><span class="tr">Ücretsiz başla. Daha fazlası gerekince yükselt.</span></h2>
+      <p class="sub en">The free plan has every editing tool. Pro removes the watermark, opens 4K and gives you more AI each month. Pro+ has no monthly limits. Paid plans do not renew on their own.</p>
+      <p class="sub tr">Ücretsiz pakette tüm kurgu araçları var. Pro filigranı kaldırır, 4K'yı açar ve her ay daha fazla yapay zekâ hakkı verir. Pro+'da aylık sınır yok. Ücretli paketler kendiliğinden yenilenmez.</p>
+      <div class="seg" role="group" aria-label="Plan">
+        <button type="button" class="on" data-tier="pro" aria-pressed="true">Pro</button>
+        <button type="button" data-tier="pro_plus" aria-pressed="false">Pro+</button>
+      </div>
+      <div class="plans" id="plans"></div>
+      <p class="fine en">Prices are in Turkish lira and include taxes. Our order process is conducted by our online reseller Paddle.com, the Merchant of Record for all our orders. By buying you accept the <a href="/jinjacut/kosullar/">terms</a> and the <a href="/jinjacut/iade/">refund policy</a> (14 days).</p>
+      <p class="fine tr">Fiyatlar Türk lirasıdır, vergiler dahildir. Siparişleri çevrim içi satıcımız Paddle.com işler; tüm siparişlerde satıcı (Merchant of Record) Paddle'dır. Satın alarak <a href="/jinjacut/kosullar/">koşulları</a> ve <a href="/jinjacut/iade/">iade politikasını</a> (14 gün) kabul edersin.</p>
+
+      <div class="tablewrap">
+        <table class="cmp">
+          <caption class="sr"><span class="en">Plan comparison</span><span class="tr">Paket karşılaştırması</span></caption>
+          <thead><tr><th scope="col"><span class="en">Feature</span><span class="tr">Özellik</span></th><th scope="col"><span class="en">Free</span><span class="tr">Ücretsiz</span></th><th scope="col">Pro</th><th scope="col">Pro+</th></tr></thead>
+          <tbody id="cmp"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section">
+    <div class="wrap faq">
+      <p class="kicker"><span class="en">Questions</span><span class="tr">Sorular</span></p>
+      <h2><span class="en">Before you buy</span><span class="tr">Satın almadan önce</span></h2>
+      <details><summary><span class="en">Who sells JinjaCut and who charges my card?</span><span class="tr">JinjaCut'ı kim satıyor, kartımdan kim çekiyor?</span></summary>
+        <p class="en">JinjaCut is made by JinjaGames. Orders are processed by Paddle.com, our reseller and Merchant of Record: Paddle takes the payment, issues the invoice and handles taxes. Your card statement shows PADDLE.NET* JINJAGAMES or similar. Your card details never reach us.</p>
+        <p class="tr">JinjaCut'ı JinjaGames geliştirir. Siparişleri satıcımız Paddle.com (Merchant of Record) işler: ödemeyi alır, faturayı keser, vergileri öder. Kart ekstrende PADDLE.NET* JINJAGAMES benzeri bir satır görünür. Kart bilgilerin bize hiç ulaşmaz.</p></details>
+      <details><summary><span class="en">Does it renew automatically?</span><span class="tr">Otomatik yenilenir mi?</span></summary>
+        <p class="en">No. Each plan is a one time payment for its period. When it ends you go back to the free plan; nothing is charged again. Buying again before it ends adds the new period on top.</p>
+        <p class="tr">Hayır. Her paket kendi süresi için tek seferlik bir ödemedir. Süre bitince ücretsiz pakete dönersin, yeniden ücret alınmaz. Süre bitmeden yeniden alırsan yeni süre mevcut sürenin üstüne eklenir.</p></details>
+      <details><summary><span class="en">Can I get a refund?</span><span class="tr">İade alabilir miyim?</span></summary>
+        <p class="en">Yes. Within 14 days of purchase you get a full refund, no questions asked. Details are in the <a href="/jinjacut/iade/">refund policy</a>.</p>
+        <p class="tr">Evet. Satın aldıktan sonraki 14 gün içinde, gerekçe sormadan tam iade yapılır. Ayrıntılar <a href="/jinjacut/iade/">iade politikasında</a>.</p></details>
+      <details><summary><span class="en">How many computers can I use?</span><span class="tr">Kaç bilgisayarda kullanabilirim?</span></summary>
+        <p class="en">Free 1, Pro 2, Pro+ 3. You sign in with Google in the app and can remove a computer from your account page at any time.</p>
+        <p class="tr">Ücretsiz 1, Pro 2, Pro+ 3. Uygulamada Google ile giriş yaparsın; bir bilgisayarı hesap sayfandan istediğin zaman kaldırabilirsin.</p></details>
+      <details><summary><span class="en">Does it work offline?</span><span class="tr">İnternetsiz çalışır mı?</span></summary>
+        <p class="en">Editing and export work offline. The app checks your plan at least once a week, and the monthly AI allowances are counted online.</p>
+        <p class="tr">Kurgu ve dışa aktarma internetsiz çalışır. Uygulama paketini en az haftada bir kontrol eder; aylık yapay zekâ hakları çevrim içi sayılır.</p></details>
+    </div>
+  </section>
+
   <!-- SOON -->
   <section class="section last">
     <div class="wrap">
@@ -245,10 +298,13 @@
   <div class="wrap foot-in">
     <span>© JinjaGames</span>
     <a href="/">jinjagames.com</a>
-    <a href="/apps/"><span class="en">Web apps</span><span class="tr">Web uygulamaları</span></a>
+    <a href="/jinjacut/kosullar/"><span class="en">Terms</span><span class="tr">Koşullar</span></a>
+    <a href="/jinjacut/iade/"><span class="en">Refunds</span><span class="tr">İade</span></a>
     <a href="/privacy/"><span class="en">Privacy</span><span class="tr">Gizlilik</span></a>
+    <a href="mailto:jinjagamesofficial@gmail.com"><span class="en">Contact</span><span class="tr">İletişim</span></a>
   </div>
 </footer>
-<script type="module" src="/jinjacut/home.js?v=2"></script>
+<div id="toasts" class="toasts" aria-live="polite" role="status"></div>
+<script type="module" src="/jinjacut/home.js?v=3"></script>
 </body>
 </html>
