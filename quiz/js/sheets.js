@@ -1,20 +1,20 @@
 // Alt pencereler (sheet): ayarlar, onaylar, quiz düzenleme/kaldırma, lobiden ayrılma, ilk açılıştaki ad penceresi.
-import { isHost, numBest } from "./cards.js?v=dc8cff35";
-import { fetchCommunity, hiddenList, hideQuiz, loadFull, removeQuiz } from "./community.js?v=e3e2da7c";
+import { isHost, numBest } from "./cards.js?v=141dfd72";
+import { fetchCommunity, hiddenList, hideQuiz, loadFull, removeQuiz } from "./community.js?v=6a3b6e91";
 import { dailyLabel, dailyResult } from "./daily.js?v=f077d9fe";
-import { drawPick, pickerSheet, setupSheet } from "./detail.js?v=f6f60997";
-import { inGame } from "./live.js?v=07aca443";
+import { drawPick, pickerSheet, setupSheet } from "./detail.js?v=969372ad";
+import { inGame } from "./live.js?v=6698e25b";
 import { cdn, removeCustom } from "./music.js?v=9d038163";
 import { randomName } from "./names.js?v=cd76f969";
-import { nq } from "./numquiz.js?v=53c1acd7";
-import { profileSheet } from "./profile.js?v=5b27db4e";
+import { nq } from "./numquiz.js?v=e41c4998";
+import { profileSheet } from "./profile.js?v=2f8a9188";
 import { lobbyElsewhere } from "./tabs.js?v=cf76c530";
 import { cleanItems } from "./trivia.js?v=407248e6";
-import { $, AVATAR_ICONS, COLORS, esc, fail, ic, num, sheet, sheetBody, store, toast, ui } from "./ui.js?v=246b23b9";
-import { BASE, avatar, mode, profile, render, screen, setLastSig, setProfile, topbar, view } from "./main.js?v=42bb0a09";
-import { lobbyAnnounce, persist, startGuest, startHost, transferHost } from "./session.js?v=e76719c1";
-import { act, hostAlone } from "./tracking.js?v=8e7a6ec2";
-import { allLists, bgRender, cover, daily, renderHome } from "./home.js?v=50f66bbb";
+import { $, AVATAR_ICONS, COLORS, esc, fail, ic, num, sheet, sheetBody, store, toast, ui } from "./ui.js?v=16ba48e1";
+import { BASE, avatar, mode, profile, render, screen, setLastSig, setProfile, topbar, view } from "./main.js?v=d0e4ca2d";
+import { lobbyAnnounce, persist, startGuest, startHost, transferHost } from "./session.js?v=b3eee1ba";
+import { act, hostAlone } from "./tracking.js?v=ae894afd";
+import { allLists, bgRender, cover, daily, renderHome } from "./home.js?v=a8203f03";
 
 // ---------- alt sayfalar (sheet) ----------
 export let sheetCtx = {};

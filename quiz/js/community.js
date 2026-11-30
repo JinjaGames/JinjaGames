@@ -5,7 +5,7 @@
 import { schnorr, sha256, bytesToHex, hexToBytes } from "../vendor/nostr-sign.js?v=14ca8b21";
 import { cdn } from "./music.js?v=9d038163";
 import { cleanItems, cleanCat, cleanEmoji, T_MIN, T_MAX } from "./trivia.js?v=407248e6";
-import { cleanRank, cleanOps } from "./engine.js?v=eef0773b";
+import { cleanRank, cleanOps } from "./engine.js?v=98b84e63";
 import { isBadName, isBadText, maskName, maskText } from "./badwords.js?v=6a18ca32";
 // Önceden yayınlanmış quizlerde uygunsuz ad / açıklama / yazar ekranda gizlenir (kayda dokunulmaz).
 const tidy = (q) => (isBadText(q.name) || isBadText(q.desc) || isBadName(q.author) ? { ...q, name: maskText(q.name), desc: isBadText(q.desc) ? "" : q.desc, author: maskName(q.author) } : q);

@@ -1,14 +1,14 @@
 // Özel soru ekranları: Sayı Quizi (lobide), sıralama sorusu (sürükle-bırak) ve anime opening sorusu (YouTube oynatıcısı).
-import { RANK_PTS } from "./engine.js?v=eef0773b";
+import { RANK_PTS } from "./engine.js?v=98b84e63";
 import { NUMCATS, fmtNum } from "./numdata.js?v=3b722d65";
-import { confetti } from "./results.js?v=cfaefa96";
+import { confetti } from "./results.js?v=8ca7bdaf";
 import { sfx } from "./sfx.js?v=6879311b";
 import { flagUrl } from "./trivia.js?v=407248e6";
-import { $, esc, ic, num, toast } from "./ui.js?v=246b23b9";
-import { hostNow, screen, view } from "./main.js?v=42bb0a09";
-import { act } from "./tracking.js?v=8e7a6ec2";
-import { playerMap, vchip } from "./cards.js?v=dc8cff35";
-import { gainOf, volume } from "./audio.js?v=3694c265";
+import { $, esc, ic, num, toast } from "./ui.js?v=16ba48e1";
+import { hostNow, screen, view } from "./main.js?v=d0e4ca2d";
+import { act } from "./tracking.js?v=ae894afd";
+import { playerMap, vchip } from "./cards.js?v=141dfd72";
+import { gainOf, volume } from "./audio.js?v=a75571f6";
 
 // ---------- Sayı Quizi sorusu (lobide): iki taraf, büyük olanı seç ----------
 export function numStage(v, q, reveal, cdHtml, set) {
@@ -34,7 +34,7 @@ export function numStage(v, q, reveal, cdHtml, set) {
     <h2 class="tqText">${esc(q.text)}</h2>
     ${out && !(reveal && r) ? `<p class="nqOutNote">${ic("eye")}${meP.out === 0 ? "Bu tura sonradan katıldın; bitince sen de oynarsın." : `Elendin · serin <b>${num(meP.hits)}</b>. Oyunu izliyorsun.`}</p>` : ""}
     <div class="nqBoard">${pair[0] ? side(pair[0], 0) : ""}<span class="nqVs">VS</span>${pair[1] ? side(pair[1], 1) : ""}</div>
-    ${verdict ? `<div class="nqVerdict">${verdict}</div>` : ""}
+    <div class="nqVerdict">${verdict}</div>
   </div>`;
 }
 

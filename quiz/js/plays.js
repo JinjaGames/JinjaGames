@@ -2,8 +2,8 @@
 // d = "jqplays:<quiz>"); içinde o quizi bu tarayıcıda kaç kez bitirdiği yazar. Aynı kişi 4 kez oynadıysa 4 sayılır.
 // Bir quizin toplamı = herkesin kendi sayısının toplamı. Röleler eski kayıtları silebileceği için
 // tools/archive_community.mjs sayıları quiz/data/plays.json içine biriktirir; site ikisini birleştirir.
-import { sign, myPubkey, blocked, onOutbox, outboxSoon, relayRead } from "./community.js?v=e3e2da7c";
-import { canon12, loadAliases } from "./identity.js?v=d971443e";
+import { sign, myPubkey, blocked, onOutbox, outboxSoon, relayRead } from "./community.js?v=6a3b6e91";
+import { canon12, loadAliases } from "./identity.js?v=62bf7d0b";
 
 const KIND = 30078;
 const TAG = "jinjaquiz-plays";

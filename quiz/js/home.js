@@ -1,20 +1,20 @@
 // Ana sayfa: açık lobiler, sıralama ölçütü, favoriler, günün quizi, kapaklar ve dönen plak.
 import { ANIME_QUIZZES } from "./anime.js?v=fbea8bda";
 import { maskName, maskText } from "./badwords.js?v=6a18ca32";
-import { TABS, acard, card, communityState, inTab, keepVisible, numRail, qcard, rail, resultsHtml, subsFor, tabCount, triviaRail } from "./cards.js?v=dc8cff35";
-import { mixPics } from "./community.js?v=e3e2da7c";
+import { TABS, acard, card, communityState, inTab, keepVisible, numRail, qcard, rail, resultsHtml, subsFor, tabCount, triviaRail } from "./cards.js?v=141dfd72";
+import { mixPics } from "./community.js?v=6a3b6e91";
 import { dailyDate, dailyLabel, dailyLeft, dailyQuiz, dailyResult, dailyStreak, saveDaily } from "./daily.js?v=f077d9fe";
-import { favCount, favKey, favList, isFav, loadFavs, onFavs } from "./favs.js?v=122d411d";
-import { listLobbies } from "./lobbies.js?v=969b2739";
+import { favCount, favKey, favList, isFav, loadFavs, onFavs } from "./favs.js?v=b3c9dccd";
+import { listLobbies } from "./lobbies.js?v=fb05e312";
 import { MIXES, PRESETS, customLists, fold, realPic } from "./music.js?v=9d038163";
 import { NUMCATS } from "./numdata.js?v=3b722d65";
-import { loadPlays, players, plays, playsLoaded } from "./plays.js?v=e81f036c";
+import { loadPlays, players, plays, playsLoaded } from "./plays.js?v=1cb9ce5a";
 import { RANK_QUIZZES } from "./rank.js?v=21c8d514";
 import { lobbyElsewhere } from "./tabs.js?v=cf76c530";
 import { EMOJIS, TART, TRIVIA, flagUrl } from "./trivia.js?v=407248e6";
-import { $, $$, app, esc, ic, num, sheet, store, toast, ui } from "./ui.js?v=246b23b9";
-import { avatar, mode, screen } from "./main.js?v=42bb0a09";
-import { playNum } from "./tracking.js?v=8e7a6ec2";
+import { $, $$, app, esc, ic, num, sheet, store, toast, ui } from "./ui.js?v=16ba48e1";
+import { avatar, mode, screen } from "./main.js?v=d0e4ca2d";
+import { playNum } from "./tracking.js?v=ae894afd";
 
 // ---------- ana sayfa: açık lobiler ----------
 ui.lobbies = null; // null: yükleniyor

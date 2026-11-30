@@ -1,15 +1,15 @@
 // Lobi içinde quiz seçme, oyun ekranı (soru, şıklar, sonuç) ve canlı sıralama.
-import { ansCountText, isHost, miniHtml, playerMap, resultsHtml, spinner, subsFor, vchip } from "./cards.js?v=dc8cff35";
-import { ITEM_KINDS, fillTracks, kindName, modeChoice, optsHtml, pick, pickBodyHtml, pickTabs, pickTabsHtml } from "./detail.js?v=f6f60997";
+import { isHost, miniHtml, playerMap, resultsHtml, spinner, subsFor, vchip } from "./cards.js?v=141dfd72";
+import { ITEM_KINDS, fillTracks, kindName, modeChoice, optsHtml, pick, pickBodyHtml, pickTabs, pickTabsHtml } from "./detail.js?v=969372ad";
 import { fold } from "./music.js?v=9d038163";
 import { sfxEnabled } from "./sfx.js?v=6879311b";
-import { openSheet, setSheetCtx, sheetCtx } from "./sheets.js?v=21883eae";
-import { numStage, opStage, rankAnswers, rankStage } from "./stages.js?v=fb4ac9e9";
+import { openSheet, setSheetCtx, sheetCtx } from "./sheets.js?v=88dd9428";
+import { numStage, opStage, rankAnswers, rankStage } from "./stages.js?v=40d07c6a";
 import { flagUrl, shapeUrl } from "./trivia.js?v=407248e6";
-import { readyHtml } from "./results.js?v=cfaefa96";
-import { $, $$, esc, ic, lvl, num } from "./ui.js?v=246b23b9";
-import { avatar, hostNow, mode, render, screen, setLastSig, view } from "./main.js?v=42bb0a09";
-import { cover } from "./home.js?v=50f66bbb";
+import { readyHtml } from "./results.js?v=8ca7bdaf";
+import { $, $$, esc, ic, lvl, num } from "./ui.js?v=16ba48e1";
+import { avatar, hostNow, mode, render, screen, setLastSig, view } from "./main.js?v=d0e4ca2d";
+import { cover } from "./home.js?v=a8203f03";
 
 // ---------- lobide quiz seçme: ayrı pencere yok, lobinin içinde ----------
 // Türler sekmeli; bir quize dokununca ayarları (soru sayısı, cevap türü…) seçim kutusunun hemen üstünde açılır.
@@ -21,10 +21,8 @@ export function lobPickHtml() {
   if (!tabs.some((t) => t[0] === pick.tab)) Object.assign(pick, { tab: "Hepsi", cat: "" });
   const subs = subsFor(pick.tab);
   const music = pick.tab === "Müzik" || pick.tab === "Hepsi";
-  const guest = mode?.role === "guest";
   return `<div class="block lobPick" id="lobPick">
-    <div class="blockHead"><h2>${guest ? "Quiz öner" : "Quiz ekle"}</h2></div>
-    ${guest ? `<p class="muted small pickHint">${ic("thumbs-up")}<span>Oynamak istediğin quize dokun; kurucuya ve herkese istek olarak gider. Başkasının isteğine dokunursan oy vermiş olursun.</span></p>` : ""}
+    <div class="blockHead"><h2>Quiz ekle</h2></div>
     ${lobSelHtml()}
     <nav class="pickTabs" role="tablist" aria-label="Quiz türleri">${pickTabsHtml(tabs)}</nav>
     ${subs ? `<div class="seg chips subChips">${["", ...subs].map((c) => `<button data-psub="${esc(c)}" aria-pressed="${pick.cat === c}">${esc(c || "Hepsi")}</button>`).join("")}</div>` : ""}
@@ -204,7 +202,7 @@ export function gameHtml(v) {
     ? host && v.solo
       ? `<button class="btn primary lg wide" data-do="next" id="nextBtn">${v.index + 1 >= set.count ? "Sonuçları gör" : "Sonraki soru"} ${ic("chevron-right")}</button>`
       : v.solo ? `<p class="waiting" id="autoInfo">${spinner()} Sıradaki soru birazdan</p>` : readyHtml(v)
-    : `<p class="waiting">${mine ? `${ic("check")} Cevabın kilitlendi · ` : ""}<span id="ansCount">${v.solo ? "" : ansCountText(v)}</span></p>`;
+    : v.solo ? `<p class="waiting">${mine ? `${ic("check")} Cevabın kilitlendi` : ""}</p>` : ""; // lobide kimin cevapladığı canlı sıralamada görünür; alttaki şerit gereksiz
   return `${mode.lost ? `<div class="banner">${spinner()} Kurucunun bağlantısı koptu, bekleniyor…</div>` : ""}
     <section class="game ${reveal ? "isReveal" : ""}"${q.text ? ` data-qtr="${esc(q.text)}"` : ""}>${head}${stage}${answers}${foot}${intro}</section>
     <div class="dock split">${rkDock || dock}</div>`;

@@ -5,7 +5,7 @@
 // İkisi birbirini gösteriyorsa eski anahtarın puanları, oynanmaları ve kalpleri yeni anahtarın sahibine sayılır
 // (aynı kişi iki kez görünmez, iki kez sayılmaz). Tek taraflı kayıt sayılmaz: kimse başkasının kimliğine yapışamaz.
 // Röleler eski kayıtları silebileceği için tools/archive_community.mjs bunları quiz/data/ids.json içine biriktirir.
-import { sign, valid, relayRead, myKeys, myPubkey, pubOf, onOutbox, outboxSoon } from "./community.js?v=e3e2da7c";
+import { sign, valid, relayRead, myKeys, myPubkey, pubOf, onOutbox, outboxSoon } from "./community.js?v=6a3b6e91";
 
 const KIND = 30078;
 export const ID_TAG = "jinjaquiz-id";

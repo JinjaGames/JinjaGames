@@ -1,12 +1,12 @@
 // Puan sıralaması tabloları (quiz detayında ve oyun sonunda), quiz sonu sıralama ekranı, rekor kaydı ve kutlama.
 import { maskName } from "./badwords.js?v=6a18ca32";
-import { LB_QUESTIONS, LB_TOP, claimMine, isMine, lbKey, loadBoard, myBest, peekBoard, submitScore, syncMine } from "./board.js?v=7f516a3d";
-import { $$, app, esc, ic, num, skRows, store } from "./ui.js?v=246b23b9";
-import { avatar, mode, pid, profile } from "./main.js?v=42bb0a09";
-import { allLists, cover } from "./home.js?v=50f66bbb";
-import { isHost, numBest, spinner } from "./cards.js?v=dc8cff35";
-import { bests, kindName } from "./detail.js?v=f6f60997";
-import { numRecord } from "./numquiz.js?v=53c1acd7";
+import { LB_QUESTIONS, LB_TOP, claimMine, isMine, lbKey, loadBoard, myBest, peekBoard, submitScore, syncMine } from "./board.js?v=2eec0163";
+import { $$, app, esc, ic, num, skRows, store } from "./ui.js?v=16ba48e1";
+import { avatar, mode, pid, profile } from "./main.js?v=d0e4ca2d";
+import { allLists, cover } from "./home.js?v=a8203f03";
+import { isHost, numBest, spinner } from "./cards.js?v=141dfd72";
+import { bests, kindName } from "./detail.js?v=969372ad";
+import { numRecord } from "./numquiz.js?v=e41c4998";
 
 // ---------- puan sıralaması: her quizde ilk 10 + (ilk 10'da değilse) kendi satırın ----------
 export const TEN = "";

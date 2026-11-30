@@ -1,19 +1,19 @@
 // Lobide quiz ekleme penceresi, oyun kurulumu (soru sayısı, zorluk, mod) ve quiz detay sayfası.
 import { ERAS, animeItems } from "./anime.js?v=fbea8bda";
-import { LB_QUESTIONS } from "./board.js?v=7f516a3d";
+import { LB_QUESTIONS } from "./board.js?v=2eec0163";
 import { dailyResult } from "./daily.js?v=f077d9fe";
-import { NUM_BONUS, RANK_PTS } from "./engine.js?v=eef0773b";
-import { favCount, favKey, isFav } from "./favs.js?v=122d411d";
+import { NUM_BONUS, RANK_PTS } from "./engine.js?v=98b84e63";
+import { favCount, favKey, isFav } from "./favs.js?v=b3c9dccd";
 import { customLists, fold, loadTracks } from "./music.js?v=9d038163";
 import { rankItems } from "./rank.js?v=21c8d514";
-import { TEN, boardHtml, lbOf } from "./results.js?v=cfaefa96";
-import { $, $$, app, esc, ic, lvl, num, sheet, sheetBody, skRows, store, toast, ui } from "./ui.js?v=246b23b9";
-import { BASE, mode, openList, render, screen, setProfile, setScreen, slugOf, topbar, view } from "./main.js?v=42bb0a09";
-import { dtPlaysHtml, playNum, playsTag } from "./tracking.js?v=8e7a6ec2";
-import { allLists, cover, renderHome } from "./home.js?v=50f66bbb";
-import { closeSheet, normPublished, sheetCtx } from "./sheets.js?v=21883eae";
-import { TABS, cardSub, inTab, isHost, keepVisible, numBest, resultsHtml, spinner, subsFor } from "./cards.js?v=dc8cff35";
-import { inGame } from "./live.js?v=07aca443";
+import { TEN, boardHtml, lbOf } from "./results.js?v=8ca7bdaf";
+import { $, $$, app, esc, ic, lvl, num, sheet, sheetBody, skRows, store, toast, ui } from "./ui.js?v=16ba48e1";
+import { BASE, mode, openList, render, screen, setProfile, setScreen, slugOf, topbar, view } from "./main.js?v=d0e4ca2d";
+import { dtPlaysHtml, playNum, playsTag } from "./tracking.js?v=ae894afd";
+import { allLists, cover, renderHome } from "./home.js?v=a8203f03";
+import { closeSheet, normPublished, sheetCtx } from "./sheets.js?v=88dd9428";
+import { TABS, cardSub, inTab, isHost, keepVisible, numBest, resultsHtml, spinner, subsFor } from "./cards.js?v=141dfd72";
+import { inGame } from "./live.js?v=6698e25b";
 
 // ---------- lobide "Quiz ekle" penceresi: ana sayfadaki türlere ayrılmış (Sayı Quizi hariç; o tek kişilik) ----------
 export const pick = { tab: "Hepsi", cat: "", q: "" };

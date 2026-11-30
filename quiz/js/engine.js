@@ -19,9 +19,9 @@ const OP_SECS = 30; // anime opening sorusu için süre (en az)
 export const RANK_PTS = { exact: 100, near: 30, perfect: 300 };
 // Anime opening: tek soru sorulur (ask): ya animenin adı ya şarkının adı. Puan trivia gibi: hıza göre 10–100.
 export const OP_ASKS = ["anime", "song"];
-// Sayı Quizi (lobide): her doğru 100 puan; yanlış bilen elenir. Bitişte sıralama bonusu: son kalan NUM_BONUS alır,
+// Sayı Quizi (lobide): her doğru 50 puan (kalabalık lobide erken elenen de bonusla yetişebilsin); yanlış bilen elenir. Bitişte sıralama bonusu: son kalan NUM_BONUS alır,
 // diğerleri ne kadar geç elendiyse ona göre (kendinden önce elenen kişi oranında) alır. İlk elenen 0.
-export const NUM_PTS = 100, NUM_BONUS = 300;
+export const NUM_PTS = 50, NUM_BONUS = 300;
 // Sıralama puanı (puan tablosu): oyundaki puanla aynı mantık, ama süre ayarından bağımsız.
 // Hız her zaman 20 sn'lik (opening'de 30 sn) standart süreye göre ölçülür; şarkı quizlerinde zorluk
 // (yazarak cevap, kısa kesit, tersten) puanı orantılı artırır, kolaylık azaltır.
@@ -283,7 +283,6 @@ export class Game {
     lid = lbKeyOf(lid);
     qid = lbKeyOf(qid);
     const pk = qid || lid || "n-" + hash(list?.name || "");
-    if (this.queue.length >= 12) throw Error("Kuyrukta en fazla 12 quiz olabilir.");
     if (kind === "num") {
       // Sayı Quizi: kategori kurucunun sayfasındaki sabit veriden gelir (ağdan öğe alınmaz)
       const cat = NUMCATS.find((c) => c.id === numcat);
@@ -748,8 +747,7 @@ export class Game {
         const h = this.history.find((x) => x.id === a.id);
         if (!h) throw Error("Bu quiz artık yok.");
         if (h.set.kind === "num") { this.addSet({ kind: "num", numcat: h.set.numcat }); break; }
-        if (this.queue.length >= 12) throw Error("Kuyrukta en fazla 12 quiz olabilir.");
-        const pool = h.set.tracks;
+            const pool = h.set.tracks;
         this.queue.push({
           id: uid(),
           kind: h.set.kind,

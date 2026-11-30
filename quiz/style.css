@@ -4362,3 +4362,15 @@ button.pfQ:hover { background: var(--s2); }
   .readyBox.withNext { flex: 1 1 100%; }
   .readyBox.withNext .readyBtn { flex: 1; }
 }
+
+/* ---------- Sayı Quizi (lobide): geri sayımda yer kaymasın, VS görünmesin ---------- */
+/* her soru yeniden çizilir: kutunun kayarak gelme animasyonu tahtayı oynatıyordu */
+.nqm { animation: none; }
+/* sonuç satırının yeri her zaman ayrılır; soru açılınca kutu kısalıp alttaki sıralama zıplamasın */
+.nqm .nqVerdict { min-height: 40px; align-items: center; }
+/* geri sayım katmanı tahtanın (VS ve seçen oyuncu rozetleri dahil) üstünde */
+.nqm .countdown { z-index: 6; }
+.nqm:has(.countdown.on) :is(.nqVs, .voters, .nqVal) { visibility: hidden; }
+
+/* lobide soru sırasında alt şerit boşsa hiç görünmesin (telefonda havada kalıyordu) */
+.dock:empty { display: none; }
