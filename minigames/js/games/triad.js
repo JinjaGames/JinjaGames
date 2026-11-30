@@ -6,7 +6,7 @@ const MAX_PLIES = 80;
 
 export default {
   id: "triad",
-  accent: "#ff6a4d",
+  accent: "#FF5C4D",
   players: [2, 2],
   name: { tr: "Üçle", en: "Triad" },
   tag: { tr: "Kaybolan işaretlerle üçü yan yana", en: "Three in a row, with vanishing marks" },

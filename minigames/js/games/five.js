@@ -5,7 +5,7 @@ const N = 13;
 
 export default {
   id: "five",
-  accent: "#e0457b",
+  accent: "#F0569B",
   players: [2, 4],
   name: { tr: "Beşle", en: "Five Line" },
   tag: { tr: "Geniş tahtada beşi yan yana", en: "Five in a row on a wide board" },

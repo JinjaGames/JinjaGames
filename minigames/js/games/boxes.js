@@ -12,7 +12,7 @@ const geo = (B) => {
 
 export default {
   id: "boxes",
-  accent: "#2bb3a3",
+  accent: "#17B8A6",
   players: [2, 4],
   name: { tr: "Kutu Kapmaca", en: "Box Claim" },
   tag: { tr: "Çizgi çek, kutuyu kap", en: "Draw lines, claim boxes" },

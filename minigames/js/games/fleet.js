@@ -51,7 +51,7 @@ function validFleet(ships) {
 
 export default {
   id: "fleet",
-  accent: "#2f7fd8",
+  accent: "#3D7CF5",
   players: [2, 2],
   hidden: true,
   name: { tr: "Deniz Savaşı", en: "Fleet Hunt" },

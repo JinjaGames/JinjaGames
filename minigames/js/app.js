@@ -5,6 +5,7 @@ import { announceLobby, listLobbies } from "./lobbies.js";
 import { initAccount, onAccount, account, googleButton, signOut, record, totals, localName, setName, photo } from "./account.js";
 import { t, L, getLang, setLangCode, applyI18n } from "./i18n.js";
 import { h } from "./games/util.js";
+import { art } from "./art.js";
 
 const $ = (id) => document.getElementById(id);
 const root = document.documentElement;
@@ -63,7 +64,16 @@ function show(v) {
   if (was !== v) window.scrollTo({ top: 0 });
   if (v === "view-home") { if (was !== v) refreshLobbies(); } else clearInterval(lbTimer);
 }
-const iconEl = (G) => { const e = h("span.gic", { style: `--a:${G.accent}` }); e.innerHTML = G.icon; return e; };
+// Oyunun küçük kapak karosu (çizimler art.js'teki sabit SVG'lerdir)
+const iconEl = (G) => { const e = h("span.gic", { style: `--g:${G.accent}` }); e.innerHTML = art(G.id); return e; };
+// Oyun kutusu kartı: renkli kapak + ad + kısa açıklama + kişi sayısı
+function gameBox(G, { tag = "button", onclick, cls = "" } = {}) {
+  const cover = h("span.cover");
+  cover.innerHTML = art(G.id);
+  return h(tag + ".gbox" + cls, { type: tag === "button" ? "button" : null, style: `--g:${G.accent}`, onclick },
+    cover, h("span.np", { text: npText(G), title: t("capLabel") }),
+    h("span.gbody", null, h("b", { text: L(G.name) }), h("small", { text: L(G.tag) })));
+}
 const npText = (G) => (G.players[0] === G.players[1] ? "2" : `${G.players[0]}-${G.players[1]}`);
 // Oyuncu simgesi: Google fotoğrafı ya da adın baş harfi
 function avatar(name, ph, cls = "") {
@@ -134,11 +144,12 @@ onAccount(() => {
 /* ---------- ana sayfa ---------- */
 let pick = null;
 function renderHome() {
-  $("games").replaceChildren(...GAMES.map((G) => h("button.gcard", { type: "button", style: `--a:${G.accent}`, onclick: () => openSetup(G.id) },
-    iconEl(G),
-    h("span.gtx", null, h("b", { text: L(G.name) }), h("small", { text: L(G.tag) })),
-    h("span.np", { text: npText(G), title: t("capLabel") }),
-    h("i.go", { "aria-hidden": "true", text: "→" }))));
+  $("games").replaceChildren(...GAMES.map((G, i) => {
+    const b = gameBox(G, { onclick: () => openSetup(G.id) });
+    b.style.animationDelay = i * 40 + "ms";
+    return b;
+  }));
+  $("deck").replaceChildren(...["fleet", "drop", "triad"].map((id) => gameBox(byId(id), { tag: "div" })));
   renderLobbyList();
 }
 let lbData = null, lbBusy = false, lbTimer = 0;
@@ -149,12 +160,13 @@ function renderLobbyList() {
     const G = byId(l.game);
     if (!G) return null;
     const full = l.players >= l.max;
-    return h("div.lbrow" + (full ? ".full" : ""), { style: `--a:${G.accent}` },
+    return h("div.lbrow" + (full ? ".full" : ""), { style: `--g:${G.accent}` },
       iconEl(G),
       h("span.gtx", null, h("b", { text: L(G.name) }), h("small", { text: t("lbHost", { n: l.host }) })),
       h("span.tags", null,
         l.lock ? h("span.tag", { text: t("lbLock") }) : null,
         l.phase === "game" ? h("span.tag", { text: t("lbInGame") }) : null,
+        h("span.seats", { title: `${l.players}/${l.max}`, "aria-label": `${l.players}/${l.max}` }, Array.from({ length: l.max }, (_, i) => h("i" + (i < l.players ? ".on" : "")))),
         h("span.cnt.mono", { text: `${l.players}/${l.max}` })),
       full ? h("span.tag.full", { text: t("lbFull") })
         : h("button.btn.p.sm", { type: "button", onclick: () => { joinLock = l.lock; location.hash = l.code; } }, t("lbJoin")));
@@ -197,8 +209,7 @@ function openSetup(id) {
 function renderSetup() {
   const G = pick;
   $("setup-head").replaceChildren(iconEl(G), h("div", null,
-    h("p.eyebrow", { text: G.players[1] === 2 ? t("players2") : `${npText(G)} ${getLang() === "tr" ? "kişi" : "players"}` }),
-    h("h2", { text: L(G.name) }), h("p.hint", { text: L(G.tag) })));
+    h("h2", { text: L(G.name) }), h("p", { text: G.players[1] === 2 ? t("players2") : `${npText(G)} ${getLang() === "tr" ? "kişi" : "players"}` }), h("p.hint", { text: L(G.tag) })));
   $("setup-rules").replaceChildren(...L(G.rules).map((r) => h("li", { text: r })));
   $("name1").value = myName();
   seg($("cap-seg"), [2, 3, 4], setupCap, null, (v) => { setupCap = v; renderSetup(); });
@@ -629,7 +640,7 @@ function wins(id) {
 function renderLobby() {
   const lob = S.lob, host = S.mode === "host";
   const G = byId(lob.game);
-  $("lb-game").replaceChildren(iconEl(G), h("div", null, h("p.eyebrow", { text: G.players[1] === 2 ? t("players2") : `${npText(G)} ${getLang() === "tr" ? "kişi" : "players"}` }), h("h2", { text: L(G.name) })));
+  $("lb-game").replaceChildren(iconEl(G), h("div", null, h("h2", { text: L(G.name) }), h("p", { text: G.players[1] === 2 ? t("players2") : `${npText(G)} ${getLang() === "tr" ? "kişi" : "players"}` })));
   $("lb-pick").hidden = !host;
   $("lb-code").textContent = S.code;
   const link = location.origin + location.pathname + "#" + S.code;
@@ -709,14 +720,15 @@ function renderPlay() {
     can: canAct(), act, L, t, lang: getLang(), names, mem: S.mem, redraw: renderPlay,
     priv: me >= 0 ? S.priv?.[me] || null : null, setPriv,
   };
-  $("pl-game").replaceChildren(iconEl(G), h("div", null, h("h2", { text: L(G.name) }), h("p.eyebrow", { text: t("round", { n: S.round.n }) })));
+  $("pl-game").replaceChildren(iconEl(G), h("div", null, h("h2", { text: L(G.name) }), h("p", { text: t("round", { n: S.round.n }) })));
+  $("view-play").style.setProperty("--g", G.accent);
   const info = G.info ? G.info(s) : null;
   const able = G.canAct ? [...Array(n).keys()].filter((p) => G.canAct(s, p)) : [s.turn];
   const active = s.over ? -1 : !online ? me : able.length === 1 ? able[0] : -1;
   $("players").dataset.n = n;
   $("players").replaceChildren(...S.round.seats.map((id, p) => {
     const mm = online ? member(id) : null;
-    return h("div.chip.p" + p + (active === p ? ".on" : "") + (s.over && s.over.w === p ? ".won" : "") + (s.out?.[p] ? ".out" : "") + (mm && !mm.on ? ".off" : ""), null,
+    return h("div.chip.p" + p + (active === p ? ".on" : "") + (s.over && s.over.w === p ? ".won" : "") + (s.out?.[p] ? ".out" : "") + (mm && !mm.on ? ".off" : ""), { "data-turn": t("turnBadge") },
       h("span.pc.p" + p),
       h("span.nm", null, h("b", { text: names[p] }), online && id === myPid ? h("small", { text: " (" + t("you") + ")" }) : null),
       info ? h("span.cnt", { text: String(info[p]) }) : null,
@@ -753,13 +765,45 @@ function renderPlay() {
     if (!online && G.hidden) S.viewer = me;
   }
   const host = S.mode === "host", guest = S.mode === "guest";
-  $("btn-rematch").hidden = !s.over || (guest && S.seat < 0);
+  renderResult(s, names, online, guest);
+  $("btn-rematch").hidden = !s.over || (guest && S.seat < 0) || !$("result").hidden;
   $("btn-rematch").textContent = guest ? t("rematchAsk") : t("rematch");
   $("btn-lobby").hidden = !host;
   $("btn-switch").hidden = online;
   $("btn-leave").textContent = !online ? t("leaveLocal") : host ? t("leaveHost") : t("leave");
   $("pl-rules").replaceChildren(...L(G.rules).map((r) => h("li", { text: r })));
 }
+
+// Oyun sonu kartı: kazandın / kaybettin / berabere; kazanınca konfeti
+function renderResult(s, names, online, guest) {
+  const box = $("result");
+  const key = S.code + ":" + S.round.n + ":" + S.round.seed;
+  if (!s.over || S.peek === key) { box.hidden = true; return; }
+  const w = s.over.w;
+  const mine = online && S.seat >= 0;
+  const kind = w === -1 ? "draw" : !mine || w === S.seat ? "win" : "lose";
+  box.className = "result " + kind;
+  $("res-title").textContent = w === -1 ? t("draw") : mine ? (w === S.seat ? t("win") : t("lose")) : t("wins", { n: names[w] });
+  $("res-sub").textContent = S.round.seats.map((id, p) => `${names[p]} ${wins(id)}`).join("  ·  ");
+  const again = $("res-again");
+  again.hidden = guest && S.seat < 0;
+  again.textContent = guest ? t("rematchAsk") : t("rematch");
+  const first = box.hidden || box.dataset.key !== key;
+  box.dataset.key = key;
+  box.hidden = false;
+  if (first) {
+    const c = $("confetti");
+    c.replaceChildren();
+    if (kind === "win" && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const cols = ["#FF5C4D", "#3D7CF5", "#FFB627", "#2FB463", "#B77CF2", "#FFFBF2"];
+      for (let i = 0; i < 34; i++) {
+        c.append(h("i", { style: `--x:${Math.random() * 100}%;--c:${cols[i % cols.length]};--d:${1.4 + Math.random() * 1.4}s;--w:${Math.random() * .5}s;--r:${Math.round(Math.random() * 720 - 360)}deg` }));
+      }
+    }
+  }
+}
+$("res-again").addEventListener("click", () => $("btn-rematch").click());
+$("res-peek").addEventListener("click", () => { if (!S?.round) return; S.peek = S.code + ":" + S.round.n + ":" + S.round.seed; renderPlay(); });
 
 $("btn-rematch").addEventListener("click", () => {
   if (!S) return;
@@ -780,10 +824,7 @@ $("btn-leave").addEventListener("click", () => {
   leave();
 });
 function openPicker(cur, onPick) {
-  $("pick-list").replaceChildren(...GAMES.map((G) => h("button.gcard.sm" + (G.id === cur ? ".cur" : ""), {
-    type: "button", style: `--a:${G.accent}`,
-    onclick: () => { $("pick").close(); onPick(G.id); },
-  }, iconEl(G), h("span.gtx", null, h("b", { text: L(G.name) }), h("small", { text: L(G.tag) })), h("span.np", { text: npText(G) }))));
+  $("pick-list").replaceChildren(...GAMES.map((G) => gameBox(G, { cls: G.id === cur ? ".cur" : "", onclick: () => { $("pick").close(); onPick(G.id); } })));
   $("pick").showModal();
 }
 $("btn-switch").addEventListener("click", () => openPicker(S.round.g, (g) => localRound(g, S.round.seats.length)));

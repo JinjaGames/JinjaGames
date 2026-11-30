@@ -18,11 +18,12 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://jinjagames.com/minigames/" />
 <meta property="og:image" content="https://jinjagames.com/JinjaGamesBanner.png" />
-<link rel="preload" as="font" type="font/woff2" href="../assets/fonts/space-grotesk-latin-700.woff2" crossorigin />
-<link rel="preload" as="font" type="font/woff2" href="../assets/fonts/inter-latin-400.woff2" crossorigin />
+<link rel="preload" as="font" type="font/woff2" href="../assets/fonts/fraunces-latin-700.woff2" crossorigin />
+<link rel="preload" as="font" type="font/woff2" href="../assets/fonts/nunito-latin-400.woff2" crossorigin />
+<link rel="preload" as="font" type="font/woff2" href="../assets/fonts/nunito-latin-700.woff2" crossorigin />
 <link rel="stylesheet" href="../assets/fonts.css?v=20261012d" />
 <script src="boot.js?v=1"></script>
-<link rel="stylesheet" href="mg.css?v=2" />
+<link rel="stylesheet" href="mg.css?v=3" />
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"JinjaMiniGames","url":"https://jinjagames.com/minigames/","applicationCategory":"GameApplication","operatingSystem":"Any","inLanguage":["en","tr"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"JinjaGames","url":"https://jinjagames.com/"}}
 </script>
@@ -37,7 +38,7 @@
       <span class="brand-name">JinjaGames</span>
     </a>
     <span class="slash" aria-hidden="true">/</span>
-    <a class="product" href="./" aria-label="JinjaMiniGames"><img src="/assets/img/apps/jinjaminigames.svg" alt="" width="28" height="28"><b>Jinja</b><i>MiniGames</i></a>
+    <a class="product" href="./" aria-label="JinjaMiniGames"><img src="/assets/img/apps/jinjaminigames.svg" alt="" width="30" height="30"><span class="wm"><b>Jinja</b><i>Mini</i><b>Games</b></span></a>
     <div class="top-end">
       <button class="acctbtn" id="btn-acct" type="button" data-i18n-attr="aria-label:account,title:account"><span class="av" id="acct-av"></span><span class="acct-lbl" id="acct-lbl" data-i18n="signIn">Sign in</span></button>
       <button class="langbtn" id="btn-lang" type="button" data-i18n-attr="aria-label:langSwitch,title:langSwitch"><span id="lang-cur">EN</span></button>
@@ -53,26 +54,28 @@
   <noscript><p class="notice">JinjaMiniGames needs JavaScript. / JinjaMiniGames için JavaScript gerekir.</p></noscript>
 
   <section class="hero" id="hero">
-    <p class="eyebrow" data-i18n="eyebrow">Web · two players · nothing to install</p>
-    <h1 data-i18n="h1">10 head to head mini games for you and a friend.</h1>
-    <p class="lead" data-i18n="lead">Pick a game, open a room and send the code to a friend.</p>
-    <ul class="chips">
-      <li data-i18n="chip1">Online or on one device</li>
-      <li data-i18n="chip2">No account, no ads</li>
-      <li data-i18n="chip3">Comfortable on phones</li>
-    </ul>
+    <div class="hero-txt">
+      <h1 data-i18n="h1">10 mini games for you and your friends.</h1>
+      <p class="lead" data-i18n="lead">Pick a game, open a lobby and send the code.</p>
+      <ul class="chips">
+        <li data-i18n="chip1">Online lobbies or one device</li>
+        <li data-i18n="chip2">Account optional, no ads</li>
+        <li data-i18n="chip3">Comfortable on phones</li>
+      </ul>
+      <form class="joinbar" id="join-form" autocomplete="off">
+        <label for="join-code" data-i18n="joinTitle">Got a room code?</label>
+        <div class="joinrow">
+          <input id="join-code" class="codein" type="text" maxlength="12" spellcheck="false" autocapitalize="characters" inputmode="text" data-i18n-attr="placeholder:joinPh" />
+          <button class="btn p" type="submit" data-i18n="joinGo">Join</button>
+        </div>
+        <p class="err" id="join-err" hidden role="alert"></p>
+      </form>
+    </div>
+    <div class="deck" id="deck" aria-hidden="true"></div>
   </section>
 
   <!-- HOME -->
   <section id="view-home" class="view">
-    <form class="joinbar" id="join-form" autocomplete="off">
-      <label for="join-code" data-i18n="joinTitle">Got a room code?</label>
-      <div class="joinrow">
-        <input id="join-code" class="codein" type="text" maxlength="12" spellcheck="false" autocapitalize="characters" inputmode="text" data-i18n-attr="placeholder:joinPh" />
-        <button class="btn p" type="submit" data-i18n="joinGo">Join</button>
-      </div>
-      <p class="err" id="join-err" hidden role="alert"></p>
-    </form>
     <section class="lobbies" aria-labelledby="lb-title">
       <div class="sec-head"><h2 class="sec" id="lb-title" data-i18n="openLobbies">Open lobbies</h2>
         <button class="btn g sm" id="lb-refresh" type="button" data-i18n="refresh">Refresh</button></div>
@@ -117,7 +120,7 @@
         <button class="btn sm" id="lb-pick" type="button" data-i18n="changeGame">Change game</button>
       </div>
       <div class="lb-code">
-        <div><p class="eyebrow" data-i18n="roomCode">Lobby code</p><output class="bigcode mono" id="lb-code" aria-live="polite"></output></div>
+        <div class="ticket"><span class="lbl" data-i18n="roomCode">Lobby code</span><output class="bigcode mono" id="lb-code" aria-live="polite"></output></div>
         <div class="actions">
           <button class="btn p" id="lb-copy" type="button" data-i18n="copyCode">Copy code</button>
           <button class="btn" id="lb-link" type="button" data-i18n="copyLink">Copy link</button>
@@ -167,6 +170,17 @@
     <p class="note" id="note" aria-live="polite"></p>
     <div class="stage">
       <div class="board" id="board"></div>
+      <div class="result" id="result" hidden>
+        <div class="confetti" id="confetti"></div>
+        <div class="res-card" role="status">
+          <b class="res-title" id="res-title"></b>
+          <p class="res-sub" id="res-sub"></p>
+          <div class="actions mid">
+            <button class="btn p" id="res-again" type="button"></button>
+            <button class="btn" id="res-peek" type="button" data-i18n="peekBoard">See the board</button>
+          </div>
+        </div>
+      </div>
       <div class="curtain" id="curtain" hidden>
         <b id="curtain-title"></b>
         <p id="curtain-hint"></p>
@@ -238,6 +252,6 @@
 </dialog>
 
 <div id="toasts" class="toasts" aria-live="polite" role="status"></div>
-<script type="module" src="js/app.js?v=2"></script>
+<script type="module" src="js/app.js?v=3"></script>
 </body>
 </html>

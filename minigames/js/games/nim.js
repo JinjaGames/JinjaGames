@@ -5,7 +5,7 @@ const SETS = [[1, 3, 5, 7], [3, 4, 5], [2, 4, 6, 8], [1, 2, 4, 6, 7], [3, 5, 7],
 
 export default {
   id: "nim",
-  accent: "#8f6bff",
+  accent: "#6D6BF0",
   players: [2, 4],
   name: { tr: "Son Taş", en: "Last Stone" },
   tag: { tr: "Taş al, sonuncusunu kap", en: "Take stones, grab the last one" },

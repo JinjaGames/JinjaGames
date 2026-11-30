@@ -38,7 +38,7 @@ export function legal(s, p) {
 
 export default {
   id: "dama",
-  accent: "#c0563d",
+  accent: "#F0803C",
   players: [2, 2],
   name: { tr: "Çapraz Dama", en: "Diagonal Draughts" },
   tag: { tr: "Çapraz git, atlayarak al", en: "Move diagonally, jump to capture" },

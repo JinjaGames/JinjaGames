@@ -19,7 +19,7 @@ const anyMove = (b, p) => b.some((_, i) => flips(b, i, p).length > 0);
 
 export default {
   id: "flip",
-  accent: "#3d8bff",
+  accent: "#2FB463",
   players: [2, 2],
   name: { tr: "Çevir", en: "Flipside" },
   tag: { tr: "Arada kalanı kendi rengine çevir", en: "Trap discs between yours to flip them" },

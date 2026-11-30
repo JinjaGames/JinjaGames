@@ -23,7 +23,7 @@ function reach(s, p) {
 
 export default {
   id: "isle",
-  accent: "#3fae5a",
+  accent: "#8CC63F",
   players: [2, 4],
   name: { tr: "Ada", en: "Island" },
   tag: { tr: "Ayrıldığın kare çöker, rakibini kıstır", en: "Squares crumble behind you, trap your rival" },

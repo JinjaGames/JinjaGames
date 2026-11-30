@@ -4,7 +4,7 @@ import { h, clone, bad, int, lineAt, piece } from "./util.js";
 
 export default {
   id: "drop",
-  accent: "#f5a524",
+  accent: "#FFB627",
   players: [2, 4],
   name: { tr: "Dörtle", en: "Drop Four" },
   tag: { tr: "Pulu düşür, dördü yan yana getir", en: "Drop discs, connect four" },

@@ -7,7 +7,7 @@ const own = (p, i) => (p === 0 ? i >= 0 && i <= 5 : i >= 7 && i <= 12);
 
 export default {
   id: "pits",
-  accent: "#b07a3a",
+  accent: "#B77CF2",
   players: [2, 2],
   name: { tr: "Taşlı Kuyu", en: "Stone Pits" },
   tag: { tr: "Taşları dağıt, hazineni doldur", en: "Sow stones, fill your store" },

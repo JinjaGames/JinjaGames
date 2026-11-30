@@ -157,3 +157,7 @@ Object.assign(DICT.en, {
   how2: "Your friends type the code or open the link. When the lobby is full, newcomers are told it is full.",
   how3: "In 2 player games extra players watch in turn; the winner stays and the next one comes in. The score lasts until the lobby closes.",
 });
+
+// Oyun kutusu arayüzü
+Object.assign(DICT.tr, { turnBadge: "Sıra", peekBoard: "Tahtaya bak", h1: "Arkadaşlarınla oyun gecesi, tarayıcıda.", lead: "10 mini oyun, 2 ile 4 kişilik lobiler. Bir oyun seç, lobiyi kur, kodu gönder ya da açık bir lobiye katıl. Hamleler tarayıcılar arasında doğrudan gider; istersen aynı cihazda sırayla da oynarsınız." });
+Object.assign(DICT.en, { turnBadge: "Turn", peekBoard: "See the board", h1: "Game night with friends, in the browser.", lead: "10 mini games, lobbies for 2 to 4 players. Pick a game, open a lobby, send the code or join an open one. Moves travel directly between the browsers; you can also take turns on one device." });
