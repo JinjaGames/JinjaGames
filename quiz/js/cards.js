@@ -1,23 +1,24 @@
 // Ana sayfa sekmeleri, raflar ve quiz kartları (Sayı Quizi kartları dahil), arama sonuçları, lobi ekranı.
 import { ANIME_QUIZZES } from "./anime.js?v=fbea8bda";
-import { prime, stopClip } from "./audio.js?v=a75571f6";
+import { prime, stopClip } from "./audio.js?v=4ba6d657";
 import { maskName } from "./badwords.js?v=6a18ca32";
-import { drawTracks, kindName, pick } from "./detail.js?v=969372ad";
+import { drawTracks, kindName, pick } from "./detail.js?v=4158764d";
 import { MAX_PLAYERS } from "./engine.js?v=98b84e63";
 import { isFav } from "./favs.js?v=b3c9dccd";
-import { paint } from "./live.js?v=6698e25b";
+import { paint } from "./live.js?v=decebd16";
 import { MIXES, customLists, realPic } from "./music.js?v=9d038163";
 import { NUMCATS } from "./numdata.js?v=3b722d65";
+import { PERSONAS } from "./persona-data.js?v=eb406d2b";
 import { RANK_CATS, RANK_QUIZZES } from "./rank.js?v=21c8d514";
-import { animateCounts, rankingHtml, readyHtml } from "./results.js?v=8ca7bdaf";
+import { animateCounts, rankingHtml, readyHtml } from "./results.js?v=a2cbe271";
 import { TART, TCATS, TRIVIA } from "./trivia.js?v=407248e6";
 import { $, app, esc, ic, lvl, num, skCards, skRows, store, ui } from "./ui.js?v=16ba48e1";
-import { avatar, lastCore, lastSig, mode, setLastCore, setLastSig, view } from "./main.js?v=d0e4ca2d";
-import { suggHtml } from "./session.js?v=b3eee1ba";
-import { playsTag } from "./tracking.js?v=ae894afd";
-import { NUM_LISTS, allLists, cover, favBtn, hue } from "./home.js?v=a8203f03";
-import { boardFlip, boardPos, gameHtml, historyHtml, keepInputs, liveBoardHtml, lobPickHtml, lobSel } from "./game.js?v=a14bfe9e";
-import { sheetCtx } from "./sheets.js?v=88dd9428";
+import { avatar, lastCore, lastSig, mode, setLastCore, setLastSig, view } from "./main.js?v=6ec6cf2c";
+import { suggHtml } from "./session.js?v=c0a16ce8";
+import { playsTag } from "./tracking.js?v=d48a0a5c";
+import { NUM_LISTS, allLists, cover, favBtn, hue } from "./home.js?v=a1eb4f57";
+import { boardFlip, boardPos, gameHtml, historyHtml, keepInputs, liveBoardHtml, lobPickHtml, lobSel } from "./game.js?v=092df229";
+import { sheetCtx } from "./sheets.js?v=17456743";
 
 // ---------- Sayı Quizi kartları ----------
 export const numBest = (id) => num(store.get("jqNumBest", {})[id]);
@@ -45,6 +46,7 @@ export const TABS = [
   ["Anime", "tv", "Anime'yi ne kadar biliyorsun?", "Karakter, kapak, opening", "#ff4f8b"],
   ["Trivia", "circle-help", "Ne kadar biliyorsun?", "Bilgi yarışması", "#3dc7ff"],
   ["Sayı", "hash", "Hangisi daha büyük?", "Hangisi büyük, seriyi bozma", "#2fd3a6"],
+  ["Kişilik", "smile-plus", "Kişilik testleri", "Her cevap sonucu değiştirir", "#ff9ad5"],
   ["Topluluk", "users", "Topluluğun quizleri", "Oyuncuların yaptıkları", "#8aa4ff"],
   ["Favoriler", "heart", "Favorilerin", "Kalplediğin quizler", "#ff4f6d"],
   ["Senin", "bookmark", "Senin quizlerin", "Kaydettiklerin", "#b8b3c4"],
@@ -69,6 +71,7 @@ export function inTab(l, g = ui.genre, c = ui.cat) {
     case "Tersten": return (!!l.mix || !!l.rev) && (!c || l.genre === c || (l.rev && !l.mix));
     case "Anime": return !!l.anime || l.kind === "op";
     case "Sayı": return l.kind === "num";
+    case "Kişilik": return false; // kişilik testleri quiz listesinde değil (persona.js)
     case "Trivia": return trivia && !l.anime && (!c || l.cat === c);
     case "Topluluk": return l.genre === "Topluluk" && (!c || commIn(l, c));
     case "Senin": return l.genre === "Senin";
@@ -79,6 +82,7 @@ export function inTab(l, g = ui.genre, c = ui.cat) {
 export function tabCount(name, mine) {
   if (name === "Trivia") return TRIVIA.length + (ui.community || []).filter((l) => l.kind === "trivia").length;
   if (name === "Sayı") return NUMCATS.length;
+  if (name === "Kişilik") return PERSONAS.length;
   if (name === "Tersten") return MIXES.length + (ui.community || []).filter((l) => l.rev).length + customLists().filter((l) => l.rev).length;
   if (name === "Anime") return ANIME_QUIZZES.length + (ui.community || []).filter((l) => l.kind === "op").length;
   if (name === "Sıralama") return RANK_QUIZZES.length + (ui.community || []).filter((l) => l.kind === "rank").length;

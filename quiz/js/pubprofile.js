@@ -44,7 +44,7 @@ async function profPhoto(src) {
 /** Kaydın içeriğini süzer (gelen her kayıt bundan geçer). */
 export function cleanProfile(c) {
   if (!c || c.v !== 1) return null;
-  const base = { n: str(c.n, 24) || "Anonim", a: AVATARS.includes(c.a) ? c.a : "headphones", k: COLORS.includes(c.k) ? c.k : "coral", p: typeof c.p === "string" && PHOTO.test(c.p) ? c.p : "" };
+  const base = { n: str(c.n, 24) || "Anonim", a: AVATARS.includes(c.a) ? c.a : "headphones", k: COLORS.includes(c.k) ? c.k : "coral", p: typeof c.p === "string" && PHOTO.test(c.p) ? c.p : "", g: typeof c.g === "boolean" ? c.g : null };
   if (c.pub !== true) return { ...base, pub: false };
   const pair = (x, withN) => Array.isArray(x) && ID.test(String(x[0])) ? [String(x[0]), str(x[1], 60), ...(withN ? [int(x[2])] : [])] : null;
   return {

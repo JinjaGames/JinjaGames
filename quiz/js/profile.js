@@ -7,13 +7,13 @@ import { isMine, playerScores } from "./board.js?v=2eec0163";
 import { dailyStreak } from "./daily.js?v=f077d9fe";
 import { favList } from "./favs.js?v=b3c9dccd";
 import { randomName } from "./names.js?v=cd76f969";
-import { loadProfile } from "./pubprofile.js?v=482b2b8c";
-import { isStreakKey, lbOf } from "./results.js?v=8ca7bdaf";
+import { loadProfile } from "./pubprofile.js?v=ddd08e47";
+import { isStreakKey, lbOf } from "./results.js?v=a2cbe271";
 import { totals as statTotals } from "./stats.js?v=07f89cd5";
 import { $, COLORS, app, esc, ic, num, sheetBody, skRows, store, toast, ui } from "./ui.js?v=16ba48e1";
-import { BASE, avatar, isLight, profile, pushScreen, render, screen, setScreen } from "./main.js?v=d0e4ca2d";
-import { allLists, cover, hue } from "./home.js?v=a8203f03";
-import { openSheet, sheetCtx } from "./sheets.js?v=88dd9428";
+import { BASE, avatar, isLight, profile, pushScreen, render, screen, setScreen } from "./main.js?v=6ec6cf2c";
+import { allLists, cover, hue } from "./home.js?v=a1eb4f57";
+import { openSheet, sheetCtx } from "./sheets.js?v=17456743";
 
 // ---------- profil düzenleme: /quiz/profile sayfası ve ilk açılıştaki ad penceresi aynı düzenleyiciyi kullanır ----------
 let pfEd = null;
@@ -83,7 +83,7 @@ const myTop = () => Object.entries(store.get("jqPlays", {})).filter(([, n]) => n
 // Herkese açık profil kaydının içeriği (pubprofile.js yayınlar; değişmediyse gönderilmez)
 export function pubContent() {
   if (!profile) return null;
-  const base = { v: 1, n: profile.name, a: profile.avatar, k: profile.color, p: profile.photo || "" };
+  const base = { v: 1, n: profile.name, a: profile.avatar, k: profile.color, p: profile.photo || "", g: !!account() };
   if (profile.pub === false) return { ...base, pub: false };
   return {
     ...base, pub: true, st: statTotals(),
@@ -126,12 +126,12 @@ function pfStats(t, { nb = 0, days = 0, made = 0, streak = null, favs = 0 } = {}
       ${tile("plus", nf(made), "Yaptığı quiz")}
     </div>`;
 }
-function pfHero(p, { own = false, pub = true, kicker = "Oyuncu", sub = "" } = {}) {
+function pfHero(p, { own = false, pub = true, kicker = "Oyuncu", sub = "", extra = "" } = {}) {
   const color = COLORS.includes(p.color) ? p.color : "coral";
   const u = own ? account() : null;
   const chips = own
     ? `<span class="pfChip ${u ? "ok" : ""}">${ic(u ? "check" : "user")}${u ? "Google hesabı bağlı" : "Misafir · bu tarayıcıda"}</span><span class="pfChip">${ic(pub ? "eye" : "eye-off")}${pub ? "Profil herkese açık" : "Profil gizli"}</span>`
-    : sub ? `<span class="pfChip">${sub}</span>` : "";
+    : `${extra}${sub ? `<span class="pfChip">${sub}</span>` : ""}`;
   return `<header class="pfHero ${color}">
     <div class="pfHeroAv">${avatar(p, "xl")}</div>
     <div class="pfHeroTxt"><span class="kicker">${esc(kicker)}</span><h1 data-noi18n>${esc(maskName(p.name || "Oyuncu"))}</h1><div class="pfChips">${chips}</div></div>
@@ -216,9 +216,11 @@ export function renderPlayer() {
         </div>`
       : `<div class="pfLock soft">${ic("user")}<b>Bu oyuncu henüz profil paylaşmamış</b><span>Oyuncu siteyi yeniden açtığında profili kendiliğinden paylaşılır (gizlemediyse).</span></div><div class="pfGrid one">${scoreHtml}</div>`;
   }
+  // Google ile giriş: oyuncunun kendi yayınladığı kayıttan (eski kayıtlarda bu bilgi yok; o zaman hiç gösterilmez)
+  const gChip = d && d.g != null ? `<span class="pfChip ${d.g ? "ok" : ""}">${ic(d.g ? "check" : "user")}${d.g ? "Google ile giriş yaptı" : "Misafir · Google ile girmemiş"}</span>` : "";
   app.innerHTML = `<section class="pf">
     <button class="dtBack" data-go="home">${ic("arrow-left")}Ana sayfa</button>
-    ${pfHero(p, { kicker: pv.self ? "Profilin · başkalarının gördüğü" : "Oyuncu", sub })}
+    ${pfHero(p, { kicker: pv.self ? "Profilin · başkalarının gördüğü" : "Oyuncu", sub, extra: gChip })}
     ${body}
   </section>`;
 }

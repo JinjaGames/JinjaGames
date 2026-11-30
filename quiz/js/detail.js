@@ -6,20 +6,20 @@ import { NUM_BONUS, RANK_PTS } from "./engine.js?v=98b84e63";
 import { favCount, favKey, isFav } from "./favs.js?v=b3c9dccd";
 import { customLists, fold, loadTracks } from "./music.js?v=9d038163";
 import { rankItems } from "./rank.js?v=21c8d514";
-import { TEN, boardHtml, lbOf } from "./results.js?v=8ca7bdaf";
+import { TEN, boardHtml, lbOf } from "./results.js?v=a2cbe271";
 import { $, $$, app, esc, ic, lvl, num, sheet, sheetBody, skRows, store, toast, ui } from "./ui.js?v=16ba48e1";
-import { BASE, mode, openList, render, screen, setProfile, setScreen, slugOf, topbar, view } from "./main.js?v=d0e4ca2d";
-import { dtPlaysHtml, playNum, playsTag } from "./tracking.js?v=ae894afd";
-import { allLists, cover, renderHome } from "./home.js?v=a8203f03";
-import { closeSheet, normPublished, sheetCtx } from "./sheets.js?v=88dd9428";
-import { TABS, cardSub, inTab, isHost, keepVisible, numBest, resultsHtml, spinner, subsFor } from "./cards.js?v=141dfd72";
-import { inGame } from "./live.js?v=6698e25b";
+import { BASE, mode, openList, render, screen, setProfile, setScreen, slugOf, topbar, view } from "./main.js?v=6ec6cf2c";
+import { dtPlaysHtml, playNum, playsTag } from "./tracking.js?v=d48a0a5c";
+import { allLists, cover, renderHome } from "./home.js?v=a1eb4f57";
+import { closeSheet, normPublished, sheetCtx } from "./sheets.js?v=17456743";
+import { TABS, cardSub, inTab, isHost, keepVisible, numBest, resultsHtml, spinner, subsFor } from "./cards.js?v=38e5aac2";
+import { inGame } from "./live.js?v=decebd16";
 
 // ---------- lobide "Quiz ekle" penceresi: ana sayfadaki türlere ayrılmış (Sayı Quizi hariç; o tek kişilik) ----------
 export const pick = { tab: "Hepsi", cat: "", q: "" };
 // "Hepsi": bütün türler alt alta (her türün ilk birkaç quizi; arama hepsinde). Oyuncular kendi kayıtlı listelerini
 // öneremez (kurucuda yoklar), o yüzden "Senin" yalnızca kurucuya görünür.
-export const pickTabs = () => [["Hepsi", "layers"], ...TABS.filter((t) => t[0] !== "Keşfet" && (t[0] !== "Senin" || (mode?.role !== "guest" && customLists().length)))];
+export const pickTabs = () => [["Hepsi", "layers"], ...TABS.filter((t) => t[0] !== "Keşfet" && t[0] !== "Kişilik" && (t[0] !== "Senin" || (mode?.role !== "guest" && customLists().length)))];
 const CREATE_TUR = { Müzik: ["sarki", "şarkı"], Sıralama: ["siralama", "sıralama"], Tersten: ["tersten", "tersten şarkı"], Anime: ["opening", "anime opening"], Trivia: ["trivia", "trivia"] };
 function pickLists(tab = pick.tab, cat = pick.cat, q = fold(pick.q)) {
   const tabs = tab === "Hepsi" ? pickTabs().slice(1).map((t) => t[0]) : [tab];

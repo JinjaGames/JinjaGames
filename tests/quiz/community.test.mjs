@@ -45,7 +45,10 @@ test("eski anahtarla yapılmış quizi düzenlemek aynı anahtarla imzalanır (a
 });
 
 test("herkese açık profil: gizliyken istatistik gitmez; bozuk alanlar süzülür", () => {
-  assert.deepEqual(pp.cleanProfile({ v: 1, pub: false, n: "Ali", a: "headphones", k: "mint", st: { played: 5 } }), { n: "Ali", a: "headphones", k: "mint", p: "", pub: false });
+  assert.deepEqual(pp.cleanProfile({ v: 1, pub: false, n: "Ali", a: "headphones", k: "mint", st: { played: 5 } }), { n: "Ali", a: "headphones", k: "mint", p: "", g: null, pub: false });
+  // Google ile giriş bilgisi: yalnızca gerçek true/false kabul edilir (eski kayıtlarda yok → null)
+  assert.equal(pp.cleanProfile({ v: 1, pub: false, n: "A", g: true }).g, true);
+  assert.equal(pp.cleanProfile({ v: 1, pub: false, n: "A", g: "evet" }).g, null);
   const p = pp.cleanProfile({ v: 1, pub: true, n: "  Ayşe  ", a: "yok-boyle-simge", k: "mor", p: "javascript:alert(1)", st: { played: 7, wins: -3, x: 9 },
     top: [["t-genel", "Genel", 4], ["<script>", "kötü", 1]], fav: Array.from({ length: 40 }, (_, i) => ["t-" + i, "Q" + i]), rec: "bozuk" });
   assert.equal(p.n, "Ayşe");

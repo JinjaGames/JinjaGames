@@ -15,8 +15,9 @@ export function applyLang(l) {
   setLang(l);
   LANG = l;
   document.documentElement.lang = l;
-  if (l === "en") start();
-  else stop();
+  if (l === "en") { start(); return loadContent(); }
+  stop();
+  return Promise.resolve();
 }
 
 const D = {
@@ -34,8 +35,27 @@ const D = {
   "Şarkıyı": "Name the", "ilk sen": "song", "bil.": "first.",
   "Şarkı, trivia, anime, sıralama ve sayı quizleri tek yerde. İster tek başına oyna, ister lobi kur; bağlantıyı gönder, arkadaşların tek tıkla katılsın, en hızlı bilen kazansın.": "Song, trivia, anime, ranking and number quizzes in one place. Play solo or create a lobby; send the link, your friends join in one tap, and the fastest wins.",
   "Başkaları nasıl görüyor": "How others see it",
+  "Kişilik": "Personality",
+  "Kişilik testleri": "Personality tests",
+  "Her cevap sonucu değiştirir": "Every answer changes the result",
+  "Sonucun:": "Your result:",
+  "10 soru · tek kişilik": "10 questions · solo",
+  "10 soru, her soruda 4 şık": "10 questions, 4 options each",
+  "Her cevap sonucu değiştirir: tek bir şık bile farklıysa eksenlerin ve eşleşme oranların değişir": "Every answer counts: change even one option and your axes and match rates change",
+  "Tek kişilik; sonucun yalnızca bu tarayıcıda saklanır": "Solo only; your result is saved only in this browser",
+  "Teste başla": "Start the test",
+  "Önceki soru": "Previous question",
+  "Başa dön": "Back to start",
+  "Sonucun": "Your result",
+  "eşleşme": "match",
+  "Diğer sonuçlara yakınlığın": "How close you are to other results",
+  "Tekrar çöz": "Take it again",
+  "Sonucu kopyala": "Copy result",
+  "Diğer testler": "Other tests",
+  "Sonucun kopyalandı.": "Your result was copied.",
   "Google hesabı bağlı": "Google account linked",
   "Misafir · bu tarayıcıda": "Guest · this browser",
+  "Google ile giriş yaptı": "Signed in with Google", "Misafir · Google ile girmemiş": "Guest · not signed in with Google",
   "Profil herkese açık": "Profile is public",
   "Profil gizli": "Profile is private",
   "Bu tarayıcıda · Google ile girersen cihazların toplanır": "In this browser · sign in with Google to combine your devices",
@@ -470,7 +490,7 @@ let obs = null;
 const c0 = window.confirm.bind(window);
 window.confirm = (m) => c0(LANG === "en" ? T(m) ?? m : m);
 function start() {
-  loadContent();
+  loadContent()?.then(() => LANG === "en" && walk(document.body));
   walk(document.body);
   if (obs) return;
   obs = new MutationObserver((muts) => {

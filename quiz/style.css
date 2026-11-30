@@ -4374,3 +4374,70 @@ button.pfQ:hover { background: var(--s2); }
 
 /* lobide soru sırasında alt şerit boşsa hiç görünmesin (telefonda havada kalıyordu) */
 .dock:empty { display: none; }
+/* dil değişirken kısa geçiş perdesi */
+.langVeil { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(6px); animation: lvIn 0.15s ease; transition: opacity 0.25s; }
+.langVeil.out { opacity: 0; }
+.langVeil .spin, .langVeil svg { width: 34px; height: 34px; }
+@keyframes lvIn { from { opacity: 0; } }
+
+/* ---------- Kişilik testleri ---------- */
+.pzGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+.pzCard { --c: hsl(var(--h) 85% 62%); display: flex; align-items: center; gap: 14px; padding: 14px; text-align: left; border-radius: var(--r-lg); background: var(--s2); border: 1px solid var(--line); color: var(--ink); transition: transform 0.2s var(--ease), border-color 0.2s, box-shadow 0.2s; animation: rise 0.45s var(--ease) backwards; animation-delay: calc(var(--i) * 40ms); min-width: 0; }
+.pzCard:hover { transform: translateY(-2px); border-color: var(--c); box-shadow: 0 10px 30px -14px var(--c); }
+.pzCardArt { flex: none; width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center; background: radial-gradient(120% 120% at 20% 10%, hsl(var(--h) 90% 66% / 0.55), hsl(calc(var(--h) + 40) 80% 45% / 0.25)); }
+.pzEmo { font-size: 34px; line-height: 1; }
+.pzCardTxt { min-width: 0; display: grid; gap: 4px; }
+.pzCardTxt b { font: 800 16px/1.2 var(--display); }
+.pzCardTxt small { color: var(--muted); font-size: 13px; display: flex; align-items: center; gap: 5px; min-width: 0; }
+.pzCardTxt small .ic { width: 13px; height: 13px; color: var(--c); flex: none; }
+.pzCardTxt small span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hm-rail.pz .hm-track .pzCard { flex: none; width: 280px; }
+
+.pz { --c: hsl(var(--h) 85% 62%); max-width: 760px; margin: 0 auto; padding: 8px 0 48px; }
+.pzTop { display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 10px; min-height: 48px; margin-bottom: 14px; }
+.pzTitle { font: 700 15px/1.2 var(--display); color: var(--muted); text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pzStep { min-width: 44px; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+.pzStep b { color: var(--ink); font-size: 18px; }
+.pzBig { font-size: 76px; line-height: 1; display: block; }
+.pzIntro, .pzHero { text-align: center; padding: 28px 20px; border-radius: var(--r-lg); background: radial-gradient(120% 90% at 50% 0%, hsl(var(--h) 85% 60% / 0.22), transparent 70%), var(--s2); border: 1px solid var(--line); }
+.pzIntro h1, .pzHero h1 { font: 800 clamp(26px, 6vw, 40px)/1.1 var(--display); margin: 14px 0 10px; text-wrap: balance; }
+.pzIntro p, .pzHero p { color: var(--muted); max-width: 52ch; margin: 0 auto 18px; line-height: 1.55; text-wrap: pretty; }
+.pzRules { list-style: none; padding: 0; margin: 0 auto 22px; max-width: 460px; display: grid; gap: 10px; text-align: left; }
+.pzRules li { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; }
+.pzRules .ic { flex: none; width: 18px; height: 18px; color: var(--c); margin-top: 1px; }
+.pzBar { height: 6px; border-radius: 99px; background: var(--line); overflow: hidden; margin-bottom: 22px; }
+.pzBar i { display: block; height: 100%; background: var(--c); border-radius: inherit; transition: width 0.35s var(--ease); }
+.pzQ h2 { font: 800 clamp(22px, 5vw, 30px)/1.2 var(--display); margin: 0 0 20px; min-height: 2.4em; text-wrap: balance; }
+.pzOpts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pzOpt { display: flex; align-items: center; gap: 12px; min-height: 76px; padding: 14px 16px; border-radius: var(--r); background: var(--s2); border: 1.5px solid var(--line); color: var(--ink); text-align: left; font-size: 15.5px; line-height: 1.35; transition: border-color 0.15s, background 0.15s, transform 0.15s; }
+.pzOpt:hover { border-color: var(--c); background: color-mix(in srgb, var(--c) 10%, var(--s2)); }
+.pzOpt:active { transform: scale(0.98); }
+.pzOpt.on { border-color: var(--c); background: color-mix(in srgb, var(--c) 16%, var(--s2)); }
+.pzKey { flex: none; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; font: 800 14px/1 var(--display); background: color-mix(in srgb, var(--c) 22%, transparent); color: var(--c); }
+.pzBack { margin-top: 18px; }
+.pzMatch { display: inline-block; margin-bottom: 14px; padding: 5px 12px; border-radius: 99px; font: 800 14px/1 var(--display); background: color-mix(in srgb, var(--c) 22%, transparent); color: var(--c); }
+.pzHero .kicker { color: var(--c); }
+.pzCardBox { margin-top: 16px; padding: 18px; border-radius: var(--r-lg); background: var(--s2); border: 1px solid var(--line); }
+.pzCardBox h3 { display: flex; align-items: center; gap: 8px; font: 800 16px/1.2 var(--display); margin: 0 0 14px; }
+.pzCardBox h3 .ic { width: 18px; height: 18px; color: var(--c); }
+.pzAxis { display: grid; grid-template-columns: minmax(0, 1fr) minmax(90px, 2fr) minmax(0, 1fr) 54px; align-items: center; gap: 10px; padding: 7px 0; font-size: 13.5px; }
+.pzAxis .lo { text-align: right; color: var(--muted); }
+.pzAxis .hi { color: var(--muted); }
+.pzAxis .on { color: var(--ink); font-weight: 700; }
+.pzAxis em { font-style: normal; font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; }
+.pzTrack { position: relative; height: 8px; border-radius: 99px; background: linear-gradient(90deg, color-mix(in srgb, var(--c) 30%, var(--line)), var(--line) 50%, color-mix(in srgb, var(--c) 30%, var(--line))); }
+.pzTrack i { position: absolute; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 3px var(--s2); }
+.pzNear { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(60px, 2fr) 54px; align-items: center; gap: 10px; padding: 6px 0; font-size: 14px; }
+.pzNear > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pzNearBar { height: 6px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.pzNearBar i { display: block; height: 100%; background: color-mix(in srgb, var(--c) 70%, var(--muted)); border-radius: inherit; }
+.pzNear em { font-style: normal; font-weight: 700; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+.pzBtns { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 22px; }
+@media (max-width: 600px) {
+  .pzOpts { grid-template-columns: 1fr; gap: 10px; }
+  .pzOpt { min-height: 60px; }
+  .pzBig { font-size: 62px; }
+  .pzAxis { grid-template-columns: minmax(0, 1fr) minmax(70px, 1.4fr) minmax(0, 1fr) 46px; gap: 7px; font-size: 12.5px; }
+  .pzBtns .btn { flex: 1 1 100%; }
+  .hm-rail.pz .hm-track .pzCard { width: 250px; }
+}

@@ -14,30 +14,31 @@ import { validCode } from "./net.js?v=89a4c749";
 
 import { loadPlays } from "./plays.js?v=1cb9ce5a";
 import { dailyResult } from "./daily.js?v=f077d9fe";
-import { initI18n, LANG } from "./i18n.js?v=70d9bb57";
+import { initI18n, LANG } from "./i18n.js?v=164398d0";
 import { initTabs, pidTaken } from "./tabs.js?v=cf76c530";
 import { loadFavs } from "./favs.js?v=b3c9dccd";
 import { linkSoon } from "./identity.js?v=62bf7d0b";
-import { profileSource, profileDirty } from "./pubprofile.js?v=482b2b8c";
+import { profileSource, profileDirty } from "./pubprofile.js?v=ddd08e47";
 import { seedStats } from "./stats.js?v=07f89cd5";
 import { initAccount, onAccount } from "./account.js?v=f148791d";
 import { $, COLORS, PHOTO, app, esc, fail, ic, num, sheet, store, toast, uid, ui } from "./ui.js?v=16ba48e1";
-import { lbOf } from "./results.js?v=8ca7bdaf";
+import { lbOf } from "./results.js?v=a2cbe271";
 
-import { chat, chatVis } from "./chat.js?v=293feacb";
-import { volume } from "./audio.js?v=a75571f6";
-import { renderNumber, setNq } from "./numquiz.js?v=e41c4998";
-import { onPf, openPlayer, openProfilePage, profileSheet, pubContent, renderPlayer, renderProfile, setPfEd } from "./profile.js?v=2f8a9188";
-import { loadAnime, loadRank, lobbyNew, optsHtml, pick, renderDetail } from "./detail.js?v=969372ad";
-import { isHost, renderRoom } from "./cards.js?v=141dfd72";
-import { loadCommunity, openSheet, setSheetCtx, sheetCtx } from "./sheets.js?v=88dd9428";
-import { inLobbyPick, showSetup } from "./game.js?v=a14bfe9e";
-import { allLists, bgRender, daily, drawLobbies, refreshLobbies, renderHome } from "./home.js?v=a8203f03";
-import { giveLobby, startGuest, startHost, unseal } from "./session.js?v=b3eee1ba";
+import { chat, chatVis } from "./chat.js?v=7bcb8ac2";
+import { volume } from "./audio.js?v=4ba6d657";
+import { renderNumber, setNq } from "./numquiz.js?v=3d20df42";
+import { renderPersona } from "./persona.js?v=63964f5f";
+import { onPf, openPlayer, openProfilePage, profileSheet, pubContent, renderPlayer, renderProfile, setPfEd } from "./profile.js?v=d8c02f1c";
+import { loadAnime, loadRank, lobbyNew, optsHtml, pick, renderDetail } from "./detail.js?v=4158764d";
+import { isHost, renderRoom } from "./cards.js?v=38e5aac2";
+import { loadCommunity, openSheet, setSheetCtx, sheetCtx } from "./sheets.js?v=17456743";
+import { inLobbyPick, showSetup } from "./game.js?v=092df229";
+import { allLists, bgRender, daily, drawLobbies, refreshLobbies, renderHome } from "./home.js?v=a1eb4f57";
+import { giveLobby, startGuest, startHost, unseal } from "./session.js?v=c0a16ce8";
 
-import { startPaint } from "./live.js?v=6698e25b";
+import { startPaint } from "./live.js?v=decebd16";
 // olay dinleyicileri en sonda kaydedilir (diğer modüllerin dinleyicilerinden sonra)
-import "./events.js?v=ef539e5f";
+import "./events.js?v=cff29851";
 initI18n();
 
 export let profile = store.get("jqProfile", null);
@@ -166,6 +167,7 @@ export function render() {
   if (screen === "room" && mode) { const out = renderRoom(); sfxTrack(); return out; }
   if (screen === "detail" && sheetCtx?.list) return renderDetail();
   if (screen === "number") return renderNumber();
+  if (screen === "persona") return renderPersona();
   if (screen === "profile") return renderProfile();
   if (screen === "player") return renderPlayer();
   screen = "home";
@@ -341,6 +343,7 @@ let wasSignedIn = null;
 onAccount((u) => {
   if (wasSignedIn === false && u) toast("Giriş yapıldı. Hesabınla eşitleniyor…");
   wasSignedIn = !!u;
+  profileDirty(3000); // herkese açık profildeki "Google ile giriş yaptı" bilgisi güncellensin
   const p = store.get("jqProfile", null);
   if (p?.name) profile = p;
   topbar();

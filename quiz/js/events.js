@@ -1,33 +1,34 @@
 // Olaylar: tıklama, klavye, form ve sayfa olayları; düğmelerin eylemleri (doAction). Yalnızca dinleyici kaydeder;
 // main.js diğer modüllerden sonra içe aktarır (dinleyicilerin sırası eskisi gibi kalsın).
 import { account, push as pushAccount, signOut } from "./account.js?v=f148791d";
-import { audio, gainOf, listen, rgain } from "./audio.js?v=a75571f6";
+import { audio, gainOf, listen, rgain } from "./audio.js?v=4ba6d657";
 import { isMine, peekBoard } from "./board.js?v=2eec0163";
-import { resultsHtml, spinner } from "./cards.js?v=141dfd72";
-import { chatBuild, chatMinimize, chatSend, emoOpen } from "./chat.js?v=293feacb";
+import { resultsHtml, spinner } from "./cards.js?v=38e5aac2";
+import { chatBuild, chatMinimize, chatSend, emoOpen } from "./chat.js?v=7bcb8ac2";
 import { hiddenList, myPubkey, unhideQuiz } from "./community.js?v=6a3b6e91";
 import { dailyResult } from "./daily.js?v=f077d9fe";
-import { clipSeg, drawPick, drawTracks, loadAnime, pick, pickCreate, pickerSheet, setupPayload } from "./detail.js?v=969372ad";
+import { clipSeg, drawPick, drawTracks, loadAnime, pick, pickCreate, pickerSheet, setupPayload } from "./detail.js?v=4158764d";
 import { toggleFav } from "./favs.js?v=b3c9dccd";
-import { setLobSel, showSetup } from "./game.js?v=a14bfe9e";
-import { allLists, bgRender, daily, dailyShareText, drawLobbies, favPaint, refreshLobbies, renderHome } from "./home.js?v=a8203f03";
-import { applyLang } from "./i18n.js?v=70d9bb57";
-import { inGame } from "./live.js?v=6698e25b";
+import { setLobSel, showSetup } from "./game.js?v=092df229";
+import { allLists, bgRender, daily, dailyShareText, drawLobbies, favPaint, forgetHome, refreshLobbies, renderHome } from "./home.js?v=a1eb4f57";
+import { applyLang } from "./i18n.js?v=164398d0";
+import { inGame } from "./live.js?v=decebd16";
 import { PRESETS, fold, saveCustom, searchArtists } from "./music.js?v=9d038163";
 import { randomName } from "./names.js?v=cd76f969";
 import { validCode } from "./net.js?v=89a4c749";
-import { nq, numPick, startNumber } from "./numquiz.js?v=e41c4998";
-import { edName, googleSignIn, onPf, openPlayer, openProfilePage, profEd, profRedraw, renderProfile, resizePhoto } from "./profile.js?v=2f8a9188";
-import { profileDirty } from "./pubprofile.js?v=482b2b8c";
-import { adoptLobby, lobbyAnnounce, persist, startGuest, startHost } from "./session.js?v=b3eee1ba";
+import { nq, numPick, startNumber } from "./numquiz.js?v=3d20df42";
+import { personaAct, startPersona } from "./persona.js?v=63964f5f";
+import { edName, googleSignIn, onPf, openPlayer, openProfilePage, profEd, profRedraw, renderProfile, resizePhoto } from "./profile.js?v=d8c02f1c";
+import { profileDirty } from "./pubprofile.js?v=ddd08e47";
+import { adoptLobby, lobbyAnnounce, persist, startGuest, startHost } from "./session.js?v=c0a16ce8";
 import { setSfx, setSfxVolume, sfx, sfxEnabled } from "./sfx.js?v=6879311b";
-import { autoProfile, closeSheet, editQuiz, guardLeave, inParty, loadCommunity, openSheet, rmConfirm, setSheetCtx, setVis, sheetCtx } from "./sheets.js?v=88dd9428";
-import { rankRedraw, rk, rkFilled, rkPicks, rkPlace, rkRemove, yt, ytPause, ytPlay, ytState, ytVolume } from "./stages.js?v=40d07c6a";
+import { autoProfile, closeSheet, editQuiz, guardLeave, inParty, loadCommunity, openSheet, rmConfirm, setSheetCtx, setVis, sheetCtx } from "./sheets.js?v=17456743";
+import { rankRedraw, rk, rkFilled, rkPicks, rkPlace, rkRemove, yt, ytPause, ytPlay, ytState, ytVolume } from "./stages.js?v=0c2ca982";
 import { lobbyElsewhere, takeLobby } from "./tabs.js?v=cf76c530";
-import { act, hostAlone, inviteLink, leaveRoom } from "./tracking.js?v=ae894afd";
+import { act, hostAlone, inviteLink, leaveRoom } from "./tracking.js?v=d48a0a5c";
 import { TRIVIA } from "./trivia.js?v=407248e6";
 import { $, $$, fail, num, sheet, sheetBody, store, toast, ui } from "./ui.js?v=16ba48e1";
-import { askPw, backHome, copy, hostNow, mode, openList, pid, profile, pwAsk, quizUrl, render, screen, setBarHtml, setLastCore, setLastSig, setProfile, setPwAsk, setScreen, setTheme, topbar, view } from "./main.js?v=d0e4ca2d";
+import { askPw, backHome, copy, hostNow, mode, openList, pid, profile, pwAsk, quizUrl, render, screen, setBarHtml, setLastCore, setLastSig, setProfile, setPwAsk, setScreen, setTheme, topbar, view } from "./main.js?v=6ec6cf2c";
 
 // ---------- olaylar ----------
 async function doAction(a, el) {
@@ -116,6 +117,10 @@ async function doAction(a, el) {
       if (!d) return toast("Öbür sekme cevap vermedi. O sekmeyi kapatıp yeniden dene.", "bad");
       return adoptLobby(d);
     }
+    case "personaHome":
+      ui.genre = "Kişilik";
+      ui.cat = "";
+      return backHome(() => document.getElementById("catalog")?.scrollIntoView({ block: "start" }));
     case "numHome":
       ui.genre = "Sayı";
       ui.cat = "";
@@ -352,6 +357,8 @@ document.addEventListener("click", async (e) => {
       return render();
     }
     if (d.sheet) return openSheet(d.sheet);
+    if (d.persona) return startPersona(d.persona);
+    if (d.pz) return personaAct(d.pz, d.v);
     if (d.do) return await doAction(d.do, b);
     if (d.joinlobby) {
       if (!validCode(d.joinlobby)) return;
@@ -397,13 +404,23 @@ document.addEventListener("click", async (e) => {
       return openList(s.id);
     }
     if (d.lang) {
-      applyLang(d.lang);
+      // kısa bir geçiş perdesi: eski dildeki metin bir an görünmesin, İngilizce içerik sözlüğü de bu sırada yüklensin
+      const veil = document.createElement("div");
+      veil.className = "langVeil";
+      veil.innerHTML = spinner();
+      document.body.append(veil);
       closeSheet();
+      await Promise.race([applyLang(d.lang), new Promise((r) => setTimeout(r, 2500))]);
       setBarHtml("");
       setLastSig("");
       setLastCore("");
+      forgetHome();
       chatBuild();
-      return render();
+      render();
+      await new Promise((r) => setTimeout(r, 220));
+      veil.classList.add("out");
+      setTimeout(() => veil.remove(), 250);
+      return;
     }
     if (d.nav) {
       const go = () => document.getElementById(d.nav)?.scrollIntoView({ behavior: "smooth", block: "start" });

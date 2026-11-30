@@ -1,20 +1,22 @@
 // Ana sayfa: açık lobiler, sıralama ölçütü, favoriler, günün quizi, kapaklar ve dönen plak.
 import { ANIME_QUIZZES } from "./anime.js?v=fbea8bda";
 import { maskName, maskText } from "./badwords.js?v=6a18ca32";
-import { TABS, acard, card, communityState, inTab, keepVisible, numRail, qcard, rail, resultsHtml, subsFor, tabCount, triviaRail } from "./cards.js?v=141dfd72";
+import { TABS, acard, card, communityState, inTab, keepVisible, numRail, qcard, rail, resultsHtml, subsFor, tabCount, triviaRail } from "./cards.js?v=38e5aac2";
 import { mixPics } from "./community.js?v=6a3b6e91";
 import { dailyDate, dailyLabel, dailyLeft, dailyQuiz, dailyResult, dailyStreak, saveDaily } from "./daily.js?v=f077d9fe";
 import { favCount, favKey, favList, isFav, loadFavs, onFavs } from "./favs.js?v=b3c9dccd";
 import { listLobbies } from "./lobbies.js?v=fb05e312";
 import { MIXES, PRESETS, customLists, fold, realPic } from "./music.js?v=9d038163";
 import { NUMCATS } from "./numdata.js?v=3b722d65";
+import { PERSONAS } from "./persona-data.js?v=eb406d2b";
+import { personaCard, personaGrid } from "./persona.js?v=63964f5f";
 import { loadPlays, players, plays, playsLoaded } from "./plays.js?v=1cb9ce5a";
 import { RANK_QUIZZES } from "./rank.js?v=21c8d514";
 import { lobbyElsewhere } from "./tabs.js?v=cf76c530";
 import { EMOJIS, TART, TRIVIA, flagUrl } from "./trivia.js?v=407248e6";
 import { $, $$, app, esc, ic, num, sheet, store, toast, ui } from "./ui.js?v=16ba48e1";
-import { avatar, mode, screen } from "./main.js?v=d0e4ca2d";
-import { playNum } from "./tracking.js?v=ae894afd";
+import { avatar, mode, screen } from "./main.js?v=6ec6cf2c";
+import { playNum } from "./tracking.js?v=d48a0a5c";
 
 // ---------- ana sayfa: açık lobiler ----------
 ui.lobbies = null; // null: yükleniyor
@@ -211,6 +213,8 @@ export function cover(l, cls = "", big = false) {
 // ve animasyonsuz günceller; görünen bir şey değişmediyse hiç yeniden çizilmez. (Yoksa sayfa açıldıktan 1-2 sn
 // sonra kartlar "yeniden yükleniyor" gibi baştan beliriyordu.)
 let homeHtml = "";
+/** Dil değişince ana sayfa aynı HTML olsa da yeniden çizilsin (ekrandaki metin eski dilde kalmasın). */
+export const forgetHome = () => { homeHtml = ""; };
 let calmNext = false;
 let bgT = 0;
 export function bgRender() {
@@ -294,10 +298,12 @@ function drawHome() {
         .join("")}
     </nav>
     ${subsFor(ui.genre) ? `<div class="seg chips subChips">${["", ...subsFor(ui.genre)].map((c) => `<button data-sub="${esc(c)}" aria-pressed="${ui.cat === c}">${esc(c || "Hepsi")}</button>`).join("")}</div>` : ""}
-    ${browsing ? sortBar() : ""}
+    ${browsing && ui.genre !== "Kişilik" ? sortBar() : ""}
     <div id="results">${resultsHtml()}</div>
     ${
-      ui.genre === "Sayı"
+      ui.genre === "Kişilik"
+        ? personaGrid()
+        : ui.genre === "Sayı"
         ? `<div class="hm-grid">${sortLists(NUM_LISTS.slice()).map((l, k) => qcard(l, k)).join("")}</div>`
         : browsing
         ? `${lists.length ? `<div class="hm-grid">${lists.map((l, k) => card(l, k)).join("")}</div>` : ""}
@@ -312,6 +318,7 @@ function drawHome() {
           ${rail("Anime quizleri", "tv", ANIME_QUIZZES.map((l, k) => qcard(l, k)).join(""), "Anime")}
           ${triviaRail(commTrivia)}
           ${numRail()}
+          ${rail("Kişilik testleri", "smile-plus", PERSONAS.map(personaCard).join(""), "Kişilik", "pz")}
           ${rail("Topluluk quizleri", "users", comm.slice(0, 12).map((l, k) => card(l, k)).join("") || communityState(), comm.length ? "Topluluk" : "")}
           ${mine.length ? rail("Senin quizlerin", "bookmark", mine.map((l, k) => card(l, k)).join(""), "Senin") : ""}`
     }
