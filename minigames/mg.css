@@ -654,3 +654,23 @@ html[data-theme="dark"] .gbox .cover{background:color-mix(in srgb,var(--g) 72%,#
 .placing.dragging,.placing.dragging .sq{cursor:grabbing}
 .tship{touch-action:none}
 #view-home>.sec{margin:48px 0 16px}
+
+/* ---------- Dama: tahta ve taşlar daha belirgin ---------- */
+.bd.dama{border:7px solid #6B4A2B;border-radius:16px;box-shadow:0 10px 24px rgba(60,35,10,.28),inset 0 0 0 1px rgba(0,0,0,.25);background:#6B4A2B}
+.dama .lt{background:linear-gradient(135deg,#F7E6C6,#EBD2A6)}
+.dama .dk{background:linear-gradient(135deg,#4A3826,#34291C)}
+.dama .sq.last{background:linear-gradient(135deg,#7A5A36,#654A2C)}
+.dama .pc{width:78%;height:78%;border:0;
+  background:radial-gradient(circle at 34% 28%,color-mix(in srgb,var(--c) 55%,#fff) 0,var(--c) 46%,color-mix(in srgb,var(--c) 78%,#000) 100%);
+  box-shadow:0 3px 0 color-mix(in srgb,var(--c) 52%,#000),0 6px 9px rgba(0,0,0,.4);transition:transform .15s var(--ease)}
+.dama .pc.p0{--c:var(--p0)}.dama .pc.p1{--c:var(--p1)}
+.dama .pc::before{content:"";position:absolute;inset:17%;border-radius:50%;border:2px solid rgba(255,255,255,.35);box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}
+.dama .pc{position:relative}
+.dama .sq.can .pc:not(.slid){animation:nudge 1.6s var(--ease) infinite}
+.dama .sq.sel .pc{transform:translateY(-3px) scale(1.06)}
+.dama .sq.can{box-shadow:inset 0 0 0 3px rgba(255,200,70,.75)}
+.dama .sq.tg::after{inset:32%;background:radial-gradient(circle,#FFE08A,#FFB627);border:0;box-shadow:0 0 0 4px rgba(255,182,39,.3);animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.18);box-shadow:0 0 0 7px rgba(255,182,39,.12)}}
+.dama .pc.king::after{background-size:62%;filter:drop-shadow(0 1px 1px rgba(0,0,0,.5))}
+.fresh .dama .pc.king.crowned{animation:pop .5s var(--spring)}
+@media(prefers-reduced-motion:reduce){.dama .sq.can .pc,.dama .sq.tg::after{animation:none!important}}

@@ -250,7 +250,7 @@ $("join-code").addEventListener("input", () => { $("join-err").hidden = true; })
 let setupCap = 2;
 function openSetup(id) {
   pick = byId(id);
-  setupCap = Math.min(Math.max(setupCap, pick.players[0]), 4);
+  setupCap = Math.min(Math.max(setupCap, pick.players[0]), pick.players[1]);
   renderSetup();
   show("view-setup");
 }
@@ -260,15 +260,17 @@ function renderSetup() {
     h("h2", { text: L(G.name) }), h("p", { text: G.players[1] === 2 ? t("players2") : `${npText(G)} ${getLang() === "tr" ? "kişi" : "players"}` }), h("p.hint", { text: L(G.tag) })));
   $("setup-rules").replaceChildren(...L(G.rules).map((r) => h("li", { text: r })));
   $("name1").value = myName();
-  seg($("cap-seg"), [2, 3, 4], setupCap, null, (v) => { setupCap = v; renderSetup(); });
-  $("cap-hint").textContent = G.players[1] === 2 ? (setupCap > 2 ? t("capHint2") : "") : t("capHintN", { a: G.players[0], b: G.players[1] });
+  const opts = [2, 3, 4].filter((v) => v <= G.players[1]);
+  $("cap-seg").hidden = $("cap-seg").previousElementSibling.hidden = opts.length < 2;
+  seg($("cap-seg"), opts, setupCap, null, (v) => { setupCap = v; renderSetup(); });
+  $("cap-hint").textContent = opts.length < 2 ? (getLang() === "tr" ? "Bu oyun 2 kişiliktir." : "This game is for 2 players.") : t("capHintN", { a: G.players[0], b: G.players[1] });
 }
 $("name1").addEventListener("change", () => { setName($("name1").value); renderAcctBtn(); });
 $("setup-back").addEventListener("click", () => { pick = null; show("view-home"); });
 $("go-local").addEventListener("click", () => { setName($("name1").value); startLocal(pick.id, Math.min(setupCap, pick.players[1])); });
 $("go-online").addEventListener("click", () => {
   setName($("name1").value);
-  startHost({ g: pick.id, cap: setupCap, pub: $("opt-pub").checked, pw: $("opt-pw").value.slice(0, 40) });
+  startHost({ g: pick.id, cap: Math.min(setupCap, pick.players[1]), pub: $("opt-pub").checked, pw: $("opt-pw").value.slice(0, 40) });
   $("opt-pw").value = "";
 });
 
@@ -727,7 +729,10 @@ function renderLobby() {
   $("lb-members").replaceChildren(...items);
   $("lb-host").hidden = !host;
   if (host) {
-    seg($("lb-cap"), [2, 3, 4], lob.cap, (v) => v < lob.members.length, (v) => { lob.cap = v; hostSync(); });
+    const mx = G.players[1];
+    if (lob.cap > mx) lob.cap = Math.max(mx, lob.members.length);
+    $("lb-cap").parentElement.hidden = mx < 3;
+    seg($("lb-cap"), [2, 3, 4].filter((v) => v <= mx), lob.cap, (v) => v < lob.members.length, (v) => { lob.cap = v; hostSync(); });
     $("lb-pub").checked = lob.pub;
   }
   const online = lob.members.filter((m) => m.on).length;
@@ -743,7 +748,13 @@ function renderLobby() {
 $("lb-pub").addEventListener("change", () => { if (S?.mode !== "host") return; S.lob.pub = $("lb-pub").checked; S.annWas = true; hostSync(); announce(true); });
 $("lb-start").addEventListener("click", () => { if (S?.mode === "host") hostStart(S.lob.game); });
 $("lb-leave").addEventListener("click", async () => { if (await askLeave()) leave(); });
-$("lb-pick").addEventListener("click", () => openPicker(S.lob.game, (g) => { S.lob.game = g; hostSync(); }));
+$("lb-pick").addEventListener("click", () => openPicker(S.lob.game, (g) => {
+  const G = byId(g);
+  if (S.lob.members.length > G.players[1]) { toast(getLang() === "tr" ? `${L(G.name)} en fazla ${G.players[1]} kişiyle oynanır; önce fazla oyuncuları çıkar.` : `${L(G.name)} takes at most ${G.players[1]} players; remove extra players first.`); return; }
+  S.lob.game = g;
+  S.lob.cap = Math.min(S.lob.cap, G.players[1]);
+  hostSync();
+}));
 
 function curtainUp() {
   return S.mode === "local" && S.G.hidden && !S.s.over && viewer() !== S.viewer;
