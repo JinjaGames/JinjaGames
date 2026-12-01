@@ -81,7 +81,7 @@ export function hostRoom(code, h) {
     const r = rate.get(peerId) || { t: now, n: 0, bad: 0, until: 0 };
     if (now - r.t > 5000) { r.t = now; r.n = 0; }
     rate.set(peerId, r);
-    if (++r.n > 60) return;
+    if (++r.n > 120) return;
     if (m.t === "hello") {
       if (typeof m.pid !== "string" || !PID.test(m.pid) || typeof m.key !== "string" || !KEY.test(m.key)) return;
       if (r.until > now) return send({ t: "denied", reason: "wait" }, { target: peerId });

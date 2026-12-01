@@ -283,69 +283,143 @@ function sea(s, p, { label, ui, fire = null, own = null, reveal = null, target =
 }
 
 /* ---------- filo yerleştirme ---------- */
+// Gemi seç (alttan ya da denizden), boş bir kareye dokunup koy ya da sürükleyip bırak. Seçili gemiye yeniden dokunmak,
+// "Döndür" ya da R tuşu gemiyi yerinde döndürür. Gemiler birbirine değemez; sığmayan yer kırmızı görünür.
+const clampStart = (i, len, vert) => {
+  let [r, c] = rc(i);
+  if (vert) r = Math.min(r, N - len); else c = Math.min(c, N - len);
+  return r * N + c;
+};
+// i karesine bırakılan gemi (tutulduğu yer: off) hangi karelere oturur
+const cellsAt = (i, len, vert, off = 0) => {
+  let [r, c] = rc(i);
+  if (vert) r = Math.max(0, r - off); else c = Math.max(0, c - off);
+  return lineCells(clampStart(r * N + c, len, vert), len, vert);
+};
+// yerinde döndürme: önce baş kareden, sığmazsa geminin öbür karelerinden döndürmeyi dener
+function rotated(cells, others) {
+  const v = !isVert(cells), len = cells.length;
+  for (const pivot of cells) {
+    for (let off = 0; off < len; off++) {
+      const c = cellsAt(pivot, len, v, off);
+      if (fits(c, others)) return c;
+    }
+  }
+  return null;
+}
 function placer(priv, ui) {
-  const set = (patch) => ui.setPriv({ ...priv, ...patch });
+  const set = (patch) => ui.setPriv({ ...priv, justPlaced: -1, ...patch });
   const ships = priv.ships;
-  const sel = priv.sel ?? -1, vert = !!priv.vert;
-  const nextFree = (from) => { for (let k = 0; k < SHIPS.length; k++) { const j = (from + 1 + k) % SHIPS.length; if (!ships[j]) return j; } return -1; };
+  const sel = priv.sel ?? -1;
+  const selPlaced = sel >= 0 && !!ships[sel];
+  const vert = selPlaced ? isVert(ships[sel]) : !!priv.vert;
   const others = (k) => ships.filter((x, j) => x && j !== k);
+  const nextFree = (list, from) => { for (let k = 1; k <= SHIPS.length; k++) { const j = (from + k) % SHIPS.length; if (!list[j]) return j; } return -1; };
   const grid = h("div.bd.sea.placing", { role: "grid", "aria-label": ui.L({ tr: "Senin denizin", en: "Your sea" }) });
-  const cellsFor = (i) => (sel >= 0 ? lineCells(i, SHIPS[sel], vert) : null);
-  const preview = (i, on) => {
+  const nope = () => { grid.classList.remove("nope"); void grid.offsetWidth; grid.classList.add("nope"); };
+  const showPv = (cells, ok) => {
     grid.querySelectorAll(".pv").forEach((x) => x.classList.remove("pv", "bad"));
-    if (!on || sel < 0) return;
-    const c = cellsFor(i) || lineCells(Math.min(i, N * N - 1), 1, vert);
-    const ok = fits(cellsFor(i), others(sel));
-    (cellsFor(i) || [i]).forEach((x) => grid.children[x]?.classList.add("pv", ...(ok ? [] : ["bad"])));
-    void c;
+    (cells || []).forEach((x) => grid.children[x]?.classList.add("pv", ...(ok ? [] : ["bad"])));
+  };
+  // k gemisini c karelerine koy (yerleşmişse taşı)
+  const put = (k, c) => {
+    if (!fits(c, others(k))) { nope(); return false; }
+    const next = ships.map((x, j) => (j === k ? c : x));
+    const wasPlaced = !!ships[k];
+    set({ ships: next, sel: wasPlaced ? k : nextFree(next, k), justPlaced: k, vert: isVert(c) });
+    return true;
+  };
+  const rotate = () => {
+    if (selPlaced) {
+      const c = rotated(ships[sel], others(sel));
+      if (!c) return nope();
+      return set({ ships: ships.map((x, j) => (j === sel ? c : x)), justPlaced: sel });
+    }
+    set({ vert: !vert });
+  };
+  rotKey = sel >= 0 ? rotate : null;
+  let drag = null; // { k, off, vert, moved, x0, y0, tap }
+  const cellUnder = (x, y) => { const e = document.elementFromPoint(x, y)?.closest?.(".placing .sq"); return e && grid.contains(e) ? +e.dataset.i : -1; };
+  const onMove = (e) => {
+    if (!drag) return;
+    if (!drag.moved && Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) < 6) return;
+    drag.moved = true;
+    grid.classList.add("dragging");
+    const i = cellUnder(e.clientX, e.clientY);
+    if (i < 0) return showPv(null);
+    const c = cellsAt(i, SHIPS[drag.k], drag.vert, drag.off);
+    showPv(c, fits(c, others(drag.k)));
+  };
+  const onUp = (e) => {
+    removeEventListener("pointermove", onMove);
+    removeEventListener("pointerup", onUp);
+    removeEventListener("pointercancel", onUp);
+    const d = drag;
+    drag = null;
+    grid.classList.remove("dragging");
+    showPv(null);
+    if (!d) return;
+    if (!d.moved) return d.tap();
+    const i = cellUnder(e.clientX, e.clientY);
+    if (i >= 0) put(d.k, cellsAt(i, SHIPS[d.k], d.vert, d.off));
+  };
+  const startDrag = (e, k, off, v, tap) => {
+    if (e.button > 0) return;
+    e.preventDefault();
+    drag = { k, off, vert: v, moved: false, x0: e.clientX, y0: e.clientY, tap };
+    addEventListener("pointermove", onMove);
+    addEventListener("pointerup", onUp);
+    addEventListener("pointercancel", onUp);
   };
   for (let i = 0; i < N * N; i++) {
     const occ = ships.findIndex((x) => x && x.includes(i));
     const b = h("button.sq" + (occ >= 0 ? ".occ" : ""), {
-      type: "button", "aria-label": `${String.fromCharCode(65 + (i % N))}${Math.floor(i / N) + 1}`,
-      onpointerenter: () => preview(i, true), onpointerleave: () => preview(i, false),
-      onclick: () => {
-        if (occ >= 0) { // yerleştirilmiş gemiyi geri al
-          const cells = ships[occ];
-          return set({ ships: ships.map((x, j) => (j === occ ? null : x)), sel: occ, vert: isVert(cells) });
-        }
-        if (sel < 0) return;
-        const c = cellsFor(i);
-        if (!fits(c, others(sel))) { grid.classList.remove("nope"); void grid.offsetWidth; grid.classList.add("nope"); return; }
-        const next = ships.map((x, j) => (j === sel ? c : x));
-        set({ ships: next, sel: (() => { for (let k = 1; k <= SHIPS.length; k++) { const j = (sel + k) % SHIPS.length; if (!next[j]) return j; } return -1; })(), justPlaced: sel });
-      },
+      type: "button", "data-i": i, "aria-label": `${String.fromCharCode(65 + (i % N))}${Math.floor(i / N) + 1}`,
+      onpointerenter: () => { if (!drag && sel >= 0 && occ < 0) { const c = cellsAt(i, SHIPS[sel], vert); showPv(c, fits(c, others(sel))); } },
+      onpointerleave: () => { if (!drag) showPv(null); },
     });
+    if (occ >= 0) {
+      // gemiye dokun: seç; seçiliyse döndür. Basılı tutup sürükle: taşı.
+      const cells = ships[occ];
+      const tap = () => (occ === sel ? rotate() : set({ sel: occ }));
+      b.addEventListener("pointerdown", (e) => startDrag(e, occ, cells.indexOf(i), isVert(cells), tap));
+      b.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tap(); } });
+    } else {
+      b.addEventListener("click", () => { if (sel >= 0) put(sel, cellsAt(i, SHIPS[sel], vert)); });
+    }
     grid.append(b);
   }
   const layer = h("div.ships");
-  ships.forEach((sh, k) => { if (sh) layer.append(shipEl(sh, k === priv.justPlaced ? ".dropped" : "")); });
-  const rotate = () => set({ vert: !vert, justPlaced: -1 });
-  rotKey = rotate;
+  ships.forEach((sh, k) => { if (sh) layer.append(shipEl(sh, (k === priv.justPlaced ? ".dropped" : "") + (k === sel ? ".sel" : ""))); });
   const tray = h("div.tray", { role: "group", "aria-label": ui.L({ tr: "Gemiler", en: "Ships" }) }, SHIPS.map((len, k) => {
     const b = h("button.tship" + (ships[k] ? ".done" : "") + (k === sel ? ".on" : ""), {
       type: "button", "aria-pressed": String(k === sel), "aria-label": ui.L({ tr: `${len} karelik gemi`, en: `${len} square ship` }),
-      onclick: () => set({ sel: k === sel ? -1 : k, ...(ships[k] ? { ships: ships.map((x, j) => (j === k ? null : x)), vert: isVert(ships[k]) } : {}), justPlaced: -1 }),
     });
+    // alttaki gemiye dokun: seç; denize sürükle: koy
+    const tap = () => set({ sel: k === sel ? -1 : k });
+    b.addEventListener("pointerdown", (e) => startDrag(e, k, 0, ships[k] ? isVert(ships[k]) : vert, tap));
+    b.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tap(); } });
     b.innerHTML = shipSvg(len, false);
     b.append(h("b", { text: String(len) }));
     return b;
   }));
   const all = complete(priv);
+  const hint = selPlaced
+    ? ui.L({ tr: "Gemi seçili: başka bir kareye dokun ya da sürükle; gemiye yeniden dokunursan döner.", en: "Ship selected: tap another square or drag it; tap the ship again to rotate." })
+    : sel >= 0
+      ? ui.L({ tr: `${SHIPS[sel]} karelik gemiyi koymak için bir kareye dokun · ${vert ? "dikey" : "yatay"}`, en: `Tap a square to place the ${SHIPS[sel]} square ship · ${vert ? "vertical" : "horizontal"}` })
+      : all ? ui.L({ tr: "Filon hazır. Bir gemiye dokunup yerini ya da yönünü değiştirebilirsin.", en: "Your fleet is ready. Tap a ship to move or rotate it." })
+        : ui.L({ tr: "Alttan bir gemi seç ya da denize sürükle.", en: "Pick a ship below or drag it onto the sea." });
   return h("div.placer", null,
-    h("p.place-hint", { text: sel >= 0
-      ? ui.L({ tr: `${SHIPS[sel]} karelik gemiyi koymak için denizde bir kareye dokun · yön: ${vert ? "dikey" : "yatay"}`, en: `Tap a square to place the ${SHIPS[sel]} square ship · ${vert ? "vertical" : "horizontal"}` })
-      : all ? ui.L({ tr: "Filon hazır. Bir gemiye dokunursan yerini değiştirebilirsin.", en: "Your fleet is ready. Tap a ship to move it." })
-        : ui.L({ tr: "Aşağıdan bir gemi seç.", en: "Pick a ship below." }) }),
+    h("p.place-hint", { text: hint }),
     h("div.seabox", null, grid, layer),
     tray,
     h("div.bar", null,
-      h("button.btn.rot", { type: "button", onclick: rotate, "aria-keyshortcuts": "R" }, h("span.rot-ic" + (vert ? ".v" : "")), ui.L({ tr: "Döndür", en: "Rotate" })),
-      h("button.btn", { type: "button", onclick: () => set({ ...this_random(), justPlaced: -1 }) }, ui.L({ tr: "Karıştır", en: "Shuffle" })),
-      h("button.btn.g", { type: "button", disabled: !placed(priv).length, onclick: () => set({ ships: SHIPS.map(() => null), sel: 0, justPlaced: -1 }) }, ui.L({ tr: "Temizle", en: "Clear" })),
+      h("button.btn.rot", { type: "button", onclick: rotate, disabled: sel < 0, "aria-keyshortcuts": "R" }, h("span.rot-ic" + (vert ? ".v" : "")), ui.L({ tr: "Döndür", en: "Rotate" })),
+      selPlaced ? h("button.btn", { type: "button", onclick: () => set({ ships: ships.map((x, j) => (j === sel ? null : x)) }) }, ui.L({ tr: "Kaldır", en: "Remove" })) : null,
+      h("button.btn", { type: "button", onclick: () => set({ ships: randomFleet(), sel: -1 }) }, ui.L({ tr: "Karıştır", en: "Shuffle" })),
+      h("button.btn.g", { type: "button", disabled: !placed(priv).length, onclick: () => set({ ships: SHIPS.map(() => null), sel: 0 }) }, ui.L({ tr: "Temizle", en: "Clear" })),
       h("button.btn.p", { type: "button", disabled: !all, onclick: () => ui.act({ t: "ready", c: seal(priv.ships, priv.salt) }) }, ui.L({ tr: "Hazırım", en: "Ready" }))));
-  function this_random() { return { ships: randomFleet(), sel: -1 }; }
-  void nextFree;
 }
 // R tuşu: yerleştirme ekranı açıkken gemiyi döndürür
 let rotKey = null;

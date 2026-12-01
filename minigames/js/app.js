@@ -84,7 +84,8 @@ function avatar(p, cls = "") {
   if (typeof p.photo === "string" && PHOTO.test(p.photo)) e.append(h("img", { src: p.photo, alt: "" }));
   else if (LETTER_AVATARS.includes(p.avatar)) e.append(h("span.avL", { text: p.avatar }));
   else if (ICON_AVATARS.includes(p.avatar)) e.append(h("i.ic", { style: `--i:url(/quiz/assets/icons/${p.avatar}.svg)` }));
-  else e.append(h("span.avL", { text: (p.name || "?").trim().charAt(0).toLocaleUpperCase("tr") || "?" }));
+  else if (!p.name) e.append(h("i.ic", { style: "--i:url(/quiz/assets/icons/user.svg)" }));
+  else e.append(h("span.avL", { text: p.name.trim().charAt(0).toLocaleUpperCase("tr") }));
   return e;
 }
 const meProf = () => ({ ...(profile() || {}), name: myName() });
@@ -197,7 +198,6 @@ function renderHome() {
     b.style.animationDelay = i * 40 + "ms";
     return b;
   }));
-  $("deck").replaceChildren(...["fleet", "drop", "triad"].map((id) => gameBox(byId(id), { tag: "div" })));
   renderLobbyList();
 }
 let lbData = null, lbBusy = false, lbTimer = 0;
@@ -308,12 +308,12 @@ function rebuild() {
     S.privKey = key;
     S.priv = Array(n).fill(null);
     if (G.privInit) for (const p of S.mode === "local" ? [...Array(n).keys()] : S.seat >= 0 ? [S.seat] : []) S.priv[p] = G.privInit();
-    S.sent = new Set();
+    S.sent = new Map();
     S.mem = {};
     S.viewer = -1;
   }
   S.priv ||= Array(n).fill(null);
-  S.sent ||= new Set();
+  if (!(S.sent instanceof Map)) S.sent = new Map();
   S.mem ||= {};
 }
 
@@ -432,7 +432,7 @@ function hostMsg(pid, m) {
     const seat = S.round.seats.indexOf(pid);
     if (seat < 0) return S.net.send({ t: "err" }, pid);
     let ns;
-    try { ns = S.G.apply(S.s, m.m, seat); } catch { return S.net.send({ t: "err" }, pid); }
+    try { ns = S.G.apply(S.s, m.m, seat); } catch { return m.auto ? S.net.send({ t: "snap", s: { ...S.lob, round: S.round } }, pid) : S.net.send({ t: "err" }, pid); }
     commit(m.m, seat, ns);
   } else if (m.t === "req") {
     if (m.k === "rematch" && S.s?.over) {
@@ -625,6 +625,7 @@ function act(m) {
   if (S.mode === "guest") {
     if (!S.net.send({ t: "mv", m })) { toast(t("notConn")); return; }
     S.waiting = true;
+    S.waitAt = Date.now();
     S.ghost = ns;
     renderPlay();
     return;
@@ -650,6 +651,13 @@ function commit(m, p, ns) {
   runAuto();
 }
 // Oyuncunun cihazının kendiliğinden yaptığı hamleler (ör. Deniz Savaşı'nda atışa yanıt)
+// Kaybolan mesajlara karşı: misafirin hamlesi 4 sn içinde onaylanmazsa lobi durumu yeniden istenir;
+// sırası gelen otomatik yanıtlar (Amiral Battı'da atışa cevap) düzenli olarak yeniden denenir.
+setInterval(() => {
+  if (!S || S.mode !== "guest" || !S.net) return;
+  if (S.waiting && Date.now() - (S.waitAt || 0) > 4000) { S.waitAt = Date.now(); S.net.send({ t: "req", k: "snap" }); }
+  runAuto();
+}, 2000);
 function runAuto() {
   if (!S?.G?.auto || !S.s) return;
   const ps = S.mode === "local" ? [...Array(S.round.seats.length).keys()] : S.seat >= 0 ? [S.seat] : [];
@@ -657,9 +665,10 @@ function runAuto() {
     const m = S.G.auto(S.s, S.priv[p], p);
     if (!m) continue;
     const key = S.round.n + ":" + S.round.moves.length + ":" + p;
-    if (S.sent.has(key)) continue;
-    S.sent.add(key);
-    if (S.mode === "guest") { if (!S.net.send({ t: "mv", m })) S.sent.delete(key); return; }
+    // misafir: yanıt kaybolursa (bağlantı anlık koptuysa) birkaç saniye sonra yeniden gönderilir
+    if (S.sent.has(key) && (S.mode !== "guest" || Date.now() - S.sent.get(key) < 3500)) continue;
+    S.sent.set(key, Date.now());
+    if (S.mode === "guest") { if (!S.net.send({ t: "mv", m, auto: 1 })) S.sent.delete(key); return; }
     let ns;
     try { ns = S.G.apply(S.s, m, p); } catch { return; }
     commit(m, p, ns);

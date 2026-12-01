@@ -55,13 +55,10 @@
 
   <section class="hero" id="hero">
     <div class="hero-txt">
-      <h1 data-i18n="h1">10 mini games for you and your friends.</h1>
+      <h1 data-i18n="h1">Game night with friends, in the browser.</h1>
       <p class="lead" data-i18n="lead">Pick a game, open a lobby and send the code.</p>
-      <ul class="chips">
-        <li data-i18n="chip1">Online lobbies or one device</li>
-        <li data-i18n="chip2">Account optional, no ads</li>
-        <li data-i18n="chip3">Comfortable on phones</li>
-      </ul>
+    </div>
+    <div class="hero-side">
       <form class="joinbar" id="join-form" autocomplete="off">
         <label for="join-code" data-i18n="joinTitle">Got a room code?</label>
         <div class="joinrow">
@@ -70,17 +67,16 @@
         </div>
         <p class="err" id="join-err" hidden role="alert"></p>
       </form>
+      <section class="lobbies" aria-labelledby="lb-title">
+        <div class="sec-head"><h2 class="mini" id="lb-title" data-i18n="openLobbies">Open lobbies</h2>
+          <button class="btn g sm" id="lb-refresh" type="button" data-i18n="refresh">Refresh</button></div>
+        <div class="lblist" id="lb-list" aria-live="polite"></div>
+      </section>
     </div>
-    <div class="deck" id="deck" aria-hidden="true"></div>
   </section>
 
   <!-- HOME -->
   <section id="view-home" class="view">
-    <section class="lobbies" aria-labelledby="lb-title">
-      <div class="sec-head"><h2 class="sec" id="lb-title" data-i18n="openLobbies">Open lobbies</h2>
-        <button class="btn g sm" id="lb-refresh" type="button" data-i18n="refresh">Refresh</button></div>
-      <div class="lblist" id="lb-list" aria-live="polite"></div>
-    </section>
     <h2 class="sec" data-i18n="gamesTitle">Games</h2>
     <div class="ggrid" id="games"></div>
   </section>

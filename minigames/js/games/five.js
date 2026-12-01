@@ -2,6 +2,7 @@
 import { h, clone, bad, int, lineAt } from "./util.js";
 
 const N = 13;
+const coarse = () => !!globalThis.matchMedia?.("(pointer: coarse)").matches;
 
 export default {
   id: "five",
@@ -31,8 +32,11 @@ export default {
     else s.turn = (p + 1) % s.n;
     return s;
   },
+  note(s, ui) {
+    return ui.can && ui.mem?.pend >= 0 ? ui.L({ tr: "Koymak için aynı noktaya bir daha dokun.", en: "Tap the same point again to place it." }) : "";
+  },
   render(root, s, ui) {
-    const bd = h("div.bd.five");
+    const bd = h("div.bd.five" + (ui.can && coarse() ? ".confirm" : ""));
     s.b.forEach((v, i) => {
       const r = Math.floor(i / N), c = i % N;
       const cls = ["pt"];
@@ -40,8 +44,17 @@ export default {
       if (i === s.last) cls.push("last");
       if (s.line?.includes(i)) cls.push("win");
       const can = ui.can && v === -1;
-      bd.append(h("button." + cls.join("."), { type: "button", disabled: !can, onclick: () => ui.act({ i }), "aria-label": `${r + 1}-${c + 1}` },
-        v >= 0 ? h("span.pc.p" + v) : null));
+      // dokunmatik ekranda kareler küçük: ilk dokunuş taşı önizler, aynı yere ikinci dokunuş koyar
+      const pend = ui.mem.pend === i && v < 0;
+      if (pend) cls.push("pend");
+      bd.append(h("button." + cls.join("."), {
+        type: "button", disabled: !can, "aria-label": `${r + 1}-${c + 1}`,
+        onclick: () => {
+          if (coarse() && ui.mem.pend !== i) { ui.mem.pend = i; ui.redraw(); return; }
+          ui.mem.pend = -1;
+          ui.act({ i });
+        },
+      }, v >= 0 ? h("span.pc.p" + v) : pend ? h("span.pc.ghost.p" + s.turn) : null));
     });
     root.append(bd);
   },
