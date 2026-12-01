@@ -1,9 +1,9 @@
 // Ses: şarkı kesitlerini çalma (normal ve tersten), ses düzeyi, iOS ses kilidi ve dinleme hakkı.
 import { cdn } from "./music.js?v=9d038163";
-import { ytPaint } from "./stages.js?v=7e898fc7";
+import { ytPaint } from "./stages.js?v=d85f71c5";
 import { fail, num, store } from "./ui.js?v=16ba48e1";
-import { hostNow, screen, view } from "./main.js?v=92c1f95b";
-import { paint } from "./live.js?v=63550be1";
+import { hostNow, screen, view } from "./main.js?v=59dba357";
+import { paint } from "./live.js?v=0c233cfb";
 
 // ---------- ses ----------
 export const audio = new Audio();

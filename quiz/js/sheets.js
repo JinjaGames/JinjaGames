@@ -1,20 +1,20 @@
 // Alt pencereler (sheet): ayarlar, onaylar, quiz düzenleme/kaldırma, lobiden ayrılma, ilk açılıştaki ad penceresi.
-import { isHost, numBest } from "./cards.js?v=af59cbb2";
+import { isHost, numBest } from "./cards.js?v=61d0fdb4";
 import { fetchCommunity, hiddenList, hideQuiz, loadFull, removeQuiz } from "./community.js?v=6a3b6e91";
 import { dailyLabel, dailyResult } from "./daily.js?v=f077d9fe";
-import { drawPick, pickerSheet, setupSheet } from "./detail.js?v=95642fb7";
-import { inGame } from "./live.js?v=63550be1";
+import { drawPick, pickerSheet, setupSheet } from "./detail.js?v=25427d47";
+import { inGame } from "./live.js?v=0c233cfb";
 import { cdn, removeCustom } from "./music.js?v=9d038163";
 import { randomName } from "./names.js?v=cd76f969";
-import { nq } from "./numquiz.js?v=c2250de2";
-import { profileSheet } from "./profile.js?v=197b0e6f";
+import { nq } from "./numquiz.js?v=1689e411";
+import { profileSheet } from "./profile.js?v=0fa0b8a7";
 import { lobbyElsewhere } from "./tabs.js?v=cf76c530";
 import { cleanItems } from "./trivia.js?v=407248e6";
 import { $, AVATAR_ICONS, COLORS, esc, fail, ic, num, sheet, sheetBody, store, toast, ui } from "./ui.js?v=16ba48e1";
-import { BASE, avatar, mode, profile, render, screen, setLastSig, setProfile, topbar, view } from "./main.js?v=92c1f95b";
-import { lobbyAnnounce, persist, startGuest, startHost, transferHost } from "./session.js?v=a91a30fb";
-import { act, hostAlone } from "./tracking.js?v=b8fb43cf";
-import { allLists, bgRender, cover, daily, renderHome } from "./home.js?v=d8d5fda7";
+import { BASE, avatar, mode, profile, render, screen, setLastSig, setProfile, topbar, view } from "./main.js?v=59dba357";
+import { lobbyAnnounce, persist, startGuest, startHost, transferHost } from "./session.js?v=3e7f40b6";
+import { act, hostAlone } from "./tracking.js?v=e8e9c950";
+import { allLists, bgRender, cover, daily, renderHome } from "./home.js?v=d292c1c4";
 
 // ---------- alt sayfalar (sheet) ----------
 export let sheetCtx = {};

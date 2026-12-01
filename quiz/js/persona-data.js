@@ -571,7 +571,7 @@ export const PERSONAS = [
         o("Dağ", "A mountain", [-1, 2, 1, -1]),
         o("Rüzgâr", "The wind", [1, -2, 1, 1]),
       ], "🌋"],
-      ["Bir arkadaşın ağlıyor. Ne yaparsın?", "A friend is crying. What do you do?", [
+      ["Yakın arkadaşın sana derdini anlatırken ağlamaya başladı. İlk tepkin ne olur?", "Your close friend starts crying while telling you their problem. What is your first reaction?", [
         o("Sarılır, yanında ağlarım", "Hug them and cry too", [1, 0, -2, 0]),
         o("Sorunu çözmek için plan yaparız", "We make a plan to fix it", [0, 2, 2, 0]),
         o("Onu dışarı çıkarıp güldürürüm", "Take them out and make them laugh", [2, -1, 0, 1]),
@@ -589,7 +589,7 @@ export const PERSONAS = [
         o("Hızlı bir koşu", "A fast run", [0, 0, 0, 2]),
         o("Arkadaşlarla uzun sohbet", "A long chat with friends", [2, -1, 0, 0]),
       ], "😌"],
-      ["Bir tartışmada nasıl birisin?", "What are you like in an argument?", [
+      ["Arkadaşlarınla bir konuda fikir ayrılığına düştün, tartışma kızıştı. Nasıl davranırsın?", "You disagree with friends and the argument heats up. How do you act?", [
         o("Ateşli, sesim yükselir", "Fiery, I get loud", [1, -1, -2, 2]),
         o("Esnek, karşı tarafı anlarım", "Flexible, I understand the other side", [1, 0, -1, -1]),
         o("Kararlı, kolay kolay vazgeçmem", "Firm, I don't give up easily", [-1, 2, 1, 0]),
