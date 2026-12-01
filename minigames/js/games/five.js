@@ -7,8 +7,8 @@ export default {
   id: "five",
   accent: "#F0569B",
   players: [2, 4],
-  name: { tr: "Beşle", en: "Five Line" },
-  tag: { tr: "Geniş tahtada beşi yan yana", en: "Five in a row on a wide board" },
+  name: { tr: "Gomoku", en: "Gomoku" },
+  tag: { tr: "Beş taşı yan yana diz", en: "Five stones in a row" },
   rules: {
     tr: ["Sırayla boş bir kesişime taş koy.", "Beş taşını kesintisiz yatay, dikey ya da çapraz dizen kazanır. 3 ya da 4 kişide dört taş yeter.", "Tahta dolarsa berabere."],
     en: ["Take turns placing a stone on any empty point.", "Get five of your stones in an unbroken line across, down or diagonally to win. With 3 or 4 players, four is enough.", "If the board fills up, it is a draw."],

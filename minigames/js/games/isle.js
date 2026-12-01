@@ -25,8 +25,8 @@ export default {
   id: "isle",
   accent: "#8CC63F",
   players: [2, 4],
-  name: { tr: "Ada", en: "Island" },
-  tag: { tr: "Ayrıldığın kare çöker, rakibini kıstır", en: "Squares crumble behind you, trap your rival" },
+  name: { tr: "İzolasyon", en: "Isolation" },
+  tag: { tr: "Arkanda kare çöker, rakibini kıstır", en: "Squares crumble behind you, trap your rival" },
   rules: {
     tr: [
       "Taşını vezir gibi düz ya da çapraz istediğin kadar kare ilerlet. Çöken karelerin ya da rakip taşın üstünden geçemezsin.",
@@ -81,8 +81,15 @@ export default {
       if (s.last && s.last.t === i) cls.push("last");
       if (s.last && s.last.f === i) cls.push("just");
       const who = s.pos.indexOf(i);
-      bd.append(h("button." + cls.join("."), { type: "button", disabled: !can.has(i), onclick: () => ui.act({ t: i }) },
-        who >= 0 ? h("span.pc.p" + who + (s.turn === who && !s.over ? ".act" : "") + (s.out?.[who] ? ".out" : "")) : null));
+      const pc = who >= 0 ? h("span.pc.p" + who + (s.turn === who && !s.over ? ".act" : "") + (s.out?.[who] ? ".out" : "")) : null;
+      if (pc && s.last && s.last.t === i) {
+        const sg = ui.flip ? -1 : 1, fr = Math.floor(s.last.f / N), fc = s.last.f % N;
+        pc.classList.add("slid");
+        // taş karenin %70'i; kareler arasında 6 px boşluk
+        pc.style.setProperty("--dx", `calc(${(fc - c) * sg * 142.86}% + ${(fc - c) * sg * 6}px)`);
+        pc.style.setProperty("--dy", `calc(${(fr - r) * sg * 142.86}% + ${(fr - r) * sg * 6}px)`);
+      }
+      bd.append(h("button." + cls.join("."), { type: "button", disabled: !can.has(i), onclick: () => ui.act({ t: i }) }, pc));
     }
     root.append(bd);
   },

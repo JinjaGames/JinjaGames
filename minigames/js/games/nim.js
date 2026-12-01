@@ -7,8 +7,8 @@ export default {
   id: "nim",
   accent: "#6D6BF0",
   players: [2, 4],
-  name: { tr: "Son Taş", en: "Last Stone" },
-  tag: { tr: "Taş al, sonuncusunu kap", en: "Take stones, grab the last one" },
+  name: { tr: "Nim", en: "Nim" },
+  tag: { tr: "Taş al, sonuncusunu sen kap", en: "Take stones, grab the last one" },
   rules: {
     tr: ["Sırayla tek bir sıradan en az bir taş al; o sıradan istediğin kadar alabilirsin.", "Bir taşa dokununca o taş ve sağındakiler seçilir; \"Al\" ile onayla.", "Son taşı alan kazanır. Her turda taş dizilişi değişir."],
     en: ["Take turns removing at least one stone from a single row; take as many as you like from it.", "Tap a stone to select it and every stone to its right, then confirm with \"Take\".", "Whoever takes the last stone wins. The layout changes every round."],
@@ -40,7 +40,13 @@ export default {
       const row = h("div.nrow");
       row.append(h("span.rn", { text: String(r + 1) }));
       for (let k = 0; k < s.start[r]; k++) {
-        if (k >= left) { row.append(h("span.st.gone" + (s.last && s.last.r === r && k < left + s.last.n ? ".just" : ""))); continue; }
+        if (k >= left) {
+          const just = s.last && s.last.r === r && k < left + s.last.n;
+          const g = h("span.st.gone" + (just ? ".just" : ""));
+          if (just) { g.style.setProperty("--i", k - left); g.append(h("i")); }
+          row.append(g);
+          continue;
+        }
         const picked = sel && sel.r === r && k >= sel.k;
         row.append(h("button.st" + (picked ? ".pick" : ""), {
           type: "button", disabled: !ui.can, "aria-label": `${r + 1}: ${left - k}`,

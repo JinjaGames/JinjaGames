@@ -1,9 +1,9 @@
-// Oyun kutusu kapak çizimleri: her oyunun küçük tahtası, kalın mürekkep çizgileriyle.
+// Oyun kapak çizimleri: her oyunun küçük tahtası; ince, yarı saydam koyu çizgiyle (kalın siyah mürekkep yok).
 // Kapak her zaman oyunun kendi renginde durduğu için çizim renkleri temadan bağımsızdır.
-const K = "#1B1A17"; // mürekkep
-const W = "#FFFBF2"; // kâğıt
-const R = "#FF5C4D", B = "#3D7CF5", Y = "#FFB627", G = "#2FB463";
-const sw = 'stroke="' + K + '" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+const K = "rgba(20,12,14,.45)"; // ince koyu çizgi
+const W = "#FFFFFF";
+const R = "#F04A2E", B = "#3F7DF0", Y = "#E9A21C", G = "#22A863";
+const sw = 'stroke="' + K + '" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"';
 const disc = (x, y, r, f) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${sw}/>`;
 
 const ART = {
@@ -13,7 +13,7 @@ const ART = {
     for (let y = 14; y <= 78; y += 16) g += `<path d="M4 ${y}h112" stroke="${W}" stroke-opacity=".28" stroke-width="2"/>`;
     return g +
       `<path d="M14 54h56l-8 14H22z" fill="${W}" ${sw}/><rect x="30" y="42" width="20" height="12" rx="2" fill="${Y}" ${sw}/><path d="M40 42v-10" ${sw}/>` +
-      `<circle cx="90" cy="30" r="13" fill="none" stroke="${W}" stroke-width="3.5"/><path d="M90 11v9M90 40v9M71 30h9M100 30h9" stroke="${W}" stroke-width="3.5" stroke-linecap="round"/>` +
+      `<circle cx="90" cy="30" r="13" fill="none" stroke="${W}" stroke-width="1.8"/><path d="M90 11v9M90 40v9M71 30h9M100 30h9" stroke="${W}" stroke-width="1.8" stroke-linecap="round"/>` +
       disc(90, 30, 5, R) + `<circle cx="96" cy="62" r="3.5" fill="${W}"/><circle cx="80" cy="70" r="3.5" fill="${W}"/>`;
   },
   drop: () => {
@@ -26,9 +26,9 @@ const ART = {
     return s + disc(75, 9, 6, R) + `<path d="M64 4v6M86 4v6" stroke="${K}" stroke-width="2.5" stroke-linecap="round"/>`;
   },
   triad: () => {
-    const X = (x, y, o = 1) => `<path d="M${x - 8} ${y - 8}l16 16M${x + 8} ${y - 8}l-16 16" stroke="${K}" stroke-width="5" stroke-linecap="round" opacity="${o}"/>`;
-    const O = (x, y) => `<circle cx="${x}" cy="${y}" r="8.5" fill="none" stroke="${W}" stroke-width="5"/>`;
-    return `<path d="M48 10v66M72 10v66M26 32h68M26 54h68" stroke="${W}" stroke-width="4" stroke-linecap="round"/>` +
+    const X = (x, y, o = 1) => `<path d="M${x - 8} ${y - 8}l16 16M${x + 8} ${y - 8}l-16 16" stroke="${K}" stroke-width="2.5" stroke-linecap="round" opacity="${o}"/>`;
+    const O = (x, y) => `<circle cx="${x}" cy="${y}" r="8.5" fill="none" stroke="${W}" stroke-width="2.5"/>`;
+    return `<path d="M48 10v66M72 10v66M26 32h68M26 54h68" stroke="${W}" stroke-width="2" stroke-linecap="round"/>` +
       X(36, 21) + O(60, 21) + X(60, 43) + O(84, 43) + X(84, 65) + O(36, 65, 1) + X(36, 43, .3);
   },
   dama: () => {
@@ -40,8 +40,8 @@ const ART = {
   },
   boxes: () => {
     let s = `<rect x="28" y="16" width="24" height="24" fill="${Y}"/><rect x="52" y="40" width="24" height="24" fill="${W}" fill-opacity=".85"/>`;
-    s += `<path d="M28 16h24v24H28zM52 40h24v24M76 16v24M28 64h24" fill="none" stroke="${K}" stroke-width="4" stroke-linecap="round"/>`;
-    s += `<path d="M52 16h24M76 40h20M52 64v-24" stroke="${W}" stroke-width="4" stroke-linecap="round"/>`;
+    s += `<path d="M28 16h24v24H28zM52 40h24v24M76 16v24M28 64h24" fill="none" stroke="${K}" stroke-width="2" stroke-linecap="round"/>`;
+    s += `<path d="M52 16h24M76 40h20M52 64v-24" stroke="${W}" stroke-width="2" stroke-linecap="round"/>`;
     for (let x = 28; x <= 100; x += 24) for (let y = 16; y <= 64; y += 24) s += `<circle cx="${x}" cy="${y}" r="4.5" fill="${K}"/>`;
     return s;
   },

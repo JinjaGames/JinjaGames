@@ -8,8 +8,8 @@ export default {
   id: "triad",
   accent: "#FF5C4D",
   players: [2, 2],
-  name: { tr: "Üçle", en: "Triad" },
-  tag: { tr: "Kaybolan işaretlerle üçü yan yana", en: "Three in a row, with vanishing marks" },
+  name: { tr: "XOX", en: "Tic-Tac-Toe" },
+  tag: { tr: "Üçü yan yana; en eski işaretin kaybolur", en: "Three in a row; your oldest mark vanishes" },
   rules: {
     tr: [
       "Sırayla boş bir kareye işaretini koy.",
@@ -34,7 +34,8 @@ export default {
     if (s.b[i] !== -1) bad();
     s.b[i] = p;
     s.q[p].push(i);
-    if (s.q[p].length > 3) s.b[s.q[p].shift()] = -1;
+    s.vanish = -1;
+    if (s.q[p].length > 3) { s.vanish = s.q[p].shift(); s.b[s.vanish] = -1; }
     s.last = i;
     s.plies++;
     const line = lineAt(s.b, 3, 3, i, 3);
@@ -55,7 +56,7 @@ export default {
       bd.append(h("button." + cls.join("."), {
         type: "button", disabled: !can, "aria-label": `${Math.floor(i / 3) + 1}-${(i % 3) + 1}`,
         onclick: () => ui.act({ i }),
-      }, v >= 0 ? mark(v) : null));
+      }, v >= 0 ? mark(v) : i === s.vanish ? h("span.puff") : null));
     });
     root.append(bd);
   },

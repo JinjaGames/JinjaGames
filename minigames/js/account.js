@@ -1,37 +1,75 @@
-// İsteğe bağlı Google ile giriş (Firebase Authentication) ve cihazlar arası eşitleme (Cloud Firestore, REST).
-// Girmeyen herkes eskisi gibi oynar. Giriş yapınca adın ve oyun istatistiklerin hesabına yazılır; başka cihazda
-// aynı hesapla girince oraya gelir. Hesapta başka bir şey tutulmaz (oyunlar, hamleler, lobiler hesaba girmez).
-// Her kullanıcının tek belgesi vardır (users/<uid>); Firestore kuralları gereği yalnızca kendisi okuyup yazabilir,
-// belge yalnızca "data" (en çok 20 KB metin) ve "updated" alanlarını taşıyabilir.
-// Google kimlik bilgisi (token) hiçbir zaman başka oyunculara gönderilmez.
+// Profil ve isteğe bağlı Google girişi: JinjaQuiz ile ortak.
+// Aynı sitede (jinjagames.com) oldukları için JinjaQuiz ile aynı tarayıcı depolamasını ve aynı Firebase projesini
+// kullanır: JinjaQuiz'de koyulan ad, simge, renk ve fotoğraf (localStorage "jqProfile") burada da görünür,
+// JinjaQuiz'de giriş yapılmışsa burada da giriş yapılmış olur (ve tersi).
+// Hesap belgesi (users/<uid>) JinjaQuiz'inkiyle aynıdır; JinjaMiniGames yalnızca kendi alanını ("jmgStats") ve
+// profili ("jqProfile") günceller, JinjaQuiz'in öbür alanlarına dokunmaz. Google kimlik bilgisi başka oyunculara gitmez.
 
-// Firebase web yapılandırması: herkese açık istemci kimlikleridir; erişimi Firestore kuralları ve yetkili alan adları sınırlar.
+// JinjaQuiz'in Firebase web yapılandırması (herkese açık istemci kimlikleri; erişimi Firestore kuralları sınırlar)
 export const FIREBASE = {
-  apiKey: "AIzaSyDgGPhcja1FJ3zNdjSNYB804zI2PpUVB6A",
-  authDomain: "jinjaminigames.firebaseapp.com",
-  projectId: "jinjaminigames",
-  appId: "1:1092257034781:web:e1892bbf67fe9f70c00cf4",
+  apiKey: "AIzaSyDd2VNBDJPiDGU2Oxj6rhmSZLUjmdqrkcc",
+  authDomain: "jinjaquiz.firebaseapp.com",
+  projectId: "jinjaquiz",
+  appId: "1:601277947311:web:a7ea494e95c89a0705635a",
 };
-export const GOOGLE_CLIENT = "1092257034781-as6fug3nbmbid98di6rvutr2am3ffsi0.apps.googleusercontent.com";
+export const GOOGLE_CLIENT = "601277947311-hnfats0hog6v7as6do71mah55c17f9uq.apps.googleusercontent.com";
 
-import { cleanName, cleanPhoto, deviceKey } from "./net.js";
+import { cleanName, deviceKey } from "./net.js";
 
 const get = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
 const set = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} };
 const json = (s, d) => { try { return s == null ? d : JSON.parse(s) ?? d; } catch { return d; } };
-const FLAG = "jmgAuth";
-const DEV = deviceKey.slice(0, 12); // bu cihazın sayaç anahtarı (cihaz başına sayaç: birleşince toplanır, kaybolmaz)
+const FLAG = "jqAuth"; // JinjaQuiz ile ortak: bu tarayıcıda giriş yapılmış
+const DEV = deviceKey.slice(0, 12); // bu cihazın sayaç anahtarı (cihaz başına sayaç: birleşince toplanır)
 
-let fb = null;
-let user = null; // { uid, name, photo }
-let cloud = null; // { name, stats: { dev: { g: { w, l, d } } } }
-const listeners = new Set();
-export const onAccount = (fn) => listeners.add(fn);
-const tell = () => listeners.forEach((fn) => { try { fn(user); } catch {} });
-export const account = () => user;
+/* ---------- profil (JinjaQuiz ile aynı biçim) ---------- */
+export const ICON_AVATARS = ["headphones", "guitar", "mic-vocal", "disc-3", "radio", "drum"];
+export const LETTER_AVATARS = [..."ABCÇDEFGĞHIİJKLMNOÖPQRSŞTUÜVWXYZ"];
+export const AVATARS = [...ICON_AVATARS, ...LETTER_AVATARS];
+export const COLORS = ["coral", "violet", "mint", "gold", "sky", "rose"];
+export const PHOTO = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]{1,30000}$/;
+export function cleanProfile(p) {
+  if (!p || typeof p !== "object") return null;
+  return {
+    name: cleanName(p.name).slice(0, 20),
+    avatar: AVATARS.includes(p.avatar) ? p.avatar : "headphones",
+    color: COLORS.includes(p.color) ? p.color : "coral",
+    photo: typeof p.photo === "string" && PHOTO.test(p.photo) ? p.photo : "",
+  };
+}
+// eski sürümde yalnızca ad tutuluyordu: profile taşınır
+(() => {
+  const old = cleanName(get("jmgName"));
+  if (old && !get("jqProfile")) set("jqProfile", JSON.stringify({ name: old.slice(0, 20), avatar: "headphones", color: "coral", photo: "" }));
+})();
+export const profile = () => {
+  const p = cleanProfile(json(get("jqProfile"), null));
+  if (!p) return null;
+  const raw = json(get("jqProfile"), {}) || {};
+  return { ...raw, ...p }; // JinjaQuiz'in ek alanları (ör. görünürlük) korunur
+};
+export function saveProfile(patch) {
+  const cur = profile() || { name: "", avatar: "headphones", color: "coral", photo: "" };
+  const next = { ...cur, ...patch };
+  const c = cleanProfile(next);
+  set("jqProfile", JSON.stringify({ ...next, ...c }));
+  set("jmgProfAt", String(Date.now()));
+  if (user) dirty = true;
+  tell();
+}
+export const localName = () => profile()?.name || "";
+export function setName(n) {
+  n = cleanName(n).slice(0, 20);
+  if (n === localName()) return;
+  saveProfile({ name: n });
+}
+// lobideki oyunculara gönderilen fotoğraf: yalnızca küçük JPEG (mesaj sınırı)
+export const photo = () => { const p = profile()?.photo || ""; return /^data:image\/jpeg;base64,/.test(p) && p.length <= 16000 ? p : ""; };
 
 /* ---------- istatistikler ---------- */
-// Girişsiz oyunlar "jmgStats" içinde; girişliyken "jmgStats:<uid>" içinde birikir.
+let user = null; // { uid, name, email, photo }
+let cloud = null; // { stats: { dev: { g: { w, l, d } } } }
+let dirty = false;
 const statKey = () => (user ? "jmgStats:" + user.uid : "jmgStats");
 const cleanStats = (o) => {
   const out = {};
@@ -42,7 +80,7 @@ const cleanStats = (o) => {
   }
   return out;
 };
-/** Oyun sonucu: r = "w" | "l" | "d" */
+const addInto = (a, b) => { for (const [g, v] of Object.entries(cleanStats(b))) { a[g] ||= { w: 0, l: 0, d: 0 }; a[g].w += v.w; a[g].l += v.l; a[g].d += v.d; } return a; };
 export function record(g, r) {
   if (!/^[a-z]{2,10}$/.test(g) || !["w", "l", "d"].includes(r)) return;
   const s = cleanStats(json(get(statKey()), {}));
@@ -50,26 +88,21 @@ export function record(g, r) {
   s[g][r]++;
   set(statKey(), JSON.stringify(s));
   if (user) dirty = true;
+  tell();
 }
-/** Toplam (hesaptaki öbür cihazlar + bu cihaz) */
 export function totals() {
   const sum = {};
-  const add = (o) => { for (const [g, v] of Object.entries(cleanStats(o))) { sum[g] ||= { w: 0, l: 0, d: 0 }; sum[g].w += v.w; sum[g].l += v.l; sum[g].d += v.d; } };
-  if (user && cloud) for (const [dev, o] of Object.entries(cloud.stats || {})) if (dev !== DEV) add(o);
-  add(json(get(statKey()), {}));
+  if (user && cloud) for (const [dev, o] of Object.entries(cloud.stats || {})) if (dev !== DEV) addInto(sum, o);
+  addInto(sum, json(get(statKey()), {}));
   return sum;
 }
 
-/* ---------- ad ---------- */
-export const localName = () => cleanName(user && cloud?.name ? cloud.name : get("jmgName"));
-export function setName(n) {
-  n = cleanName(n);
-  set("jmgName", n);
-  if (user && cloud && n && n !== cloud.name) { cloud.name = n; dirty = true; }
-}
-export const photo = () => (user ? cleanPhoto(user.photo) : "");
-
 /* ---------- Firebase ---------- */
+let fb = null;
+const listeners = new Set();
+export const onAccount = (fn) => listeners.add(fn);
+function tell() { listeners.forEach((fn) => { try { fn(user); } catch {} }); }
+export const account = () => user;
 async function load() {
   if (fb) return fb;
   const app = await import("../vendor/firebase/firebase-app.js?v=dd327354");
@@ -78,7 +111,7 @@ async function load() {
   const auth = mod.initializeAuth(a, { persistence: [mod.indexedDBLocalPersistence, mod.browserLocalPersistence] });
   fb = { auth, mod };
   mod.onAuthStateChanged(auth, async (u) => {
-    user = u ? { uid: u.uid, name: cleanName(u.displayName || ""), photo: cleanPhoto(u.photoURL || "") } : null;
+    user = u ? { uid: u.uid, name: cleanName(u.displayName || ""), email: u.email || "", photo: u.photoURL || "" } : null;
     cloud = null;
     set(FLAG, u ? "1" : null);
     tell();
@@ -86,8 +119,10 @@ async function load() {
   });
   return fb;
 }
+/** Açılışta: bu tarayıcıda (JinjaQuiz'de ya da burada) giriş yapılmışsa oturumu geri yükle. */
 export function initAccount() {
-  if (get(FLAG) === "1") load().catch(() => {});
+  if (get(FLAG) === "1" || get("jmgAuth") === "1") load().catch(() => {});
+  set("jmgAuth", null);
 }
 
 let gisP = null;
@@ -125,7 +160,6 @@ async function gid() {
   }
   return id;
 }
-/** Google'ın giriş düğmesini el içine çizer. */
 export async function googleButton(el, { light = false, lang = "tr", fail } = {}) {
   if (!el) return;
   if (fail) onError = fail;
@@ -146,7 +180,7 @@ export async function signOut() {
   try { window.google?.accounts?.id?.disableAutoSelect(); } catch {}
 }
 
-/* ---------- Firestore (REST): kullanıcı başına tek belge ---------- */
+/* ---------- Firestore (REST): JinjaQuiz ile aynı belge, yalnızca kendi alanlarımız ---------- */
 const docUrl = (uid) => `https://firestore.googleapis.com/v1/projects/${FIREBASE.projectId}/databases/(default)/documents/users/${uid}`;
 async function authH() {
   const u = fb?.auth.currentUser;
@@ -155,40 +189,57 @@ async function authH() {
 }
 async function readDoc() {
   const r = await fetch(docUrl(user.uid), { headers: await authH() });
-  if (r.status === 404) return { name: "", stats: {} };
+  if (r.status === 404) return { data: {}, at: {} };
   if (!r.ok) throw Error("read");
-  const d = json((await r.json())?.fields?.data?.stringValue, {}) || {};
-  const stats = {};
-  for (const [dev, o] of Object.entries(d.stats || {})) if (/^[a-z0-9]{8,32}$/.test(dev)) stats[dev] = cleanStats(o);
-  return { name: cleanName(d.name), stats };
+  const f = (await r.json())?.fields || {};
+  return { data: json(f.data?.stringValue, {}) || {}, at: json(f.at?.stringValue, {}) || {} };
 }
-async function writeDoc(d) {
-  // en çok 40 cihaz tutulur; belge 20 KB sınırını aşmasın
-  const devs = Object.entries(d.stats).slice(-40);
-  const body = { fields: { data: { stringValue: JSON.stringify({ name: d.name, stats: Object.fromEntries(devs) }) }, updated: { timestampValue: new Date().toISOString() } } };
+async function writeDoc(data, at) {
+  const body = { fields: { data: { stringValue: JSON.stringify(data) }, at: { stringValue: JSON.stringify(at) }, updated: { timestampValue: new Date().toISOString() } } };
   const r = await fetch(docUrl(user.uid), { method: "PATCH", headers: { ...(await authH()), "Content-Type": "application/json" }, body: JSON.stringify(body) });
   if (!r.ok) throw Error("write");
 }
-let dirty = false;
+const devStats = (doc) => {
+  const all = json(doc.data.jmgStats, {}) || {};
+  const out = {};
+  for (const [dev, o] of Object.entries(all)) if (/^[a-z0-9]{8,32}$/.test(dev)) out[dev] = cleanStats(o);
+  return out;
+};
 async function pull() {
   const doc = await readDoc();
-  // girişsiz oynanan oyunlar bu hesaba geçer (yalnızca bir kez)
-  const anon = cleanStats(json(get("jmgStats"), {}));
-  const mine = cleanStats({ ...(doc.stats[DEV] || {}), ...json(get("jmgStats:" + user.uid), {}) });
-  for (const [g, v] of Object.entries(anon)) { mine[g] ||= { w: 0, l: 0, d: 0 }; mine[g].w += v.w; mine[g].l += v.l; mine[g].d += v.d; }
-  set("jmgStats", null);
+  // bu cihazda girişsiz (ya da eski projede) birikmiş oyunlar bu hesaba geçer (yalnızca bir kez)
+  const mine = cleanStats(json(get("jmgStats:" + user.uid), {}));
+  addInto(mine, devStats(doc)[DEV] && !get("jmgStats:" + user.uid) ? devStats(doc)[DEV] : {});
+  for (let i = localStorage.length - 1; i >= 0; i--) {
+    const k = localStorage.key(i);
+    if (k && k.startsWith("jmgStats") && k !== "jmgStats:" + user.uid) { addInto(mine, json(get(k), {})); set(k, null); }
+  }
   set("jmgStats:" + user.uid, JSON.stringify(mine));
-  cloud = { name: doc.name || cleanName(get("jmgName")) || user.name.split(" ")[0] || "", stats: { ...doc.stats, [DEV]: mine } };
-  if (cloud.name) set("jmgName", cloud.name);
-  await writeDoc(cloud);
+  cloud = { stats: { ...devStats(doc), [DEV]: mine } };
+  // profil: hesaptaki daha yeniyse ya da bu cihazda yoksa o alınır; bu cihazdaki daha yeniyse hesaba yazılır
+  const cp = cleanProfile(json(doc.data.jqProfile, null));
+  const lp = profile();
+  const localAt = Number(get("jmgProfAt")) || 0, cloudAt = Number(doc.at.jqProfile) || 0;
+  let profOut = false;
+  if (cp && (!lp || cloudAt >= localAt)) set("jqProfile", doc.data.jqProfile);
+  else if (lp) profOut = true;
+  else if (user.name) { set("jqProfile", JSON.stringify({ name: user.name.split(" ")[0].slice(0, 20), avatar: "headphones", color: "coral", photo: "" })); profOut = true; }
+  await save(doc, profOut);
+}
+async function save(doc, profOut) {
+  const data = { ...doc.data, jmgStats: JSON.stringify(Object.fromEntries(Object.entries(cloud.stats).slice(-40))) };
+  const at = { ...doc.at, jmgStats: Date.now() };
+  if (profOut && get("jqProfile")) { data.jqProfile = get("jqProfile"); at.jqProfile = Number(get("jmgProfAt")) || Date.now(); }
+  await writeDoc(data, at);
   dirty = false;
 }
 export async function push() {
   if (!user || !cloud || !dirty) return;
   dirty = false;
   const doc = await readDoc();
-  cloud = { name: cloud.name, stats: { ...doc.stats, [DEV]: cleanStats(json(get("jmgStats:" + user.uid), {})) } };
-  await writeDoc(cloud);
+  cloud = { stats: { ...devStats(doc), [DEV]: cleanStats(json(get("jmgStats:" + user.uid), {})) } };
+  const localAt = Number(get("jmgProfAt")) || 0;
+  await save(doc, localAt > (Number(doc.at.jqProfile) || 0));
 }
-setInterval(() => { if (user && !document.hidden) push().catch(() => { dirty = true; }); }, 30000);
+setInterval(() => { if (user && !document.hidden) push().catch(() => { dirty = true; }); }, 20000);
 addEventListener("visibilitychange", () => { if (document.hidden && user) push().catch(() => { dirty = true; }); });

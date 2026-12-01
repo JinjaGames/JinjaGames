@@ -44,11 +44,17 @@ export const deviceKey = stored("jmgKey", KEY, 24);
 
 export const cleanName = (s) => String(s || "").replace(/[\u0000-\u001f\u007f<>​-‏‪-‮]/g, "").replace(/\s+/g, " ").trim().slice(0, 24);
 // Yalnızca Google'ın profil fotoğrafı sunucusundan https adresler (sayfanın güvenlik kuralı da yalnızca bunu açar)
-export const cleanPhoto = (u) => (typeof u === "string" && /^https:\/\/lh3\.googleusercontent\.com\/[A-Za-z0-9_\-/=.%]{10,400}$/.test(u) ? u : "");
+// Profil fotoğrafı: yalnızca küçük JPEG (JinjaQuiz profilindeki gibi); başka adres kabul edilmez
+export const cleanPhoto = (u) => (typeof u === "string" && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]{1,16000}$/.test(u) ? u : "");
+const AVS = ["headphones", "guitar", "mic-vocal", "disc-3", "radio", "drum", ..."ABCÇDEFGĞHIİJKLMNOÖPQRSŞTUÜVWXYZ"];
+const COLS = ["coral", "violet", "mint", "gold", "sky", "rose"];
+export const cleanAv = (a) => (AVS.includes(a) ? a : "headphones");
+export const cleanCol = (c) => (COLS.includes(c) ? c : "coral");
 
-const okMsg = (m) => {
+// misafirden kurucuya en çok 24 KB; kurucudan gelen lobi durumu (4 oyuncunun fotoğrafı dahil) en çok 120 KB
+const okMsg = (m, max = 24000) => {
   if (!m || typeof m !== "object" || Array.isArray(m)) return false;
-  try { return JSON.stringify(m).length < 24000; } catch { return false; }
+  try { return JSON.stringify(m).length < max; } catch { return false; }
 };
 
 function open(code) {
@@ -79,7 +85,7 @@ export function hostRoom(code, h) {
     if (m.t === "hello") {
       if (typeof m.pid !== "string" || !PID.test(m.pid) || typeof m.key !== "string" || !KEY.test(m.key)) return;
       if (r.until > now) return send({ t: "denied", reason: "wait" }, { target: peerId });
-      const res = h.onHello({ pid: m.pid, key: m.key, name: cleanName(m.name), photo: cleanPhoto(m.photo), pw: typeof m.pw === "string" ? m.pw.slice(0, 40) : "" });
+      const res = h.onHello({ pid: m.pid, key: m.key, name: cleanName(m.name), photo: cleanPhoto(m.photo), av: cleanAv(m.av), col: cleanCol(m.col), pw: typeof m.pw === "string" ? m.pw.slice(0, 40) : "" });
       if (res?.err) {
         if (res.err === "badpw" && ++r.bad >= 5) { r.bad = 0; r.until = now + 60000; }
         return send({ t: "denied", reason: res.err }, { target: peerId });
@@ -123,10 +129,10 @@ export function guestRoom(code, me, h) {
   const { room, send, on } = open(code);
   let hostPeer = null;
   const asked = new Set(); // kurucu olduğunu söyleyen ve merhaba dediğimiz eşler
-  let hello = { t: "hello", pid: myPid, key: deviceKey, name: me.name, photo: me.photo || "", pw: me.pw || "" };
+  let hello = { t: "hello", pid: myPid, key: deviceKey, name: me.name, photo: me.photo || "", av: me.av, col: me.col, pw: me.pw || "" };
   on((m, ctx) => {
     const peerId = ctx?.peerId ?? ctx;
-    if (!okMsg(m)) return;
+    if (!okMsg(m, 120000)) return;
     if (m.t === "host") {
       if (hostPeer && hostPeer !== peerId) return;
       asked.add(peerId);

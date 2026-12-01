@@ -1,4 +1,4 @@
-// Deniz Savaşı: 8x8 deniz, gizli filolar. Gizli bilgi kimseye gönderilmez: her oyuncu filosunu kendi
+// Amiral Battı: 8x8 deniz, gizli filolar. Gizli bilgi kimseye gönderilmez: her oyuncu filosunu kendi
 // tarayıcısında tutar, başta yalnızca filonun özetini (SHA-256 mühür) gönderir ve atışları kendi cihazı yanıtlar.
 // Oyun bitince iki taraf filosunu açar; mühür ve verilen yanıtlar tutmazsa ekranda uyarı çıkar.
 import { h, clone, bad, int, sha256 } from "./util.js";
@@ -9,30 +9,45 @@ const TOTAL = SHIPS.reduce((a, b) => a + b, 0);
 // atış sonuçları: 0 bilinmiyor, 1 boş, 2 isabet, 3 batık
 
 const randInt = (n) => crypto.getRandomValues(new Uint32Array(1))[0] % n;
+const rc = (i) => [Math.floor(i / N), i % N];
+const lineCells = (i, len, vert) => {
+  const [r, c] = rc(i);
+  if (vert ? r + len > N : c + len > N) return null;
+  return Array.from({ length: len }, (_, k) => (vert ? (r + k) * N + c : r * N + c + k));
+};
+// gemiler üst üste binmez ve birbirine değmez (köşeden bile)
+function fits(cells, others) {
+  if (!cells) return false;
+  const used = new Set(others.flat());
+  return cells.every((i) => {
+    const [r, c] = rc(i);
+    for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
+      const a = r + dr, b = c + dc;
+      if (a >= 0 && a < N && b >= 0 && b < N && used.has(a * N + b)) return false;
+    }
+    return true;
+  });
+}
 export function randomFleet() {
   for (;;) {
-    const used = new Set(), ships = [];
+    const ships = [];
     let ok = true;
     for (const len of SHIPS) {
-      let placed = false;
-      for (let t = 0; t < 200 && !placed; t++) {
-        const vert = randInt(2) === 1;
-        const r = randInt(vert ? N - len + 1 : N), c = randInt(vert ? N : N - len + 1);
-        const cells = Array.from({ length: len }, (_, k) => (vert ? (r + k) * N + c : r * N + c + k));
-        // gemiler birbirine değmez (köşeden bile)
-        const near = (i) => { const rr = Math.floor(i / N), cc = i % N; for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) { const a = rr + dr, b = cc + dc; if (a >= 0 && a < N && b >= 0 && b < N && used.has(a * N + b)) return true; } return false; };
-        if (cells.some(near)) continue;
-        cells.forEach((x) => used.add(x));
-        ships.push(cells);
-        placed = true;
+      let cells = null;
+      for (let t = 0; t < 200 && !cells; t++) {
+        const c = lineCells(randInt(N * N), len, randInt(2) === 1);
+        if (fits(c, ships)) cells = c;
       }
-      if (!placed) { ok = false; break; }
+      if (!cells) { ok = false; break; }
+      ships.push(cells);
     }
     if (ok) return ships;
   }
 }
-const salt = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, "0")).join("");
+export const salt = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, "0")).join("");
 const seal = (ships, sl) => sha256(JSON.stringify(ships) + "|" + sl);
+const placed = (priv) => (priv?.ships || []).filter(Boolean);
+const complete = (priv) => !!priv && priv.ships.length === SHIPS.length && priv.ships.every(Boolean);
 
 function validFleet(ships) {
   if (!Array.isArray(ships) || ships.length !== SHIPS.length) return false;
@@ -49,41 +64,80 @@ function validFleet(ships) {
   return true;
 }
 
+/* ---------- gemi çizimi ---------- */
+// Yatay çizilir (pruva sağda); dikey gemide aynı çizim döndürülür. Boy kare sayısıyla orantılı.
+export function shipSvg(len, vert = false) {
+  const W = len * 40, H = 40;
+  const T = { 1: [20], 2: [28], 3: [24, 90], 4: [22, 104, 128] }[len] || [24];
+  const turrets = T.map((x) => `<circle cx="${x}" cy="20" r="6.5" fill="#5D6876" stroke="rgba(15,20,30,.55)" stroke-width="2.5"/><path d="M${x} 20h9" stroke="rgba(15,20,30,.55)" stroke-width="3" stroke-linecap="round"/>`).join("");
+  const bx = { 3: 46, 4: 54 }[len];
+  const bridge = bx ? `<rect x="${bx}" y="9" width="24" height="22" rx="4" fill="#E9EEF3" stroke="rgba(15,20,30,.55)" stroke-width="2.5"/><rect x="${bx + 5}" y="13" width="14" height="5" rx="1.5" fill="#3D7CF5"/>` : "";
+  const g = `<path d="M8 5H${W - 24}Q${W - 6} 8 ${W - 2} 20Q${W - 6} 32 ${W - 24} 35H8Q3 35 3 30V10Q3 5 8 5Z" fill="#8A97A6" stroke="rgba(15,20,30,.55)" stroke-width="3" stroke-linejoin="round"/>` +
+    `<path d="M10 12H${W - 26}Q${W - 14} 13 ${W - 10} 20Q${W - 14} 27 ${W - 26} 28H10Z" fill="#B9C3CE"/>` + turrets + bridge;
+  return vert
+    ? `<svg viewBox="0 0 ${H} ${W}" aria-hidden="true"><g transform="translate(${H} 0) rotate(90)">${g}</g></svg>`
+    : `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${g}</svg>`;
+}
+const isVert = (cells) => cells.length > 1 && cells[1] - cells[0] === N;
+const shipEl = (cells, cls = "") => {
+  const [r, c] = rc(Math.min(...cells));
+  const v = isVert(cells);
+  const e = h("span.ship" + cls, { style: `grid-row:${r + 1} / span ${v ? cells.length : 1};grid-column:${c + 1} / span ${v ? 1 : cells.length}` });
+  e.innerHTML = shipSvg(cells.length, v);
+  return e;
+};
+// batmış gemiler: bitişik "batık" kareler
+function sunkGroups(shots) {
+  const seen = new Set(), out = [];
+  shots.forEach((v, i) => {
+    if (v !== 3 || seen.has(i)) return;
+    const g = [], st = [i];
+    while (st.length) {
+      const x = st.pop();
+      if (seen.has(x)) continue;
+      seen.add(x);
+      g.push(x);
+      const [r, c] = rc(x);
+      for (const [a, b] of [[r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]]) if (a >= 0 && a < N && b >= 0 && b < N && shots[a * N + b] === 3) st.push(a * N + b);
+    }
+    out.push(g.sort((a, b) => a - b));
+  });
+  return out;
+}
+
 export default {
   id: "fleet",
   accent: "#3D7CF5",
   players: [2, 2],
   hidden: true,
-  name: { tr: "Deniz Savaşı", en: "Fleet Hunt" },
-  tag: { tr: "Gizli filoyu bul ve batır", en: "Find and sink the hidden fleet" },
+  name: { tr: "Amiral Battı", en: "Sea Battle" },
+  tag: { tr: "Gemilerini diz, rakibin filosunu batır", en: "Place your ships, sink the enemy fleet" },
   rules: {
     tr: [
-      "Herkesin 8x8 denizde 5 gemisi var (4, 3, 3, 2, 2 kare). Filonu \"Karıştır\" ile istediğin gibi diz, sonra \"Hazırım\"a bas.",
+      "Herkesin 8x8 denizde 5 gemisi var (4, 3, 3, 2, 2 kare). Bir gemi seç, denizde bir kareye dokun; \"Döndür\" (ya da R tuşu) ile yönünü değiştir. Gemiler birbirine değemez. Yerleştirdiğin gemiye dokunursan geri alırsın.",
       "Sırayla rakibin denizinde bir kareye ateş et. Vurursan bir daha atarsın, ıskalarsan sıra rakibe geçer.",
       "Bir geminin bütün kareleri vurulunca gemi batar. Rakibin bütün filosunu ilk batıran kazanır.",
       "Filon yalnızca senin cihazında durur; başta yalnızca şifreli mührü gider. Oyun sonunda iki filo açılır ve mühürle karşılaştırılır.",
     ],
     en: [
-      "Each player has 5 ships (4, 3, 3, 2, 2 squares) on an 8x8 sea. Shuffle your fleet until you like it, then press \"Ready\".",
+      "Each player has 5 ships (4, 3, 3, 2, 2 squares) on an 8x8 sea. Pick a ship and tap a square to place it; use \"Rotate\" (or the R key) to turn it. Ships may not touch. Tap a placed ship to pick it up again.",
       "Take turns firing at a square in your opponent's sea. A hit lets you fire again; a miss passes the turn.",
       "A ship sinks when all its squares are hit. The first to sink the whole enemy fleet wins.",
       "Your fleet never leaves your device; only a sealed hash is sent at the start. At the end both fleets are revealed and checked against the seals.",
     ],
   },
-  icon: '<svg viewBox="0 0 32 32"><path d="M3 20h26l-4 6H7z" fill="var(--p1)"/><path d="M9 20v-6h8v6M12 14V9" stroke="currentColor" stroke-width="2" fill="none" opacity=".6"/><circle cx="24" cy="9" r="4.5" fill="none" stroke="var(--p0)" stroke-width="2"/><path d="M24 2v4M24 12v4M17 9h4M27 9h4" stroke="var(--p0)" stroke-width="2"/></svg>',
+  icon: "",
 
   init(seed, first) {
     return { phase: "place", seal: [null, null], shots: [Array(N * N).fill(0), Array(N * N).fill(0)], hits: [0, 0], turn: first, first, pending: null, over: null, reveal: [null, null], cheat: [false, false], last: [-1, -1] };
   },
-  // Bu oyuncunun gizli verisi (yalnızca kendi cihazında)
-  privInit() { return { ships: randomFleet(), salt: salt() }; },
-  // Hamle sırası kimde (aynı cihazda oynarken hangi oyuncunun ekranı gösterilir)
+  // Bu oyuncunun gizli verisi (yalnızca kendi cihazında): gemiler boş başlar, oyuncu yerleştirir
+  privInit() { return { ships: SHIPS.map(() => null), salt: salt(), sel: 0, vert: false }; },
   actor(s) {
     if (s.over) return null;
     if (s.phase === "place") return s.seal[s.first] ? 1 - s.first : s.first;
     return s.turn;
   },
-  // Bu oyuncu şu an elle bir şey yapabilir mi (diziliş aşamasında iki taraf aynı anda hazırlanır)
   canAct(s, p) {
     if (s.over) return false;
     if (s.phase === "place") return !s.seal[p];
@@ -143,10 +197,10 @@ export default {
   // Bu oyuncunun cihazının kendiliğinden göndereceği hamle (atışa yanıt, oyun sonunda filoyu açma)
   auto(s, priv, p) {
     if (!priv) return null;
-    if (s.over) return s.reveal[p] ? null : { t: "rev", ships: priv.ships, salt: priv.salt };
+    if (s.over) return s.reveal[p] || !complete(priv) ? null : { t: "rev", ships: priv.ships, salt: priv.salt };
     if (s.phase === "fire" && s.pending && s.pending.by === 1 - p) {
       const i = s.pending.i;
-      const ship = priv.ships.find((sh) => sh.includes(i));
+      const ship = placed(priv).find((sh) => sh.includes(i));
       if (!ship) return { t: "ans", r: 0 };
       const sunk = ship.every((x) => x === i || s.shots[p][x] >= 2);
       return { t: "ans", r: 1, ...(sunk ? { sunk: ship } : {}) };
@@ -154,6 +208,8 @@ export default {
     return null;
   },
   ready(priv) { return { t: "ready", c: seal(priv.ships, priv.salt) }; },
+  complete,
+  randomPriv(priv) { return { ...priv, ships: randomFleet(), sel: -1 }; },
   info(s) { return [s.hits[1], s.hits[0]]; }, // vurduğu kare sayısı
   note(s, ui) {
     if (s.over) {
@@ -163,76 +219,136 @@ export default {
       return ui.L({ tr: "Filolar açılıyor…", en: "Revealing fleets…" });
     }
     if (s.phase === "place") return "";
-    return ui.L({ tr: `Batırılan: ${ui.names[0]} ${sunkShips(s, 1)} / ${ui.names[1]} ${sunkShips(s, 0)}`, en: `Sunk: ${ui.names[0]} ${sunkShips(s, 1)} / ${ui.names[1]} ${sunkShips(s, 0)}` });
+    return ui.L({ tr: `Batırılan: ${ui.names[0]} ${sunkGroups(s.shots[1]).length}/5 · ${ui.names[1]} ${sunkGroups(s.shots[0]).length}/5`, en: `Sunk: ${ui.names[0]} ${sunkGroups(s.shots[1]).length}/5 · ${ui.names[1]} ${sunkGroups(s.shots[0]).length}/5` });
   },
   status(s, ui) {
     if (s.over || s.phase !== "place") return null;
     if (ui.spectator) return ui.L({ tr: "Filolar diziliyor…", en: "Fleets are being arranged…" });
-    if (ui.local) return ui.L({ tr: `${ui.names[ui.me]}: filonu diz`, en: `${ui.names[ui.me]}: arrange your fleet` });
-    if (!s.seal[ui.me]) return ui.L({ tr: "Filonu diz ve hazır ol", en: "Arrange your fleet and get ready" });
-    return ui.L({ tr: "Rakip filosunu diziyor…", en: "Opponent is arranging their fleet…" });
+    if (ui.local) return ui.L({ tr: `${ui.names[ui.me]}: filonu yerleştir`, en: `${ui.names[ui.me]}: place your fleet` });
+    if (!s.seal[ui.me]) return ui.L({ tr: "Filonu yerleştir", en: "Place your fleet" });
+    return ui.L({ tr: "Rakip filosunu yerleştiriyor…", en: "Opponent is placing their fleet…" });
   },
   render(root, s, ui) {
     if (ui.spectator) {
-      // izleyici: iki denizde yalnızca atışlar; filolar oyun sonunda açılınca görünür
-      const fleetOf = (p) => (s.reveal[p] ? new Set(s.reveal[p].flat()) : null);
       if (s.phase === "place" && !s.over) return;
       root.append(h("div.fleet-two", null,
-        sea(s.shots[1], fleetOf(1), null, s.pending && s.pending.by === 0 ? s.pending.i : null, s.last[1], ui.names[1]),
-        sea(s.shots[0], fleetOf(0), null, s.pending && s.pending.by === 1 ? s.pending.i : null, s.last[0], ui.names[0])));
+        sea(s, 1, { label: ui.names[1], ui, reveal: s.reveal[1] }),
+        sea(s, 0, { label: ui.names[0], ui, reveal: s.reveal[0] })));
       return;
     }
     const me = ui.me ?? 0, op = 1 - me;
     const priv = ui.priv;
-    const mine = new Set(priv ? priv.ships.flat() : []);
     if (s.phase === "place" && !s.over) {
       if (!priv) return;
-      const done = !!s.seal[me];
-      root.append(h("div.fleet-one", null, sea(s.shots[me], mine, null, null, -1, ui.L({ tr: "Senin filon", en: "Your fleet" }))));
-      if (!done) root.append(h("div.bar", null,
-        h("button.btn", { type: "button", onclick: () => ui.setPriv({ ships: randomFleet(), salt: priv.salt }) }, ui.L({ tr: "Karıştır", en: "Shuffle" })),
-        h("button.btn.p", { type: "button", onclick: () => ui.act(this.ready(priv)) }, ui.L({ tr: "Hazırım", en: "Ready" }))));
+      if (s.seal[me]) { root.append(h("div.fleet-one", null, sea(s, me, { label: ui.L({ tr: "Senin filon", en: "Your fleet" }), ui, own: placed(priv) }))); return; }
+      root.append(placer(priv, ui));
       return;
     }
-    const revealed = s.reveal[op] ? new Set(s.reveal[op].flat()) : null;
     const canFire = ui.can && s.phase === "fire" && s.turn === me && !s.pending && !s.over;
     root.append(h("div.fleet-two", null,
-      sea(s.shots[op], revealed, canFire ? (i) => ui.act({ t: "fire", i }) : null, s.pending && s.pending.by === me ? s.pending.i : null, s.last[op], ui.L({ tr: "Rakibin denizi", en: "Enemy sea" }), true),
-      sea(s.shots[me], mine, null, s.pending && s.pending.by === op ? s.pending.i : null, s.last[me], ui.L({ tr: "Senin filon", en: "Your fleet" }))));
+      sea(s, op, { label: ui.L({ tr: "Rakibin denizi", en: "Enemy sea" }), ui, fire: canFire ? (i) => ui.act({ t: "fire", i }) : null, reveal: s.reveal[op], target: true }),
+      sea(s, me, { label: ui.L({ tr: "Senin filon", en: "Your fleet" }), ui, own: placed(priv) })));
   },
 };
 
-function sunkShips(s, p) {
-  // p oyuncusunun denizinde batmış gemi sayısı (batık karelerin bağlı gruplarından)
-  const seen = new Set();
-  let n = 0;
-  s.shots[p].forEach((v, i) => {
-    if (v !== 3 || seen.has(i)) return;
-    n++;
-    const st = [i];
-    while (st.length) {
-      const x = st.pop();
-      if (seen.has(x)) continue;
-      seen.add(x);
-      const r = Math.floor(x / N), c = x % N;
-      for (const [a, b] of [[r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]]) if (a >= 0 && a < N && b >= 0 && b < N && s.shots[p][a * N + b] === 3) st.push(a * N + b);
-    }
-  });
-  return n + "/" + SHIPS.length;
-}
-
-function sea(shots, ships, onFire, pend, last, label, target) {
-  const g = h("div.bd.sea" + (target ? ".target" : "") + (onFire ? ".armed" : ""), { role: "grid", "aria-label": label });
+/* ---------- deniz ---------- */
+// p oyuncusunun denizi: atış sonuçları, (görebiliyorsak) gemiler, batmış gemiler ve son atışın efekti
+function sea(s, p, { label, ui, fire = null, own = null, reveal = null, target = false }) {
+  const shots = s.shots[p];
+  const pend = s.pending && s.pending.by === 1 - p ? s.pending.i : -1;
+  const last = s.last[p];
+  const grid = h("div.bd.sea" + (target ? ".target" : "") + (fire ? ".armed" : ""), { role: "grid", "aria-label": label });
   shots.forEach((v, i) => {
     const cls = ["sq"];
-    if (ships?.has(i)) cls.push("ship");
     if (v === 1) cls.push("miss");
     if (v === 2) cls.push("hit");
     if (v === 3) cls.push("sunk");
     if (i === pend) cls.push("pend");
     if (i === last) cls.push("last");
-    const can = onFire && v === 0;
-    g.append(h("button." + cls.join("."), { type: "button", disabled: !can, onclick: can ? () => onFire(i) : null, "aria-label": `${String.fromCharCode(65 + (i % N))}${Math.floor(i / N) + 1}` }));
+    const can = fire && v === 0;
+    const b = h("button." + cls.join("."), { type: "button", disabled: !can, onclick: can ? () => fire(i) : null, "aria-label": `${String.fromCharCode(65 + (i % N))}${Math.floor(i / N) + 1}` });
+    if (i === last && v === 1) b.append(h("span.fx.splash", null, h("i"), h("i"), h("i")));
+    if (i === last && v >= 2) b.append(h("span.fx.boom", null, h("i"), h("i"), h("i"), h("i"), h("i"), h("i")));
+    if (i === pend) b.append(h("span.fx.aim"));
+    grid.append(b);
   });
-  return h("figure.seawrap", null, h("figcaption", { text: label }), g);
+  // gemiler: kendi filon, oyun sonunda açılan filo ya da batırılan gemiler
+  const layer = h("div.ships");
+  const sunk = sunkGroups(shots);
+  const sunkKey = new Set(sunk.map((g) => g.join()));
+  const ships = own || reveal || [];
+  for (const sh of ships) if (!sunkKey.has(sh.slice().sort((a, b) => a - b).join())) layer.append(shipEl(sh, own ? "" : ".ghost"));
+  for (const g of sunk) layer.append(shipEl(g, ".sunk" + (g.includes(last) ? ".sinking" : "")));
+  return h("figure.seawrap", null, h("figcaption", { text: label }), h("div.seabox", null, grid, layer));
 }
+
+/* ---------- filo yerleştirme ---------- */
+function placer(priv, ui) {
+  const set = (patch) => ui.setPriv({ ...priv, ...patch });
+  const ships = priv.ships;
+  const sel = priv.sel ?? -1, vert = !!priv.vert;
+  const nextFree = (from) => { for (let k = 0; k < SHIPS.length; k++) { const j = (from + 1 + k) % SHIPS.length; if (!ships[j]) return j; } return -1; };
+  const others = (k) => ships.filter((x, j) => x && j !== k);
+  const grid = h("div.bd.sea.placing", { role: "grid", "aria-label": ui.L({ tr: "Senin denizin", en: "Your sea" }) });
+  const cellsFor = (i) => (sel >= 0 ? lineCells(i, SHIPS[sel], vert) : null);
+  const preview = (i, on) => {
+    grid.querySelectorAll(".pv").forEach((x) => x.classList.remove("pv", "bad"));
+    if (!on || sel < 0) return;
+    const c = cellsFor(i) || lineCells(Math.min(i, N * N - 1), 1, vert);
+    const ok = fits(cellsFor(i), others(sel));
+    (cellsFor(i) || [i]).forEach((x) => grid.children[x]?.classList.add("pv", ...(ok ? [] : ["bad"])));
+    void c;
+  };
+  for (let i = 0; i < N * N; i++) {
+    const occ = ships.findIndex((x) => x && x.includes(i));
+    const b = h("button.sq" + (occ >= 0 ? ".occ" : ""), {
+      type: "button", "aria-label": `${String.fromCharCode(65 + (i % N))}${Math.floor(i / N) + 1}`,
+      onpointerenter: () => preview(i, true), onpointerleave: () => preview(i, false),
+      onclick: () => {
+        if (occ >= 0) { // yerleştirilmiş gemiyi geri al
+          const cells = ships[occ];
+          return set({ ships: ships.map((x, j) => (j === occ ? null : x)), sel: occ, vert: isVert(cells) });
+        }
+        if (sel < 0) return;
+        const c = cellsFor(i);
+        if (!fits(c, others(sel))) { grid.classList.remove("nope"); void grid.offsetWidth; grid.classList.add("nope"); return; }
+        const next = ships.map((x, j) => (j === sel ? c : x));
+        set({ ships: next, sel: (() => { for (let k = 1; k <= SHIPS.length; k++) { const j = (sel + k) % SHIPS.length; if (!next[j]) return j; } return -1; })(), justPlaced: sel });
+      },
+    });
+    grid.append(b);
+  }
+  const layer = h("div.ships");
+  ships.forEach((sh, k) => { if (sh) layer.append(shipEl(sh, k === priv.justPlaced ? ".dropped" : "")); });
+  const rotate = () => set({ vert: !vert, justPlaced: -1 });
+  rotKey = rotate;
+  const tray = h("div.tray", { role: "group", "aria-label": ui.L({ tr: "Gemiler", en: "Ships" }) }, SHIPS.map((len, k) => {
+    const b = h("button.tship" + (ships[k] ? ".done" : "") + (k === sel ? ".on" : ""), {
+      type: "button", "aria-pressed": String(k === sel), "aria-label": ui.L({ tr: `${len} karelik gemi`, en: `${len} square ship` }),
+      onclick: () => set({ sel: k === sel ? -1 : k, ...(ships[k] ? { ships: ships.map((x, j) => (j === k ? null : x)), vert: isVert(ships[k]) } : {}), justPlaced: -1 }),
+    });
+    b.innerHTML = shipSvg(len, false);
+    b.append(h("b", { text: String(len) }));
+    return b;
+  }));
+  const all = complete(priv);
+  return h("div.placer", null,
+    h("p.place-hint", { text: sel >= 0
+      ? ui.L({ tr: `${SHIPS[sel]} karelik gemiyi koymak için denizde bir kareye dokun · yön: ${vert ? "dikey" : "yatay"}`, en: `Tap a square to place the ${SHIPS[sel]} square ship · ${vert ? "vertical" : "horizontal"}` })
+      : all ? ui.L({ tr: "Filon hazır. Bir gemiye dokunursan yerini değiştirebilirsin.", en: "Your fleet is ready. Tap a ship to move it." })
+        : ui.L({ tr: "Aşağıdan bir gemi seç.", en: "Pick a ship below." }) }),
+    h("div.seabox", null, grid, layer),
+    tray,
+    h("div.bar", null,
+      h("button.btn.rot", { type: "button", onclick: rotate, "aria-keyshortcuts": "R" }, h("span.rot-ic" + (vert ? ".v" : "")), ui.L({ tr: "Döndür", en: "Rotate" })),
+      h("button.btn", { type: "button", onclick: () => set({ ...this_random(), justPlaced: -1 }) }, ui.L({ tr: "Karıştır", en: "Shuffle" })),
+      h("button.btn.g", { type: "button", disabled: !placed(priv).length, onclick: () => set({ ships: SHIPS.map(() => null), sel: 0, justPlaced: -1 }) }, ui.L({ tr: "Temizle", en: "Clear" })),
+      h("button.btn.p", { type: "button", disabled: !all, onclick: () => ui.act({ t: "ready", c: seal(priv.ships, priv.salt) }) }, ui.L({ tr: "Hazırım", en: "Ready" }))));
+  function this_random() { return { ships: randomFleet(), sel: -1 }; }
+  void nextFree;
+}
+// R tuşu: yerleştirme ekranı açıkken gemiyi döndürür
+let rotKey = null;
+globalThis.addEventListener?.("keydown", (e) => {
+  if ((e.key === "r" || e.key === "R") && rotKey && document.querySelector(".placer") && !/INPUT|TEXTAREA/.test(document.activeElement?.tagName || "")) { e.preventDefault(); rotKey(); }
+});

@@ -40,8 +40,8 @@ export default {
   id: "dama",
   accent: "#F0803C",
   players: [2, 2],
-  name: { tr: "Çapraz Dama", en: "Diagonal Draughts" },
-  tag: { tr: "Çapraz git, atlayarak al", en: "Move diagonally, jump to capture" },
+  name: { tr: "Dama", en: "Checkers" },
+  tag: { tr: "Çapraz dama: atla, al, kral ol", en: "Jump, capture, get crowned" },
   rules: {
     tr: [
       "Taşlar koyu karelerde, çapraz ve ileri doğru birer kare gider.",
@@ -76,7 +76,7 @@ export default {
     const v = s.b[f];
     s.b[t] = v;
     s.b[f] = 0;
-    s.last = { f, t };
+    s.last = { f, t, x: mv.x ?? -1, xv: mv.x != null ? s0.b[mv.x] : 0 };
     const tr = Math.floor(t / N);
     let crowned = false;
     if (!isKing(v) && ((p === 0 && tr === 0) || (p === 1 && tr === N - 1))) { s.b[t] = v + 1; crowned = true; }
@@ -114,8 +114,16 @@ export default {
       if (targets.has(i)) cls.push("tg");
       const click = ui.can && (targets.has(i) ? () => { ui.mem.sel = -1; ui.act({ f: sel, t: i }); }
         : movable.has(i) && s.chain < 0 ? () => { ui.mem.sel = i; ui.redraw(); } : null);
-      bd.append(h("button." + cls.join("."), { type: "button", disabled: !click, tabindex: dark ? null : "-1", onclick: click },
-        v ? h("span.pc.p" + owner(v) + (isKing(v) ? ".king" : "")) : null));
+      let pc = v ? h("span.pc.p" + owner(v) + (isKing(v) ? ".king" : "")) : null;
+      if (pc && s.last && s.last.t === i) {
+        const sg = ui.flip ? -1 : 1, [fr, fc] = [Math.floor(s.last.f / N), s.last.f % N];
+        pc.classList.add("slid");
+        // taş karenin %76'sı: bir kare = taşın %131,6'sı
+        pc.style.setProperty("--dx", (fc - c) * sg * 131.6 + "%");
+        pc.style.setProperty("--dy", (fr - r) * sg * 131.6 + "%");
+      }
+      if (!v && s.last && s.last.x === i && s.last.xv) pc = h("span.pc.capt.p" + owner(s.last.xv) + (isKing(s.last.xv) ? ".king" : ""));
+      bd.append(h("button." + cls.join("."), { type: "button", disabled: !click, tabindex: dark ? null : "-1", onclick: click }, pc));
     }
     root.append(bd);
   },

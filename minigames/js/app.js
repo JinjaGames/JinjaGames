@@ -1,11 +1,12 @@
 // JinjaMiniGames: oyun seçimi, 2-4 kişilik lobiler (özel / herkese açık / şifreli), aynı cihazda oyun, hesap.
 import { GAMES, byId } from "./games/index.js";
-import { hostRoom, guestRoom, newCode, validCode, cleanCode, cleanName, cleanPhoto, myPid, PID } from "./net.js";
+import { hostRoom, guestRoom, newCode, validCode, cleanCode, cleanName, cleanPhoto, cleanAv, cleanCol, myPid, PID } from "./net.js";
 import { announceLobby, listLobbies } from "./lobbies.js";
-import { initAccount, onAccount, account, googleButton, signOut, record, totals, localName, setName, photo } from "./account.js";
+import { initAccount, onAccount, account, googleButton, signOut, record, totals, localName, setName, photo, profile, saveProfile, ICON_AVATARS, LETTER_AVATARS, COLORS, PHOTO } from "./account.js";
 import { t, L, getLang, setLangCode, applyI18n } from "./i18n.js";
 import { h } from "./games/util.js";
 import { art } from "./art.js";
+import { SLIDES, frames } from "./demo.js";
 
 const $ = (id) => document.getElementById(id);
 const root = document.documentElement;
@@ -75,46 +76,71 @@ function gameBox(G, { tag = "button", onclick, cls = "" } = {}) {
     h("span.gbody", null, h("b", { text: L(G.name) }), h("small", { text: L(G.tag) })));
 }
 const npText = (G) => (G.players[0] === G.players[1] ? "2" : `${G.players[0]}-${G.players[1]}`);
-// Oyuncu simgesi: Google fotoğrafı ya da adın baş harfi
-function avatar(name, ph, cls = "") {
-  const e = h("span.av" + cls);
-  if (cleanPhoto(ph)) e.append(h("img", { src: ph, alt: "", referrerpolicy: "no-referrer", loading: "lazy" }));
-  else e.textContent = (name || "?").trim().charAt(0).toLocaleUpperCase() || "?";
+// Oyuncu simgesi (JinjaQuiz profiliyle aynı): fotoğraf, harf ya da simge; profil rengiyle
+function avatar(p, cls = "") {
+  p = p || {};
+  const col = COLORS.includes(p.color) ? p.color : "coral";
+  const e = h("span.av." + col + cls);
+  if (typeof p.photo === "string" && PHOTO.test(p.photo)) e.append(h("img", { src: p.photo, alt: "" }));
+  else if (LETTER_AVATARS.includes(p.avatar)) e.append(h("span.avL", { text: p.avatar }));
+  else if (ICON_AVATARS.includes(p.avatar)) e.append(h("i.ic", { style: `--i:url(/quiz/assets/icons/${p.avatar}.svg)` }));
+  else e.append(h("span.avL", { text: (p.name || "?").trim().charAt(0).toLocaleUpperCase("tr") || "?" }));
   return e;
 }
+const meProf = () => ({ ...(profile() || {}), name: myName() });
+const memProf = (m) => ({ name: m.name, avatar: m.av, color: m.col, photo: m.photo });
 function seg(el, values, cur, disabledFn, onPick) {
   el.replaceChildren(...values.map((v) => h("button" + (v === cur ? ".on" : ""), {
     type: "button", disabled: disabledFn?.(v) || false, "aria-pressed": String(v === cur), onclick: () => onPick(v),
   }, String(v))));
 }
 
-/* ---------- hesap ---------- */
+/* ---------- profil ve hesap ---------- */
 function renderAcctBtn() {
-  const u = account();
-  const av = avatar(myName() || "?", photo());
+  const av = avatar(meProf());
   av.id = "acct-av";
-  av.hidden = !u;
   $("acct-av").replaceWith(av);
-  $("acct-lbl").textContent = u ? myName() || t("account") : t("signIn");
-  $("btn-acct").classList.toggle("in", !!u);
+  $("acct-lbl").textContent = myName() || t("profile");
+  $("btn-acct").classList.toggle("in", true);
 }
+let pfTab = "";
 function renderAcct() {
   const u = account();
+  const pr = meProf();
+  pfTab ||= LETTER_AVATARS.includes(pr.avatar) ? "letters" : "icons";
+  const av = avatar(pr, ".xl");
+  av.id = "pf-av";
+  $("pf-av").replaceWith(av);
+  if (document.activeElement !== $("acct-nm")) $("acct-nm").value = myName();
+  $("pf-colors").replaceChildren(...COLORS.map((c) => h("button.sw." + c, { type: "button", "aria-pressed": String(pr.color === c), "aria-label": c, onclick: () => { saveProfile({ color: c }); afterProfile(); } })));
+  $("pf-rmphoto").hidden = !pr.photo;
+  document.querySelectorAll(".pf-tabs button").forEach((b) => { b.setAttribute("aria-pressed", String(b.dataset.tab === pfTab)); });
+  $("pf-grid").className = "pf-grid " + pfTab;
+  $("pf-grid").replaceChildren(...(pfTab === "letters" ? LETTER_AVATARS : ICON_AVATARS).map((a) => {
+    const b = h("button", { type: "button", "aria-pressed": String(!pr.photo && pr.avatar === a), "aria-label": a, onclick: () => { saveProfile({ avatar: a, photo: "" }); afterProfile(); } });
+    b.append(avatar({ ...pr, avatar: a, photo: "" }));
+    return b;
+  }));
   $("acct-out").hidden = !!u;
   $("acct-in").hidden = !u;
-  $("acct-signout").hidden = !u;
-  $("acct-nm").value = myName();
   if (u) {
-    const av = avatar(myName(), photo(), ".big");
-    av.id = "acct-photo";
-    $("acct-photo").replaceWith(av);
-    $("acct-name").textContent = myName() || u.name;
+    $("acct-name").textContent = u.name || "Google";
+    $("acct-mail").textContent = u.email || "";
   } else {
     $("acct-err").hidden = true;
     const fail = () => { $("acct-err").textContent = t("googleFail"); $("acct-err").hidden = false; };
     googleButton($("acct-google"), { light: root.getAttribute("data-theme") !== "dark", lang: getLang(), fail }).catch(fail);
   }
   const tot = totals();
+  const sum = Object.values(tot).reduce((a, v) => ({ w: a.w + v.w, l: a.l + v.l, d: a.d + v.d }), { w: 0, l: 0, d: 0 });
+  const played = sum.w + sum.l + sum.d;
+  const rate = played ? Math.round((sum.w / played) * 100) : 0;
+  const best = GAMES.map((G) => [G, tot[G.id]?.w || 0]).sort((x, y) => y[1] - x[1])[0];
+  const kpi = (cls, v, label, sub) => h("div.kpi" + cls, null, h("b", { text: String(v) }), h("span", { text: label }), sub ? h("small", { text: sub }) : null);
+  $("pf-kpis").replaceChildren(
+    kpi("", played, t("kpiPlayed"), t("kpiOnline")),
+    kpi(".gold", sum.w, t("kpiWins"), sum.d ? t("kpiDraws", { n: sum.d }) : ""),
+    kpi(".rate", "%" + rate, t("kpiRate"), best && best[1] ? t("kpiBest", { g: L(best[0].name) }) : ""));
   const rows = GAMES.filter((G) => tot[G.id]).map((G) => h("tr", null,
     h("th", { scope: "row" }, iconEl(G), h("span", { text: L(G.name) })),
     h("td", { text: String(tot[G.id].w) }), h("td", { text: String(tot[G.id].l) }), h("td", { text: String(tot[G.id].d) })));
@@ -123,17 +149,39 @@ function renderAcct() {
         h("th", { scope: "col", title: t("stWl"), text: t("stW") }), h("th", { scope: "col", title: t("stLl"), text: t("stL") }), h("th", { scope: "col", title: t("stDl"), text: t("stD") }))), h("tbody", null, rows))
     : h("p.hint", { text: t("statsNone") }));
 }
+function afterProfile() {
+  renderAcctBtn();
+  if ($("acct").open) renderAcct();
+  announceName();
+}
 $("btn-acct").addEventListener("click", () => { renderAcct(); $("acct").showModal(); });
 $("acct-close").addEventListener("click", () => $("acct").close());
 $("acct-signout").addEventListener("click", () => signOut().then(() => { renderAcct(); renderAcctBtn(); }));
-$("acct-nm").addEventListener("change", () => {
-  setName($("acct-nm").value);
-  renderAcctBtn();
-  announceName();
+$("acct-nm").addEventListener("change", () => { setName($("acct-nm").value); afterProfile(); });
+document.querySelectorAll(".pf-tabs button").forEach((b) => b.addEventListener("click", () => { pfTab = b.dataset.tab; renderAcct(); }));
+$("pf-rmphoto").addEventListener("click", () => { saveProfile({ photo: "" }); afterProfile(); });
+// Fotoğraf: kare kesilip 160 piksele küçültülür (JPEG); büyük dosya hiçbir yere gönderilmez
+$("pf-photo").addEventListener("change", async (e) => {
+  const f = e.target.files?.[0];
+  e.target.value = "";
+  if (!f || !/^image\//.test(f.type) || f.size > 15e6) return;
+  try {
+    const bmp = await createImageBitmap(f);
+    const side = Math.min(bmp.width, bmp.height), size = 160;
+    const c = document.createElement("canvas");
+    c.width = c.height = size;
+    c.getContext("2d").drawImage(bmp, (bmp.width - side) / 2, (bmp.height - side) / 2, side, side, 0, 0, size, size);
+    let q = 0.82, url = c.toDataURL("image/jpeg", q);
+    while (url.length > 15000 && q > 0.4) { q -= 0.12; url = c.toDataURL("image/jpeg", q); }
+    if (!PHOTO.test(url)) return toast(t("photoFail"));
+    saveProfile({ photo: url });
+    afterProfile();
+  } catch { toast(t("photoFail")); }
 });
 function announceName() {
-  if (S?.mode === "guest") S.net?.send({ t: "req", k: "name", name: myName() });
-  if (S?.mode === "host") { const m = member(myPid); if (m && myName()) { m.name = myName(); hostSync(); } }
+  const pr = meProf();
+  if (S?.mode === "guest") S.net?.send({ t: "req", k: "name", name: myName(), av: pr.avatar, col: pr.color, photo: photo() });
+  if (S?.mode === "host") { const m = member(myPid); if (m) { m.name = myName() || m.name; m.av = cleanAv(pr.avatar); m.col = cleanCol(pr.color); m.photo = photo(); hostSync(); } }
 }
 onAccount(() => {
   renderAcctBtn();
@@ -301,7 +349,7 @@ function startHost(opt, resume) {
     const code = newCode();
     S = {
       mode: "host", code, pw: opt.pw || "", keys: {}, kicked: [], lastN: 0, prevSeats: null,
-      lob: { code, cap: opt.cap, pub: !!opt.pub, lock: !!opt.pw, host: myPid, members: [{ id: myPid, name: myName() || t("defName"), photo: photo(), on: true }], game: opt.g, results: [], want: [] },
+      lob: { code, cap: opt.cap, pub: !!opt.pub, lock: !!opt.pw, host: myPid, members: [{ id: myPid, name: myName() || t("defName"), photo: photo(), av: cleanAv(profile()?.avatar), col: cleanCol(profile()?.color), on: true }], game: opt.g, results: [], want: [] },
       round: null,
     };
   }
@@ -316,7 +364,7 @@ function startHost(opt, resume) {
       } else {
         if (S.pw && x.pw !== S.pw) return { err: x.pw ? "badpw" : "pw" };
         if (S.lob.members.length >= S.lob.cap) return { err: "full" };
-        m = { id: x.pid, name: x.name || t("guestName"), photo: "", on: true };
+        m = { id: x.pid, name: x.name || t("guestName"), photo: "", av: x.av, col: x.col, on: true };
         S.lob.members.push(m);
         toast(t("joined", { n: m.name }));
       }
@@ -324,6 +372,8 @@ function startHost(opt, resume) {
       m.on = true;
       if (x.name) m.name = x.name;
       m.photo = x.photo;
+      m.av = x.av;
+      m.col = x.col;
       clearTimeout(gone.get(x.pid));
       return null;
     },
@@ -391,7 +441,7 @@ function hostMsg(pid, m) {
       hostSync();
     } else if (m.k === "name") {
       const x = member(pid), n = cleanName(m.name);
-      if (x && n && n !== x.name) { x.name = n; hostSync(); }
+      if (x) { if (n) x.name = n; x.av = cleanAv(m.av); x.col = cleanCol(m.col); x.photo = cleanPhoto(m.photo); hostSync(); }
     } else if (m.k === "snap") S.net.snapAll();
   } else if (m.t === "leave") removeMember(pid);
 }
@@ -482,7 +532,7 @@ function startGuest(code, resume, pw = "") {
     S.slow = setTimeout(() => { if (S && !S.lob && S.mode === "guest") setJoinStatus(t("slowConn"), true); }, 20000);
   }
   history.replaceState(null, "", "#" + code);
-  S.net = guestRoom(code, { name: myName() || t("guestName"), photo: photo(), pw }, {
+  S.net = guestRoom(code, { name: myName() || t("guestName"), photo: photo(), av: profile()?.avatar, col: profile()?.color, pw }, {
     onSnap(v) { guestSnap(v); },
     onMsg(m) {
       if (m.t === "mv") {
@@ -510,7 +560,7 @@ function startGuest(code, resume, pw = "") {
 // kurucudan gelen lobi durumunu doğrulayıp alır
 function guestSnap(v) {
   if (!v || typeof v !== "object" || v.code !== S.code || !Array.isArray(v.members)) return;
-  const members = v.members.slice(0, 4).filter((m) => m && PID.test(m.id)).map((m) => ({ id: m.id, name: cleanName(m.name) || t("defName"), photo: cleanPhoto(m.photo), on: !!m.on }));
+  const members = v.members.slice(0, 4).filter((m) => m && PID.test(m.id)).map((m) => ({ id: m.id, name: cleanName(m.name) || t("defName"), photo: cleanPhoto(m.photo), av: cleanAv(m.av), col: cleanCol(m.col), on: !!m.on }));
   if (!members.some((m) => m.id === myPid)) return;
   let round = null;
   const r = v.round, G = r && byId(r.g);
@@ -652,14 +702,14 @@ function renderLobby() {
     S.mode === "guest" && !S.conn ? h("span.tag.warn", { text: t("hostLost") }) : null].filter(Boolean));
   $("lb-count").textContent = `${lob.members.length}/${lob.cap}`;
   const items = lob.members.map((m) => h("li.mem" + (m.on ? "" : ".off"), null,
-    avatar(m.name, m.photo),
+    avatar(memProf(m)),
     h("span.nm", null, h("b", { text: m.name }),
       m.id === lob.host ? h("small.role", { text: t("host") }) : null,
       m.id === myPid ? h("small", { text: "(" + t("you") + ")" }) : null,
       !m.on ? h("small.offl", { text: t("offline") }) : null),
     h("span.sc", { title: t("score"), text: String(wins(m.id)) }),
-    host && m.id !== myPid ? h("button.btn.g.sm", { type: "button", onclick: () => {
-      if (!confirm(t("kickConfirm", { n: m.name }))) return;
+    host && m.id !== myPid ? h("button.btn.g.sm", { type: "button", onclick: async () => {
+      if (!(await ask(t("kickTitle"), t("kickConfirm", { n: m.name }), t("kick")))) return;
       S.kicked.push(m.id);
       S.net.drop(m.id, "kicked");
       removeMember(m.id);
@@ -683,7 +733,7 @@ function renderLobby() {
 }
 $("lb-pub").addEventListener("change", () => { if (S?.mode !== "host") return; S.lob.pub = $("lb-pub").checked; S.annWas = true; hostSync(); announce(true); });
 $("lb-start").addEventListener("click", () => { if (S?.mode === "host") hostStart(S.lob.game); });
-$("lb-leave").addEventListener("click", () => { if (S?.mode === "host" && S.lob.members.length > 1 && !confirm(t("closeConfirm"))) return; leave(); });
+$("lb-leave").addEventListener("click", async () => { if (await askLeave()) leave(); });
 $("lb-pick").addEventListener("click", () => openPicker(S.lob.game, (g) => { S.lob.game = g; hostSync(); }));
 
 function curtainUp() {
@@ -714,7 +764,13 @@ function renderPlay() {
   const names = seatNames();
   const n = S.round.seats.length;
   const online = S.mode !== "local";
+  // yalnızca yeni bir hamleden sonraki çizim canlandırılır (aynı tahta yeniden çizilince animasyon tekrarlanmaz)
+  const ak = S.round.n + ":" + S.round.seed;
+  const fresh = S.animRound === ak && S.round.moves.length > (S.animLen ?? 0);
+  S.animRound = ak;
+  S.animLen = S.round.moves.length;
   const ui = {
+    fresh,
     me: me < 0 ? 0 : me, n, local: !online, spectator: online && S.seat < 0,
     flip: online && n === 2 && S.seat === 1,
     can: canAct(), act, L, t, lang: getLang(), names, mem: S.mem, redraw: renderPlay,
@@ -730,6 +786,7 @@ function renderPlay() {
     const mm = online ? member(id) : null;
     return h("div.chip.p" + p + (active === p ? ".on" : "") + (s.over && s.over.w === p ? ".won" : "") + (s.out?.[p] ? ".out" : "") + (mm && !mm.on ? ".off" : ""), { "data-turn": t("turnBadge") },
       h("span.pc.p" + p),
+      mm ? avatar(memProf(mm), ".sm") : null,
       h("span.nm", null, h("b", { text: names[p] }), online && id === myPid ? h("small", { text: " (" + t("you") + ")" }) : null),
       info ? h("span.cnt", { text: String(info[p]) }) : null,
       h("span.sc", { title: t("score"), text: String(wins(id)) }));
@@ -754,7 +811,7 @@ function renderPlay() {
 
   const board = $("board");
   board.replaceChildren();
-  board.className = "board g-" + G.id + " n" + n;
+  board.className = "board g-" + G.id + " n" + n + (fresh ? " fresh" : "");
   const cur = curtainUp();
   $("curtain").hidden = !cur;
   if (cur) {
@@ -795,7 +852,7 @@ function renderResult(s, names, online, guest) {
     const c = $("confetti");
     c.replaceChildren();
     if (kind === "win" && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      const cols = ["#FF5C4D", "#3D7CF5", "#FFB627", "#2FB463", "#B77CF2", "#FFFBF2"];
+      const cols = ["#F04A2E", "#FF8A3D", "#3F7DF0", "#22A863", "#B77CF2", "#FFFFFF"];
       for (let i = 0; i < 34; i++) {
         c.append(h("i", { style: `--x:${Math.random() * 100}%;--c:${cols[i % cols.length]};--d:${1.4 + Math.random() * 1.4}s;--w:${Math.random() * .5}s;--r:${Math.round(Math.random() * 720 - 360)}deg` }));
       }
@@ -811,17 +868,14 @@ $("btn-rematch").addEventListener("click", () => {
   if (S.mode === "host") return hostStart(S.round.g);
   localRound(S.round.g);
 });
-$("btn-lobby").addEventListener("click", () => {
+$("btn-lobby").addEventListener("click", async () => {
   if (S?.mode !== "host") return;
-  if (S.s && !S.s.over && S.round.moves.length && !confirm(t("toLobbyConfirm"))) return;
+  if (S.s && !S.s.over && S.round.moves.length && !(await ask(t("toLobby"), t("toLobbyConfirm"), t("toLobby")))) return;
   hostToLobby();
 });
-$("btn-leave").addEventListener("click", () => {
+$("btn-leave").addEventListener("click", async () => {
   if (!S) return;
-  if (S.mode === "host" && S.lob.members.length > 1 && !confirm(t("closeConfirm"))) return;
-  if (S.mode === "local" && S.s && !S.s.over && S.round.moves.length && !confirm(t("leaveConfirm"))) return;
-  if (S.mode === "guest" && S.seat >= 0 && S.s && !S.s.over && S.round.moves.length && !confirm(t("leaveConfirm"))) return;
-  leave();
+  if (await askLeave()) leave();
 });
 function openPicker(cur, onPick) {
   $("pick-list").replaceChildren(...GAMES.map((G) => gameBox(G, { cls: G.id === cur ? ".cur" : "", onclick: () => { $("pick").close(); onPick(G.id); } })));
@@ -829,6 +883,114 @@ function openPicker(cur, onPick) {
 }
 $("btn-switch").addEventListener("click", () => openPicker(S.round.g, (g) => localRound(g, S.round.seats.length)));
 $("pick-close").addEventListener("click", () => $("pick").close());
+
+/* ---------- onay penceresi ---------- */
+let askDone = null;
+function ask(title, text, yes) {
+  $("ask-title").textContent = title;
+  $("ask-text").textContent = text;
+  $("ask-yes").textContent = yes;
+  if (!$("ask").open) $("ask").showModal();
+  return new Promise((ok) => { askDone?.(false); askDone = ok; });
+}
+const askEnd = (v) => { $("ask").close(); askDone?.(v); askDone = null; };
+$("ask-yes").addEventListener("click", () => askEnd(true));
+$("ask-no").addEventListener("click", () => askEnd(false));
+$("ask").addEventListener("cancel", () => { askDone?.(false); askDone = null; });
+// Oyundan ya da lobiden çıkmadan önce sorulur (oyun bittiyse ya da tek başına lobideysen sormadan çıkar)
+function inRoom() {
+  if (!S) return false;
+  if (S.mode === "local") return !!(S.s && !S.s.over && S.round?.moves.length);
+  return !!S.lob;
+}
+function askLeave() {
+  if (!inRoom()) return Promise.resolve(true);
+  if (S.mode === "host" && S.lob.members.length > 1) return ask(t("leaveHost"), t("closeConfirm"), t("leaveHost"));
+  if (S.mode === "local") return ask(t("leaveLocal"), t("leaveConfirm"), t("leaveLocal"));
+  if (S.s && !S.s.over && S.seat >= 0) return ask(t("leave"), t("leaveGameConfirm"), t("leave"));
+  return ask(t("leave"), t("leaveLobbyConfirm"), t("leave"));
+}
+// Tarayıcının geri tuşu: oyun ya da lobi açıkken geçmişe bir adım eklenir; geri basılınca önce sorulur
+setInterval(() => { if (inRoom() && !history.state?.jmg) history.pushState({ jmg: 1 }, ""); }, 500);
+addEventListener("popstate", async () => {
+  if (!inRoom()) return;
+  history.pushState({ jmg: 1 }, "");
+  if (await askLeave()) leave();
+});
+// Üstteki bağlantılar: oyun ya da lobi içindeyken önce sorulur
+document.querySelectorAll(".top .brand, .top .product").forEach((a) => a.addEventListener("click", async (e) => {
+  if (!inRoom()) return;
+  e.preventDefault();
+  const to = a.classList.contains("brand") ? "/" : null;
+  if (await askLeave()) { leave(); if (to) location.href = to; }
+}));
+
+/* ---------- nasıl oynanır ---------- */
+let ht = null; // { id, k, frames, i, timer }
+function openHowto(id) {
+  const G = byId(id);
+  if (!G || !SLIDES[id]) return;
+  ht = { id, k: 0 };
+  const ic = iconEl(G);
+  ic.id = "ht-icon";
+  $("ht-icon").replaceWith(ic);
+  $("ht-title").textContent = L(G.name);
+  $("howto").style.setProperty("--g", G.accent);
+  showSlide(0);
+  if (!$("howto").open) $("howto").showModal();
+}
+function showSlide(k) {
+  if (!ht) return;
+  const list = SLIDES[ht.id];
+  ht.k = (k + list.length) % list.length;
+  const sl = list[ht.k];
+  clearTimeout(ht.timer);
+  let fr;
+  try { fr = frames(ht.id, sl); } catch { fr = []; }
+  ht.frames = fr;
+  ht.i = 0;
+  $("ht-cap").textContent = L(sl);
+  $("ht-step").textContent = t("stepOf", { n: ht.k + 1, m: list.length });
+  $("ht-dots").replaceChildren(...list.map((_, j) => h("button" + (j === ht.k ? ".on" : ""), { type: "button", role: "tab", "aria-selected": String(j === ht.k), "aria-label": t("stepOf", { n: j + 1, m: list.length }), onclick: () => showSlide(j) })));
+  const st = $("ht-stage");
+  st.classList.remove("in");
+  void st.offsetWidth;
+  st.classList.add("in");
+  drawFrame();
+}
+function drawFrame() {
+  if (!ht || !$("howto").open && ht.i > 0) return;
+  const G = byId(ht.id), sl = SLIDES[ht.id][ht.k], f = ht.frames[ht.i];
+  const st = $("ht-stage");
+  st.replaceChildren();
+  if (!f) return;
+  const n = f.s.n || 2;
+  const tr = getLang() === "tr";
+  const names = [tr ? "Sen" : "You", tr ? "Rakip" : "Rival", tr ? "Oyuncu 3" : "Player 3", tr ? "Oyuncu 4" : "Player 4"];
+  const mem = {};
+  if (sl.pick && ht.i === 0) mem.sel = { r: sl.pick.r, k: sl.pick.k, key: JSON.stringify(f.s.rows) };
+  const box = h("div.board.demo.g-" + ht.id + " n" + n + (ht.i > 0 ? ".fresh" : ""));
+  G.render(box, f.s, { me: 0, n, local: false, spectator: false, flip: false, can: ht.id !== "fleet" || !!sl.privFrames, act() {}, L, t, lang: getLang(), names, mem, redraw() {}, priv: f.priv || null, setPriv() {}, fresh: ht.i > 0 });
+  st.append(box);
+  const last = ht.i >= ht.frames.length - 1;
+  ht.timer = setTimeout(() => { ht.i = last ? 0 : ht.i + 1; drawFrame(); }, last ? 2400 : ht.i === 0 ? 1100 : sl.fast ? 320 : 1250);
+}
+function closeHowto() { if (ht) clearTimeout(ht.timer); ht = null; }
+$("ht-close").addEventListener("click", () => $("howto").close());
+$("howto").addEventListener("close", closeHowto);
+$("ht-prev").addEventListener("click", () => showSlide(ht.k - 1));
+$("ht-next").addEventListener("click", () => showSlide(ht.k + 1));
+$("howto").addEventListener("keydown", (e) => { if (e.key === "ArrowRight") showSlide(ht.k + 1); if (e.key === "ArrowLeft") showSlide(ht.k - 1); });
+(() => { // kaydırma
+  let x0 = null;
+  const st = $("ht-stage").parentElement;
+  st.addEventListener("pointerdown", (e) => { x0 = e.clientX; });
+  st.addEventListener("pointerup", (e) => { if (x0 == null || !ht) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 45) showSlide(ht.k + (dx < 0 ? 1 : -1)); });
+})();
+document.querySelectorAll("[data-howto]").forEach((b) => b.addEventListener("click", () => {
+  const id = document.body.dataset.view === "view-setup" ? pick?.id : document.body.dataset.view === "view-lobby" ? S?.lob?.game : S?.round?.g;
+  openHowto(id);
+}));
 
 /* ---------- açılış ---------- */
 function route() {

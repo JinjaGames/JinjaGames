@@ -161,3 +161,31 @@ Object.assign(DICT.en, {
 // Oyun kutusu arayüzü
 Object.assign(DICT.tr, { turnBadge: "Sıra", peekBoard: "Tahtaya bak", h1: "Arkadaşlarınla oyun gecesi, tarayıcıda.", lead: "10 mini oyun, 2 ile 4 kişilik lobiler. Bir oyun seç, lobiyi kur, kodu gönder ya da açık bir lobiye katıl. Hamleler tarayıcılar arasında doğrudan gider; istersen aynı cihazda sırayla da oynarsınız." });
 Object.assign(DICT.en, { turnBadge: "Turn", peekBoard: "See the board", h1: "Game night with friends, in the browser.", lead: "10 mini games, lobbies for 2 to 4 players. Pick a game, open a lobby, send the code or join an open one. Moves travel directly between the browsers; you can also take turns on one device." });
+
+// Profil, nasıl oynanır, çıkış onayı
+Object.assign(DICT.tr, {
+  profile: "Profil", photoUp: "Fotoğraf yükle", photoRm: "Fotoğrafı kaldır", photoFail: "Bu fotoğraf kullanılamadı. Başka bir görsel dene.",
+  colorLabel: "Renk", tabIcons: "Simgeler", tabLetters: "Harfler",
+  profShared: "Profilin JinjaQuiz ile ortak: adın, simgen, rengin ve fotoğrafın iki yerde de aynı. JinjaQuiz'de giriş yaptıysan burada da girişlisin.",
+  acctLink: "Hesabını bağla", acctWhy: "İsteğe bağlı. Google ile giriş yaparsan profilin ve istatistiklerin bütün cihazlarında aynı kalır (JinjaQuiz ile ortak).",
+  acctSynced: "Google ile giriş yapıldı. Profilin ve istatistiklerin JinjaQuiz ile birlikte eşitlenir.",
+  acctPrivacy: "Hesabında yalnızca profilin (ad, simge, renk, fotoğraf) ve kazanma, kaybetme, beraberlik sayıların tutulur. Google girişin hiçbir zaman başka oyunculara gitmez.",
+  kpiPlayed: "Oynanan oyun", kpiOnline: "çevrimiçi lobilerde", kpiWins: "Galibiyet", kpiDraws: "{n} berabere", kpiRate: "Kazanma oranı", kpiBest: "en çok {g}",
+  howTo: "Nasıl oynanır?", stepOf: "Adım {n} / {m}", prev: "Önceki", next: "Sonraki", stay: "Kal",
+  kickTitle: "Oyuncuyu çıkar", leaveGameConfirm: "Oyun sürüyor. Çıkarsan bu oyunu bırakmış olursun.", leaveLobbyConfirm: "Lobiden çıkmak istediğine emin misin?",
+  leaveConfirm: "Oyun sürüyor. Çıkarsan bu oyun kaybolur.",
+  lead: "10 klasik oyun: Amiral Battı, Dört Bir Arada, XOX, Dama, Reversi, Mangala ve dahası. 2 ile 4 kişilik lobi kur, kodu gönder ya da açık bir lobiye katıl; istersen aynı cihazda sırayla oynayın.",
+});
+Object.assign(DICT.en, {
+  profile: "Profile", photoUp: "Upload a photo", photoRm: "Remove photo", photoFail: "That photo could not be used. Try another image.",
+  colorLabel: "Colour", tabIcons: "Icons", tabLetters: "Letters",
+  profShared: "Your profile is shared with JinjaQuiz: the same name, icon, colour and photo in both. If you signed in on JinjaQuiz, you are signed in here too.",
+  acctLink: "Link your account", acctWhy: "Optional. Sign in with Google to keep your profile and stats on every device (shared with JinjaQuiz).",
+  acctSynced: "Signed in with Google. Your profile and stats sync together with JinjaQuiz.",
+  acctPrivacy: "Only your profile (name, icon, colour, photo) and your win, loss and draw counts are stored in your account. Your Google sign in is never sent to other players.",
+  kpiPlayed: "Games played", kpiOnline: "in online lobbies", kpiWins: "Wins", kpiDraws: "{n} draws", kpiRate: "Win rate", kpiBest: "most in {g}",
+  howTo: "How to play", stepOf: "Step {n} of {m}", prev: "Previous", next: "Next", stay: "Stay",
+  kickTitle: "Remove player", leaveGameConfirm: "A game is in progress. Leaving abandons it.", leaveLobbyConfirm: "Are you sure you want to leave the lobby?",
+  leaveConfirm: "A game is in progress. Leaving loses it.",
+  lead: "10 classic games: Sea Battle, Four in a Row, Tic-Tac-Toe, Checkers, Reversi, Mancala and more. Open a lobby for 2 to 4 players, send the code or join an open one; or take turns on one device.",
+});

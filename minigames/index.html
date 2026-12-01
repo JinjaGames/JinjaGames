@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="referrer" content="no-referrer" />
 <title>JinjaMiniGames | 10 mini games to play with friends</title>
-<meta name="description" content="JinjaMiniGames: 10 turn based mini games in lobbies for 2 to 4 players: public or private, with a room code, or on one device. Fleet Hunt, Drop Four, Triad, Diagonal Draughts, Box Claim, Flipside, Stone Pits, Five Line, Island and Last Stone. Free, account optional. Arkadaşlarınla 2-4 kişilik lobilerde 10 mini oyun." />
+<meta name="description" content="JinjaMiniGames: 10 turn based mini games in lobbies for 2 to 4 players: public or private, with a room code, or on one device. Sea Battle, Four in a Row, Tic-Tac-Toe, Checkers, Dots and Boxes, Reversi, Mancala, Gomoku, Isolation and Nim. Free, account optional. Arkadaşlarınla 2-4 kişilik lobilerde 10 mini oyun." />
 <meta name="robots" content="index,follow" />
 <link rel="canonical" href="https://jinjagames.com/minigames/" />
 <meta name="theme-color" content="#FCFAF8" media="(prefers-color-scheme: light)" />
@@ -23,7 +23,7 @@
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/nunito-latin-700.woff2" crossorigin />
 <link rel="stylesheet" href="../assets/fonts.css?v=20261012d" />
 <script src="boot.js?v=1"></script>
-<link rel="stylesheet" href="mg.css?v=3" />
+<link rel="stylesheet" href="mg.css?v=4" />
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"JinjaMiniGames","url":"https://jinjagames.com/minigames/","applicationCategory":"GameApplication","operatingSystem":"Any","inLanguage":["en","tr"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"JinjaGames","url":"https://jinjagames.com/"}}
 </script>
@@ -106,7 +106,7 @@
           <b data-i18n="setupLocal">Play on this device</b><span data-i18n="setupLocalD">Take turns on one screen.</span>
         </button>
       </div>
-      <h3 class="sub" data-i18n="rulesTitle">Rules</h3>
+      <div class="sub-row"><h3 class="sub" data-i18n="rulesTitle">Rules</h3><button class="btn sm howbtn" type="button" data-howto><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 9.5l5 2.5-5 2.5z"/></svg><span data-i18n="howTo">How to play</span></button></div>
       <ol class="rules" id="setup-rules"></ol>
       <div class="actions"><button class="btn g" id="setup-back" type="button" data-i18n="back">Back</button></div>
     </div>
@@ -117,7 +117,7 @@
     <div class="card lobby">
       <div class="lb-top">
         <div class="lb-game" id="lb-game"></div>
-        <button class="btn sm" id="lb-pick" type="button" data-i18n="changeGame">Change game</button>
+        <div class="lb-btns"><button class="btn sm howbtn" type="button" data-howto><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 9.5l5 2.5-5 2.5z"/></svg><span data-i18n="howTo">How to play</span></button><button class="btn sm" id="lb-pick" type="button" data-i18n="changeGame">Change game</button></div>
       </div>
       <div class="lb-code">
         <div class="ticket"><span class="lbl" data-i18n="roomCode">Lobby code</span><output class="bigcode mono" id="lb-code" aria-live="polite"></output></div>
@@ -162,7 +162,7 @@
   <section id="view-play" class="view" hidden>
     <div class="pl-top">
       <div class="pl-game" id="pl-game"></div>
-      <span class="conn" id="conn" hidden></span>
+      <div class="pl-right"><button class="btn sm howbtn" type="button" data-howto><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 9.5l5 2.5-5 2.5z"/></svg><span data-i18n="howTo">How to play</span></button><span class="conn" id="conn" hidden></span></div>
     </div>
     <div class="players" id="players"></div>
     <p class="watchers" id="watchers"></p>
@@ -220,6 +220,29 @@
   </div>
 </footer>
 
+<dialog id="howto" class="howto" aria-labelledby="ht-title">
+  <div class="dlg">
+    <div class="card-head"><div class="ht-head"><span id="ht-icon"></span><div><h2 id="ht-title"></h2><p class="ht-step" id="ht-step"></p></div></div>
+      <button class="iconbtn" id="ht-close" type="button" data-i18n-attr="aria-label:close,title:close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="ht-stage" id="ht-stage" aria-hidden="true"></div>
+    <p class="ht-cap" id="ht-cap" aria-live="polite"></p>
+    <div class="ht-nav">
+      <button class="btn sm" id="ht-prev" type="button" data-i18n-attr="aria-label:prev,title:prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="ht-dots" id="ht-dots" role="tablist"></div>
+      <button class="btn sm p" id="ht-next" type="button" data-i18n-attr="aria-label:next,title:next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="ask" class="ask" aria-labelledby="ask-title">
+  <div class="dlg">
+    <h2 id="ask-title"></h2>
+    <p id="ask-text"></p>
+    <div class="actions"><button class="btn p" id="ask-no" type="button" data-i18n="stay">Stay</button><button class="btn" id="ask-yes" type="button"></button></div>
+  </div>
+</dialog>
+
 <dialog id="pick" aria-labelledby="pick-title">
   <div class="dlg">
     <div class="card-head"><h2 id="pick-title" data-i18n="pickGame">Pick a game</h2>
@@ -230,28 +253,47 @@
   </div>
 </dialog>
 
-<dialog id="acct" aria-labelledby="acct-title">
+<dialog id="acct" class="prof" aria-labelledby="acct-title">
   <div class="dlg">
-    <div class="card-head"><h2 id="acct-title" data-i18n="account">Account</h2>
+    <div class="card-head"><h2 id="acct-title" data-i18n="profile">Profile</h2>
       <button class="iconbtn" id="acct-close" type="button" data-i18n-attr="aria-label:close,title:close">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-    <div id="acct-out">
-      <p class="hint" data-i18n="acctWhy">Optional.</p>
-      <div class="gbtn" id="acct-google"></div>
-      <p class="err" id="acct-err" hidden></p>
+    <div class="pf-top">
+      <div class="pf-av"><span id="pf-av"></span>
+        <label class="pf-cam" data-i18n-attr="title:photoUp,aria-label:photoUp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><input type="file" id="pf-photo" accept="image/*" hidden /></label></div>
+      <div class="pf-main">
+        <label class="field"><span data-i18n="nameLabel">Your name</span><input id="acct-nm" type="text" maxlength="20" autocomplete="nickname" /></label>
+        <div class="pf-colors" id="pf-colors" role="group" data-i18n-attr="aria-label:colorLabel"></div>
+      </div>
     </div>
-    <div id="acct-in" hidden>
-      <div class="who"><span class="av big" id="acct-photo"></span><div><b id="acct-name"></b><small class="hint" data-i18n="acctSynced">Signed in with Google.</small></div></div>
+    <button class="btn g sm" id="pf-rmphoto" type="button" hidden data-i18n="photoRm">Remove photo</button>
+    <div class="pf-tabs" role="tablist">
+      <button type="button" role="tab" data-tab="icons" data-i18n="tabIcons">Icons</button>
+      <button type="button" role="tab" data-tab="letters" data-i18n="tabLetters">Letters</button>
     </div>
-    <label class="field"><span data-i18n="nameLabel">Your name</span><input id="acct-nm" type="text" maxlength="24" autocomplete="nickname" /></label>
+    <div class="pf-grid" id="pf-grid"></div>
+    <p class="hint pf-shared" data-i18n="profShared">Shared with JinjaQuiz.</p>
+    <div class="pf-acct">
+      <div id="acct-out">
+        <b data-i18n="acctLink">Link your account</b>
+        <p class="hint" data-i18n="acctWhy">Optional.</p>
+        <div class="gbtn" id="acct-google"></div>
+        <p class="err" id="acct-err" hidden></p>
+      </div>
+      <div id="acct-in" hidden>
+        <div class="who"><span class="gdot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b id="acct-name"></b><small class="hint" id="acct-mail"></small></div>
+          <button class="btn g sm" id="acct-signout" type="button" data-i18n="signOut">Sign out</button></div>
+        <p class="hint" data-i18n="acctSynced">Signed in with Google.</p>
+      </div>
+    </div>
     <h3 class="sub" data-i18n="statsTitle">Your stats</h3>
+    <div class="kpis" id="pf-kpis"></div>
     <div class="stats" id="acct-stats"></div>
-    <p class="hint" data-i18n="acctPrivacy">Only your name and stats are stored.</p>
-    <div class="actions"><button class="btn g" id="acct-signout" type="button" hidden data-i18n="signOut">Sign out</button></div>
+    <p class="hint" data-i18n="acctPrivacy">Only your profile and stats are stored.</p>
   </div>
 </dialog>
 
 <div id="toasts" class="toasts" aria-live="polite" role="status"></div>
-<script type="module" src="js/app.js?v=3"></script>
+<script type="module" src="js/app.js?v=4"></script>
 </body>
 </html>

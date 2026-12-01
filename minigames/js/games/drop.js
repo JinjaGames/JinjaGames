@@ -6,8 +6,8 @@ export default {
   id: "drop",
   accent: "#FFB627",
   players: [2, 4],
-  name: { tr: "Dörtle", en: "Drop Four" },
-  tag: { tr: "Pulu düşür, dördü yan yana getir", en: "Drop discs, connect four" },
+  name: { tr: "Dört Bir Arada", en: "Four in a Row" },
+  tag: { tr: "Pulu at, dördünü yan yana getir", en: "Drop discs, line up four" },
   rules: {
     tr: ["Sırayla bir sütun seç; pulun o sütunda en alttaki boş yere düşer.", "Dört pulunu yatay, dikey ya da çapraz dizen kazanır.", "3 ya da 4 kişide tahta 9x7 olur.", "Tahta dolarsa berabere."],
     en: ["Take turns choosing a column; your disc falls to the lowest empty spot.", "Connect four of your discs across, down or diagonally to win.", "With 3 or 4 players the board is 9x7.", "If the board fills up, it is a draw."],

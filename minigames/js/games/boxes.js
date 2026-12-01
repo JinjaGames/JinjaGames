@@ -14,8 +14,8 @@ export default {
   id: "boxes",
   accent: "#17B8A6",
   players: [2, 4],
-  name: { tr: "Kutu Kapmaca", en: "Box Claim" },
-  tag: { tr: "Çizgi çek, kutuyu kap", en: "Draw lines, claim boxes" },
+  name: { tr: "Kutu Kapmaca", en: "Dots and Boxes" },
+  tag: { tr: "Çizgi çek, kutuyu kap", en: "Draw lines, claim the boxes" },
   rules: {
     tr: ["Sırayla iki komşu nokta arasına bir çizgi çek.", "Bir kutunun dördüncü kenarını sen çizersen kutu senin olur ve bir daha oynarsın.", "Bütün kutular dolunca çok kutusu olan kazanır. 3 ya da 4 kişide tahta 5x5 kutudur."],
     en: ["Take turns drawing a line between two neighbouring dots.", "Draw the fourth side of a box and it is yours, and you go again.", "When every box is taken, the one with the most boxes wins. With 3 or 4 players the board has 5x5 boxes."],
@@ -35,9 +35,10 @@ export default {
     s.l[l] = p;
     s.last = l;
     let got = 0;
+    s.got = [];
     for (let r = 0; r < B; r++) for (let c = 0; c < B; c++) {
       const k = r * B + c;
-      if (s.box[k] === -1 && sides(r, c).every((x) => s.l[x] !== -1)) { s.box[k] = p; got++; }
+      if (s.box[k] === -1 && sides(r, c).every((x) => s.l[x] !== -1)) { s.box[k] = p; got++; s.got.push(k); }
     }
     if (!s.box.includes(-1)) {
       const n = this.info(s), top = Math.max(...n);
@@ -56,7 +57,7 @@ export default {
       if (gr % 2 === 0 && gc % 2 === 0) bd.append(h("span.dot"));
       else if (gr % 2 === 1 && gc % 2 === 1) {
         const o = s.box[r * B + c];
-        bd.append(h("span.box" + (o >= 0 ? ".p" + o : "")));
+        bd.append(h("span.box" + (o >= 0 ? ".p" + o : "") + (s.got?.includes(r * B + c) ? ".got" : "")));
       } else {
         const id = gr % 2 === 0 ? hId(r, c) : vId(r, c);
         const o = s.l[id];

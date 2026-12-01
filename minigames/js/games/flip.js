@@ -21,8 +21,8 @@ export default {
   id: "flip",
   accent: "#2FB463",
   players: [2, 2],
-  name: { tr: "Çevir", en: "Flipside" },
-  tag: { tr: "Arada kalanı kendi rengine çevir", en: "Trap discs between yours to flip them" },
+  name: { tr: "Reversi", en: "Reversi" },
+  tag: { tr: "Arada kalanı kendi rengine çevir", en: "Trap discs to flip them" },
   rules: {
     tr: [
       "Taşını, rakip taşları kendi taşınla yeni taşın arasında (düz ya da çapraz bir sırada) kıstıracak bir kareye koy.",
@@ -74,8 +74,12 @@ export default {
       const cls = ["sq"];
       if (ok) cls.push("hint");
       if (i === s.last) cls.push("last");
-      bd.append(h("button." + cls.join("."), { type: "button", disabled: !ok, onclick: () => ui.act({ i }) },
-        v >= 0 ? h("span.pc.p" + v + (s.flipped.includes(i) ? ".turned" : "")) : null));
+      const pc = v >= 0 ? h("span.pc.p" + v + (s.flipped.includes(i) ? ".turned" : "")) : null;
+      if (pc && s.flipped.includes(i)) {
+        const d = Math.max(Math.abs(Math.floor(i / N) - Math.floor(s.last / N)), Math.abs((i % N) - (s.last % N)));
+        pc.style.setProperty("--i", d);
+      }
+      bd.append(h("button." + cls.join("."), { type: "button", disabled: !ok, onclick: () => ui.act({ i }) }, pc));
     });
     root.append(bd);
   },
