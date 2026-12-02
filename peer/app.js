@@ -290,7 +290,7 @@ function goLive() {
 }
 
 /* ---------- inviter ---------- */
-$('go-send').addEventListener('click', () => { showView('invite'); setSteps(1); $('inv-setup').hidden = false; $('inv-pw').focus(); });
+$('go-send').addEventListener('click', () => { showView('invite'); setSteps(1); $('inv-setup').hidden = false; $('inv-create').focus(); });
 $('inv-create').addEventListener('click', async () => {
   if (!supportedOrWarn()) return;
   const btn = $('inv-create'); btn.disabled = true;
@@ -407,7 +407,11 @@ async function doJoin() {
   if (!joinParsed) { lastShortTried = ''; await handleJoinText($('join-code').value, false); if (!joinParsed) { if (!$('join-code').value.trim()) status(out, t('pasteCodeFirst'), 'err'); return; } }
   const pw = $('join-pw').value;
   if (joinParsed.passwordRequired && !pw) { status(out, t('needPw'), 'err'); $('join-pw').focus(); return; }
-  if (session) return;
+  if (session) {
+    if (session.isLive) return;
+    // önceki (bitmiş ya da yarım kalmış) oturum: yeni davet için kapat, eski yanıt kodu ekranda kalmasın
+    const old = session; session = null; old.onended = null; old.onchange = null; old.close('userClosed'); svc.sessionEnded(old);
+  }
   $('join-go').disabled = true; status(out, t('creating'), 'wait');
   const s = await PeerSession.acceptInvite(sessionOpts(joinParsed.passwordRequired ? pw : ''), joinParsed);
   $('join-go').disabled = false;
@@ -441,6 +445,8 @@ function consumeHash() {
   const sc = m ? '' : findShort(location.hash || '');
   if (!m && !sc) return;
   history.replaceState(null, '', location.pathname + location.search); // fragment never leaves the browser; drop it from the bar
+  if (session && session.isLive && !confirm(getLang() === 'tr' ? 'Yeni bir davet açılıyor. Şu anki bağlantı kapatılsın mı?' : 'A new invite is opening. Close the current connection?')) return;
+  if (session || view !== 'start') doReset(); // aynı sekmede ikinci bağlantı: eski oturumun yanıt kodu kalmasın
   showView('join'); setSteps(1);
   const v = m ? m[1] : prettyShort(sc);
   $('join-code').value = v; handleJoinText(v, true);

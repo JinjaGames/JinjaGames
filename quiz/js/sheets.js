@@ -1,20 +1,20 @@
 // Alt pencereler (sheet): ayarlar, onaylar, quiz düzenleme/kaldırma, lobiden ayrılma, ilk açılıştaki ad penceresi.
-import { isHost, numBest } from "./cards.js?v=218c8359";
+import { isHost, numBest } from "./cards.js?v=b1cc446a";
 import { fetchCommunity, hiddenList, hideQuiz, loadFull, removeQuiz } from "./community.js?v=6a3b6e91";
 import { dailyLabel, dailyResult } from "./daily.js?v=f077d9fe";
-import { drawPick, pickerSheet, setupSheet } from "./detail.js?v=45cf5566";
-import { inGame } from "./live.js?v=35d85f0d";
+import { drawPick, pickerSheet, setupSheet } from "./detail.js?v=8d038add";
+import { inGame } from "./live.js?v=ca3dc135";
 import { cdn, removeCustom } from "./music.js?v=9d038163";
 import { randomName } from "./names.js?v=cd76f969";
-import { nq } from "./numquiz.js?v=9bb296aa";
-import { profileSheet } from "./profile.js?v=337e0857";
+import { nq } from "./numquiz.js?v=a02d9002";
+import { profileSheet } from "./profile.js?v=80eaaed7";
 import { lobbyElsewhere } from "./tabs.js?v=cf76c530";
 import { cleanItems } from "./trivia.js?v=407248e6";
-import { $, AVATAR_ICONS, COLORS, esc, fail, ic, num, sheet, sheetBody, store, toast, ui } from "./ui.js?v=16ba48e1";
-import { BASE, avatar, mode, profile, render, screen, setLastSig, setProfile, topbar, view } from "./main.js?v=7a313133";
-import { lobbyAnnounce, persist, startGuest, startHost, transferHost } from "./session.js?v=3cc01d3a";
-import { act, hostAlone } from "./tracking.js?v=663e08b0";
-import { allLists, bgRender, cover, daily, renderHome } from "./home.js?v=fa7628a2";
+import { $, AVATAR_ICONS, COLORS, esc, fail, ic, num, sheet, sheetBody, store, toast, ui } from "./ui.js?v=e99683d4";
+import { BASE, avatar, mode, profile, render, screen, setLastSig, setProfile, topbar, view } from "./main.js?v=49b69809";
+import { lobbyAnnounce, persist, startGuest, startHost, transferHost } from "./session.js?v=efa376d8";
+import { act, hostAlone } from "./tracking.js?v=37b2ae89";
+import { allLists, bgRender, cover, daily, renderHome } from "./home.js?v=1f1b630c";
 
 // ---------- alt sayfalar (sheet) ----------
 export let sheetCtx = {};

@@ -3635,7 +3635,9 @@ body.loadingQuiz, body.loadingQuiz * { cursor: progress !important; }
 /* --- parlamalar: SVG çemberine değil SVG'nin kendisine (tarayıcı çemberdeki filtreyi kareye kırpıyordu) --- */
 .hm-ring .arc, .cdRing .cdArc { filter: none; }
 .hm-ring svg { filter: drop-shadow(0 0 6px #ff5b3a99); }
-.cdRing svg { filter: drop-shadow(0 0 5px color-mix(in srgb, var(--cd) 70%, transparent)); }
+/* telefonda SVG filtresi sayının arkasında kare bir leke bırakıyordu: parlama halkanın kendi gölgesinden gelir */
+.cdRing svg { filter: none; }
+.cdRing b { text-shadow: none; }
 /* --- açık lobiler: fazlası açılınca liste kendi içinde kayar --- */
 .lbyRow.all { max-height: 560px; overflow-y: auto; overscroll-behavior: contain; padding-right: 4px; }
 .lbyMore { justify-content: center; }
@@ -4491,3 +4493,13 @@ button.pfQ:hover { background: var(--s2); }
   .pzBtns .btn { flex: 1 1 100%; }
   .hm-rail.pz .hm-track .pzCard { width: 250px; }
 }
+
+/* ---------- kişilik testi: paylaşım kartı ---------- */
+.pzShareBtn { border-color: color-mix(in srgb, hsl(var(--h) 90% 60%) 50%, var(--line)); }
+.pzShareImg { display: grid; place-items: center; aspect-ratio: 4 / 5; width: min(100%, 340px); margin: 0 auto; border-radius: 18px; overflow: hidden; background: radial-gradient(circle at 50% 35%, hsl(var(--h) 80% 35% / .6), #0d0c11); box-shadow: 0 18px 50px -20px #000c; }
+.pzShareImg img { width: 100%; height: 100%; object-fit: cover; display: block; animation: rise .35s var(--ease); }
+.pzShareWait { color: var(--muted); font-weight: 700; font-size: 14px; }
+.pzShareBtns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pzShareBtns .btn { justify-content: center; }
+.pzShareBtns .wa { background: #1fae5a; color: #fff; border-color: transparent; }
+.pzShareHint { text-align: center; font-size: 13px; }

@@ -704,44 +704,133 @@ h1 .hl{background:var(--grad);-webkit-background-clip:text;background-clip:text;
 @keyframes mq{to{transform:translateX(-50%)}}
 @media(max-width:700px){.live{margin-top:16px}.mq-track{font-size:17px}.marquee{margin-left:-16px;margin-right:-16px}}
 
-/* ---------- oyun ve kapak hareketleri ---------- */
-@media (prefers-reduced-motion:no-preference){
-  @keyframes idle{50%{translate:0 -3px}}
-  @keyframes sheen{0%,55%{transform:translateX(-140%) skewX(-20deg)}100%{transform:translateX(320%) skewX(-20deg)}}
-  @keyframes wave{to{background-position:60px 0,0 0}}
-  @keyframes bobship{50%{translate:0 -2px;rotate:1.5deg}}
-  @keyframes floaty{0%,100%{transform:translate3d(0,0,0) rotate(var(--r))}50%{transform:translate3d(0,-26px,0) rotate(calc(var(--r) * -1))}}
-  @keyframes cvbob{50%{transform:translateY(-3px)}}
-  @keyframes cvspin{to{transform:rotate(360deg)}}
-  @keyframes glowpulse{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--hi) 25%,transparent)}}
-  .fp{animation:floaty var(--d) ease-in-out var(--dl) infinite}
-  h1 .hl{background-size:200% 100%;animation:hlshift 6s ease-in-out infinite alternate}
-  @keyframes hlshift{to{background-position:100% 0}}
-  /* taşlar: hafif süzülür, yüzeyinde ışık gezer */
-  .bd button:has(>.pc:not(.ghost):not(.capt)),.bd button:has(>.mk){animation:idle 3.6s ease-in-out infinite}
-  .bd button:nth-child(3n):has(>.pc),.bd button:nth-child(3n):has(>.mk){animation-delay:-1.1s}
-  .bd button:nth-child(3n+1):has(>.pc),.bd button:nth-child(3n+1):has(>.mk){animation-delay:-2.3s}
-  .bd button:nth-child(5n):has(>.pc){animation-duration:4.4s}
-  .pc{position:relative;overflow:hidden}
-  .pc:not(.ghost):not(.capt)::after{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:34%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);animation:sheen 5.2s ease-in-out infinite}
-  .bd button:nth-child(2n) .pc::after{animation-delay:-1.7s}.bd button:nth-child(3n) .pc::after{animation-delay:-3.1s}
-  .chip.on{animation:glowpulse 2.2s ease-in-out infinite}
-  /* Amiral Battı: dalgalanan deniz, sallanan gemi */
-  .bd.sea{background-image:repeating-linear-gradient(115deg,transparent 0 14px,rgba(255,255,255,.05) 14px 18px),linear-gradient(#1E4FA8,#1E4FA8);background-size:60px 100%,100% 100%;animation:wave 5s linear infinite}
-  .sea .ship{animation:bobship 3.2s ease-in-out infinite}
-  .sea .ship:nth-child(2n){animation-delay:-1.4s}
-  /* Son Taş / Mangala / Çöken Kareler */
-  .nim .st:not(.gone):not(.pick){animation:idle 3.4s ease-in-out infinite}
-  .nim .st:nth-child(2n){animation-delay:-1.2s}.nim .st:nth-child(3n){animation-delay:-2.2s}
-  .pits .stones i{animation:cvbob 2.6s ease-in-out infinite}.pits .stones i:nth-child(2n){animation-delay:-1.1s}.pits .stones i:nth-child(3n){animation-delay:-.5s}
-  .bd.isle button:not(:disabled):not(.gone){animation:cvbob 4s ease-in-out infinite}
-  .bd.isle button:nth-child(2n){animation-delay:-1.4s}.bd.isle button:nth-child(3n){animation-delay:-2.6s}
-  /* ana sayfa kapakları: içindeki parçalar kıpırdar */
-  .gbox .cover svg circle,.gbox .cover svg rect:not(:first-child){transform-box:fill-box;transform-origin:center;animation:cvbob 3s ease-in-out infinite}
-  .gbox .cover svg circle:nth-of-type(2n){animation-delay:-.9s}.gbox .cover svg circle:nth-of-type(3n){animation-delay:-1.8s}.gbox .cover svg circle:nth-of-type(5n){animation-delay:-2.4s;animation-duration:3.8s}
-  .gbox .cover svg path{transform-box:fill-box;transform-origin:center;animation:cvbob 3.4s ease-in-out -.7s infinite}
-  .gbox:hover .cover svg circle,.gbox:hover .cover svg path{animation-duration:1.4s}
-  .gbox .cover::after{content:"";position:absolute;top:-10%;bottom:-10%;left:0;width:30%;z-index:2;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:translateX(-160%) skewX(-20deg);pointer-events:none}
-  .gbox:hover .cover::after{animation:sheen 1.1s ease-out 1}
-}
 @media (prefers-reduced-motion:reduce){.marquee .mq-track{animation:none}}
+
+/* =====================================================================
+   JinjaQuiz tasarım dili (2026-12): koyu kömür zemin, Barlow Condensed başlıklar, DM Sans metin,
+   tek mercan vurgu, ince kenarlık. Önceki katmanların üstüne yazılır.
+   ===================================================================== */
+:root{
+  --paper:#f5f2ec; --paper-2:#ece6dd; --card:#ffffff; --card-2:#f0ebe4;
+  --ink:#1d1a17; --ink-2:#4a443e; --ink-3:#6c665f; --edge:#ddd4c8; --hair:rgba(29,26,23,.07);
+  --brand:#f04a24; --hi:#ff7a45; --grad:linear-gradient(135deg,#ff5b3a 0%,#ff8a5c 100%);
+  --f-body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --soft:0 14px 34px -22px rgba(40,20,10,.35); --soft-hi:0 22px 44px -22px rgba(40,20,10,.45);
+  --nav-bg:rgba(245,242,236,.86); --ease:cubic-bezier(.2,.8,.2,1);
+}
+html[data-theme="dark"]{
+  --paper:#0d0d10; --paper-2:#15151a; --card:#15151a; --card-2:#1d1d24;
+  --ink:#f5f2ed; --ink-2:#c9c5cf; --ink-3:#9b98a5; --edge:#2e2e38; --hair:rgba(255,255,255,.06);
+  --brand:#ff5b3a; --drop:rgba(0,0,0,.7); --nav-bg:rgba(13,13,16,.82);
+  --soft:0 18px 40px -24px rgba(0,0,0,.9); --soft-hi:0 24px 50px -24px rgba(0,0,0,.95);
+}
+body{background:radial-gradient(1200px 600px at 85% -10%,#ff5b3a14,transparent 60%),radial-gradient(900px 500px at -10% 110%,#7a5cff12,transparent 60%),var(--paper);font-family:var(--f-body)}
+html[data-theme="light"] body{background:radial-gradient(1200px 600px at 85% -10%,#ff5b3a1f,transparent 60%),radial-gradient(900px 500px at -10% 110%,#7a5cff14,transparent 60%),var(--paper)}
+h1,h2,h3,.sec,.path b,.res-title{font-family:var(--f-display);font-weight:800;letter-spacing:.01em;line-height:.95;text-transform:uppercase}
+h1{font-size:clamp(46px,7.4vw,86px);letter-spacing:0;max-width:12ch}
+h2{font-size:clamp(24px,3.4vw,34px)}
+.sec{font-size:clamp(30px,4.4vw,44px)}
+h2.mini{font:800 15px var(--f-body);text-transform:none;letter-spacing:0}
+.lead{color:var(--ink-3);font-size:16.5px}
+.wm{font-family:var(--f-display);font-weight:800;font-size:22px;text-transform:uppercase;letter-spacing:.02em}
+.wm i{background:var(--brand);border:0;box-shadow:none;border-radius:6px}
+.top{border-bottom-color:var(--edge)}
+.iconbtn,.langbtn,.acctbtn{background:var(--card);box-shadow:none;border-radius:999px}
+.langbtn{font:800 12px var(--f-body)}
+.btn{border-radius:12px;font:700 15px var(--f-body);box-shadow:none;background:var(--card-2);border-color:var(--edge)}
+.btn:hover:not(:disabled){transform:translateY(-1px);box-shadow:none;border-color:color-mix(in srgb,var(--ink) 25%,var(--edge))}
+.btn.p{background:var(--brand);color:#fff;border-color:transparent;box-shadow:0 12px 30px -14px #ff5b3aaa}
+.btn.p:hover:not(:disabled){filter:brightness(1.07);border-color:transparent}
+.btn.g{background:transparent;border-color:transparent;text-decoration:none;color:var(--ink-3)}
+.btn.g:hover:not(:disabled){color:var(--ink)}
+.field input,.codein{background:var(--paper-2);border-color:var(--edge);box-shadow:none;border-radius:12px}
+.field input:focus,.codein:focus{box-shadow:0 0 0 3px #ff5b3a40;border-color:var(--brand)}
+.card,.hero-side{background:var(--card);border-color:var(--edge);box-shadow:none}
+.tag{background:var(--card-2)}
+.seg button{background:var(--card-2);box-shadow:none;font:800 22px var(--f-display)}
+.seg button.on{background:var(--brand);color:#fff}
+.switch input:checked+.sw{background:var(--brand)}
+.path{background:var(--card);box-shadow:none}
+.path:hover{border-color:color-mix(in srgb,var(--ink) 25%,var(--edge));box-shadow:none}
+.path.primary{background:linear-gradient(135deg,#ff5b3a,#ff8a5c);box-shadow:0 16px 36px -18px #ff5b3acc}
+.path b{font-size:26px}
+.lbrow{background:var(--paper-2)}
+.mem,.chip{background:var(--card);box-shadow:none}
+.mem .av{background:var(--seat)}
+.mem.empty .av{font:300 22px/1 var(--f-body)}
+.marquee{transform:none;background:var(--card);color:var(--ink);border-block:1px solid var(--edge);box-shadow:none}
+.mq-track{font:800 26px/1 var(--f-display)}
+.mq-track em{color:var(--brand);opacity:1}
+
+/* oyun kartları: kapakta gerçek tahtada oynanan kısa bir oyun */
+.ggrid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.gbox{border-radius:18px;background:var(--card);box-shadow:none;border-color:var(--edge)}
+.ggrid .gbox:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--g) 65%,var(--edge));box-shadow:0 22px 40px -26px color-mix(in srgb,var(--g) 80%,transparent)}
+.gbox .cover{aspect-ratio:4/3;border-bottom-color:var(--edge);background:radial-gradient(120% 95% at 50% 0%,color-mix(in srgb,var(--g) 62%,#101014),color-mix(in srgb,var(--g) 20%,#0d0d10))}
+html[data-theme="dark"] .gbox .cover{background:radial-gradient(120% 95% at 50% 0%,color-mix(in srgb,var(--g) 55%,#0d0d10),color-mix(in srgb,var(--g) 14%,#0d0d10))}
+.gbox .cover::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.25))}
+.cover .cvs{position:absolute;left:0;top:0;width:420px;transform-origin:0 0;pointer-events:none;z-index:1}
+.cover .cvs .board{width:420px;margin:0}
+.cover .cvs .bd{box-shadow:0 18px 40px -18px rgba(0,0,0,.7)}
+.gbody{padding:12px 14px 14px}
+.gbody b{font:800 24px/1 var(--f-display);text-transform:uppercase;letter-spacing:.01em}
+.np{background:rgba(13,13,16,.7);color:#fff;border-color:rgba(255,255,255,.18);box-shadow:none;backdrop-filter:blur(6px)}
+@media(max-width:560px){.ggrid{grid-template-columns:repeat(2,minmax(0,1fr))}.gbody b{font-size:20px}}
+
+/* oyun ekranı */
+.stage{background:radial-gradient(90% 80% at 50% 0%,color-mix(in srgb,var(--g) 16%,var(--card)),var(--card));border-color:var(--edge)}
+.stage::before{border:0}
+.status{font:800 clamp(26px,4vw,38px)/1 var(--f-display);text-transform:uppercase;letter-spacing:.01em;color:var(--ink);text-align:center}
+.status.go{color:var(--brand)}
+.status.win{color:#34d67f}.status.lose{color:#ff4d5e}
+.note{text-align:center}
+.chip.on{background:color-mix(in srgb,var(--seat) 14%,var(--card));box-shadow:0 0 0 1px color-mix(in srgb,var(--seat) 60%,transparent),0 16px 34px -20px var(--seat)}
+.chip .sc{font:800 26px var(--f-display)}
+.res-card{background:var(--card);border-color:var(--edge);box-shadow:0 30px 80px -30px rgba(0,0,0,.8)}
+.res-title{font-size:clamp(40px,7vw,64px)}
+.result.win .res-card{background:linear-gradient(135deg,#ff5b3a,#ff8a5c)}
+.result.win .res-sub{color:#2a0f06}
+.result.draw .res-card{background:var(--card-2)}
+dialog{background:var(--card);border-color:var(--edge);box-shadow:0 40px 100px -30px rgba(0,0,0,.8)}
+dialog::backdrop{background:rgba(5,5,8,.7);backdrop-filter:blur(4px)}
+
+/* oyun bitti: tahta önce görünür, sonuç kartı ardından gelir */
+.stage.ending{box-shadow:0 0 0 2px color-mix(in srgb,var(--brand) 70%,transparent),0 30px 80px -30px #ff5b3a88}
+.stage.ending::after{content:attr(data-end);position:absolute;z-index:7;left:50%;top:14px;transform:translateX(-50%);padding:8px 18px;border-radius:999px;background:var(--brand);color:#fff;font:800 20px/1 var(--f-display);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;box-shadow:0 14px 30px -12px #ff5b3acc;animation:endpop .5s var(--spring) both;pointer-events:none}
+@keyframes endpop{from{opacity:0;transform:translate(-50%,-14px) scale(.8)}}
+.stage.ending .bd .win{animation:winglow 1s ease-in-out infinite alternate}
+@keyframes winglow{to{filter:brightness(1.35) drop-shadow(0 0 8px rgba(255,200,90,.9))}}
+
+/* Dama (Türk daması): bütün kareler oynanır */
+.bd.dama.tr{border:8px solid #5b3d22;background:#5b3d22;gap:0}
+.dama.tr .lt{background:linear-gradient(135deg,#f1d9ae,#e8c994)}
+.dama.tr .dk{background:linear-gradient(135deg,#e3c08a,#d6ae74)}
+.dama.tr .sq{box-shadow:inset 0 0 0 .5px rgba(70,40,15,.35)}
+.dama.tr .sq.last{background:linear-gradient(135deg,#f0b46a,#e49f50)}
+.dama.tr .sq.can{box-shadow:inset 0 0 0 3px rgba(255,91,58,.75)}
+.dama.tr .sq.sel{box-shadow:inset 0 0 0 4px #ff5b3a}
+.dama.tr .sq.tgx::after{background:radial-gradient(circle,#ff9a7a,#ff5b3a);box-shadow:0 0 0 5px rgba(255,91,58,.3)}
+
+/* Amiral Battı: vurulan, boş ve dokunulmamış kareler net ayrılsın */
+.sea .sq{background:#2f6fe4!important;background-image:radial-gradient(circle at 30% 25%,rgba(255,255,255,.12) 0 16%,transparent 17%)!important}
+.sea .sq.miss{background:#1b3f86!important;background-image:none!important}
+.sea .sq.miss::after{width:30%;height:30%;border-radius:50%;background:rgba(255,255,255,.85);border:0;box-shadow:0 0 0 5px rgba(255,255,255,.14)}
+.sea .sq.hit{background:#ff5b3a!important;background-image:radial-gradient(circle,#ffd36b 0 18%,transparent 19%)!important;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
+.sea .sq.hit::after{width:62%;height:62%;border-radius:0;filter:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 5l14 14M19 5L5 19' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.sea .sq.sunk{background:#2a2a33!important;background-image:none!important}
+.sea .sq.sunk::after{width:56%;height:56%;border-radius:0;filter:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 5l14 14M19 5L5 19' stroke='%23ff5b3a' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.sea .sq.last{box-shadow:inset 0 0 0 3px #ffd36b!important}
+.ship.draft{opacity:.78;outline:3px dashed #ffd36b;outline-offset:2px;border-radius:10px;animation:draftpulse 1s ease-in-out infinite alternate}
+.ship.draft.bad{outline-color:#ff4d5e}
+@keyframes draftpulse{to{opacity:1;outline-offset:4px}}
+.btn.okbtn{min-width:140px}
+@media (prefers-reduced-motion:no-preference){
+  .bd.sea{background-image:repeating-linear-gradient(115deg,transparent 0 14px,rgba(255,255,255,.05) 14px 18px),linear-gradient(#1E4FA8,#1E4FA8);background-size:60px 100%,100% 100%;animation:wave 5s linear infinite}
+  @keyframes wave{to{background-position:60px 0,0 0}}
+}
+@media (prefers-reduced-motion:reduce){.ship.draft,.stage.ending::after,.stage.ending .bd *{animation:none!important}}
+/* son hamle: kısa bir halka; tıklanabilir karelerde hafif aydınlanma */
+@media (prefers-reduced-motion:no-preference){.fresh .bd .last{animation:lastring .7s ease-out}}
+@keyframes lastring{from{box-shadow:0 0 0 0 rgba(255,211,107,.85)}to{box-shadow:0 0 0 14px rgba(255,211,107,0)}}
+.bd button:not(:disabled):hover{filter:brightness(1.12)}

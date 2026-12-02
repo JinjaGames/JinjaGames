@@ -70,9 +70,68 @@ function show(v) {
 // Oyunun küçük kapak karosu (çizimler art.js'teki sabit SVG'lerdir)
 const iconEl = (G) => { const e = h("span.gic", { style: `--g:${G.accent}` }); e.innerHTML = art(G.id); return e; };
 // Oyun kutusu kartı: renkli kapak + ad + kısa açıklama + kişi sayısı
+/* ---------- kapaklar: gerçek tahtada kendi kendine oynanan kısa bir oyun ---------- */
+const COVER_AUTO = { drop: 22, triad: 14, dama: 46, boxes: 36, flip: 44, pits: 24, five: 40, isle: 22, nim: 12 };
+const coverCache = new Map();
+function coverFrames(id) {
+  if (coverCache.has(id)) return coverCache.get(id);
+  let fr = [];
+  try {
+    if (id === "fleet") SLIDES.fleet.slice(1).forEach((sl) => fr.push(...frames("fleet", sl).slice(1)));
+    else fr = frames(id, { auto: COVER_AUTO[id] || 20 }, 11 + id.length * 7);
+  } catch { fr = []; }
+  coverCache.set(id, fr);
+  return fr;
+}
+const covers = new Set();
+const coverIO = typeof IntersectionObserver === "function"
+  ? new IntersectionObserver((es) => es.forEach((e) => { e.target._cv && (e.target._cv.vis = e.isIntersecting); }), { rootMargin: "80px" })
+  : null;
+function coverDraw(cv) {
+  const G = byId(cv.id), f = cv.fr[cv.i];
+  if (!G || !f) return;
+  const tr = getLang() === "tr";
+  const box = h("div.board.demo.cvb.g-" + G.id + ".n2" + (cv.i > 0 ? ".fresh" : ""));
+  try {
+    G.render(box, f.s, { me: 0, n: 2, local: false, spectator: false, flip: false, can: false, act() {}, L, t, lang: getLang(),
+      names: [tr ? "Sen" : "You", tr ? "Rakip" : "Rival"], mem: {}, redraw() {}, priv: f.priv || null, setPriv() {}, fresh: cv.i > 0 });
+  } catch { return; }
+  cv.stage.replaceChildren(box);
+  const cw = cv.el.clientWidth, ch = cv.el.clientHeight;
+  const bw = box.offsetWidth, bh = box.offsetHeight;
+  if (!bw || !bh || !cw) return;
+  const k = Math.min((cw - 14) / bw, (ch - 12) / bh);
+  cv.stage.style.transform = `translate(${(cw - bw * k) / 2}px, ${(ch - bh * k) / 2}px) scale(${k})`;
+}
+function coverMount(cover, G) {
+  const fr = coverFrames(G.id);
+  if (!fr.length) { cover.innerHTML = art(G.id); return; }
+  const stage = h("span.cvs");
+  cover.append(stage);
+  const cv = { id: G.id, fr, i: 0, el: cover, stage, vis: !coverIO, t: 0 };
+  cover._cv = cv;
+  covers.add(cv);
+  coverIO?.observe(cover);
+  // ilk kare çizilene kadar ölçü yok; sonraki karede çiz
+  requestAnimationFrame(() => { cv.i = matchMedia("(prefers-reduced-motion: reduce)").matches ? fr.length - 1 : 0; coverDraw(cv); });
+}
+setInterval(() => {
+  if (document.hidden || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  for (const cv of covers) {
+    if (!cv.el.isConnected) { covers.delete(cv); coverIO?.unobserve(cv.el); continue; }
+    if (!cv.vis || cv.el.offsetParent === null) continue;
+    cv.t++;
+    const last = cv.i >= cv.fr.length - 1;
+    if (last && cv.t < 4) continue; // son karede biraz dur (bitiş görünsün)
+    cv.t = 0;
+    cv.i = last ? 0 : cv.i + 1;
+    coverDraw(cv);
+  }
+}, 900);
+
 function gameBox(G, { tag = "button", onclick, cls = "" } = {}) {
   const cover = h("span.cover");
-  cover.innerHTML = art(G.id);
+  coverMount(cover, G);
   return h(tag + ".gbox" + cls, { type: tag === "button" ? "button" : null, style: `--g:${G.accent}`, onclick },
     cover, h("span.np", { text: npText(G), title: t("capLabel") }),
     h("span.gbody", null, h("b", { text: L(G.name) }), h("small", { text: L(G.tag) })));
@@ -443,12 +502,21 @@ function hostMsg(pid, m) {
     if (m.k === "rematch" && S.s?.over) {
       if (!(S.lob.want || []).includes(pid)) toast(t("rematchWant", { n: member(pid)?.name || "" }));
       S.lob.want = [...new Set([...(S.lob.want || []), pid])];
-      hostSync();
+      if (!rematchReady()) hostSync();
     } else if (m.k === "name") {
       const x = member(pid), n = cleanName(m.name);
       if (x) { if (n) x.name = n; x.av = cleanAv(m.av); x.col = cleanCol(m.col); x.photo = cleanPhoto(m.photo); hostSync(); }
     } else if (m.k === "snap") S.net.snapAll();
   } else if (m.t === "leave") removeMember(pid);
+}
+// rövanş: oturan ve bağlı herkes kabul edince yeni el başlar (biri teklif eder, öbürü kabul eder)
+function rematchReady() {
+  if (S?.mode !== "host" || !S.s?.over) return false;
+  const want = S.lob.want || [];
+  const seated = S.round.seats.filter((id) => member(id)?.on);
+  if (!seated.length || !seated.every((id) => want.includes(id))) return false;
+  hostStart(S.round.g);
+  return true;
 }
 // koltuk seçimi: kazanan kalır, bekleyenler girer, kalanlar sıraya geçer; bağlı olanlar önce
 function pickSeats(G) {
@@ -819,8 +887,10 @@ function renderPlay() {
   const st = $("status");
   st.textContent = ui.spectator && !s.over ? t("spectating") + " · " + statusText(s, ui) : statusText(s, ui);
   st.className = "status" + (s.over ? (s.over.w === -1 ? " draw" : !online || S.seat < 0 || s.over.w === S.seat ? " win" : " lose") : ui.can ? " go" : "");
-  const want = online ? (S.lob.want || []).map((id) => member(id)?.name).filter(Boolean) : [];
-  $("note").textContent = s.over && want.length ? t("rematchWant", { n: want.join(", ") }) : G.note ? G.note(s, ui) : "";
+  const wantIds = online ? S.lob.want || [] : [];
+  const want = wantIds.filter((id) => id !== myPid).map((id) => member(id)?.name).filter(Boolean);
+  $("note").textContent = s.over && online && wantIds.includes(myPid) && !want.length ? t("rematchWaiting")
+    : s.over && want.length ? t("rematchWant", { n: want.join(", ") }) : G.note ? G.note(s, ui) : "";
 
   const pill = $("conn");
   if (!online) pill.hidden = true;
@@ -846,19 +916,45 @@ function renderPlay() {
   }
   const host = S.mode === "host", guest = S.mode === "guest";
   renderResult(s, names, online, guest);
-  $("btn-rematch").hidden = !s.over || (guest && S.seat < 0) || !$("result").hidden;
-  $("btn-rematch").textContent = guest ? t("rematchAsk") : t("rematch");
+  const endKey = S.code + ":" + S.round.n + ":" + S.round.seed;
+  const rl = rematchLabel(online);
+  $("btn-rematch").hidden = !s.over || (online && S.seat < 0) || !$("result").hidden || S.endShown !== endKey;
+  $("btn-rematch").textContent = rl.text;
+  $("btn-rematch").disabled = rl.off;
+  const ending = !!s.over && S.endShown !== endKey && S.peek !== endKey;
+  $("stage").classList.toggle("ending", ending);
+  $("stage").dataset.end = ending ? statusText(s, ui) : "";
   $("btn-lobby").hidden = !host;
   $("btn-switch").hidden = online;
   $("btn-leave").textContent = !online ? t("leaveLocal") : host ? t("leaveHost") : t("leave");
   $("pl-rules").replaceChildren(...L(G.rules).map((r) => h("li", { text: r })));
 }
 
-// Oyun sonu kartı: kazandın / kaybettin / berabere; kazanınca konfeti
+// rövanş düğmesi: çevrimiçinde önce teklif edilir, karşı taraf kabul edince başlar
+function rematchLabel(online) {
+  if (!online) return { text: t("rematch"), off: false };
+  const want = S.lob.want || [];
+  if (want.includes(myPid)) return { text: t("rematchWaiting"), off: true };
+  if (want.some((id) => id !== myPid && S.round.seats.includes(id))) return { text: t("rematchAccept"), off: false };
+  return { text: t("rematchOffer"), off: false };
+}
+// Oyun sonu kartı: kazandın / kaybettin / berabere; kazanınca konfeti. Son hamleden sonra tahta önce
+// birkaç saniye görünür (bitiren hamle, kazanan dizi), kart ondan sonra gelir.
+const END_DELAY = 2600;
 function renderResult(s, names, online, guest) {
   const box = $("result");
   const key = S.code + ":" + S.round.n + ":" + S.round.seed;
   if (!s.over || S.peek === key) { box.hidden = true; return; }
+  if (S.endShown !== key) {
+    box.hidden = true;
+    if (S.endWait !== key) {
+      S.endWait = key;
+      // oyun zaten bitmiş olarak açıldıysa (yeniden bağlanma, sayfa yenileme) bekletme
+      const late = S.round.moves.length && S.animLen === S.round.moves.length && !$("board").classList.contains("fresh");
+      setTimeout(() => { if (S && S.endWait === key) { S.endShown = key; renderPlay(); } }, late ? 0 : END_DELAY);
+    }
+    return;
+  }
   const w = s.over.w;
   const mine = online && S.seat >= 0;
   const kind = w === -1 ? "draw" : !mine || w === S.seat ? "win" : "lose";
@@ -866,8 +962,10 @@ function renderResult(s, names, online, guest) {
   $("res-title").textContent = w === -1 ? t("draw") : mine ? (w === S.seat ? t("win") : t("lose")) : t("wins", { n: names[w] });
   $("res-sub").textContent = S.round.seats.map((id, p) => `${names[p]} ${wins(id)}`).join("  ·  ");
   const again = $("res-again");
-  again.hidden = guest && S.seat < 0;
-  again.textContent = guest ? t("rematchAsk") : t("rematch");
+  const rl = rematchLabel(online);
+  again.hidden = online && S.seat < 0;
+  again.textContent = rl.text;
+  again.disabled = rl.off;
   const first = box.hidden || box.dataset.key !== key;
   box.dataset.key = key;
   box.hidden = false;
@@ -887,8 +985,12 @@ $("res-peek").addEventListener("click", () => { if (!S?.round) return; S.peek = 
 
 $("btn-rematch").addEventListener("click", () => {
   if (!S) return;
-  if (S.mode === "guest") { toast(S.net.send({ t: "req", k: "rematch" }) ? t("rematchSent") : t("notConn")); return; }
-  if (S.mode === "host") return hostStart(S.round.g);
+  if (S.mode === "guest") { if (!S.net.send({ t: "req", k: "rematch" })) toast(t("notConn")); return; }
+  if (S.mode === "host") {
+    S.lob.want = [...new Set([...(S.lob.want || []), myPid])];
+    if (!rematchReady()) hostSync();
+    return;
+  }
   localRound(S.round.g);
 });
 $("btn-lobby").addEventListener("click", async () => {

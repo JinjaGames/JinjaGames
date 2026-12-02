@@ -10,9 +10,9 @@
   var d = document.documentElement;
   try {
     var t = localStorage.getItem('jg_theme');
-    if (t !== 'light' && t !== 'dark') t = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    if (t !== 'light' && t !== 'dark') t = 'dark'; // JinjaQuiz gibi varsayılan koyu
     d.setAttribute('data-theme', t);
-  } catch (e) { d.setAttribute('data-theme', 'light'); }
+  } catch (e) { d.setAttribute('data-theme', 'dark'); }
   var l = null;
   try { l = localStorage.getItem('jg_lang'); } catch (e) {}
   if (l !== 'tr' && l !== 'en') l = /^tr\b/i.test((navigator.language || (navigator.languages && navigator.languages[0]) || '')) ? 'tr' : 'en';

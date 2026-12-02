@@ -5,11 +5,12 @@
 import { AXES, PERSONAS, personaResult } from "./persona-data.js?v=d282dd1d";
 import { LANG } from "./i18n.js?v=9add520b";
 import { sfx } from "./sfx.js?v=6879311b";
-import { app, esc, ic, store, toast } from "./ui.js?v=16ba48e1";
-import { pushScreen, render, screen, setScreen } from "./main.js?v=7a313133";
-import { allLists, cover } from "./home.js?v=fa7628a2";
+import { app, esc, ic, sheet, sheetBody, store, toast } from "./ui.js?v=e99683d4";
+import { pushScreen, render, screen, setScreen } from "./main.js?v=49b69809";
+import { allLists, cover } from "./home.js?v=1f1b630c";
 import { plays } from "./plays.js?v=1cb9ce5a";
-import { confetti } from "./results.js?v=5dda95d3";
+import { confetti } from "./results.js?v=429e923d";
+import { openShare, setShareDeps, setShareLang } from "./persona-share.js?v=801da96e";
 
 export let pz = null; // { t, at, ans, phase: "intro" | "q" | "done", fresh }
 export const setPz = (v) => (pz = v);
@@ -90,12 +91,9 @@ export function personaAct(a, v) {
 }
 
 function share() {
-  const res = personaResult(pz.t, pz.ans);
-  const top = res.ranked[0];
-  const txt = LANG === "en"
-    ? `${L(pz.t.name)} → ${top.r.e} ${L(top.r.n)} (${pct(top.match)}% match) · jinjagames.com/quiz`
-    : `${L(pz.t.name)} → ${top.r.e} ${L(top.r.n)} (%${pct(top.match)} eşleşme) · jinjagames.com/quiz`;
-  navigator.clipboard?.writeText(txt).then(() => toast("Sonucun kopyalandı."), () => toast(txt));
+  setShareDeps({ AXES, esc, ic, sheet, sheetBody, toast });
+  setShareLang(LANG);
+  openShare(pz.t, personaResult(pz.t, pz.ans));
 }
 
 // ---------- yan paneller (geniş ekranda) ----------
@@ -183,7 +181,7 @@ export function renderPersona() {
       <section class="pzCardBox"><h3>${ic("layers")}Diğer sonuçlara yakınlığın</h3>
         ${rest.map((x) => `<div class="pzNear"><span>${x.r.e} ${N(L(x.r.n))}</span><span class="pzNearBar"><i style="width:${x.match}%"></i></span><em>${pctTxt(x.match)}</em></div>`).join("")}
       </section>
-      <div class="pzBtns"><button class="btn primary lg" data-pz="again">${ic("rotate-ccw")}Tekrar çöz</button><button class="btn soft lg" data-pz="share">${ic("copy")}Sonucu kopyala</button><button class="btn ghost lg" data-do="personaHome">Diğer testler</button></div>
+      <div class="pzBtns"><button class="btn primary lg" data-pz="again">${ic("rotate-ccw")}Tekrar çöz</button><button class="btn soft lg pzShareBtn" data-pz="share">${ic("send")}Sonucu paylaş</button><button class="btn ghost lg" data-do="personaHome">Diğer testler</button></div>
       <section class="pzMore"><h3>${ic("smile-plus")}Başka bir test çöz</h3><div class="pzGrid">${PERSONAS.filter((x) => x.id !== t.id).map(personaCard).join("")}</div></section>
     </div>`;
   }

@@ -1,14 +1,14 @@
 // Oyun sırasında canlı boyama (geri sayım, dinleme halkası, otomatik geçiş sayacı) ve oyundan yanlışlıkla çıkmayı önleme.
-import { listen, player, playsUsed, prime, reversedClip } from "./audio.js?v=49745778";
+import { listen, player, playsUsed, prime, reversedClip } from "./audio.js?v=574b4f7d";
 import { cdn } from "./music.js?v=9d038163";
-import { nq } from "./numquiz.js?v=9bb296aa";
-import { openPlayer, openProfilePage } from "./profile.js?v=337e0857";
+import { nq } from "./numquiz.js?v=a02d9002";
+import { openPlayer, openProfilePage } from "./profile.js?v=80eaaed7";
 import { sfx } from "./sfx.js?v=6879311b";
-import { ytPaint } from "./stages.js?v=cb56cd10";
-import { $, $$, sheet, store } from "./ui.js?v=16ba48e1";
-import { hostNow, mode, openList, render, screen, setHomeY, showHomeFromHistory, view } from "./main.js?v=7a313133";
-import { openSheet, sheetCtx } from "./sheets.js?v=2e5bd1f7";
-import { spinner } from "./cards.js?v=218c8359";
+import { ytPaint } from "./stages.js?v=8f3df5e9";
+import { $, $$, sheet, store } from "./ui.js?v=e99683d4";
+import { hostNow, mode, openList, render, screen, setHomeY, showHomeFromHistory, view } from "./main.js?v=49b69809";
+import { openSheet, sheetCtx } from "./sheets.js?v=72951b3f";
+import { spinner } from "./cards.js?v=b1cc446a";
 
 // ---------- canlı boyama (zamanlayıcılar, dinleme halkası) ----------
 export let autoPlayedFor = null;
@@ -43,7 +43,9 @@ export function paint() {
       cd.classList.toggle("on", pre);
       const n = $("#cdNum");
       const inN = $("#inNum");
-      if (inN && inN.textContent !== s) inN.textContent = s;
+      // giriş kartında sayı en baştan görünür (5, 4, 3…), boş halka beklenmez
+      const sIn = pre ? String(Math.ceil((q.start - now) / 1000)) : "";
+      if (inN && inN.textContent !== sIn) inN.textContent = sIn;
       if (n && n.textContent !== s) {
         if (s) sfx("tick");
         else if (n.textContent && !pre) sfx("go");

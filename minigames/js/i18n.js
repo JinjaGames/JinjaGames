@@ -112,7 +112,7 @@ Object.assign(DICT.tr, {
   slotEmpty: "Boş yer", host: "kurucu", offline: "bağlantı yok", kick: "Çıkar", kickConfirm: "{n} lobiden çıkarılsın mı?",
   waitHost: "Kurucunun oyunu başlatması bekleniyor…", needMore: "Başlamak için en az {n} kişi gerekiyor.", willWatch: "Bu turda izleyecek: {n}",
   readyStart: "Hazır. Başlatabilirsin.", watching: "İzleyenler: {n}", spectating: "İzliyorsun",
-  rematchAsk: "Rövanş iste", rematchWant: "{n} rövanş istiyor", rematchSent: "Rövanş isteği gönderildi.",
+  rematchAsk: "Rövanş iste", rematchWant: "{n} rövanş teklif ediyor", rematchSent: "Rövanş teklifi gönderildi.", rematchOffer: "Rövanş teklif et", rematchAccept: "Rövanşı kabul et", rematchWaiting: "Rövanş teklif edildi, bekleniyor…",
   toLobby: "Lobiye dön", toLobbyConfirm: "Oyun yarıda kalsın ve lobiye dönülsün mü?",
   den_full: "Lobi dolu.", den_pw: "Bu lobi şifreli. Şifreyi yaz.", den_badpw: "Şifre yanlış.", den_kicked: "Kurucu seni bu lobiden çıkardı.",
   den_moved: "Bu lobiye başka bir sekmeden bağlandın.", den_wait: "Çok fazla yanlış şifre. Bir dakika sonra tekrar dene.", den_taken: "Bu oyuncu kimliği başka bir cihazda kullanılıyor.",
@@ -147,7 +147,7 @@ Object.assign(DICT.en, {
   slotEmpty: "Open seat", host: "host", offline: "offline", kick: "Remove", kickConfirm: "Remove {n} from the lobby?",
   waitHost: "Waiting for the host to start…", needMore: "At least {n} players are needed to start.", willWatch: "Watching this round: {n}",
   readyStart: "Ready. You can start.", watching: "Watching: {n}", spectating: "You are watching",
-  rematchAsk: "Ask for a rematch", rematchWant: "{n} wants a rematch", rematchSent: "Rematch request sent.",
+  rematchAsk: "Ask for a rematch", rematchWant: "{n} offers a rematch", rematchSent: "Rematch offer sent.", rematchOffer: "Offer a rematch", rematchAccept: "Accept rematch", rematchWaiting: "Rematch offered, waiting…",
   toLobby: "Back to lobby", toLobbyConfirm: "Abandon this game and go back to the lobby?",
   den_full: "The lobby is full.", den_pw: "This lobby has a password. Type it.", den_badpw: "Wrong password.", den_kicked: "The host removed you from this lobby.",
   den_moved: "You joined this lobby from another tab.", den_wait: "Too many wrong passwords. Try again in a minute.", den_taken: "This player id is in use on another device.",
@@ -174,7 +174,7 @@ Object.assign(DICT.tr, {
   howTo: "Nasıl oynanır?", stepOf: "Adım {n} / {m}", prev: "Önceki", next: "Sonraki", stay: "Kal",
   kickTitle: "Oyuncuyu çıkar", leaveGameConfirm: "Oyun sürüyor. Çıkarsan bu oyunu bırakmış olursun.", leaveLobbyConfirm: "Lobiden çıkmak istediğine emin misin?",
   leaveConfirm: "Oyun sürüyor. Çıkarsan bu oyun kaybolur.",
-  lead: "10 klasik oyun: Amiral Battı, Dört Bir Arada, Kaybolan XOX, Çapraz Dama, Çevirmece, Mangala ve dahası. 2 ile 4 kişilik lobi kur, kodu gönder ya da açık bir lobiye katıl; istersen aynı cihazda sırayla oynayın.",
+  lead: "10 klasik oyun: Amiral Battı, Dört Bir Arada, Kaybolan XOX, Dama, Çevirmece, Mangala ve dahası. 2 ile 4 kişilik lobi kur, kodu gönder ya da açık bir lobiye katıl; istersen aynı cihazda sırayla oynayın.",
 });
 Object.assign(DICT.en, {
   profile: "Profile", photoUp: "Upload a photo", photoRm: "Remove photo", photoFail: "That photo could not be used. Try another image.",
@@ -187,5 +187,5 @@ Object.assign(DICT.en, {
   howTo: "How to play", stepOf: "Step {n} of {m}", prev: "Previous", next: "Next", stay: "Stay",
   kickTitle: "Remove player", leaveGameConfirm: "A game is in progress. Leaving abandons it.", leaveLobbyConfirm: "Are you sure you want to leave the lobby?",
   leaveConfirm: "A game is in progress. Leaving loses it.",
-  lead: "10 classic games: Sea Battle, Four in a Row, Vanishing Tic-Tac-Toe, Checkers, Reversi, Mancala and more. Open a lobby for 2 to 4 players, send the code or join an open one; or take turns on one device.",
+  lead: "10 classic games: Sea Battle, Four in a Row, Vanishing Tic-Tac-Toe, Turkish Draughts, Reversi, Mancala and more. Open a lobby for 2 to 4 players, send the code or join an open one; or take turns on one device.",
 });

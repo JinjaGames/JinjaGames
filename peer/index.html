@@ -103,7 +103,7 @@
         <h2 data-i18n="invTitle">1. Create an invite</h2>
         <p class="hint" data-i18n="invIntro">You create an invite code. The other person pastes it, creates a reply code and sends it back to you.</p>
         <div class="row2">
-          <label class="field"><span data-i18n="pwLabel">Password (optional)</span>
+          <label class="field" hidden><span data-i18n="pwLabel">Password (optional)</span>
             <input id="inv-pw" type="password" autocomplete="off" maxlength="128" data-i18n-attr="placeholder:pwPh" />
           </label>
           <label class="field"><span data-i18n="validLabel">Invite valid for</span>
@@ -114,7 +114,7 @@
             </select>
           </label>
         </div>
-        <p class="hint" data-i18n="pwHint">A password adds a second lock: the other person must type it too. Tell them by voice or another chat, not together with the code.</p>
+        <p class="hint" hidden data-i18n="pwHint">A password adds a second lock: the other person must type it too. Tell them by voice or another chat, not together with the code.</p>
         <div class="actions"><button class="btn p" id="inv-create" type="button" data-i18n="invCreate">Create invite code</button>
           <button class="btn g" data-back type="button" data-i18n="back">Back</button></div>
       </div>
@@ -350,6 +350,6 @@
 </dialog>
 
 <div id="toasts" class="toasts" aria-live="polite" role="status"></div>
-<script type="module" src="app.js?v=3"></script>
+<script type="module" src="app.js?v=4"></script>
 </body>
 </html>

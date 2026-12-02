@@ -40,16 +40,16 @@ export const SLIDES = {
     { tr: "Bu yüzden oyun beraberlikle tıkanmaz; dikkat etmeyen kaybeder.", en: "So the game never locks into a draw; the careless player loses.", auto: 12 },
   ],
   dama: [
-    { tr: "Taşlar koyu karelerde, çapraz ve ileri doğru birer kare gider.", en: "Pieces sit on dark squares and move one square diagonally forward.",
-      seq: [[{ f: D(42), t: D(35) }, 0], [{ f: D(17), t: D(26) }, 1]] },
-    { tr: "Önündeki rakip taşın arkası boşsa üstünden atlayarak alırsın. Alabiliyorsan almak zorundasın.", en: "Jump over an enemy piece into the empty square behind it to capture. Capturing is mandatory.",
-      pre: [[{ f: 42, t: 35 }, 0], [{ f: 17, t: 26 }, 1]], seq: [[{ f: 35, t: 17 }, 0]] },
-    { tr: "Karşı uca ulaşan taş kral olur ve geri de gidebilir.", en: "A piece reaching the far row becomes a king and may move backward.",
-      setup: (G) => { const s = G.init(1, 0); s.b = Array(64).fill(0); s.b[10] = 1; s.b[53] = 3; return s; },
-      seq: [[{ f: 10, t: 3 }, 0], [{ f: 53, t: 60 }, 1], [{ f: 3, t: 12 }, 0]] },
-    { tr: "Rakibin taşı ya da oynayacak hamlesi kalmayınca kazanırsın.", en: "You win when your opponent has no pieces or no moves left.",
-      setup: (G) => { const s = G.init(1, 0); s.b = Array(64).fill(0); s.b[35] = 1; s.b[26] = 3; s.b[46] = 1; return s; },
-      seq: [[{ f: 35, t: 17 }, 0]] },
+    { tr: "Taşlar ileri ya da yana birer kare gider; geri gidemez.", en: "Pieces move one square forward or sideways, never backward.",
+      seq: [[{ f: 41, t: 33 }, 0], [{ f: 22, t: 30 }, 1], [{ f: 44, t: 36 }, 0], [{ f: 21, t: 29 }, 1]] },
+    { tr: "Önündeki ya da yanındaki rakip taşın arkası boşsa atlayıp alırsın. Alma zorunlu; aynı taşla art arda alırsın.", en: "Jump an enemy piece in front or beside you into the empty square behind it. Capturing is mandatory; keep jumping.",
+      pre: [[{ f: 41, t: 33 }, 0], [{ f: 17, t: 25 }, 1]], seq: [[{ f: 33, t: 17 }, 0], [{ f: 17, t: 1 }, 0]] },
+    { tr: "Karşı uca varan taş dama olur: dört yönde istediği kadar gider, uzaktan alır. En çok taşı alan yol seçilmeli.", en: "A piece reaching the far row becomes a king: it slides any distance and captures from afar. Take the route that wins the most.",
+      setup: (G) => { const s = G.init(1, 0); s.b = Array(64).fill(0); s.b[59] = 2; s.b[27] = 3; s.b[13] = 3; s.b[62] = 1; s.b[8] = 3; return s; },
+      seq: [[{ f: 59, t: 11 }, 0], [{ f: 11, t: 14 }, 0]] },
+    { tr: "Rakibin taşı ya da oynayacak hamlesi kalmayınca kazanırsın.", en: "You win when your opponent has no pieces or moves left.",
+      setup: (G) => { const s = G.init(1, 0); s.b = Array(64).fill(0); s.b[33] = 1; s.b[25] = 3; s.b[46] = 1; return s; },
+      seq: [[{ f: 33, t: 17 }, 0]] },
   ],
   boxes: [
     { tr: "Sırayla iki komşu nokta arasına bir çizgi çek.", en: "Take turns drawing a line between two neighbouring dots.",
@@ -112,7 +112,7 @@ export const SLIDES = {
 const CANDS = {
   triad: () => [...Array(9).keys()].map((i) => ({ i })),
   drop: (s) => [...Array(s.W || 7).keys()].map((c) => ({ c })),
-  dama: () => { const o = []; for (let f = 0; f < 64; f++) for (const d of [-18, -14, -9, -7, 7, 9, 14, 18]) o.push({ f, t: f + d }); return o; },
+  dama: () => { const o = []; for (let f = 0; f < 64; f++) for (let t = 0; t < 64; t++) if (t !== f && (t % 8 === f % 8 || (t >> 3) === (f >> 3))) o.push({ f, t }); return o; },
   boxes: (s) => [...Array(s.l.length).keys()].map((l) => ({ l })),
   flip: () => [...Array(64).keys()].map((i) => ({ i })),
   pits: () => [...Array(14).keys()].map((i) => ({ i })),
@@ -148,6 +148,7 @@ export function frames(id, sl, seed = 7) {
   if (extra) {
     const r = rng(seed * 31 + 5);
     for (let k = 0; k < extra && !s.over; k++) {
+      if (G.moves) { const ms = G.moves(s); if (!ms.length) break; s = G.apply(s, ms[Math.floor(r() * ms.length)], s.turn); out.push({ s, priv: privs?.[0] }); continue; }
       const ms = CANDS[id](s);
       for (let tries = 0; tries < 400; tries++) {
         const m = ms[Math.floor(r() * ms.length)];
