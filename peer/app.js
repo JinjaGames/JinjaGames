@@ -2,8 +2,9 @@
 import * as C from './core.js';
 import { PeerSession, S, buildIceServers } from './session.js';
 import { TransferService, isFinal, makeZip } from './transfer.js';
-import { t, setLangCode, getLang, applyStatic } from './i18n.js?v=2';
+import { t, setLangCode, getLang, applyStatic } from './i18n.js?v=3';
 import { publishShort, fetchShort, findShort, prettyShort } from './short.js?v=1';
+import { sfx, sfxOn, setSfxOn } from './sfx.js?v=1';
 
 const $ = (id) => document.getElementById(id);
 const root = document.documentElement;
@@ -135,7 +136,10 @@ function setSteps(n) { // n = current step (1..3)
     li.classList.toggle('on', i === n); li.classList.toggle('ok', i < n || (n === 3 && i === 3));
   });
 }
-function status(el, text, kind) { el.textContent = text || ''; el.className = 'status' + (kind ? ' ' + kind : ''); }
+function status(el, text, kind) {
+  if (kind === 'err' && text && el.textContent !== text) sfx('error');
+  el.textContent = text || ''; el.className = 'status' + (kind ? ' ' + kind : '');
+}
 function codeErr(e) { return e && e.key ? t('e.' + e.key, e.params) : String(e && e.message || e); }
 function sesErr(err) { return err ? t('e.' + err.key, err.params) : ''; }
 
@@ -182,6 +186,7 @@ async function showShort(p, kind, myCode) {
     if (shortFor[p] !== myCode) return;
     shortOf[p] = c;
     box.textContent = prettyShort(c); box.classList.remove('pending'); note.textContent = t('shortReady');
+    sfx('code');
     if (p === 'inv') renderQr(linkFor(prettyShort(c)), 'inv-qr', 'inv-qrbox');
   } catch {
     if (shortFor[p] !== myCode) return;
@@ -271,6 +276,7 @@ function onSessionChange(s) {
 }
 function onSessionEnded(s) {
   if (s !== session) return;
+  sfx('leave');
   svc.sessionEnded(s);
   const msg = sesErr(s.error) || t('e.lost');
   if (view === 'live') {
@@ -287,6 +293,7 @@ function goLive() {
   $('lost').hidden = true; lostInfo = null;
   renderPeer(); renderTransfers(); renderQueue();
   toast(t('connectedTo') + ': ' + session.peerName);
+  sfx('connect');
 }
 
 /* ---------- inviter ---------- */
@@ -686,7 +693,20 @@ function makeBatchView(b) {
   return { b, el, update };
 }
 
+// aktarım sesleri: yeni gelen dosya teklifi, biten ve başarısız olan aktarım
+const seenStatus = new WeakMap();
+function transferSounds() {
+  for (const b of svc.batches) {
+    const was = seenStatus.get(b), now = b.status;
+    if (was === now) continue;
+    seenStatus.set(b, now);
+    if (b.direction === 'receive' && now === 'pending' && was === undefined) sfx('incoming');
+    else if (now === 'done' && was !== undefined) sfx('done');
+    else if ((now === 'failed' || now === 'rejected') && was !== undefined) sfx('error');
+  }
+}
 function renderTransfers() {
+  transferSounds();
   const live = new Set(svc.batches);
   for (const [b, v] of views) if (!live.has(b)) { v.el.remove(); views.delete(b); }
   const inc = $('incoming'), xf = $('xfers');
@@ -769,6 +789,8 @@ document.querySelectorAll('[data-theme-set]').forEach((b) => b.addEventListener(
 document.querySelectorAll('[data-lang-set]').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.langSet)));
 $('btn-lang').addEventListener('click', () => setLang(getLang() === 'tr' ? 'en' : 'tr'));
 $('btn-theme').addEventListener('click', () => setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+root.dataset.sfx = sfxOn() ? '1' : '0';
+$('btn-sfx').addEventListener('click', () => { const v = !sfxOn(); setSfxOn(v); root.dataset.sfx = v ? '1' : '0'; if (v) sfx('done'); });
 
 window.addEventListener('beforeunload', (e) => {
   if (session && session.isLive && (svc.batches.some((b) => b.status === 'accepted') || svc.batches.some((b) => b.tasks.some((x) => x.blob)))) { e.preventDefault(); e.returnValue = ''; }

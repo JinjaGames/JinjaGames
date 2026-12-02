@@ -8,6 +8,7 @@ import { h } from "./games/util.js";
 import { art } from "./art.js";
 import { SLIDES, frames } from "./demo.js";
 import { ambient } from "./ambient.js";
+import { sfx, sfxOn, setSfxOn } from "./sfx.js";
 
 const $ = (id) => document.getElementById(id);
 const root = document.documentElement;
@@ -36,6 +37,9 @@ function setLang(l) {
 }
 const setTheme = (th) => { root.setAttribute("data-theme", th); ls.set("jg_theme", th); };
 $("btn-lang").addEventListener("click", () => setLang(getLang() === "tr" ? "en" : "tr"));
+// ses efektleri aç/kapat (JinjaPeer ile ortak ayar)
+root.dataset.sfx = sfxOn() ? "1" : "0";
+$("btn-sfx").addEventListener("click", () => { const v = !sfxOn(); setSfxOn(v); root.dataset.sfx = v ? "1" : "0"; if (v) sfx("confirm"); });
 $("btn-theme").addEventListener("click", () => setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark"));
 
 /* ---------- yardımcılar ---------- */
@@ -400,6 +404,7 @@ function localRound(g, n) {
   rebuild();
   save();
   renderAll();
+  sfx("start");
 }
 
 /* ---------- kurucu ---------- */
@@ -431,6 +436,7 @@ function startHost(opt, resume) {
         m = { id: x.pid, name: x.name || t("guestName"), photo: "", av: x.av, col: x.col, on: true };
         S.lob.members.push(m);
         toast(t("joined", { n: m.name }));
+        sfx("join");
       }
       S.keys[x.pid] = x.key;
       m.on = true;
@@ -488,6 +494,7 @@ function removeMember(pid) {
   delete S.keys[pid];
   if (seatedLive(pid)) { toast(t("abandoned", { n: m.name })); endRound(); show("view-lobby"); }
   else toast(t("left", { n: m.name }));
+  sfx("leave");
   hostSync();
 }
 function hostMsg(pid, m) {
@@ -500,7 +507,7 @@ function hostMsg(pid, m) {
     commit(m.m, seat, ns);
   } else if (m.t === "req") {
     if (m.k === "rematch" && S.s?.over) {
-      if (!(S.lob.want || []).includes(pid)) toast(t("rematchWant", { n: member(pid)?.name || "" }));
+      if (!(S.lob.want || []).includes(pid)) { toast(t("rematchWant", { n: member(pid)?.name || "" })); sfx("offer"); }
       S.lob.want = [...new Set([...(S.lob.want || []), pid])];
       if (!rematchReady()) hostSync();
     } else if (m.k === "name") {
@@ -553,6 +560,7 @@ function hostStart(g) {
   S.waiting = false;
   rebuild();
   show("view-play");
+  sfx("start");
   hostSync();
   runAuto();
 }
@@ -641,6 +649,7 @@ function guestSnap(v) {
     round = { g: r.g, seed: r.seed >>> 0, first: Math.max(0, Math.min(r.seats.length - 1, r.first | 0)), n: r.n | 0, seats: r.seats, moves: r.moves.filter(Array.isArray).map(([m, p]) => [m, p | 0]) };
   }
   const prevN = S.round?.n;
+  const prevWant = S.lob?.want || [];
   S.lob = {
     code: v.code, cap: Math.max(2, Math.min(4, v.cap | 0)), pub: !!v.pub, lock: !!v.lock, host: PID.test(v.host) ? v.host : "",
     members, game: byId(v.game) ? v.game : "triad",
@@ -656,6 +665,8 @@ function guestSnap(v) {
   save();
   const want = round ? "view-play" : "view-lobby";
   if (document.body.dataset.view !== want || (round && prevN !== round.n)) show(want);
+  if (round && prevN != null && prevN !== round.n) sfx("start");
+  else if (S.lob.want.some((id) => id !== myPid && !prevWant.includes(id))) sfx("offer");
   renderAll();
   runAuto();
 }
@@ -700,13 +711,47 @@ function act(m) {
     S.waiting = true;
     S.waitAt = Date.now();
     S.ghost = ns;
+    moveSound(S.G.id, S.s, ns, m);
+    S.sndAt = S.round.n + ":" + S.round.moves.length;
     renderPlay();
     return;
   }
   commit(m, p, ns);
 }
+/* ---------- sesler ---------- */
+// Hamlenin sesi oyunun durumundan çıkarılır (önceki ve yeni durum).
+function moveSound(id, a, b, m) {
+  if (!b) return;
+  switch (id) {
+    case "triad": sfx("pop"); if (b.vanish >= 0) setTimeout(() => sfx("vanish"), 120); break;
+    case "drop": sfx("drop"); break;
+    case "five": sfx("stone"); break;
+    case "dama": sfx(b.last?.x >= 0 ? "capture" : "slide"); if (b.last?.crowned) setTimeout(() => sfx("crown"), 220); break;
+    case "boxes": sfx(b.got?.length ? "box" : "line"); break;
+    case "flip": sfx("flip", b.flipped?.length || 1); break;
+    case "pits": sfx("sow", b.path?.length || 3); if (b.cap) setTimeout(() => sfx("capture"), 90 * Math.min(12, b.path?.length || 3)); break;
+    case "nim": sfx("take", b.last?.n || 1); break;
+    case "isle": sfx("step"); break;
+    case "fleet":
+      if (m?.t === "fire") sfx("fire");
+      else if (m?.t === "ready") sfx("ready");
+      else if (m?.t === "ans") {
+        const sunk = (b.sunkShips?.[0]?.length || 0) + (b.sunkShips?.[1]?.length || 0) > (a?.sunkShips?.[0]?.length || 0) + (a?.sunkShips?.[1]?.length || 0);
+        sfx(m.r === 1 ? (sunk ? "sink" : "boom") : "splash");
+      }
+      break;
+    default: sfx("pop");
+  }
+}
+const ui_sfx = (n, k) => sfx(n, k);
 function commit(m, p, ns) {
   S.round.moves.push([m, p]);
+  const prev = S.s;
+  const idx = S.round.moves.length - 1;
+  if (S.sndAt !== S.round.n + ":" + idx) moveSound(S.G.id, prev, ns, m);
+  S.sndAt = null;
+  // çevrimiçinde sıra bana geçtiyse kısa bir uyarı
+  if (S.mode !== "local" && S.seat >= 0 && !ns.over && p !== S.seat && (S.G.canAct ? S.G.canAct(ns, S.seat) && !S.G.canAct(prev, S.seat) : ns.turn === S.seat && prev.turn !== S.seat)) setTimeout(() => sfx("turn"), 380);
   S.s = ns;
   S.ghost = null;
   S.mem = {};
@@ -864,7 +909,7 @@ function renderPlay() {
     fresh,
     me: me < 0 ? 0 : me, n, local: !online, spectator: online && S.seat < 0,
     flip: online && n === 2 && S.seat === 1,
-    can: canAct(), act, L, t, lang: getLang(), names, mem: S.mem, redraw: renderPlay,
+    can: canAct(), act, L, t, lang: getLang(), names, mem: S.mem, redraw: renderPlay, sfx: ui_sfx,
     priv: me >= 0 ? S.priv?.[me] || null : null, setPriv,
   };
   $("pl-game").replaceChildren(iconEl(G), h("div", null, h("h2", { text: L(G.name) }), h("p", { text: t("round", { n: S.round.n }) })));
@@ -949,6 +994,8 @@ function renderResult(s, names, online, guest) {
     box.hidden = true;
     if (S.endWait !== key) {
       S.endWait = key;
+      const w = s.over.w;
+      setTimeout(() => sfx(w === -1 ? "draw" : !online || S.seat < 0 || w === S.seat ? "win" : "lose"), 350);
       // oyun zaten bitmiş olarak açıldıysa (yeniden bağlanma, sayfa yenileme) bekletme
       const late = S.round.moves.length && S.animLen === S.round.moves.length && !$("board").classList.contains("fresh");
       setTimeout(() => { if (S && S.endWait === key) { S.endShown = key; renderPlay(); } }, late ? 0 : END_DELAY);

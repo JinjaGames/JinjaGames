@@ -167,7 +167,7 @@ export default {
       if (targets.has(i)) cls.push("tg");
       if (targets.has(i) && targets.get(i).x != null) cls.push("tgx");
       const click = ui.can && (targets.has(i) ? () => { ui.mem.sel = -1; ui.act({ f: sel, t: i }); }
-        : movable.has(i) && s.chain < 0 ? () => { ui.mem.sel = i; ui.redraw(); } : null);
+        : movable.has(i) && s.chain < 0 ? () => { ui.sfx?.("select"); ui.mem.sel = i; ui.redraw(); } : null);
       let pc = v ? h("span.pc.p" + owner(v) + (isKing(v) ? ".king" : "") + (s.last?.crowned && s.last.t === i ? ".crowned" : "")) : null;
       if (pc && s.last && s.last.t === i) {
         const sg = ui.flip ? -1 : 1, [fr, fc] = [Math.floor(s.last.f / N), s.last.f % N];

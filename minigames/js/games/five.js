@@ -50,7 +50,7 @@ export default {
       bd.append(h("button." + cls.join("."), {
         type: "button", disabled: !can, "aria-label": `${r + 1}-${c + 1}`,
         onclick: () => {
-          if (coarse() && ui.mem.pend !== i) { ui.mem.pend = i; ui.redraw(); return; }
+          if (coarse() && ui.mem.pend !== i) { ui.sfx?.("tap"); ui.mem.pend = i; ui.redraw(); return; }
           ui.mem.pend = -1;
           ui.act({ i });
         },

@@ -50,7 +50,7 @@ export default {
         const picked = sel && sel.r === r && k >= sel.k;
         row.append(h("button.st" + (picked ? ".pick" : ""), {
           type: "button", disabled: !ui.can, "aria-label": `${r + 1}: ${left - k}`,
-          onclick: () => { ui.mem.sel = { r, k, key: JSON.stringify(s.rows) }; ui.redraw(); },
+          onclick: () => { ui.sfx?.("tap"); ui.mem.sel = { r, k, key: JSON.stringify(s.rows) }; ui.redraw(); },
         }));
       }
       bd.append(row);

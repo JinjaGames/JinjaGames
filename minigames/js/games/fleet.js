@@ -314,7 +314,7 @@ function placer(priv, ui) {
   const others = (k) => ships.filter((x, j) => x && j !== k);
   const nextFree = (list, from) => { for (let k = 1; k <= SHIPS.length; k++) { const j = (from + k) % SHIPS.length; if (!list[j]) return j; } return -1; };
   const grid = h("div.bd.sea.placing", { role: "grid", "aria-label": ui.L({ tr: "Senin denizin", en: "Your sea" }) });
-  const nope = () => { grid.classList.remove("nope"); void grid.offsetWidth; grid.classList.add("nope"); };
+  const nope = () => { ui.sfx?.("nope"); grid.classList.remove("nope"); void grid.offsetWidth; grid.classList.add("nope"); };
   const showPv = (cells, ok) => {
     grid.querySelectorAll(".pv").forEach((x) => x.classList.remove("pv", "bad"));
     (cells || []).forEach((x) => grid.children[x]?.classList.add("pv", ...(ok ? [] : ["bad"])));
@@ -322,6 +322,7 @@ function placer(priv, ui) {
   // k gemisini c karelerine taslak olarak koy; "Onayla" ile kesinleşir
   const put = (k, c) => {
     if (!fits(c, others(k))) { nope(); return false; }
+    ui.sfx?.("pop");
     set({ draft: { k, cells: c }, sel: k, vert: isVert(c) });
     return true;
   };
@@ -330,9 +331,11 @@ function placer(priv, ui) {
     const { k, cells } = draft;
     const next = ships.map((x, j) => (j === k ? cells : x));
     const wasPlaced = !!ships[k];
+    ui.sfx?.("confirm");
     set({ ships: next, draft: null, sel: wasPlaced ? -1 : nextFree(next, k), justPlaced: k, vert: isVert(cells) });
   };
   const rotate = () => {
+    ui.sfx?.("rotate");
     if (draft) {
       const c = rotated(draft.cells, others(draft.k));
       if (!c) return nope();
@@ -434,7 +437,7 @@ function placer(priv, ui) {
     h("div.bar", null,
       h("button.btn.rot", { type: "button", onclick: rotate, disabled: sel < 0, "aria-keyshortcuts": "R" }, h("span.rot-ic" + (vert ? ".v" : "")), ui.L({ tr: "Döndür", en: "Rotate" })),
       selPlaced ? h("button.btn", { type: "button", onclick: () => set({ ships: ships.map((x, j) => (j === sel ? null : x)), draft: null }) }, ui.L({ tr: "Kaldır", en: "Remove" })) : null,
-      h("button.btn", { type: "button", onclick: () => set({ ships: randomFleet(), sel: -1, draft: null }) }, ui.L({ tr: "Karıştır", en: "Shuffle" })),
+      h("button.btn", { type: "button", onclick: () => { ui.sfx?.("rotate"); set({ ships: randomFleet(), sel: -1, draft: null }); } }, ui.L({ tr: "Karıştır", en: "Shuffle" })),
       h("button.btn.g", { type: "button", disabled: !placed(priv).length, onclick: () => set({ ships: SHIPS.map(() => null), sel: 0, draft: null }) }, ui.L({ tr: "Temizle", en: "Clear" })),
       h("button.btn.p", { type: "button", disabled: !all, onclick: () => ui.act({ t: "ready", c: seal(priv.ships, priv.salt) }) }, ui.L({ tr: "Hazırım", en: "Ready" }))));
 }
