@@ -4453,10 +4453,10 @@ button.pfQ:hover { background: var(--s2); }
 .pzStage h2 { font: 800 1em/1.2 var(--display); margin: 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; text-wrap: balance; align-self: center; max-width: 34ch; animation: pzFade 0.3s ease both; }
 @keyframes pzFade { from { opacity: 0; } }
 .pzOpts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.pzOpt { display: flex; align-items: center; gap: 12px; height: 78px; padding: 0 16px; border-radius: var(--r); background: var(--s2); border: 1.5px solid var(--line); color: var(--ink); text-align: left; font-size: 15.5px; line-height: 1.3; transition: border-color 0.15s, background 0.15s, box-shadow 0.15s; }
+.pzOpt { display: flex; align-items: center; gap: 12px; height: 94px; padding: 0 16px; border-radius: var(--r); background: var(--s2); border: 1.5px solid var(--line); color: var(--ink); text-align: left; font-size: 15.5px; line-height: 1.3; transition: border-color 0.15s, background 0.15s, box-shadow 0.15s; }
 .pzOpt:hover { border-color: var(--c); background: color-mix(in srgb, var(--c) 10%, var(--s2)); }
 .pzOpt.on { border-color: var(--c); background: color-mix(in srgb, var(--c) 20%, var(--s2)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 25%, transparent); }
-.pzOptT { min-width: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.pzOptT { min-width: 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .pzKey { flex: none; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; font: 800 14px/1 var(--display); background: color-mix(in srgb, var(--c) 22%, transparent); color: var(--c); }
 .pzOpt.on .pzKey { background: var(--c); color: #111; }
 .pzNav { margin-top: 16px; min-height: 40px; }

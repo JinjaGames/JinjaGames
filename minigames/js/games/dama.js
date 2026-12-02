@@ -40,7 +40,7 @@ export default {
   id: "dama",
   accent: "#F0803C",
   players: [2, 2],
-  name: { tr: "Dama", en: "Checkers" },
+  name: { tr: "Çapraz Dama", en: "Checkers" },
   tag: { tr: "Çapraz dama: atla, al, kral ol", en: "Jump, capture, get crowned" },
   rules: {
     tr: [

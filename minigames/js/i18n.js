@@ -174,7 +174,7 @@ Object.assign(DICT.tr, {
   howTo: "Nasıl oynanır?", stepOf: "Adım {n} / {m}", prev: "Önceki", next: "Sonraki", stay: "Kal",
   kickTitle: "Oyuncuyu çıkar", leaveGameConfirm: "Oyun sürüyor. Çıkarsan bu oyunu bırakmış olursun.", leaveLobbyConfirm: "Lobiden çıkmak istediğine emin misin?",
   leaveConfirm: "Oyun sürüyor. Çıkarsan bu oyun kaybolur.",
-  lead: "10 klasik oyun: Amiral Battı, Dört Bir Arada, XOX, Dama, Reversi, Mangala ve dahası. 2 ile 4 kişilik lobi kur, kodu gönder ya da açık bir lobiye katıl; istersen aynı cihazda sırayla oynayın.",
+  lead: "10 klasik oyun: Amiral Battı, Dört Bir Arada, Kaybolan XOX, Çapraz Dama, Çevirmece, Mangala ve dahası. 2 ile 4 kişilik lobi kur, kodu gönder ya da açık bir lobiye katıl; istersen aynı cihazda sırayla oynayın.",
 });
 Object.assign(DICT.en, {
   profile: "Profile", photoUp: "Upload a photo", photoRm: "Remove photo", photoFail: "That photo could not be used. Try another image.",
@@ -187,5 +187,5 @@ Object.assign(DICT.en, {
   howTo: "How to play", stepOf: "Step {n} of {m}", prev: "Previous", next: "Next", stay: "Stay",
   kickTitle: "Remove player", leaveGameConfirm: "A game is in progress. Leaving abandons it.", leaveLobbyConfirm: "Are you sure you want to leave the lobby?",
   leaveConfirm: "A game is in progress. Leaving loses it.",
-  lead: "10 classic games: Sea Battle, Four in a Row, Tic-Tac-Toe, Checkers, Reversi, Mancala and more. Open a lobby for 2 to 4 players, send the code or join an open one; or take turns on one device.",
+  lead: "10 classic games: Sea Battle, Four in a Row, Vanishing Tic-Tac-Toe, Checkers, Reversi, Mancala and more. Open a lobby for 2 to 4 players, send the code or join an open one; or take turns on one device.",
 });

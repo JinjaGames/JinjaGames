@@ -4,9 +4,9 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { PERSONAS, personaResult } from "../../quiz/js/persona-data.js";
 
-test("10 kişilik testi, her biri 10 soru ve 4 şık", () => {
-  assert.equal(PERSONAS.length, 10);
-  assert.equal(new Set(PERSONAS.map((t) => t.id)).size, 10);
+test("25 kişilik testi, her biri 10 soru ve 4 şık", () => {
+  assert.equal(PERSONAS.length, 25);
+  assert.equal(new Set(PERSONAS.map((t) => t.id)).size, 25);
   for (const t of PERSONAS) {
     assert.equal(t.q.length, 10, t.id);
     for (const q of t.q) {

@@ -9,8 +9,9 @@ export const AXES = [
   { id: "m", lo: ["Duygu", "Heart"], hi: ["Mantık", "Head"] },
   { id: "a", lo: ["Konfor", "Comfort"], hi: ["Macera", "Adventure"] },
 ];
+import { MORE } from "./persona-more.js?v=8cceee55";
 const o = (tr, en, w) => [tr, en, w];
-export const PERSONAS = [
+const BASE = [
   {
     id: "sehir", emoji: "🌇", hue: 12,
     name: ["Hangi Türk şehrisin?", "Which Turkish city are you?"],
@@ -40,7 +41,7 @@ export const PERSONAS = [
         o("Az konuşan ama hep dinleyen", "Quiet, but always listening", [-2, 0, -1, 0]),
         o("Son anda 'hadi gidelim' diyen", "The one who says 'let's go' last-minute", [0, -2, 0, 2]),
       ], "🥳"],
-      ["Hangi manzara seni daha çok rahatlatır?", "Which view relaxes you most?", [
+      ["Hafta sonu için kısa bir kaçamak yapacaksın. Hangi manzara seni en çok dinlendirir?", "You're taking a short weekend getaway. Which view rests you most?", [
         o("Gece ışıklarıyla bir şehir silueti", "A city skyline lit up at night", [1, 0, 0, 2]),
         o("Taş evler ve dar sokaklar", "Stone houses and narrow alleys", [-1, 1, -2, 0]),
         o("Ufka kadar uzanan deniz", "Sea stretching to the horizon", [0, -1, -1, -2]),
@@ -58,7 +59,7 @@ export const PERSONAS = [
         o("Yarım kalan işimi bitiririm", "Finish my unfinished work", [-1, 2, 2, 0]),
         o("Sahilde ya da parkta oturur, insanları izlerim", "Sit by the shore or in a park, people-watching", [0, -1, -1, -1]),
       ], "🌛"],
-      ["Hangi ses sana kendini evinde gibi hissettirir?", "Which sound makes you feel at home?", [
+      ["Uzun bir seyahatten döndün ve kapıdan içeri girdin. Hangi ses sana 'işte evdeyim' dedirtir?", "You just got back from a long trip and walked in the door. Which sound makes you think 'finally, home'?", [
         o("Vapur düdüğü ve martılar", "Ferry horns and seagulls", [1, -1, -1, 1]),
         o("Ezan ve kilise çanının birbirine karışması", "Call to prayer blending with church bells", [-1, 1, -2, 0]),
         o("Kemençe çalarken oynanan horon", "Kemençe music and the horon dance", [2, -2, -1, 2]),
@@ -99,7 +100,7 @@ export const PERSONAS = [
         o("Kalkar kalkmaz spora giderim", "Get up and go straight to a workout", [-1, 1, 0, 2]),
         o("Önce telefondan mesajlara bakarım", "Check messages on my phone first", [2, 0, 0, 0]),
       ], "⏰"],
-      ["Bir kafede nereye oturursun?", "Where do you sit in a café?", [
+      ["Pazar öğleden sonrası kalabalık bir kafeye girdin, birkaç masa boş. Nereye oturursun?", "It's Sunday afternoon in a busy café with a few free tables. Where do you sit?", [
         o("Pencere kenarındaki tek kişilik masaya", "At the single table by the window", [-2, 0, -1, -1]),
         o("Büyük masaya, arkadaşları toplarım", "At the big table, I gather my friends", [2, 0, 0, 1]),
         o("Prizin yanına, laptopumu açarım", "Next to a socket, laptop open", [-1, 2, 2, 0]),
@@ -111,19 +112,19 @@ export const PERSONAS = [
         o("Yeni bir mekân keşfederim", "I discover a new spot", [0, -1, 0, 2]),
         o("Her gün aynı yer, aynı sipariş", "Same place, same order every day", [0, 1, 0, -2]),
       ], "🍔"],
-      ["Birine hediye seçerken neye dikkat edersin?", "What do you focus on when choosing a gift?", [
+      ["En yakın arkadaşının doğum günü yarın ve hâlâ hediye almadın. Hediye seçerken neye dikkat edersin?", "Your best friend's birthday is tomorrow and you still have no gift. What guides your choice?", [
         o("İhtiyaç listesine bakarım, işe yarasın", "Check their wishlist, it should be useful", [0, 2, 2, -1]),
         o("Duygusal, el yapımı bir şey", "Something sentimental and handmade", [0, 0, -2, 0]),
         o("Deneyim hediye ederim: konser, atölye", "I gift an experience: a concert, a workshop", [1, -1, -1, 2]),
         o("Son dakika, ama hep tutturuyorum", "Last minute, but I always nail it", [1, -2, 0, 1]),
       ], "🎁"],
-      ["Kahvenin yanında hangi tatlıyı seçersin?", "Which dessert do you pick with your coffee?", [
+      ["Kafede kahveni aldın, vitrinde dört tatlı duruyor. Hangisine uzanırsın?", "You've ordered your coffee and four desserts sit in the display. Which one do you reach for?", [
         o("Sade bir lokum yeter", "A plain Turkish delight is enough", [-1, 1, 0, -2]),
         o("Bol kremalı, çikolatalı, hepsinden", "Extra cream, chocolate, everything", [1, -1, -2, 0]),
         o("Hiç bilmediğim bir şey", "Something I don't know", [0, -1, 0, 2]),
         o("Tatlı yemem, kahve yeter", "No dessert, coffee is enough", [-1, 1, 2, 0]),
       ], "🎂"],
-      ["Beklenmedik bir sorun çıktı. İlk tepkin ne olur?", "An unexpected problem comes up. What's your first reaction?", [
+      ["Önemli bir toplantıdan 20 dakika önce bilgisayarın açılmıyor. İlk tepkin ne olur?", "Twenty minutes before an important meeting, your computer won't turn on. What's your first reaction?", [
         o("Sakinleşir, adım adım çözerim", "Calm down, solve it step by step", [-1, 2, 2, 0]),
         o("Bir arkadaşı ararım", "Call a friend", [2, 0, -1, 0]),
         o("Önce bir kahve, sonra bakarız", "First a coffee, then we'll see", [0, -2, 0, -1]),
@@ -135,19 +136,19 @@ export const PERSONAS = [
         o("Arkadaşlarla brunch ve gezme", "Brunch and wandering with friends", [2, -1, -1, 0]),
         o("Hafta içi yetiştiremediğim işleri bitirmek", "Catch up on things I didn't finish during the week", [0, 2, 1, -1]),
       ], "😴"],
-      ["İnsanlar seni ilk gördüklerinde ne düşünür?", "What do people think when they first see you?", [
+      ["Bir tanışma akşamında odaya girdin ve herkes sana baktı. İnsanlar seni ilk görünce ne düşünür?", "You walk into a get-together and heads turn. What do people think when they first see you?", [
         o("Ciddi, biraz mesafeli", "Serious, a bit distant", [-2, 1, 2, 0]),
         o("Tatlı, sıcak", "Sweet, warm", [1, 0, -2, -1]),
         o("Enerjik, biraz çılgın", "Energetic, a bit wild", [2, -2, 0, 2]),
         o("Sakin, güven veren", "Calm and reassuring", [0, 1, 0, -2]),
       ], "👀"],
-      ["Bir film izlerken genelde nasılsındır?", "What are you usually like while watching a film?", [
+      ["Cuma akşamı yeni çıkan bir filmi izlemeye oturdun. Filmin ortasında genelde nasılsındır?", "It's Friday night and you've sat down to watch a new film. What are you usually like halfway through?", [
         o("Ağlarım, saklamam", "I cry, openly", [0, 0, -2, -1]),
         o("Senaryo hatalarını yakalarım", "I spot plot holes", [-1, 1, 2, 0]),
         o("Yarısında uyuyakalırım", "I fall asleep halfway through", [0, -2, 0, -2]),
         o("Arkadaşlarla yorum yaparak izlerim", "Watch with friends, commenting", [2, 0, 0, 1]),
       ], "🎬"],
-      ["Seni en çok ne yorar?", "What drains you the most?", [
+      ["Çok yoğun bir haftanın sonunda tükendin. Seni en çok ne yormuştur?", "You're drained at the end of a very busy week. What wore you out most?", [
         o("Düzensizlik ve belirsizlik", "Mess and uncertainty", [0, 2, 1, -2]),
         o("Yalnız kalmak", "Being alone", [2, 0, -1, 0]),
         o("Kalabalık ve gürültü", "Crowds and noise", [-2, 0, 0, -1]),
@@ -182,13 +183,13 @@ export const PERSONAS = [
         o("Sessizce bir çıkış planı kurarım", "Quietly make an escape plan", [-2, 2, 2, 0]),
         o("Dikkatleri üstüme çekerim", "Draw attention to myself", [1, -2, -1, 2]),
       ], "⚠️"],
-      ["Günün hangi saatinde kendini en iyi hissedersin?", "At what time of day do you feel your best?", [
+      ["Yaz tatilinde kamp yapıyorsun. Günün hangi saatinde kendini en canlı hissedersin?", "You're camping on a summer trip. At what time of day do you feel most alive?", [
         o("Gün doğumu", "Sunrise", [0, 2, 0, 0]),
         o("Öğle, güneşin tepesi", "Noon, sun at its peak", [2, 0, 0, 1]),
         o("Gün batımı", "Sunset", [0, 0, -2, -1]),
         o("Gece yarısı", "Midnight", [-2, -1, 1, 1]),
       ], "⏰"],
-      ["Bir sırrını kime anlatırsın?", "Who do you tell a secret to?", [
+      ["Seni çok üzen bir şey yaşadın ve içinde tutamıyorsun. Bunu kime anlatırsın?", "Something upsetting happened and you can't keep it inside. Who do you tell?", [
         o("Kimseye", "No one", [-2, 1, 1, 0]),
         o("En yakın tek bir dostuma", "My one closest friend", [0, 0, -1, -1]),
         o("Kime denk gelirse, saklamam", "Whoever's around, I don't hide", [2, -2, -1, 1]),
@@ -206,25 +207,25 @@ export const PERSONAS = [
         o("Ekibimle birlikte saldırırım", "Charge with my team", [2, 0, 0, 2]),
         o("İçimden geldiği an harekete geçerim", "Move when it feels right", [0, -2, -2, 1]),
       ], "🎯"],
-      ["Seni en çok ne kızdırır?", "What makes you angriest?", [
+      ["Bir gün boyunca her şey ters gitti. Seni en çok ne kızdırır?", "Everything goes wrong in a single day. What makes you angriest?", [
         o("Haksızlık", "Injustice", [1, 0, -1, 1]),
         o("Saygısızlık ve ihanet", "Disrespect and betrayal", [0, 1, -2, 0]),
         o("Aptalca hatalar", "Stupid mistakes", [-1, 2, 2, 0]),
         o("Kısıtlanmak", "Being restricted", [0, -2, 0, 2]),
       ], "😠"],
-      ["En çok hangi ortamda huzur bulursun?", "Where do you feel most at peace?", [
+      ["Yoğun bir yılın ardından tek bir yere kaçabilsen, nerede huzur bulurdun?", "After a hectic year, if you could escape to one place, where would you find peace?", [
         o("Dağlar ve karlı ormanlar", "Mountains and snowy forests", [-1, 0, 1, 2]),
         o("Sıcak bir ev, yumuşak bir koltuk", "A warm home, a soft couch", [-1, 0, -1, -2]),
         o("Açık deniz", "The open sea", [1, -2, -1, 1]),
         o("Kalabalık, canlı bir pazar", "A busy, lively market", [2, 0, 0, 0]),
       ], "🏞️"],
-      ["Arkadaşların seni tek kelimeyle nasıl anlatır?", "How would your friends describe you in one word?", [
+      ["Doğum günü konuşmasında arkadaşların seni tek kelimeyle anlatıyor. O kelime ne olur?", "At your birthday toast, friends describe you in a single word. What is it?", [
         o("Sadık", "Loyal", [1, 1, -1, -1]),
         o("Bilge", "Wise", [-1, 1, 2, -1]),
         o("Özgür ruhlu", "Free-spirited", [0, -2, 0, 2]),
         o("Gizemli", "Mysterious", [-2, -1, 0, 0]),
       ], "🫂"],
-      ["Bir süper duyun olsaydı hangisini isterdin?", "If you could have one super sense, which would it be?", [
+      ["Bir sabah uyandın ve bir süper duyun var. Hangisini isterdin?", "You wake up one morning with a super-sense. Which would you want?", [
         o("Karanlıkta görmek", "Seeing in the dark", [-2, 0, 1, 1]),
         o("Kilometrelerce uzağı koklamak", "Smelling from miles away", [0, 1, 0, 1]),
         o("İnsanların duygularını hissetmek", "Sensing people's emotions", [1, 0, -2, 0]),
@@ -271,7 +272,7 @@ export const PERSONAS = [
         o("Ekibi motive ederim", "Motivate the team", [2, 0, -1, 0]),
         o("Ek süre isterim", "Ask for an extension", [0, 0, 1, -2]),
       ], "⏳"],
-      ["Ekipte en çok hangi yönünle övülürsün?", "What do you get praised for most on a team?", [
+      ["Dönem sonu değerlendirmesinde ekip arkadaşların seni övüyor. En çok neyini överler?", "At the end-of-term review your teammates praise you. What do they praise most?", [
         o("Fikirlerimle", "My ideas", [0, -2, -1, 2]),
         o("Güvenilirliğimle", "My reliability", [0, 2, 0, -1]),
         o("Analizlerimle", "My analysis", [-1, 1, 2, 0]),
@@ -283,7 +284,7 @@ export const PERSONAS = [
         o("Çok üzülürüm, aklımdan çıkmaz", "Feel terrible, can't stop thinking of it", [0, 0, -2, -1]),
         o("Gülüp geçerim, olur böyle şeyler", "Laugh it off, it happens", [1, -2, 0, 1]),
       ], "😬"],
-      ["Hangi tür iş sana daha keyifli gelir?", "Which kind of task do you enjoy most?", [
+      ["Hafta sonu gönüllü bir proje yapacaksın. Hangi tür iş sana daha keyifli gelir?", "You're doing a weekend volunteer project. Which kind of task sounds most fun?", [
         o("Sunum yapmak", "Presenting", [2, 0, 0, 1]),
         o("Tablolar, sayılar, rapor", "Spreadsheets, numbers, reports", [-1, 1, 2, -1]),
         o("Tasarım ve fikir üretmek", "Designing and ideating", [0, -1, -1, 1]),
@@ -295,13 +296,13 @@ export const PERSONAS = [
         o("Nereye giderseniz gelirim", "I'll come wherever you go", [0, -1, 0, -2]),
         o("Gelemeyebilirim, bakacağım", "Might not make it, I'll see", [-2, 0, 1, 0]),
       ], "🍕"],
-      ["Yöneticin seni nasıl tanımlar?", "How would your manager describe you?", [
+      ["Yöneticin senin için referans mektubu yazıyor. Seni nasıl tanımlar?", "Your manager is writing you a reference letter. How do they describe you?", [
         o("Sorunları önceden gören", "Sees problems coming", [-1, 2, 2, 0]),
         o("Ekibin enerjisi", "The team's energy", [2, -1, -1, 1]),
         o("Sessiz ama vazgeçilmez", "Quiet but indispensable", [-2, 1, 0, -1]),
         o("Kalıpların dışında düşünen", "Thinks outside the box", [0, -2, 0, 2]),
       ], "😎"],
-      ["Senin için başarı ne demek?", "What does success mean to you?", [
+      ["Yıl sonunda işini düşünürken 'iyi bir yıl oldu' demen için ne olmalı?", "Looking back at your work year, what must have happened for you to call it a success?", [
         o("Ekipçe kutlamak", "Celebrating as a team", [2, 0, -1, 0]),
         o("Kusursuz bir sonuç", "A flawless result", [-1, 2, 2, -1]),
         o("Daha önce yapılmamış bir şey", "Something never done before", [0, -1, 0, 2]),
@@ -359,19 +360,19 @@ export const PERSONAS = [
         o("Küçük bir kasaba evi", "A small-town house", [0, 1, -1, -2]),
         o("Bilinmeyen bir gezegen", "An unknown planet", [-1, 0, 1, 2]),
       ], "🌍"],
-      ["Filmin ne kadar uzun olsun?", "How long should your film be?", [
+      ["Yapım şirketi sana film süresini soruyor. Filmin ne kadar uzun olsun?", "The studio asks how long your film should be. What do you say?", [
         o("90 dakika, tam kıvamında", "90 minutes, just right", [1, 2, 0, -1]),
         o("Üç saat, destansı", "Three hours, epic", [-1, 1, 0, 2]),
         o("Dizi olsun, bitmesin", "Make it a series, never end", [0, -2, -1, 0]),
         o("Kısa film, vurucu", "A short film, punchy", [0, 0, 2, 0]),
       ], "⏰"],
-      ["Seyirci salondan nasıl bir hisle çıksın?", "How should the audience feel leaving the cinema?", [
+      ["Film bitti ve salonun ışıkları yandı. Seyirci nasıl bir hisle çıksın?", "The film ends and the lights come up. How should the audience feel leaving?", [
         o("Gülerek", "Laughing", [2, -1, 0, 0]),
         o("Gözleri dolu", "Teary-eyed", [0, 0, -2, -1]),
         o("Kafası karışık, tartışarak", "Confused and arguing", [0, -1, 2, 1]),
         o("Adrenalin dolu", "Full of adrenaline", [1, -1, 0, 2]),
       ], "🍿"],
-      ["Gerçek hayatta en sevdiğin an hangisi?", "What's your favorite kind of moment in real life?", [
+      ["Geçen yılı geriye sarsan, gerçek hayatta en sevdiğin an hangisi olurdu?", "If you rewound the past year, which real-life moment would you pick as your favourite?", [
         o("Bir şeyi ilk kez anlamak", "Understanding something for the first time", [-1, 0, 2, 1]),
         o("Sevdiklerinle uzun bir akşam yemeği", "A long dinner with loved ones", [2, 0, -1, -1]),
         o("Bilmediğin bir yerde uyanmak", "Waking up somewhere unknown", [0, -2, 0, 2]),
@@ -406,7 +407,7 @@ export const PERSONAS = [
         o("Arkadaşlarla dans ederken", "Dancing with friends", [2, 0, -1, 0]),
         o("Konsere gitmem, evde dinlerim", "I don't go, I listen at home", [-2, 0, 0, -2]),
       ], "🎶"],
-      ["Bir şarkıda ilk neye dikkat edersin?", "What do you notice first in a song?", [
+      ["Arabada yeni bir şarkı çalıyor ve ilk saniyelerde kulağına takıldı. Önce neye dikkat edersin?", "A new song comes on in the car and catches your ear. What do you notice first?", [
         o("Sözlerine", "The lyrics", [0, 0, -2, 0]),
         o("Ritmine", "The beat", [1, -1, 0, 1]),
         o("Enstrüman tekniğine", "The instrumental technique", [-1, 2, 2, 0]),
@@ -424,7 +425,7 @@ export const PERSONAS = [
         o("Dans pistinde unuturum", "I forget it on the dance floor", [2, -1, 0, 1]),
         o("Sözsüz, sakin bir parça", "A calm instrumental piece", [-1, 1, 1, -2]),
       ], "💔"],
-      ["Bir enstrüman çalabilseydin hangisi olurdu?", "If you could play one instrument, which would it be?", [
+      ["Bir müzik mağazasında tek bir enstrümanı eve götürebiliyorsun. Hangisini seçersin?", "In a music shop you may take exactly one instrument home. Which one?", [
         o("Elektro gitar", "Electric guitar", [1, -1, 0, 2]),
         o("Piyano", "Piano", [-1, 2, 1, -1]),
         o("Bağlama", "Bağlama (saz)", [0, 1, -2, 0]),
@@ -436,25 +437,25 @@ export const PERSONAS = [
         o("Kalkıp bir şey üretirim", "Get up and make something", [-1, 0, 0, 2]),
         o("Hep aynı sakin listeyi açarım", "Play the same calm playlist", [0, 2, -1, -2]),
       ], "🌌"],
-      ["Giyim tarzın nasıl?", "What's your style like?", [
+      ["Dolabını açıp haftanın kıyafetini seçiyorsun. Genelde hangi tarza uzanırsın?", "You open your wardrobe to pick this week's outfit. Which style do you usually grab?", [
         o("Siyah, deri, botlar", "Black, leather, boots", [0, -1, 0, 2]),
         o("Rahat, oversize", "Comfy, oversized", [1, -1, 0, -1]),
         o("Şık ve zamansız", "Elegant and timeless", [-1, 2, 1, -1]),
         o("Renkli, dikkat çekici", "Colorful and eye-catching", [2, -1, -1, 1]),
       ], "👟"],
-      ["Bir festivale gideceksin. Hangisini seçersin?", "You're going to a festival. Which one?", [
+      ["Yaz geldi ve elinde tek bir festival bileti var. Hangisini seçersin?", "Summer is here and you hold one festival ticket. Which do you pick?", [
         o("Çamurlu, üç günlük rock festivali", "A muddy three-day rock fest", [1, -2, -1, 2]),
         o("Sahilde gün batımı DJ seti", "A sunset DJ set on the beach", [2, 0, -1, 0]),
         o("Opera ya da senfoni gecesi", "An opera or symphony night", [-1, 2, 1, -1]),
         o("Küçük bir kafede akustik gece", "An acoustic night in a small café", [-1, 0, -1, -2]),
       ], "🎡"],
-      ["Müzik senin için en çok ne ifade eder?", "What does music mean to you most?", [
+      ["Gün boyu kulaklığını çıkarmadın. Müzik senin için en çok ne ifade eder?", "You've kept your headphones on all day. What does music mean to you most?", [
         o("Kaçış", "An escape", [-2, -1, -1, 0]),
         o("Parti", "A party", [2, -1, 0, 1]),
         o("Sanat ve emek", "Art and craft", [0, 2, 2, 0]),
         o("Hikâye ve anı", "Stories and memories", [0, 0, -2, -1]),
       ], "💿"],
-      ["Bir grupta olsaydın rolün ne olurdu?", "If you were in a band, what would your role be?", [
+      ["Arkadaşlarınla bir garaj grubu kurdunuz. Grupta rolün ne olur?", "You and your friends start a garage band. What's your role?", [
         o("Solist, kalabalığı coştururum", "Lead singer, hyping the crowd", [2, -1, 0, 2]),
         o("Arkada, bas gitarda", "In the back, on bass", [-1, 1, 1, 0]),
         o("Söz yazarı, sahneye çıkmam", "Songwriter, I stay off stage", [-2, 0, -2, -1]),
@@ -477,31 +478,31 @@ export const PERSONAS = [
     name: ["Senin tatil tarzın ne?", "What's your travel style?"],
     intro: ["Bavul mu, sırt çantası mı? On soruda sana en uygun tatili buluyoruz.", "Suitcase or backpack? In ten questions we find the trip that suits you."],
     q: [
-      ["Bir tatili ne zaman ve nasıl planlarsın?", "When and how do you plan a trip?", [
+      ["Yaz tatili kararı verildi. Tatili ne zaman ve nasıl planlarsın?", "The summer trip is decided. When and how do you plan it?", [
         o("Aylar önce, her gün dakika dakika", "Months ahead, every day by the minute", [0, 2, 1, -1]),
         o("Bilet alınır, gerisi orada", "Buy the ticket, the rest happens there", [0, -2, 0, 2]),
         o("Arkadaşlar ne derse", "Whatever friends decide", [2, -1, -1, 0]),
         o("Hep aynı yere giderim, plana gerek yok", "Same place every time, no plan needed", [-1, 1, 0, -2]),
       ], "✏️"],
-      ["Tatilde nerede kalmayı tercih edersin?", "Where do you prefer to stay on a trip?", [
+      ["Tatil bütçeni belirledin. Nerede kalmayı tercih edersin?", "You've set your holiday budget. Where would you rather stay?", [
         o("Her şey dahil otel", "All-inclusive resort", [1, 1, 0, -2]),
         o("Çadır ya da karavan", "Tent or camper van", [-1, -1, 0, 2]),
         o("Kalabalık bir hostel", "A busy hostel", [2, -2, 0, 1]),
         o("Butik, sakin bir pansiyon", "A quiet boutique guesthouse", [-2, 1, -1, -1]),
       ], "😴"],
-      ["Bavuluna mutlaka koyduğun şey ne?", "What do you always pack?", [
+      ["Valiz kapanmak üzere ve son bir şeye yer var. Neyi koyarsın?", "The suitcase is nearly shut and there's room for one last thing. What goes in?", [
         o("Kitap", "A book", [-2, 0, 1, -1]),
         o("Kamera", "A camera", [0, 0, -1, 1]),
         o("Hoparlör", "A speaker", [2, -1, -1, 1]),
         o("Ecza çantası ve yedek şarj", "First-aid kit and a power bank", [0, 2, 2, -1]),
       ], "✈️"],
-      ["Tatilde ideal bir gün nasıl geçer?", "What does an ideal vacation day look like?", [
+      ["Tatilin üçüncü günü ve hiçbir zorunluluğun yok. İdeal bir gün nasıl geçer?", "It's day three of your holiday and you have no obligations. How does your ideal day go?", [
         o("Sabah müze, öğlen tarihi yerler", "Museums in the morning, historic sites at noon", [-1, 2, 2, 0]),
         o("Şezlong, kitap, deniz", "Sun lounger, book, sea", [-1, 0, 0, -2]),
         o("Dağ yürüyüşü, rafting, dalış", "Hiking, rafting, diving", [0, 0, 0, 2]),
         o("Yerel insanlarla tanışıp onların gittiği yerler", "Meet locals and go where they go", [2, -2, -1, 1]),
       ], "💬"],
-      ["Tatilde ne yemek istersin?", "What do you want to eat on vacation?", [
+      ["Tatilde akşam yemeği vakti geldi. Ne yemek istersin?", "On holiday, dinner time arrives. What do you want to eat?", [
         o("Sokak yemekleri, ne varsa denerim", "Street food, I try everything", [1, -1, 0, 2]),
         o("Önceden araştırdığım ünlü restoranlar", "Famous restaurants I researched", [0, 2, 1, 0]),
         o("Otelin açık büfesi yeter", "The hotel buffet is fine", [0, 0, 0, -2]),
@@ -513,7 +514,7 @@ export const PERSONAS = [
         o("Yanımdakilerle sohbet ederim", "Chat with people around me", [2, 0, -1, 0]),
         o("Uyurum", "Sleep", [-1, 0, 0, -2]),
       ], "✈️"],
-      ["Tatil fotoğrafların nasıl olur?", "What are your vacation photos like?", [
+      ["Tatilden döndün ve telefonunun galerisini açtın. Fotoğraflarının hali nedir?", "You're back from holiday and open your gallery. What do your photos look like?", [
         o("Yüzlerce manzara", "Hundreds of landscapes", [-1, 0, -1, 1]),
         o("Hep grup selfie", "All group selfies", [2, 0, -1, 0]),
         o("Hiç çekmem, anı yaşarım", "I don't take any, I live it", [0, -2, -1, 0]),
@@ -531,7 +532,7 @@ export const PERSONAS = [
         o("Huzurla evime dönerim", "Happily back home", [-1, 0, 0, -2]),
         o("Herkese uzun uzun anlatırım", "Tell everyone at length", [2, 0, -1, 0]),
       ], "🏠"],
-      ["Tatil senin için en çok ne demek?", "What does a vacation mean to you most?", [
+      ["Bir yıllık yoğun tempodan sonra nihayet tatildesin. Tatil senin için en çok ne demek?", "After a year of hard work you're finally on holiday. What does it mean to you most?", [
         o("Dinlenmek", "Resting", [-1, 0, 0, -2]),
         o("Öğrenmek", "Learning", [-1, 1, 2, 0]),
         o("Kendini kaybetmek", "Losing yourself", [0, -2, -1, 2]),
@@ -553,7 +554,7 @@ export const PERSONAS = [
     name: ["Hangi elementsin?", "Which element are you?"],
     intro: ["Ateş, su, toprak, hava ve ötesi. On soruda doğandaki elementi bul.", "Fire, water, earth, air and beyond. Find your nature's element in ten questions."],
     q: [
-      ["Öfkelendiğinde nasıl davranırsın?", "How do you act when you're angry?", [
+      ["Biri sana haksızlık yaptı ve içten içe kaynıyorsun. Öfkelendiğinde nasıl davranırsın?", "Someone wronged you and you're seething. How do you behave when angry?", [
         o("Patlarım ama çabuk geçer", "I explode but it passes fast", [1, -2, -1, 2]),
         o("İçime atarım, sessizleşirim", "Bottle it up, go quiet", [-2, 0, -1, -1]),
         o("Mantıklı bir dille konuşurum", "Talk it through logically", [0, 1, 2, 0]),
@@ -565,7 +566,7 @@ export const PERSONAS = [
         o("Güvendiğim birine danışırım", "Ask someone I trust", [2, 0, -1, -1]),
         o("Aceleye getirmem, zamana bırakırım", "Don't rush, let time decide", [0, 1, 0, -2]),
       ], "🤔"],
-      ["Kendini hangi doğa olayına daha yakın hissedersin?", "Which natural phenomenon do you feel closest to?", [
+      ["Gökyüzü kararıyor ve hava değişiyor. Kendini hangi doğa olayına daha yakın hissedersin?", "The sky darkens and the weather turns. Which natural force do you feel closest to?", [
         o("Volkan", "A volcano", [1, -1, -1, 2]),
         o("Okyanus dalgası", "An ocean wave", [0, -1, -2, 0]),
         o("Dağ", "A mountain", [-1, 2, 1, -1]),
@@ -577,13 +578,13 @@ export const PERSONAS = [
         o("Onu dışarı çıkarıp güldürürüm", "Take them out and make them laugh", [2, -1, 0, 1]),
         o("Sessizce yanında otururum", "Sit with them quietly", [-1, 0, -1, -2]),
       ], "😢"],
-      ["Enerjin günün hangi saatinde en yüksek?", "When during the day is your energy highest?", [
+      ["Planın olmayan bir hafta içi günündesin. Enerjin günün hangi saatinde en yüksek?", "It's a weekday with no plans. At what time of day is your energy highest?", [
         o("Gece geç saatlerde", "Late at night", [-1, -1, 0, 1]),
         o("Sabah erken", "Early morning", [0, 2, 1, 0]),
         o("Öğleden sonra", "Afternoon", [1, 0, 0, -1]),
         o("Her gün değişir, belli olmaz", "It changes every day", [0, -2, -1, 1]),
       ], "🔋"],
-      ["Seni en iyi ne dinlendirir?", "What relaxes you best?", [
+      ["Çok yorucu bir günün ardından eve geldin ve tek bir şey yapabilirsin. Seni en iyi ne dinlendirir?", "After a draining day you can do just one thing at home. What restores you best?", [
         o("Uzun bir duş ya da yüzmek", "A long shower or swim", [-1, 0, -1, -1]),
         o("Bahçe işi, toprakla uğraşmak", "Gardening, working with soil", [-1, 2, 0, -1]),
         o("Hızlı bir koşu", "A fast run", [0, 0, 0, 2]),
@@ -595,13 +596,13 @@ export const PERSONAS = [
         o("Kararlı, kolay kolay vazgeçmem", "Firm, I don't give up easily", [-1, 2, 1, 0]),
         o("Konuyu değiştiririm", "I change the subject", [0, -2, 1, 0]),
       ], "😡"],
-      ["En sevdiğin renkler hangileri?", "Which colors do you love most?", [
+      ["Odanı yeniden boyatacaksın, renk seçme zamanı. Hangi renkleri seçersin?", "You're repainting your room and it's time to choose colours. Which do you pick?", [
         o("Kırmızı, turuncu", "Red, orange", [1, -1, -1, 2]),
         o("Mavi, turkuaz", "Blue, turquoise", [0, 0, -2, -1]),
         o("Yeşil, kahverengi", "Green, brown", [-1, 2, 0, -1]),
         o("Beyaz, açık gri", "White, light gray", [0, -1, 2, 0]),
       ], "🌈"],
-      ["Hayatındaki değişikliklere nasıl bakarsın?", "How do you feel about change in your life?", [
+      ["İş yerinde ya da okulda köklü bir değişiklik duyuruldu. Değişikliklere nasıl bakarsın?", "A big change is announced at work or school. How do you take it?", [
         o("Bayılırım, yenilik şart", "Love it, novelty is a must", [1, -2, 0, 2]),
         o("Akışına bırakırım", "I go with it", [0, -1, -2, 0]),
         o("Temkinliyim, önce güven", "Cautious, safety first", [-1, 2, 1, -2]),
@@ -652,19 +653,19 @@ export const PERSONAS = [
         o("Hemen savaşırım", "Fight immediately", [1, -2, -1, 2]),
         o("Görmezden gelip uzaklaşırım", "Ignore it and leave", [-2, 0, 0, -2]),
       ], "😈"],
-      ["Gündüzleri gizli kimliğinle hangi işi yaparsın?", "What's your day job in your secret identity?", [
+      ["Süper kahramanlığın bir sır; gündüzleri sıradan bir işin var. Hangi işi yaparsın?", "Your hero life is secret; by day you have an ordinary job. Which one?", [
         o("Kütüphaneci", "Librarian", [-2, 1, 1, -1]),
         o("Barista", "Barista", [2, 0, -1, 0]),
         o("Pilot", "Pilot", [0, 1, 1, 2]),
         o("Sokak sanatçısı", "Street artist", [0, -2, -1, 1]),
       ], "😎"],
-      ["Bir kahraman olarak en büyük zayıflığın ne?", "As a hero, what's your greatest weakness?", [
+      ["Büyük bir görev sırasında rakibin bir zayıf noktanı fark ediyor. Zayıflığın ne?", "During a big mission your rival spots a weakness of yours. What is it?", [
         o("Sevdiklerim", "My loved ones", [1, 0, -2, 0]),
         o("Sabırsızlığım", "My impatience", [0, -2, 0, 2]),
         o("Her şeyi kontrol etme isteğim", "My need to control everything", [0, 2, 1, -1]),
         o("Yalnız kalma ihtiyacım", "My need to be alone", [-2, 0, 0, -1]),
       ], "🪨"],
-      ["Kahraman kostümün hangi renkte olsun?", "What color is your hero costume?", [
+      ["Kostüm tasarımcısı sana renkleri soruyor. Kahraman kostümün hangi renkte olsun?", "The costume designer asks about colours. What colour should your hero suit be?", [
         o("Kırmızı ve altın", "Red and gold", [2, 0, 0, 2]),
         o("Siyah", "Black", [-2, 0, 1, 1]),
         o("Beyaz ve gümüş", "White and silver", [0, 1, -1, -1]),
@@ -682,7 +683,7 @@ export const PERSONAS = [
         o("Bildiğim her şeyi yazarım", "Write down everything I know", [-2, 2, 1, -1]),
         o("Kimseye çaktırmadan son bir iyilik yaparım", "Do one last secret good deed", [-1, 0, -1, 0]),
       ], "🌅"],
-      ["Kahraman sloganın ne olurdu?", "What would your hero catchphrase be?", [
+      ["Kameralar karşında ve sloganını söylemen gerekiyor. Kahraman sloganın ne olurdu?", "The cameras are on you and you need your catchphrase. What would it be?", [
         o("“Bir planım var.”", "“I have a plan.”", [0, 2, 2, 0]),
         o("“Bırak ben hallederim!”", "“Leave it to me!”", [1, -2, 0, 2]),
         o("“Yalnız değilsin.”", "“You're not alone.”", [2, 0, -2, 0]),
@@ -705,13 +706,13 @@ export const PERSONAS = [
     name: ["Hangi mevsimsin?", "Which season are you?"],
     intro: ["Kar mı, güneş mi, yağmur mu? On soruda içindeki mevsimi buluyoruz.", "Snow, sun or rain? In ten questions we find the season inside you."],
     q: [
-      ["En sevdiğin içecek hangisi?", "What's your favorite drink?", [
+      ["Mevsim ne olursa olsun, kafede sıra sana geldi. Hangi içeceği söylersin?", "Whatever the season, it's your turn at the café counter. Which drink do you order?", [
         o("Sıcak çikolata", "Hot chocolate", [-1, 0, -1, -2]),
         o("Buzlu limonata", "Iced lemonade", [2, -1, 0, 1]),
         o("Bitki çayı", "Herbal tea", [-1, 1, 0, -1]),
         o("Taze sıkılmış meyve suyu", "Fresh-squeezed juice", [1, 1, 0, 0]),
       ], "🧃"],
-      ["Pencereden ne görmek istersin?", "What do you want to see from your window?", [
+      ["Sabah perdeyi açtığında pencereden ne görmek istersin?", "When you open the curtains in the morning, what do you want to see?", [
         o("Karla kaplı çatılar", "Snow-covered roofs", [-2, 0, 0, -1]),
         o("Çiçek açmış ağaçlar", "Trees in bloom", [1, 0, -2, 0]),
         o("Kumsal ve dalgalar", "A beach and waves", [1, -2, 0, 1]),
@@ -729,13 +730,13 @@ export const PERSONAS = [
         o("Uzun bir yürüyüş", "A long walk", [-1, 0, 0, 1]),
         o("Ertesi günün planını yapmak", "Planning the next day", [0, 2, 2, 0]),
       ], "🌇"],
-      ["En rahat hissettiğin kıyafetler hangileri?", "Which clothes do you feel most comfortable in?", [
+      ["Dolabın karşısında hiç düşünmeden giydiğin en rahat kıyafetler hangileri?", "Which clothes do you put on without a thought because they're the comfiest?", [
         o("Kat kat, atkı, bere", "Layers, scarf, beanie", [-1, 1, 0, -1]),
         o("Şort ve tişört, rahat", "Shorts and tee, relaxed", [1, -2, 0, 1]),
         o("Trençkot ve bot", "Trench coat and boots", [0, 1, 1, 0]),
         o("Renkli, hafif kumaşlar", "Colorful, light fabrics", [1, -1, -1, 0]),
       ], "❄️"],
-      ["Hangi duygu sana daha tanıdık?", "Which feeling is more familiar?", [
+      ["Akşam pencerenin önünde dururken içinde en sık beliren duygu hangisi?", "Standing at the window in the evening, which feeling most often rises in you?", [
         o("Nostalji", "Nostalgia", [-1, 0, -2, -1]),
         o("Coşku", "Excitement", [2, -1, -1, 2]),
         o("Huzur", "Peace", [-1, 1, 0, -2]),
@@ -753,13 +754,13 @@ export const PERSONAS = [
         o("Yağmur sonrası toprak", "Earth after rain", [-1, 0, -2, 0]),
         o("Yeni kesilmiş çimen", "Freshly cut grass", [1, 1, 0, 1]),
       ], "🌸"],
-      ["İnsanlar seni nasıl hatırlar?", "How do people remember you?", [
+      ["Bir yıl sonra insanlar seninle geçirdikleri zamanı nasıl hatırlar?", "A year from now, how do people remember the time they spent with you?", [
         o("Sıcak ve neşeli", "Warm and cheerful", [2, -1, -1, 1]),
         o("Derin ve düşünceli", "Deep and thoughtful", [-1, 0, 1, -1]),
         o("Sakin ve sağlam", "Calm and steady", [-1, 2, 1, -1]),
         o("Taze bir nefes gibi", "Like a breath of fresh air", [1, -1, 0, 2]),
       ], "🫶"],
-      ["Yılın en sevdiğin günü hangisi?", "What's your favorite day of the year?", [
+      ["Takvimde bir günü bayram ilan edebilsen hangisi olurdu?", "If you could declare one day of the year a holiday, which would it be?", [
         o("Yılbaşı gecesi", "New Year's Eve", [2, 0, 0, 1]),
         o("İlk kar yağdığı gün", "The first snowfall", [-1, -1, -1, -1]),
         o("Yaz tatilinin ilk günü", "The first day of summer break", [1, -2, 0, 2]),
@@ -804,3 +805,6 @@ export function personaResult(t, answers) {
     .sort((a, b) => b.match - a.match || a.i - b.i);
   return { axes, ranked, sum };
 }
+
+// İlk on test elle yazıldı; geri kalanı persona-more.js'te.
+export const PERSONAS = [...BASE, ...MORE];

@@ -8,7 +8,7 @@ export default {
   id: "triad",
   accent: "#FF5C4D",
   players: [2, 2],
-  name: { tr: "XOX", en: "Tic-Tac-Toe" },
+  name: { tr: "Kaybolan XOX", en: "Vanishing Tic-Tac-Toe" },
   tag: { tr: "Üçü yan yana; en eski işaretin kaybolur", en: "Three in a row; your oldest mark vanishes" },
   rules: {
     tr: [

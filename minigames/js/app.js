@@ -7,6 +7,7 @@ import { t, L, getLang, setLangCode, applyI18n } from "./i18n.js";
 import { h } from "./games/util.js";
 import { art } from "./art.js";
 import { SLIDES, frames } from "./demo.js";
+import { ambient } from "./ambient.js";
 
 const $ = (id) => document.getElementById(id);
 const root = document.documentElement;
@@ -61,6 +62,7 @@ function show(v) {
   for (const id of VIEWS) $(id).hidden = id !== v;
   document.body.dataset.view = v;
   $("hero").hidden = v !== "view-home";
+  $("marquee").hidden = v !== "view-home";
   $("info").hidden = v !== "view-home";
   if (was !== v) window.scrollTo({ top: 0 });
   if (v === "view-home") { if (was !== v) refreshLobbies(); } else clearInterval(lbTimer);
@@ -199,6 +201,7 @@ function renderHome() {
     return b;
   }));
   renderLobbyList();
+  ambient();
 }
 let lbData = null, lbBusy = false, lbTimer = 0;
 function renderLobbyList() {

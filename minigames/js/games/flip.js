@@ -21,7 +21,7 @@ export default {
   id: "flip",
   accent: "#2FB463",
   players: [2, 2],
-  name: { tr: "Reversi", en: "Reversi" },
+  name: { tr: "Çevirmece", en: "Reversi" },
   tag: { tr: "Arada kalanı kendi rengine çevir", en: "Trap discs to flip them" },
   rules: {
     tr: [

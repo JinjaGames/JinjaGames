@@ -25,7 +25,7 @@ export default {
   id: "isle",
   accent: "#8CC63F",
   players: [2, 4],
-  name: { tr: "İzolasyon", en: "Isolation" },
+  name: { tr: "Çöken Kareler", en: "Isolation" },
   tag: { tr: "Arkanda kare çöker, rakibini kıstır", en: "Squares crumble behind you, trap your rival" },
   rules: {
     tr: [

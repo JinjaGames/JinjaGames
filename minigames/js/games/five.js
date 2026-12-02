@@ -8,7 +8,7 @@ export default {
   id: "five",
   accent: "#F0569B",
   players: [2, 4],
-  name: { tr: "Gomoku", en: "Gomoku" },
+  name: { tr: "Beş Taş", en: "Five in a Row" },
   tag: { tr: "Beş taşı yan yana diz", en: "Five stones in a row" },
   rules: {
     tr: ["Sırayla boş bir kesişime taş koy.", "Beş taşını kesintisiz yatay, dikey ya da çapraz dizen kazanır. 3 ya da 4 kişide dört taş yeter.", "Tahta dolarsa berabere."],

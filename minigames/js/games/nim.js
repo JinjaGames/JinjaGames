@@ -7,7 +7,7 @@ export default {
   id: "nim",
   accent: "#6D6BF0",
   players: [2, 4],
-  name: { tr: "Nim", en: "Nim" },
+  name: { tr: "Son Taş", en: "Last Stone" },
   tag: { tr: "Taş al, sonuncusunu sen kap", en: "Take stones, grab the last one" },
   rules: {
     tr: ["Sırayla tek bir sıradan en az bir taş al; o sıradan istediğin kadar alabilirsin.", "Bir taşa dokununca o taş ve sağındakiler seçilir; \"Al\" ile onayla.", "Son taşı alan kazanır. Her turda taş dizilişi değişir."],

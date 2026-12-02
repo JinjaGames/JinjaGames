@@ -2,14 +2,14 @@
 // İçerik iki dilli yazıldığı için seçili dilde doğrudan çizilir ([data-noi18n]); arayüz metinleri i18n sözlüğünden.
 // Görseller: Google Noto hareketli emojileri (fonts.gstatic.com, CC BY 4.0); yüklenemezse düz emoji kalır.
 // Soru ekranında hiçbir şey yer değiştirmez: görsel, soru ve şık kutularının ölçüleri sabittir.
-import { AXES, PERSONAS, personaResult } from "./persona-data.js?v=604af445";
+import { AXES, PERSONAS, personaResult } from "./persona-data.js?v=d282dd1d";
 import { LANG } from "./i18n.js?v=9add520b";
 import { sfx } from "./sfx.js?v=6879311b";
 import { app, esc, ic, store, toast } from "./ui.js?v=16ba48e1";
-import { pushScreen, render, screen, setScreen } from "./main.js?v=59dba357";
-import { allLists, cover } from "./home.js?v=d292c1c4";
+import { pushScreen, render, screen, setScreen } from "./main.js?v=7a313133";
+import { allLists, cover } from "./home.js?v=fa7628a2";
 import { plays } from "./plays.js?v=1cb9ce5a";
-import { confetti } from "./results.js?v=77887699";
+import { confetti } from "./results.js?v=5dda95d3";
 
 export let pz = null; // { t, at, ans, phase: "intro" | "q" | "done", fresh }
 export const setPz = (v) => (pz = v);
@@ -122,7 +122,8 @@ function pickQuizzes(t) {
   return Array.from({ length: Math.min(4, ls.length) }, (_, i) => ls[(k + i * 5) % ls.length]);
 }
 function rightPanel(t) {
-  const others = PERSONAS.filter((x) => x.id !== t.id).slice(0, 6);
+  const at = PERSONAS.findIndex((x) => x.id === t.id);
+  const others = PERSONAS.map((_, i) => PERSONAS[(at + 1 + i) % PERSONAS.length]).filter((x) => x.id !== t.id).slice(0, 6);
   const qs = pickQuizzes(t);
   return `<aside class="pzSide pzRight">
     <div class="pzSideCard"><h3>${ic("smile-plus")}Diğer kişilik testleri</h3>

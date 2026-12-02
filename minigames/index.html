@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="referrer" content="no-referrer" />
 <title>JinjaMiniGames | 10 mini games to play with friends</title>
-<meta name="description" content="JinjaMiniGames: 10 turn based mini games in lobbies for 2 to 4 players: public or private, with a room code, or on one device. Sea Battle, Four in a Row, Tic-Tac-Toe, Checkers, Dots and Boxes, Reversi, Mancala, Gomoku, Isolation and Nim. Free, account optional. Arkadaşlarınla 2-4 kişilik lobilerde 10 mini oyun." />
+<meta name="description" content="JinjaMiniGames: 10 turn based mini games in lobbies for 2 to 4 players: public or private, with a room code, or on one device. Sea Battle, Four in a Row, Vanishing Tic-Tac-Toe, Checkers, Dots and Boxes, Reversi, Mancala, Five in a Row, Isolation and Last Stone. Free, account optional. Arkadaşlarınla 2-4 kişilik lobilerde 10 mini oyun." />
 <meta name="robots" content="index,follow" />
 <link rel="canonical" href="https://jinjagames.com/minigames/" />
 <meta name="theme-color" content="#FCFAF8" media="(prefers-color-scheme: light)" />
@@ -23,7 +23,7 @@
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/nunito-latin-700.woff2" crossorigin />
 <link rel="stylesheet" href="../assets/fonts.css?v=20261012d" />
 <script src="boot.js?v=1"></script>
-<link rel="stylesheet" href="mg.css?v=5" />
+<link rel="stylesheet" href="mg.css?v=7" />
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"JinjaMiniGames","url":"https://jinjagames.com/minigames/","applicationCategory":"GameApplication","operatingSystem":"Any","inLanguage":["en","tr"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"JinjaGames","url":"https://jinjagames.com/"}}
 </script>
@@ -54,9 +54,11 @@
   <noscript><p class="notice">JinjaMiniGames needs JavaScript. / JinjaMiniGames için JavaScript gerekir.</p></noscript>
 
   <section class="hero" id="hero">
+    <div class="hero-art" aria-hidden="true"></div>
     <div class="hero-txt">
       <h1 data-i18n="h1">Game night with friends, in the browser.</h1>
       <p class="lead" data-i18n="lead">Pick a game, open a lobby and send the code.</p>
+      <div class="live" id="live" aria-hidden="true"></div>
     </div>
     <div class="hero-side">
       <form class="joinbar" id="join-form" autocomplete="off">
@@ -74,6 +76,8 @@
       </section>
     </div>
   </section>
+
+  <div class="marquee" id="marquee" aria-hidden="true"></div>
 
   <!-- HOME -->
   <section id="view-home" class="view">
@@ -290,6 +294,6 @@
 </dialog>
 
 <div id="toasts" class="toasts" aria-live="polite" role="status"></div>
-<script type="module" src="js/app.js?v=5"></script>
+<script type="module" src="js/app.js?v=7"></script>
 </body>
 </html>

@@ -22,23 +22,23 @@ import { profileSource, profileDirty } from "./pubprofile.js?v=ddd08e47";
 import { seedStats } from "./stats.js?v=07f89cd5";
 import { initAccount, onAccount } from "./account.js?v=f148791d";
 import { $, COLORS, PHOTO, app, esc, fail, ic, num, sheet, store, toast, uid, ui } from "./ui.js?v=16ba48e1";
-import { lbOf } from "./results.js?v=77887699";
+import { lbOf } from "./results.js?v=5dda95d3";
 
-import { chat, chatVis } from "./chat.js?v=5d78ad62";
-import { volume } from "./audio.js?v=ca8797c4";
-import { renderNumber, setNq } from "./numquiz.js?v=1689e411";
-import { renderPersona } from "./persona.js?v=33621873";
-import { onPf, openPlayer, openProfilePage, profileSheet, pubContent, renderPlayer, renderProfile, setPfEd } from "./profile.js?v=0fa0b8a7";
-import { loadAnime, loadRank, lobbyNew, optsHtml, pick, renderDetail } from "./detail.js?v=25427d47";
-import { isHost, renderRoom } from "./cards.js?v=61d0fdb4";
-import { loadCommunity, openSheet, setSheetCtx, sheetCtx } from "./sheets.js?v=02130566";
-import { inLobbyPick, showSetup } from "./game.js?v=2d75fc1e";
-import { allLists, bgRender, daily, drawLobbies, refreshLobbies, renderHome } from "./home.js?v=d292c1c4";
-import { giveLobby, startGuest, startHost, unseal } from "./session.js?v=3e7f40b6";
+import { chat, chatVis } from "./chat.js?v=51cfadd0";
+import { volume } from "./audio.js?v=49745778";
+import { renderNumber, setNq } from "./numquiz.js?v=9bb296aa";
+import { renderPersona } from "./persona.js?v=492cf216";
+import { onPf, openPlayer, openProfilePage, profileSheet, pubContent, renderPlayer, renderProfile, setPfEd } from "./profile.js?v=337e0857";
+import { loadAnime, loadRank, lobbyNew, optsHtml, pick, renderDetail } from "./detail.js?v=45cf5566";
+import { isHost, renderRoom } from "./cards.js?v=218c8359";
+import { loadCommunity, openSheet, setSheetCtx, sheetCtx } from "./sheets.js?v=2e5bd1f7";
+import { inLobbyPick, showSetup } from "./game.js?v=2bebb7d9";
+import { allLists, bgRender, daily, drawLobbies, refreshLobbies, renderHome } from "./home.js?v=fa7628a2";
+import { giveLobby, startGuest, startHost, unseal } from "./session.js?v=3cc01d3a";
 
-import { startPaint } from "./live.js?v=0c233cfb";
+import { startPaint } from "./live.js?v=35d85f0d";
 // olay dinleyicileri en sonda kaydedilir (diğer modüllerin dinleyicilerinden sonra)
-import "./events.js?v=a3efbfb9";
+import "./events.js?v=f9e707e8";
 initI18n();
 
 export let profile = store.get("jqProfile", null);
