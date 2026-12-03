@@ -3,7 +3,7 @@
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent / "astro"
-V = "14"
+V = "15"
 NAV = [("", "Ana sayfa"), ("chart/", "Doğum haritası"), ("weekly/", "Haftalık"), ("monthly/", "Aylık"), ("compatibility/", "Uyum"), ("signs/", "Burçlar"), ("sky/", "Gökyüzü")]
 
 NOTES = """
@@ -191,12 +191,13 @@ TEMPLATE = """<!DOCTYPE html>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />
 <link rel="stylesheet" href="/assets/fonts.css?v=20261012d" />
 <link rel="stylesheet" href="/astro/astro.css?v={v}" />
+<link rel="stylesheet" href="/assets/jg-shell.css?v=1" />
 {three}<script type="module" src="/astro/js/pages/{js}.js?v={v}"></script>
 </head>
 <body class="pg-{js}">
 <a class="skip" href="#main">İçeriğe geç</a>
 <header class="top">
-  <a class="back" href="{back_href}" title="{back_title}" aria-label="{back_title}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg><img src="/favicon-j-shuriken-32.png" width="20" height="20" alt=""></a>
+  <a class="back jg-back" href="{back_href}" title="{back_title}" aria-label="{back_title}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg><img src="/favicon-j-shuriken-32.png" width="20" height="20" alt=""></a>
   <a class="brand" href="/astro/"><img src="/assets/img/apps/jinjaastro.svg" alt="" width="30" height="30"><b>Jinja</b><i>Astro</i></a>
   <button class="menuBtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menü"><span></span><span></span><span></span></button>
   <nav class="nav" id="nav" aria-label="JinjaAstro bölümleri">{nav}</nav>

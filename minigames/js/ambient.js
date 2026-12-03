@@ -1,6 +1,7 @@
-// Ana sayfanın canlı katmanı: süzülen oyun taşları, kendi kendine oynayan mini XOX ve kayan oyun adları.
+// Ana sayfanın canlı katmanı: süzülen oyun taşları, 3D oyun masası (hero3d.js) ve kayan oyun adları.
 import { GAMES } from "./games/index.js";
 import { L } from "./i18n.js";
+import { hero3d } from "./hero3d.js";
 
 const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const X = '<svg viewBox="0 0 32 32"><path d="M7 7l18 18M25 7L7 25" stroke="var(--p0)" stroke-width="5.5" stroke-linecap="round" fill="none"/></svg>';
@@ -17,7 +18,7 @@ function floatPieces() {
   const box = document.querySelector("#hero .hero-art");
   if (!box || floated) return;
   floated = true;
-  const n = window.innerWidth < 700 ? 9 : 16;
+  const n = window.innerWidth < 700 ? 6 : 12;
   const items = [];
   for (let i = 0; i < n; i++) {
     const s = document.createElement("span");
@@ -42,42 +43,6 @@ function floatPieces() {
   }, { passive: true });
 }
 
-/* kendi kendine oynayan XOX */
-const LINES = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
-let liveTimer = 0;
-function live() {
-  const box = document.getElementById("live");
-  if (!box) return;
-  if (!box.firstChild) {
-    box.innerHTML = '<div class="lv-b">' + '<i></i>'.repeat(9) + '</div><div class="lv-t"><span class="lv-dot"></span><b></b></div>';
-  }
-  const cells = [...box.querySelectorAll(".lv-b i")];
-  const cap = box.querySelector(".lv-t b");
-  const tr = document.documentElement.lang !== "en";
-  const say = (p) => { cap.textContent = p == null ? (tr ? "Şimdi oynanıyor" : "Playing now") : p === -1 ? (tr ? "Berabere!" : "A draw!") : (tr ? (p ? "O kazandı!" : "X kazandı!") : (p ? "O wins!" : "X wins!")); };
-  clearTimeout(liveTimer);
-  if (calm()) { cells.forEach((c, i) => { c.className = [0, 4, 8].includes(i) ? "x on" : [1, 5].includes(i) ? "o on" : ""; }); say(null); return; }
-  let b, p, plies;
-  const reset = () => { b = Array(9).fill(-1); p = 0; plies = 0; cells.forEach((c) => { c.className = ""; }); say(null); };
-  const winner = () => LINES.find(([a, c, d]) => b[a] > -1 && b[a] === b[c] && b[a] === b[d]);
-  const step = () => {
-    if (!document.body.contains(box)) return;
-    if (document.hidden || box.offsetParent === null) { liveTimer = setTimeout(step, 1500); return; }
-    const free = b.map((v, i) => (v < 0 ? i : -1)).filter((i) => i > -1);
-    // kazanan hamle varsa onu, yoksa rakibin kazanmasını engelleyeni, yoksa ortayı ya da rastgele
-    const pick = (who) => free.find((i) => { b[i] = who; const w = winner(); b[i] = -1; return !!w; });
-    const m = pick(p) ?? pick(1 - p) ?? (free.includes(4) && Math.random() < 0.6 ? 4 : free[Math.floor(Math.random() * free.length)]);
-    b[m] = p; plies++;
-    cells[m].className = (p ? "o" : "x") + " on pop";
-    const w = winner();
-    if (w) { w.forEach((i) => cells[i].classList.add("win")); say(p); liveTimer = setTimeout(() => { reset(); liveTimer = setTimeout(step, 700); }, 2200); return; }
-    if (plies === 9) { say(-1); liveTimer = setTimeout(() => { reset(); liveTimer = setTimeout(step, 700); }, 1800); return; }
-    p = 1 - p; liveTimer = setTimeout(step, 780);
-  };
-  reset();
-  liveTimer = setTimeout(step, 900);
-}
-
 /* kayan oyun adları */
 function marquee() {
   const m = document.getElementById("marquee");
@@ -90,5 +55,5 @@ function marquee() {
 export function ambient() {
   floatPieces();
   marquee();
-  live();
+  hero3d();
 }

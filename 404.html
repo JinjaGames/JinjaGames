@@ -10,6 +10,11 @@ if(/\.[a-z0-9]{2,5}$/i.test(rest))return;
 location.replace('/football/?r='+encodeURIComponent(rest+location.search)+location.hash)})();</script>
 <script>/* JinjaQuiz: her quizin kendi adresi var (/quiz/wegh). Pages'te böyle bir dosya olmadığı için buraya düşer; uygulamaya ?q=wegh olarak verilir, o da adresi yeniden /quiz/wegh yapar. */
 (function(){var m=location.pathname.match(/^\/quiz\/([a-z0-9-]{1,80})\/?$/i);if(!m)return;location.replace('/quiz/?q='+encodeURIComponent(m[1].toLowerCase())+location.hash)})();</script>
+<script>/* JinjaMiniGames (/minigames/fleet), BaneBender (/banebender/pale-contagion) ve JinjaPeer (/peer/send): alt sayfaların kendi adresi var; uygulamaya ?g= / ?m= / ?v= olarak verilir, o da adresi yeniden temizler. */
+(function(){var p=location.pathname,m;
+if((m=p.match(/^\/minigames\/([a-z0-9-]{1,40})\/?$/i)))return location.replace('/minigames/?g='+encodeURIComponent(m[1].toLowerCase())+location.hash);
+if((m=p.match(/^\/banebender\/([a-z0-9-]{1,80})\/?$/i)))return location.replace('/banebender/?m='+encodeURIComponent(m[1].toLowerCase())+location.hash);
+if((m=p.match(/^\/peer\/([a-z]{1,20})\/?$/i)))return location.replace('/peer/?v='+encodeURIComponent(m[1].toLowerCase())+location.search.replace(/^\?/,'&')+location.hash)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Page Not Found | JinjaGames</title>
 <meta name="description" content="The page you requested could not be found. Return to JinjaGames and explore Cyber Academy, Locard, DayPot, Jelly Trails and Jelly Pipes.">

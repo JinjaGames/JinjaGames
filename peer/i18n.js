@@ -1,7 +1,7 @@
 /* TR / EN strings. Site rule: no long dashes in text. */
 export const DICT = {
   tr: {
-    skip: 'İçeriğe geç', settings: 'Ayarlar', langSwitch: 'Dili değiştir (TR / EN)', themeSwitch: 'Açık / koyu tema', sfxSwitch: 'Ses efektlerini aç/kapat', close: 'Kapat',
+    skip: 'İçeriğe geç', settings: 'Ayarlar', backJG: 'JinjaGames ana sayfasına dön', backApp: 'JinjaPeer ana sayfasına dön', closeConnQ: 'Bağlantı kapatılsın mı?', closeConnText: 'Karşı tarafla bağlantı kesilir; yarım kalan aktarımlar durur.', closeConn: 'Bağlantıyı kapat', newInviteQ: 'Yeni davet açılsın mı?', newInviteText: 'Şu anki bağlantı kapanır.', openInvite: 'Daveti aç', memoryQ: 'Yeni aktarıma geçilsin mi?', goOn: 'Devam et', langSwitch: 'Dili değiştir (TR / EN)', themeSwitch: 'Açık / koyu tema', sfxSwitch: 'Ses efektlerini aç/kapat', close: 'Kapat',
     eyebrow: 'Web · uygulamalarla aynı protokol', h1: 'Dosyaları doğrudan başka bir cihaza gönder.',
     lead: 'Yükleme yok, hesap yok, aradan geçen sunucu yok. Dosyalar iki cihaz arasında doğrudan ve uçtan uca şifreli akar.',
     chip1: 'Uçtan uca şifreli', chip2: 'Hiçbir şey yüklenmez', chip3: 'Windows ve Android uygulamalarıyla uyumlu',
@@ -125,7 +125,7 @@ export const DICT = {
     sup_webrtc_n: 'WebRTC yok: bağlantı kurulamaz.', sup_crypto_n: 'Gerekli şifreleme/sıkıştırma arayüzleri eksik.',
   },
   en: {
-    skip: 'Skip to content', settings: 'Settings', langSwitch: 'Switch language (TR / EN)', themeSwitch: 'Light / dark theme', sfxSwitch: 'Sound effects on/off', close: 'Close',
+    skip: 'Skip to content', settings: 'Settings', backJG: 'Back to JinjaGames', backApp: 'Back to JinjaPeer home', closeConnQ: 'Close the connection?', closeConnText: 'You will be disconnected from the other side; unfinished transfers stop.', closeConn: 'Close connection', newInviteQ: 'Open the new invite?', newInviteText: 'The current connection will be closed.', openInvite: 'Open invite', memoryQ: 'Start a new transfer?', goOn: 'Continue', langSwitch: 'Switch language (TR / EN)', themeSwitch: 'Light / dark theme', sfxSwitch: 'Sound effects on/off', close: 'Close',
     eyebrow: 'Web · same protocol as the apps', h1: 'Send files straight to another device.',
     lead: 'No upload, no account, no server in the middle. Files travel directly between the two devices, encrypted end to end.',
     chip1: 'End to end encrypted', chip2: 'Nothing is uploaded', chip3: 'Works with the Windows and Android apps',

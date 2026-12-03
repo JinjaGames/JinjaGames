@@ -27,8 +27,8 @@ p + p { margin-top: 10px; }
 
 /* üst çubuk */
 .top { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: 12px; padding: 10px clamp(14px, 3vw, 28px); background: #0b0820d9; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
-.back { display: flex; align-items: center; gap: 4px; padding: 6px 8px; border-radius: 10px; border: 1px solid var(--line); flex: none; }
-.back svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; }
+/* geri düğmesi ortak parçadır (assets/jg-shell.css): JinjaQuiz ve diğer uygulamalarla aynı */
+:root { --jg-surface: #15112e; --jg-surface-2: var(--glass); --jg-line: var(--line); --jg-ink: #fff; --jg-muted: var(--ink2); --jg-accent: var(--gold); --jg-accent-ink: #1a1206; }
 .brand { display: flex; align-items: center; gap: 8px; font: 700 19px var(--serif); flex: none; }
 .brand img { border-radius: 9px; box-shadow: 0 4px 16px #6a3df066; }
 .brand i { font-style: normal; color: var(--gold); }

@@ -1,9 +1,9 @@
 // Haftalık ve aylık yorum sayfası (hangisi olduğu bölümün data-period değerinden okunur).
-import * as E from "../ephem.js?v=14";
-import { SIGNS } from "../zodiac.js?v=14";
-import { $, $$, esc, store, SLUGS, signBySlug, mySign, saved, computeChart } from "../common.js?v=14";
-import { shareBar } from "../card.js?v=14";
-import { loadForecast, secNav } from "./ui.js?v=14";
+import * as E from "../ephem.js?v=15";
+import { SIGNS } from "../zodiac.js?v=15";
+import { $, $$, esc, store, SLUGS, signBySlug, mySign, saved, computeChart } from "../common.js?v=15";
+import { shareBar } from "../card.js?v=15";
+import { loadForecast, secNav } from "./ui.js?v=15";
 
 const period = $("[data-period]").dataset.period; // week | month
 const isWeek = period === "week";
@@ -23,13 +23,20 @@ $("#signPick").addEventListener("click", (e) => {
   e.preventDefault();
   setSign(Number(a.dataset.sign), true);
 });
-function setSign(i, scroll) {
+// Her burcun kendi adresi var (?sign=koc); burç değiştirmek geçmişe yazılır, geri / ileri tuşu burçlar arasında gezer.
+function setSign(i, scroll, fromHistory) {
+  if (!fromHistory && i !== sel) history.pushState(null, "", `?sign=${SLUGS[i]}`);
+  else if (!fromHistory) history.replaceState(null, "", `?sign=${SLUGS[i]}`);
   sel = i;
-  history.replaceState(null, "", `?sign=${SLUGS[i]}`);
   picker();
   draw();
   if (scroll) $("#fcBox").scrollIntoView({ behavior: "smooth", block: "start" });
 }
+
+addEventListener("popstate", () => {
+  const i = signBySlug(new URLSearchParams(location.search).get("sign")) ?? mySign();
+  if (i !== sel) setSign(i, false, true);
+});
 
 const SCORE_NAMES = [["ask", "Aşk"], ["para", "Para"], ["kariyer", "Kariyer"], ["saglik", "Sağlık"]];
 const meter = (v) => `<i class="dots" aria-label="5 üzerinden ${v}">${[1, 2, 3, 4, 5].map((k) => `<b class="${k <= v ? "on" : ""}"></b>`).join("")}</i>`;

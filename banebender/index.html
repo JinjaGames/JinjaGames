@@ -21,7 +21,8 @@ if ((location.protocol === 'https:' || location.protocol === 'http:') && locatio
 <meta property="og:image" content="https://jinjagames.com/banebender/img/frontier-structures/logo.webp" />
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/pixelify-sans-var.woff2" crossorigin />
 <link rel="stylesheet" href="../assets/fonts.css?v=20261012d" />
-<link rel="stylesheet" href="app.css?v=20261022" />
+<link rel="stylesheet" href="app.css?v=20261203" />
+<link rel="stylesheet" href="/assets/jg-shell.css?v=1" />
 <script>
 (function(){
   var d=document.documentElement;
@@ -52,18 +53,16 @@ if ((location.protocol === 'https:' || location.protocol === 'http:') && locatio
 
 <header class="top" id="top">
   <div class="top-in">
-    <a class="logo" href="#/" aria-label="BaneBender"><i class="blk" aria-hidden="true"></i>BaneBender</a>
+    <a class="jg-back" href="/" title="JinjaGames" aria-label="JinjaGames"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg><img src="/favicon-j-shuriken-32.png" width="20" height="20" alt=""></a>
+    <a class="logo jg-brand" href="#/" aria-label="BaneBender"><i class="blk" aria-hidden="true"></i>BaneBender</a>
     <nav aria-label="Sections">
       <a href="#mods"><span class="en i">Mods</span><span class="tr i">Modlar</span></a>
       <a href="#worlds"><span class="en i">Worlds</span><span class="tr i">Dünyalar</span></a>
       <a href="#about"><span class="en i">About</span><span class="tr i">Hakkında</span></a>
     </nav>
-    <span class="sp"></span>
-    <div class="lang" role="group" aria-label="Language">
-      <button type="button" data-lang="en" aria-pressed="true">EN</button>
-      <button type="button" data-lang="tr" aria-pressed="false">TR</button>
+    <div class="jg-end">
+      <button class="jg-btn jg-lang" id="bb-lang" type="button">TR</button>
     </div>
-    <a class="home" href="../">&larr; JinjaGames</a>
   </div>
 </header>
 
@@ -200,7 +199,7 @@ if ((location.protocol === 'https:' || location.protocol === 'http:') && locatio
 <script src="data/mods.js?v=20261021"></script>
 <script src="data/stats.js"></script>
 <script src="data/comments.js"></script>
-<script src="app.js?v=20261021"></script>
+<script src="app.js?v=20261203"></script>
 <script src="../assets/vendor/three.min.js?v=20261012d"></script>
 <script src="data/hero-sprites.js?v=20261012d"></script>
 <script src="scene.js?v=20261012d"></script>

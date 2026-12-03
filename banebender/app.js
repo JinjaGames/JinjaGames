@@ -47,10 +47,12 @@
   /* ---------------- DİL ---------------- */
   function setLang(l) {
     root.setAttribute('data-lang', l); root.lang = l; store('jg_lang', l);
-    $$('[data-lang]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-lang') === l ? 'true' : 'false'); });
+    var lb = $('#bb-lang'); // JinjaQuiz'deki gibi geçilecek dili gösterir
+    if (lb) { lb.textContent = l === 'tr' ? 'EN' : 'TR'; lb.title = l === 'tr' ? 'English' : 'Türkçe'; lb.setAttribute('aria-label', l === 'tr' ? 'English interface' : 'Türkçe arayüz'); }
+    var jb = $('.top .jg-back'); if (jb) { jb.title = l === 'tr' ? 'JinjaGames ana sayfasına dön' : 'Back to JinjaGames'; jb.setAttribute('aria-label', jb.title); }
     var q = $('#q'); if (q) q.placeholder = l === 'tr' ? 'Mod, boss ya da eşya ara' : 'Search mods, bosses, items';
   }
-  $$('button[data-lang]').forEach(function (b) { b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); }); });
+  $('#bb-lang').addEventListener('click', function () { setLang(L() === 'tr' ? 'en' : 'tr'); });
   setLang(L());
 
   /* ---------------- AÇILIŞ ---------------- */
@@ -458,11 +460,11 @@
     wipe.classList.add('on');
     setTimeout(function () { mid(); wipe.classList.remove('on'); }, 420);
   }
-  /* Adres çubuğunda # görünmesin: mod sayfaları geçmişe adres değiştirmeden yazılır,
-     bölüm bağlantıları yalnız kaydırır. Geri tuşu yine çalışır. */
-  var cleanURL = location.pathname + location.search;
+  /* Adres çubuğunda # görünmesin: her mod sayfasının kendi adresi var (/banebender/pale-contagion),
+     bölüm bağlantıları yalnız kaydırır. Geri / ileri tuşu (fare 4/5 dahil) mod sayfası ile ana sayfa arasında gezer. */
+  var BASE = new URL('./', location.href).pathname; // /banebender/
   function setState(slug, replace) {
-    try { history[replace ? 'replaceState' : 'pushState']({ bb: slug || null }, '', cleanURL); } catch (e) {}
+    try { history[replace ? 'replaceState' : 'pushState']({ bb: slug || null }, '', BASE + (slug || '')); } catch (e) {}
   }
   function route(slug) {
     var m = slug ? BY[slug] : null;
@@ -486,7 +488,8 @@
     if ((slug || null) === current) return;
     setState(slug, false); route(slug);
   }
-  window.addEventListener('popstate', function (e) { route(e.state && e.state.bb); });
+  window.addEventListener('popstate', function (e) { route(e.state ? e.state.bb : slugOf(location.pathname)); });
+  function slugOf(p) { var s = decodeURIComponent(p.slice(BASE.length)).replace(/\/$/, '').toLowerCase(); return BY[s] ? s : null; }
   /* sayfa içi bütün # bağlantıları burada karşılanır */
   d.addEventListener('click', function (e) {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -511,6 +514,9 @@
   /* eski #/mod bağlantısıyla gelindiyse o modu aç, sonra adresi temizle */
   (function () {
     var h = location.hash, slug = h.indexOf('#/') === 0 ? h.slice(2) : null;
+    var qm = new URLSearchParams(location.search).get('m'); // 404.html: /banebender/<mod> → ?m=<mod>
+    if (!slug && qm) slug = qm.toLowerCase();
+    if (!slug) slug = slugOf(location.pathname);
     setState(BY[slug] ? slug : null, true);
     if (BY[slug]) route(slug);
     else if (h.length > 1) { var t = d.getElementById(h.slice(1)); if (t) setTimeout(function () { t.scrollIntoView(); }, 50); }

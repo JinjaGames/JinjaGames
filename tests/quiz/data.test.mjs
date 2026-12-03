@@ -102,7 +102,9 @@ test("sayfalar var olan betik ve stil dosyalarını çağırıyor", () => {
   for (const page of ["index.html", "create/index.html"]) {
     const html = read(page);
     for (const m of html.matchAll(/(?:src|href)="([^"#:]+\.(?:js|css))(?:\?[^"]*)?"/g)) {
-      assert.ok(existsSync(fileURLToPath(new URL(m[1], new URL(page, Q)))), `${page}: ${m[1]}`);
+      // "/assets/…" gibi kökten adresler sitenin kökünden (deponun kökü) çözülür
+      const base = m[1].startsWith("/") ? new URL("../", Q) : new URL(page, Q);
+      assert.ok(existsSync(fileURLToPath(new URL(m[1].replace(/^\//, ""), base))), `${page}: ${m[1]}`);
     }
   }
 });

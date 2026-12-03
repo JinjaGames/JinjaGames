@@ -72,11 +72,10 @@ html.seen #boot{display:none}
 .top nav a{font-size:14px;font-weight:500;color:var(--ink2);padding:8px 12px;border-radius:8px;transition:.2s}
 .top nav a:hover{color:var(--ink);background:rgba(255,255,255,.06)}
 .top .sp{flex:1}
-.lang{display:flex;border:1px solid var(--line2);border-radius:9px;overflow:hidden}
-.lang button{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;padding:7px 10px;color:var(--ink3)}
-.lang button[aria-pressed="true"]{background:var(--grass);color:#0b1607;font-weight:700}
-.home{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;color:var(--ink3);padding:8px 10px;border:1px solid var(--line2);border-radius:9px;white-space:nowrap;transition:.2s}
-.home:hover{color:var(--ink);border-color:var(--ink3)}
+/* geri düğmesi ve sağdaki dil düğmesi ortak parçadır (assets/jg-shell.css); renkleri buradan gelir */
+:root{--jg-surface:var(--panel-solid);--jg-surface-2:rgba(255,255,255,.06);--jg-line:var(--line2);--jg-ink:var(--ink);--jg-muted:var(--ink2);--jg-accent:var(--grass);--jg-accent-ink:#0b1607;--jg-font:var(--f-mono)}
+.top .jg-brand{flex:0 1 auto}
+.top .jg-end{margin-left:auto}
 
 /* ---------------- HERO ---------------- */
 .hero{position:relative;min-height:min(100vh,900px);display:flex;align-items:center;overflow:hidden;padding:110px 0 80px}
@@ -384,7 +383,6 @@ footer a:hover{color:var(--ink)}
   .wrap,.top-in,.pbar-in{padding-left:18px;padding-right:18px}
   .top-in{height:60px;gap:10px}
   .logo{font-size:18px}
-  .home{display:none}
   .hero{padding:96px 0 90px;min-height:auto}
   .title{font-size:clamp(44px,14vw,72px)}
   .stat{min-width:0;flex:1 1 40%}

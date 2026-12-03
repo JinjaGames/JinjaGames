@@ -165,10 +165,9 @@ a.ph:hover { border-color: var(--brand); }
 
 /* ---- üst bar: JinjaGames'e dönüş, sığmayanlar "Daha fazla" menüsünde */
 .topbar { gap: 14px; }
-.jg-home { display: inline-flex; align-items: center; gap: 2px; height: 40px; padding: 0 8px 0 4px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--ink-3); text-decoration: none; flex: none; transition: border-color .15s, color .15s; }
-.jg-home svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.jg-home img { width: 20px; height: 20px; border-radius: 5px; }
-.jg-home:hover { color: var(--ink); border-color: var(--ink-3); }
+/* geri düğmesi ve onay paneli ortak parçadır (assets/jg-shell.css): JinjaQuiz ve diğer uygulamalarla aynı */
+:root { --jg-surface: var(--surface); --jg-surface-2: var(--surface-2); --jg-line: var(--line-2); --jg-ink: var(--ink); --jg-muted: var(--ink-3); --jg-accent: var(--brand); --jg-accent-ink: var(--brand-ink); --jg-display: var(--f-display); --jg-font: var(--f-body); }
+.jg-home img { border-radius: 5px; }
 .nav-wrap { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 4px; }
 .nav-wrap .nav { flex: 0 1 auto; min-width: 0; overflow: hidden; margin-left: 0; }
 .nav a[hidden] { display: none; }

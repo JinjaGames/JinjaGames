@@ -108,11 +108,11 @@ const svc = new TransferService({
 /* ---------- language / theme ---------- */
 function setLang(l) {
   setLangCode(l); root.setAttribute('data-lang', l); root.lang = l; lsSet('jg_lang', l);
-  $('lang-cur').textContent = l === 'tr' ? 'TR' : 'EN';
+  $('lang-cur').textContent = l === 'tr' ? 'EN' : 'TR'; // JinjaQuiz gibi: geçilecek dil
   applyStatic();
   document.title = l === 'tr' ? 'JinjaPeer | Dosyaları doğrudan ve uçtan uca şifreli gönder' : 'JinjaPeer | Send files directly, end to end encrypted';
   document.querySelectorAll('#set-lang button').forEach((b) => b.classList.toggle('on', b.dataset.langSet === l));
-  renderSupport(); renderAll();
+  renderSupport(); renderAll(); updBack();
 }
 function setTheme(th) {
   root.setAttribute('data-theme', th); lsSet('jg_theme', th);
@@ -121,10 +121,25 @@ function setTheme(th) {
 
 /* ---------- views ---------- */
 // Tarayıcının geri tuşu (fare 4/5 dahil) siteden çıkmak yerine başlangıç ekranına döner.
+// Ekranların kendi adresi var: /peer/send (davet oluştur), /peer/receive (koda katıl). Canlı bağlantı geldiği ekranın adresinde kalır.
+const BASE = new URL('./', location.href).pathname; // /peer/
+const SLUG = { invite: 'send', join: 'receive' };
+function updBack() {
+  const b = $('jg-back'); if (!b) return;
+  const home = view === 'start';
+  b.href = home ? '/' : BASE;
+  b.title = t(home ? 'backJG' : 'backApp');
+  b.setAttribute('aria-label', b.title);
+}
 function showView(name) {
   view = name;
-  if (name !== 'start' && !(history.state && history.state.peer)) { try { history.pushState({ peer: 1 }, ''); } catch {} }
+  const url = SLUG[name] ? BASE + SLUG[name] : location.pathname;
+  if (name === 'start') { if (location.pathname !== BASE) { try { history.replaceState(null, '', BASE + location.hash); } catch {} } }
+  else if (!(history.state && history.state.peer)) { try { history.pushState({ peer: 1 }, '', url); } catch {} }
+  else if (location.pathname !== url) { try { history.replaceState(history.state, '', url); } catch {} }
+  updBack();
   for (const v of ['start', 'invite', 'join', 'live']) $('view-' + v).hidden = v !== name;
+  lastUrl = location.pathname;
   $('steps').hidden = name === 'start';
   $('hero').hidden = name !== 'start';
   $('info').hidden = name === 'live' ? false : false;
@@ -147,11 +162,24 @@ function resetAll() {
   if (history.state && history.state.peer) { history.back(); return; } // popstate sıfırlar
   doReset();
 }
+let lastUrl = location.pathname;
 window.addEventListener('popstate', () => {
-  if (view === 'start') return;
-  if (view === 'live' && session && !confirm(getLang() === 'tr' ? 'Bağlantı kapatılsın mı?' : 'Close the connection?')) { try { history.pushState({ peer: 1 }, ''); } catch {} return; }
+  if (view === 'start') { routePath(); return; } // ileri tuşu: /peer/send ya da /peer/receive yeniden açılır
+  if (view === 'live' && session) {
+    try { history.pushState({ peer: 1 }, '', lastUrl); } catch {} // sayfada kal, önce sor
+    ask({ title: t('closeConnQ'), text: t('closeConnText'), ok: t('closeConn') }).then((yes) => { if (yes && session) resetAll(); });
+    return;
+  }
   doReset();
 });
+// Ortak onay paneli (assets/jg-shell.js); yüklenemezse tarayıcının kutusu
+const ask = (o) => (window.JG ? window.JG.ask(o) : Promise.resolve(window.confirm(o.title)));
+function routePath(p = location.pathname) {
+  const v = decodeURIComponent(p.slice(BASE.length)).replace(/\/$/, '');
+  if (v === 'send') $('go-send').click();
+  else if (v === 'receive') $('go-join').click();
+  else if (v) { try { history.replaceState(null, '', BASE + location.hash); } catch {} }
+}
 function doReset() {
   if (session) { const s = session; session = null; s.onended = null; s.onchange = null; s.close('userClosed'); svc.sessionEnded(s); }
   clearInterval(expiryTimer); lostInfo = null;
@@ -168,6 +196,13 @@ function doReset() {
   showView('start');
 }
 document.querySelectorAll('[data-back]').forEach((b) => b.addEventListener('click', resetAll));
+// Üstteki geri düğmesi ve marka: bir ekrandayken sayfa yenilenmeden başlangıca döner (bağlantı açıksa önce sorulur)
+document.querySelectorAll('.top .jg-back, .top .product').forEach((a) => a.addEventListener('click', (e) => {
+  if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  if (view === 'start') { if (a.classList.contains('product')) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); } return; }
+  e.preventDefault();
+  resetAll();
+}));
 
 /* ---------- code boxes (copy / share / qr / expiry) ---------- */
 function linkFor(code) { return location.origin + location.pathname + '#' + code; }
@@ -447,12 +482,12 @@ document.addEventListener('paste', (e) => {
   if (view === 'join') { $('join-code').value = shown; handleJoinText(txt, true); }
   else if (view === 'invite' && !$('inv-answer').hidden) { $('ans-in').value = shown; connectWithAnswer(txt); }
 });
-function consumeHash() {
+async function consumeHash() {
   const m = /^#?(JP1[IA]-[A-Za-z0-9_\-]+)/.exec(location.hash || '');
   const sc = m ? '' : findShort(location.hash || '');
   if (!m && !sc) return;
-  history.replaceState(null, '', location.pathname + location.search); // fragment never leaves the browser; drop it from the bar
-  if (session && session.isLive && !confirm(getLang() === 'tr' ? 'Yeni bir davet açılıyor. Şu anki bağlantı kapatılsın mı?' : 'A new invite is opening. Close the current connection?')) return;
+  history.replaceState(history.state, '', location.pathname + location.search); // fragment never leaves the browser; drop it from the bar
+  if (session && session.isLive && !(await ask({ title: t('newInviteQ'), text: t('newInviteText'), ok: t('openInvite') }))) return;
   if (session || view !== 'start') doReset(); // aynı sekmede ikinci bağlantı: eski oturumun yanıt kodu kalmasın
   showView('join'); setSteps(1);
   const v = m ? m[1] : prettyShort(sc);
@@ -475,9 +510,9 @@ function renderPeer() {
   if (lost) { $('lost-title').textContent = t('lostTitle'); $('lost-text').textContent = (lostInfo || '') + ' ' + t('lostHint'); }
 }
 $('disconnect').addEventListener('click', () => { resetAll(); });
-$('lost-new').addEventListener('click', () => {
+$('lost-new').addEventListener('click', async () => {
   const hasBlobs = svc.batches.some((b) => b.tasks.some((x) => x.blob));
-  if (hasBlobs && !confirm(t('memoryNote'))) return;
+  if (hasBlobs && !(await ask({ title: t('memoryQ'), text: t('memoryNote'), ok: t('goOn') }))) return;
   svc.batches.slice().forEach((b) => { b.tasks.forEach((x) => { x.blob = null; }); });
   svc.clearFinished(); resetAll();
 });
@@ -800,7 +835,13 @@ window.addEventListener('beforeunload', (e) => {
 setLang(root.getAttribute('data-lang') === 'tr' ? 'tr' : 'en');
 setTheme(root.getAttribute('data-theme') || 'light');
 if (!FEAT.webrtc || !FEAT.gzip || !FEAT.rand) supportedOrWarn();
+{ // 404.html, /peer/send adresini /peer/?v=send olarak gönderir
+  const q = new URLSearchParams(location.search), v = q.get('v');
+  if (v !== null) { q.delete('v'); const rest = q.toString(); try { history.replaceState(null, '', BASE + (/^(send|receive)$/.test(v) ? v : '') + (rest ? '?' + rest : '') + location.hash); } catch {} }
+}
+const startPath = location.pathname;
 showView('start');
+if (!location.hash) routePath(startPath);
 consumeHash();
 window.addEventListener('hashchange', consumeHash);
 window.__jp = { svc, get session() { return session; }, C }; // handy for debugging in the console

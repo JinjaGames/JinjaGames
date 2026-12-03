@@ -1,8 +1,8 @@
-import { $, esc } from "../common.js?v=14";
-import { SIGNS, PLANETS } from "../zodiac.js?v=14";
-import * as E from "../ephem.js?v=14";
-import { shareBar } from "../card.js?v=14";
-import { mountSky, nowHtml, loadForecast, phaseName } from "./ui.js?v=14";
+import { $, esc } from "../common.js?v=15";
+import { SIGNS, PLANETS } from "../zodiac.js?v=15";
+import * as E from "../ephem.js?v=15";
+import { shareBar } from "../card.js?v=15";
+import { mountSky, nowHtml, loadForecast, phaseName } from "./ui.js?v=15";
 
 const now = nowHtml();
 $("#todayTitle").textContent = now.title;

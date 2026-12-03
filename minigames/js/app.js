@@ -27,13 +27,14 @@ function setLang(l) {
   root.setAttribute("data-lang", getLang());
   root.lang = getLang();
   ls.set("jg_lang", getLang());
-  $("lang-cur").textContent = getLang().toUpperCase();
+  $("lang-cur").textContent = getLang() === "tr" ? "EN" : "TR"; // JinjaQuiz gibi: geçilecek dil
   applyI18n();
   renderHome();
   renderAcctBtn();
   if (pick) renderSetup();
   if (S) renderAll();
   if ($("acct").open) renderAcct();
+  if (document.body.dataset.view) updBack();
 }
 const setTheme = (th) => { root.setAttribute("data-theme", th); ls.set("jg_theme", th); };
 $("btn-lang").addEventListener("click", () => setLang(getLang() === "tr" ? "en" : "tr"));
@@ -70,6 +71,16 @@ function show(v) {
   $("info").hidden = v !== "view-home";
   if (was !== v) window.scrollTo({ top: 0 });
   if (v === "view-home") { if (was !== v) refreshLobbies(); } else clearInterval(lbTimer);
+  updBack();
+}
+// Üstteki geri düğmesi (JinjaQuiz'deki gibi): ana sayfada JinjaGames'e, diğer ekranlarda JinjaMiniGames ana sayfasına döner
+const BASE = new URL("./", location.href).pathname; // /minigames/
+function updBack() {
+  const home = document.body.dataset.view === "view-home";
+  const b = $("jg-back");
+  b.href = home ? "/" : BASE;
+  b.title = t(home ? "backJG" : "backApp");
+  b.setAttribute("aria-label", b.title);
 }
 // Oyunun küçük kapak karosu (çizimler art.js'teki sabit SVG'lerdir)
 const iconEl = (G) => { const e = h("span.gic", { style: `--g:${G.accent}` }); e.innerHTML = art(G.id); return e; };
@@ -87,18 +98,27 @@ function coverFrames(id) {
   coverCache.set(id, fr);
   return fr;
 }
+/* Kapaklar sırayla oynar: aynı anda en fazla iki kart (telefonda bir) kendi küçük oyununu oynatır, sonra sıra
+   bir sonraki görünür karta geçer. Ekranda olmayan kartlar, gizli sekme ve "az hareket" tercihi hiç oynatmaz.
+   Fare üstüne gelen kart sırayı bekletmeden oynar. Bekleyen kart oyunun ortasından bir karede durur (tahta dolu görünür). */
 const covers = new Set();
 const coverIO = typeof IntersectionObserver === "function"
-  ? new IntersectionObserver((es) => es.forEach((e) => { e.target._cv && (e.target._cv.vis = e.isIntersecting); }), { rootMargin: "80px" })
+  ? new IntersectionObserver((es) => es.forEach((e) => { const cv = e.target._cv; if (!cv) return; cv.vis = e.isIntersecting; if (!cv.vis) coverStop(cv); }), { rootMargin: "0px" })
   : null;
+const reduceMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+const COVER_STEP = 700;  // kareler arası (ms)
+const COVER_TURN = 14;   // bir kartın sırası: en çok bu kadar kare, sonra sıradaki karta geçer
+const COVER_HOLD = 3;    // oyunun son karesinde bu kadar adım durur (bitiş görünsün)
+const slots = () => (innerWidth >= 900 ? 2 : 1);
+let coverRR = 0, hoverCv = null;
 function coverDraw(cv) {
   const G = byId(cv.id), f = cv.fr[cv.i];
   if (!G || !f) return;
   const tr = getLang() === "tr";
-  const box = h("div.board.demo.cvb.g-" + G.id + ".n2" + (cv.i > 0 ? ".fresh" : ""));
+  const box = h("div.board.demo.cvb.g-" + G.id + ".n2" + (cv.play && cv.i > 0 ? ".fresh" : ""));
   try {
     G.render(box, f.s, { me: 0, n: 2, local: false, spectator: false, flip: false, can: false, act() {}, L, t, lang: getLang(),
-      names: [tr ? "Sen" : "You", tr ? "Rakip" : "Rival"], mem: {}, redraw() {}, priv: f.priv || null, setPriv() {}, fresh: cv.i > 0 });
+      names: [tr ? "Sen" : "You", tr ? "Rakip" : "Rival"], mem: {}, redraw() {}, priv: f.priv || null, setPriv() {}, fresh: cv.play && cv.i > 0 });
   } catch { return; }
   cv.stage.replaceChildren(box);
   const cw = cv.el.clientWidth, ch = cv.el.clientHeight;
@@ -107,31 +127,64 @@ function coverDraw(cv) {
   const k = Math.min((cw - 14) / bw, (ch - 12) / bh);
   cv.stage.style.transform = `translate(${(cw - bw * k) / 2}px, ${(ch - bh * k) / 2}px) scale(${k})`;
 }
+function coverStop(cv) {
+  if (!cv.play) return;
+  cv.play = false;
+  cv.el.classList.remove("playing");
+}
+function coverStart(cv) {
+  cv.play = true;
+  cv.left = COVER_TURN;
+  cv.hold = 0;
+  cv.el.classList.add("playing");
+}
 function coverMount(cover, G) {
   const fr = coverFrames(G.id);
   if (!fr.length) { cover.innerHTML = art(G.id); return; }
   const stage = h("span.cvs");
   cover.append(stage);
-  const cv = { id: G.id, fr, i: 0, el: cover, stage, vis: !coverIO, t: 0 };
+  // bekleyen kart: oyunun ortasından bir kare (az hareket tercihinde son kare)
+  const cv = { id: G.id, fr, i: reduceMotion() ? fr.length - 1 : Math.floor(fr.length * 0.55), el: cover, stage, vis: !coverIO, play: false, left: 0, hold: 0 };
   cover._cv = cv;
   covers.add(cv);
   coverIO?.observe(cover);
-  // ilk kare çizilene kadar ölçü yok; sonraki karede çiz
-  requestAnimationFrame(() => { cv.i = matchMedia("(prefers-reduced-motion: reduce)").matches ? fr.length - 1 : 0; coverDraw(cv); });
+  const box = cover.closest(".gbox") || cover;
+  box.addEventListener("pointerenter", (e) => { if (e.pointerType !== "touch") hoverCv = cv; });
+  box.addEventListener("pointerleave", () => { if (hoverCv === cv) hoverCv = null; });
+  requestAnimationFrame(() => coverDraw(cv)); // ilk kare çizilene kadar ölçü yok; sonraki karede çiz
 }
-setInterval(() => {
-  if (document.hidden || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  for (const cv of covers) {
-    if (!cv.el.isConnected) { covers.delete(cv); coverIO?.unobserve(cv.el); continue; }
-    if (!cv.vis || cv.el.offsetParent === null) continue;
-    cv.t++;
+function coverTick() {
+  for (const cv of covers) if (!cv.el.isConnected) { covers.delete(cv); coverIO?.unobserve(cv.el); }
+  if (document.hidden || reduceMotion()) { covers.forEach(coverStop); return; }
+  const live = [...covers].filter((cv) => cv.vis && cv.el.offsetParent !== null);
+  covers.forEach((cv) => { if (cv.play && !live.includes(cv)) coverStop(cv); });
+  // fareyle üstüne gelinen kart hemen oynar (yerini en eski oynayana verdirir)
+  if (hoverCv && live.includes(hoverCv) && !hoverCv.play) {
+    const playing = live.filter((cv) => cv.play);
+    if (playing.length >= slots()) coverStop(playing[0]);
+    coverStart(hoverCv);
+  }
+  // boş yer varsa sıradaki görünür kart başlar (sırayla, DOM sırasına göre)
+  let free = slots() - live.filter((cv) => cv.play).length;
+  for (let n = 0; free > 0 && n < live.length; n++) {
+    const cv = live[(coverRR + n) % live.length];
+    if (cv.play) continue;
+    coverStart(cv);
+    coverRR = (live.indexOf(cv) + 1) % live.length;
+    free--;
+    break; // aynı adımda en fazla bir yeni kart başlar: iki kart aynı anda adım atmaz
+  }
+  for (const cv of live) {
+    if (!cv.play) continue;
     const last = cv.i >= cv.fr.length - 1;
-    if (last && cv.t < 4) continue; // son karede biraz dur (bitiş görünsün)
-    cv.t = 0;
+    if (last && cv.hold < COVER_HOLD) { cv.hold++; continue; }
+    cv.hold = 0;
     cv.i = last ? 0 : cv.i + 1;
     coverDraw(cv);
+    if (--cv.left <= 0 && cv !== hoverCv) coverStop(cv); // sırası bitti; kart bu karede bekler
   }
-}, 900);
+}
+setInterval(coverTick, COVER_STEP);
 
 function gameBox(G, { tag = "button", onclick, cls = "" } = {}) {
   const cover = h("span.cover");
@@ -314,11 +367,19 @@ $("join-code").addEventListener("input", () => { $("join-err").hidden = true; })
 
 /* ---------- kurulum ---------- */
 let setupCap = 2;
-function openSetup(id) {
+// Her oyunun kendi adresi var: /minigames/<oyun> (ör. /minigames/fleet). Geri tuşu ana sayfaya döner.
+function openSetup(id, fromRoute) {
   pick = byId(id);
   setupCap = Math.min(Math.max(setupCap, pick.players[0]), pick.players[1]);
   renderSetup();
   show("view-setup");
+  if (!fromRoute && location.pathname !== BASE + id) history.pushState({ jmgView: "setup", g: id }, "", BASE + id);
+}
+function goHome() {
+  pick = null;
+  if (history.state?.jmgView === "setup") return history.back(); // popstate ana sayfayı açar
+  if (location.pathname !== BASE || location.hash) history.pushState(null, "", BASE);
+  show("view-home");
 }
 function renderSetup() {
   const G = pick;
@@ -332,7 +393,7 @@ function renderSetup() {
   $("cap-hint").textContent = opts.length < 2 ? (getLang() === "tr" ? "Bu oyun 2 kişiliktir." : "This game is for 2 players.") : t("capHintN", { a: G.players[0], b: G.players[1] });
 }
 $("name1").addEventListener("change", () => { setName($("name1").value); renderAcctBtn(); });
-$("setup-back").addEventListener("click", () => { pick = null; show("view-home"); });
+$("setup-back").addEventListener("click", goHome);
 $("go-local").addEventListener("click", () => { setName($("name1").value); startLocal(pick.id, Math.min(setupCap, pick.players[1])); });
 $("go-online").addEventListener("click", () => {
   setName($("name1").value);
@@ -392,6 +453,7 @@ function startLocal(g, n) {
   S = { mode: "local", code: null, lob: null, names: [myName() || t("p1"), t("p2"), tr ? "Oyuncu 3" : "Player 3", tr ? "Oyuncu 4" : "Player 4"], round: null, results: [] };
   localRound(g, n);
   show("view-play");
+  history.pushState({ jmgView: "play" }, "", location.pathname); // geri tuşu önce oyunun kurulum sayfasına döner
 }
 function localRound(g, n) {
   const prev = S.round;
@@ -681,7 +743,7 @@ function leave(quiet) {
   S = null;
   joinCode = null;
   save();
-  history.replaceState(null, "", location.pathname);
+  history.replaceState(null, "", BASE);
   pick = null;
   show("view-home");
 }
@@ -1056,19 +1118,8 @@ function openPicker(cur, onPick) {
 $("btn-switch").addEventListener("click", () => openPicker(S.round.g, (g) => localRound(g, S.round.seats.length)));
 $("pick-close").addEventListener("click", () => $("pick").close());
 
-/* ---------- onay penceresi ---------- */
-let askDone = null;
-function ask(title, text, yes) {
-  $("ask-title").textContent = title;
-  $("ask-text").textContent = text;
-  $("ask-yes").textContent = yes;
-  if (!$("ask").open) $("ask").showModal();
-  return new Promise((ok) => { askDone?.(false); askDone = ok; });
-}
-const askEnd = (v) => { $("ask").close(); askDone?.(v); askDone = null; };
-$("ask-yes").addEventListener("click", () => askEnd(true));
-$("ask-no").addEventListener("click", () => askEnd(false));
-$("ask").addEventListener("cancel", () => { askDone?.(false); askDone = null; });
+/* ---------- onay penceresi: JinjaGames uygulamalarının ortak paneli (assets/jg-shell.js) ---------- */
+const ask = (title, text, yes) => window.JG ? window.JG.ask({ title, text, ok: yes, cancel: t("stay") }) : Promise.resolve(window.confirm(title));
 // Oyundan ya da lobiden çıkmadan önce sorulur (oyun bittiyse ya da tek başına lobideysen sormadan çıkar)
 function inRoom() {
   if (!S) return false;
@@ -1085,16 +1136,24 @@ function askLeave() {
 // Tarayıcının geri tuşu: oyun ya da lobi açıkken geçmişe bir adım eklenir; geri basılınca önce sorulur
 setInterval(() => { if (inRoom() && !history.state?.jmg) history.pushState({ jmg: 1 }, ""); }, 500);
 addEventListener("popstate", async () => {
-  if (!inRoom()) return;
+  if (!inRoom()) {
+    // oyun ya da lobi yoksa geri / ileri uygulamanın içinde gezer: oyun sayfası ↔ ana sayfa
+    if (S && S.mode === "local") { S = null; save(); }
+    if (!S && !location.hash) routePath();
+    return;
+  }
   history.pushState({ jmg: 1 }, "");
   if (await askLeave()) leave();
 });
-// Üstteki bağlantılar: oyun ya da lobi içindeyken önce sorulur
-document.querySelectorAll(".top .brand, .top .product").forEach((a) => a.addEventListener("click", async (e) => {
-  if (!inRoom()) return;
+// Üstteki geri düğmesi ve marka: oyun ya da lobi içindeyken önce sorulur; uygulama içinde sayfa yenilenmeden döner
+document.querySelectorAll(".top .jg-back, .top .product").forEach((a) => a.addEventListener("click", async (e) => {
+  if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const toSite = a.classList.contains("jg-back") && document.body.dataset.view === "view-home";
+  if (toSite) return; // ana sayfada geri düğmesi JinjaGames'e gider
   e.preventDefault();
-  const to = a.classList.contains("brand") ? "/" : null;
-  if (await askLeave()) { leave(); if (to) location.href = to; }
+  if (document.body.dataset.view === "view-home") return window.scrollTo({ top: 0, behavior: "smooth" });
+  if (inRoom() && !(await askLeave())) return;
+  if (S) leave(); else goHome();
 }));
 
 /* ---------- nasıl oynanır ---------- */
@@ -1165,6 +1224,18 @@ document.querySelectorAll("[data-howto]").forEach((b) => b.addEventListener("cli
 }));
 
 /* ---------- açılış ---------- */
+// 404.html, /minigames/<oyun> adresini /minigames/?g=<oyun> olarak gönderir; adres yeniden temizlenir
+{
+  const qg = new URLSearchParams(location.search).get("g");
+  if (qg !== null) history.replaceState(null, "", BASE + (byId(qg) ? qg : "") + location.hash);
+}
+function routePath() {
+  const g = decodeURIComponent(location.pathname.slice(BASE.length)).replace(/\/$/, "");
+  if (g && byId(g)) return openSetup(g, true);
+  if (g) history.replaceState(null, "", BASE);
+  pick = null;
+  show("view-home");
+}
 function route() {
   const c = cleanCode(decodeURIComponent(location.hash.slice(1)));
   if (location.hash.length > 1 && validCode(c)) {
@@ -1183,7 +1254,7 @@ function route() {
       show("view-play");
       return renderPlay();
     }
-    show("view-home");
+    routePath();
   }
 }
 window.addEventListener("hashchange", route);

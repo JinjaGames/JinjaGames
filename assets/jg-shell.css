@@ -1,0 +1,205 @@
+/* JinjaGames web uygulamaları: ortak üst çubuk parçaları ve onay paneli.
+   JinjaQuiz'in düzeni örnek alındı; Quiz, MiniGames, Football, Astro, Peer ve BaneBender aynı dosyayı kullanır.
+
+   Düzen (soldan sağa):
+     [ .jg-back ] [ uygulama markası ] [ bölüm bağlantıları … ]      [ uygulamaya özel düğmeler ] [ ses ] [ tema ] [ dil ] [ hesap ]
+   - .jg-back: uygulamanın ana sayfasında JinjaGames'e, alt sayfalarda uygulamanın ana sayfasına döner.
+   - Sağdaki sıra her uygulamada aynıdır; uygulamada olmayan düğme yalnızca atlanır.
+   - Telefonda hesap düğmesinin adı gizlenir (yalnız simge), düğmeler biraz küçülür; marka gerekirse kısalır, hiçbir şey üst üste binmez.
+
+   Renkler uygulamanın kendi paletinden gelir: --jg-bg, --jg-surface, --jg-surface-2, --jg-line, --jg-ink, --jg-muted,
+   --jg-accent, --jg-accent-ink, --jg-danger. Tanımlanmamışsa JinjaQuiz'in değişken adlarına, onlar da yoksa koyu varsayılana düşer. */
+
+.jg-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 38px;
+  padding: 0 10px 0 6px;
+  border-radius: 999px;
+  border: 1px solid var(--jg-line, var(--line, #2e2e38));
+  color: var(--jg-muted, var(--muted, #9b98a5));
+  text-decoration: none;
+  flex: none;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.jg-back:hover {
+  color: var(--jg-ink, var(--ink, #f5f2ed));
+  background: var(--jg-surface-2, var(--s2, #1d1d24));
+}
+.jg-back svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.jg-back img {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+/* sağ grup: uygulamaya özel düğmeler → ses → tema → dil → hesap */
+.jg-end {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+.jg-btn {
+  flex: none;
+  width: 38px;
+  min-width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 999px;
+  display: inline-grid;
+  place-items: center;
+  background: var(--jg-surface-2, var(--s2, #1d1d24));
+  border: 1px solid var(--jg-line, var(--line, #2e2e38));
+  color: var(--jg-ink, var(--ink, #f5f2ed));
+  box-shadow: none;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, transform 0.15s;
+}
+.jg-btn:hover {
+  border-color: var(--jg-accent, var(--accent, #ff5b3a));
+  transform: none;
+}
+.jg-btn svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.jg-btn.jg-lang {
+  width: auto;
+  min-width: 40px;
+  padding: 0 10px;
+  font: 800 12px/1 var(--jg-font, inherit);
+  letter-spacing: 0.06em;
+}
+/* hesap: simge + ad (telefonda yalnız simge) */
+.jg-me {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  max-width: 220px;
+  padding: 0 14px 0 3px;
+  border-radius: 999px;
+  background: var(--jg-surface-2, var(--s2, #1d1d24));
+  border: 1px solid var(--jg-line, var(--line, #2e2e38));
+  color: var(--jg-ink, var(--ink, #f5f2ed));
+  font-weight: 700;
+  font-size: 14px;
+  box-shadow: none;
+  cursor: pointer;
+  min-width: 0;
+}
+.jg-me:hover {
+  border-color: var(--jg-accent, var(--accent, #ff5b3a));
+  transform: none;
+}
+.jg-me > .jg-me-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+/* marka: alan daralırsa kısalır, düğmelerin altına girmez */
+.jg-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 0 1 auto;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .jg-end { gap: 6px; }
+  .jg-back { height: 36px; padding: 0 7px 0 3px; }
+  .jg-back img { width: 18px; height: 18px; }
+  .jg-btn { width: 36px; min-width: 36px; height: 36px; }
+  .jg-btn.jg-lang { min-width: 36px; padding: 0 7px; }
+  .jg-me { height: 38px; padding: 0 3px; max-width: none; }
+  .jg-me > .jg-me-name { display: none; }
+}
+
+/* ---------- onay paneli ("emin misin?") — JinjaQuiz'in panelleriyle aynı görünüm ---------- */
+dialog.jg-ask {
+  width: min(440px, calc(100vw - 24px));
+  max-height: min(88dvh, 640px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--jg-line, var(--line, #2e2e38));
+  border-radius: 22px;
+  background: var(--jg-surface, var(--s1, #15151a));
+  color: var(--jg-ink, var(--ink, #f5f2ed));
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.7);
+  overflow: hidden;
+}
+dialog.jg-ask[open] { animation: jg-ask-in 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+dialog.jg-ask::backdrop { background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+@keyframes jg-ask-in { from { opacity: 0; transform: translateY(14px) scale(0.98); } }
+.jg-ask-in { display: grid; gap: 14px; padding: 22px; }
+.jg-ask-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+.jg-ask-head h2 {
+  margin: 0;
+  font-family: var(--jg-display, "Barlow Condensed", "Arial Narrow", sans-serif);
+  font-weight: 800;
+  font-size: 28px;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  overflow-wrap: anywhere;
+}
+.jg-ask-x {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  margin: -6px -6px 0 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--jg-muted, var(--muted, #9b98a5));
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.jg-ask-x:hover { background: var(--jg-surface-2, var(--s2, #1d1d24)); color: var(--jg-ink, var(--ink, #f5f2ed)); }
+.jg-ask-x svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.jg-ask-text { margin: 0; color: var(--jg-muted, var(--muted, #9b98a5)); font-size: 15px; line-height: 1.5; overflow-wrap: anywhere; }
+.jg-ask-foot { display: flex; gap: 10px; margin-top: 6px; }
+.jg-ask-foot button {
+  flex: 1;
+  min-height: 46px;
+  padding: 0 16px;
+  border-radius: 12px;
+  border: 1px solid var(--jg-line, var(--line, #2e2e38));
+  font: 700 15px var(--jg-font, inherit);
+  cursor: pointer;
+  transition: filter 0.15s, transform 0.15s;
+}
+.jg-ask-foot button:active { transform: scale(0.98); }
+.jg-ask-no { background: var(--jg-surface-2, var(--s2, #1d1d24)); color: var(--jg-ink, var(--ink, #f5f2ed)); }
+.jg-ask-yes { background: var(--jg-accent, var(--accent, #ff5b3a)); color: var(--jg-accent-ink, var(--accent-ink, #1a0803)); border-color: transparent !important; }
+.jg-ask-yes.danger { background: var(--jg-danger, var(--bad, #ff4d5e)); color: #1b0306; }
+.jg-ask-yes:hover { filter: brightness(1.08); }
+@media (prefers-reduced-motion: reduce) {
+  dialog.jg-ask[open] { animation: none; }
+  .jg-btn, .jg-me, .jg-back { transition: none; }
+}

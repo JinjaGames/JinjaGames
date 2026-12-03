@@ -24,7 +24,9 @@
 <link rel="stylesheet" href="../assets/fonts.css?v=20261012d" />
 <link rel="stylesheet" href="../quiz/assets/fonts.css?v=ccbedb6f" />
 <script src="boot.js?v=2"></script>
-<link rel="stylesheet" href="mg.css?v=11" />
+<link rel="stylesheet" href="mg.css?v=14" />
+<link rel="stylesheet" href="/assets/jg-shell.css?v=1" />
+<script src="/assets/jg-shell.js?v=1" defer></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"JinjaMiniGames","url":"https://jinjagames.com/minigames/","applicationCategory":"GameApplication","operatingSystem":"Any","inLanguage":["en","tr"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"JinjaGames","url":"https://jinjagames.com/"}}
 </script>
@@ -34,23 +36,19 @@
 
 <header class="top" id="top">
   <div class="top-in">
-    <a class="brand" href="/" aria-label="JinjaGames">
-      <img class="brand-logo" src="../brand-mark.png" alt="" width="30" height="30" />
-      <span class="brand-name">JinjaGames</span>
-    </a>
-    <span class="slash" aria-hidden="true">/</span>
-    <a class="product" href="./" aria-label="JinjaMiniGames"><img src="/assets/img/apps/jinjaminigames.svg" alt="" width="30" height="30"><span class="wm"><b>Jinja</b><i>Mini</i><b>Games</b></span></a>
-    <div class="top-end">
-      <button class="acctbtn" id="btn-acct" type="button" data-i18n-attr="aria-label:account,title:account"><span class="av" id="acct-av"></span><span class="acct-lbl" id="acct-lbl" data-i18n="signIn">Sign in</span></button>
-      <button class="langbtn" id="btn-lang" type="button" data-i18n-attr="aria-label:langSwitch,title:langSwitch"><span id="lang-cur">EN</span></button>
-      <button class="iconbtn" id="btn-sfx" type="button" data-i18n-attr="aria-label:sfxSwitch,title:sfxSwitch">
+    <a class="jg-back" id="jg-back" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg><img src="/favicon-j-shuriken-32.png" width="20" height="20" alt=""></a>
+    <a class="product jg-brand" href="./" aria-label="JinjaMiniGames"><img src="/assets/img/apps/jinjaminigames.svg" alt="" width="30" height="30"><span class="wm"><b>Jinja</b><i>Mini</i><b>Games</b></span></a>
+    <div class="top-end jg-end">
+      <button class="jg-btn" id="btn-sfx" type="button" data-i18n-attr="aria-label:sfxSwitch,title:sfxSwitch">
         <svg class="ic-snd-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.5a8 8 0 0 1 0 11"/></svg>
         <svg class="ic-snd-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
       </button>
-      <button class="iconbtn" id="btn-theme" type="button" data-i18n-attr="aria-label:themeSwitch,title:themeSwitch">
+      <button class="jg-btn" id="btn-theme" type="button" data-i18n-attr="aria-label:themeSwitch,title:themeSwitch">
         <svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
         <svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2 12h2.4M19.6 12H22M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/></svg>
       </button>
+      <button class="jg-btn jg-lang" id="btn-lang" type="button" data-i18n-attr="aria-label:langSwitch,title:langSwitch"><span id="lang-cur">EN</span></button>
+      <button class="jg-me" id="btn-acct" type="button" data-i18n-attr="aria-label:account,title:account"><span class="av" id="acct-av"></span><span class="jg-me-name" id="acct-lbl" data-i18n="signIn">Sign in</span></button>
     </div>
   </div>
 </header>
@@ -63,7 +61,7 @@
     <div class="hero-txt">
       <h1 data-i18n="h1">Game night with friends, in the browser.</h1>
       <p class="lead" data-i18n="lead">Pick a game, open a lobby and send the code.</p>
-      <div class="live" id="live" aria-hidden="true"></div>
+      <div class="t3" id="t3"></div>
     </div>
     <div class="hero-side">
       <form class="joinbar" id="join-form" autocomplete="off">
@@ -240,14 +238,6 @@
   </div>
 </dialog>
 
-<dialog id="ask" class="ask" aria-labelledby="ask-title">
-  <div class="dlg">
-    <h2 id="ask-title"></h2>
-    <p id="ask-text"></p>
-    <div class="actions"><button class="btn p" id="ask-no" type="button" data-i18n="stay">Stay</button><button class="btn" id="ask-yes" type="button"></button></div>
-  </div>
-</dialog>
-
 <dialog id="pick" aria-labelledby="pick-title">
   <div class="dlg">
     <div class="card-head"><h2 id="pick-title" data-i18n="pickGame">Pick a game</h2>
@@ -299,6 +289,6 @@
 </dialog>
 
 <div id="toasts" class="toasts" aria-live="polite" role="status"></div>
-<script type="module" src="js/app.js?v=11"></script>
+<script type="module" src="js/app.js?v=14"></script>
 </body>
 </html>

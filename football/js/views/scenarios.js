@@ -26,7 +26,7 @@ export async function render(app) {
       { actions: [s.id !== act?.id ? h('button', { class: 'btn sm', onclick: () => { store.setActive(s.id); draw(); } }, t('Aktif yap')) : null,
         h('button', { class: 'btn sm', onclick: () => copyShareLink(s) }, t('Bağlantı kopyala')),
         h('span', { class: 'dim', style: 'font-size:12px' }, fmtDate(new Date(s.created).toISOString())),
-        h('button', { class: 'btn sm ghost', onclick: () => { if (confirm(t('“{name}” silinsin mi?', { name: s.name }))) { store.remove(s.id); draw(); } } }, t('Sil'))] }))) : emptyState(t('Henüz senaryo yok'), t('Bir lig sezonunda skor değiştirdiğinde senaryo otomatik oluşur. Senaryolar bu sekme açık kaldıkça durur.'), h('a', { class: 'btn primary', href: u('/lig') }, t('Lig & Sezon’a git'))));
+        h('button', { class: 'btn sm ghost', onclick: async () => { if (await (window.JG ? window.JG.ask({ title: t('“{name}” silinsin mi?', { name: s.name }), ok: t('Sil'), cancel: t('Vazgeç') }) : Promise.resolve(confirm(t('“{name}” silinsin mi?', { name: s.name }))))) { store.remove(s.id); draw(); } } }, t('Sil'))] }))) : emptyState(t('Henüz senaryo yok'), t('Bir lig sezonunda skor değiştirdiğinde senaryo otomatik oluşur. Senaryolar bu sekme açık kaldıkça durur.'), h('a', { class: 'btn primary', href: u('/lig') }, t('Lig & Sezon’a git'))));
   };
   draw();
 }

@@ -2085,35 +2085,7 @@ body:has(.dock) #toast {
   }
 }
 
-/* JinjaGames'e dönüş (sitenin diğer uygulamalarıyla aynı düğme) */
-.jg-back {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  height: 38px;
-  padding: 0 10px 0 6px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  color: var(--muted);
-  text-decoration: none;
-  flex: none;
-  background: transparent;
-  font: inherit;
-  cursor: pointer;
-}
-.jg-back:hover {
-  color: var(--ink);
-  background: var(--s2);
-}
-.jg-back svg {
-  width: 18px;
-  height: 18px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
+/* JinjaGames'e dönüş: sitenin diğer uygulamalarıyla aynı düğme, ortak dosyada (/assets/jg-shell.css) */
 .jg-back + .brand {
   margin-right: auto;
 }

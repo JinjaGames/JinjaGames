@@ -53,7 +53,12 @@ button,input,select,textarea{font:inherit;color:inherit}
 .iconbtn:hover,.langbtn:hover{color:var(--ink);border-color:var(--ink-3)}
 .iconbtn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .ic-sun{display:none}html[data-theme="dark"] .ic-sun{display:block}html[data-theme="dark"] .ic-moon{display:none}
-@media(max-width:560px){.brand-name{display:none}.slash{display:none}}
+/* sağdaki düğmeler ve geri düğmesi ortak parçadır (assets/jg-shell.css); renkleri buradan gelir */
+:root{--jg-surface:var(--surface);--jg-surface-2:var(--surface-2);--jg-line:var(--line-2);--jg-ink:var(--ink);--jg-muted:var(--ink-2);--jg-accent:var(--brand);--jg-accent-ink:var(--on-brand);--jg-danger:var(--err);--jg-display:var(--f-display);--jg-font:var(--f-body)}
+.jg-ask-head h2{font-weight:700;font-size:24px;letter-spacing:-.03em}
+.jg-ask-yes.danger{color:var(--on-brand)}
+@media(max-width:560px){.top-in{gap:8px;padding:0 12px}}
+@media(max-width:380px){.product img{display:none}}
 
 /* hero */
 .hero{padding:34px 0 20px}
