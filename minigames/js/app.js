@@ -86,7 +86,7 @@ function updBack() {
 const iconEl = (G) => { const e = h("span.gic", { style: `--g:${G.accent}` }); e.innerHTML = art(G.id); return e; };
 // Oyun kutusu kartı: renkli kapak + ad + kısa açıklama + kişi sayısı
 /* ---------- kapaklar: gerçek tahtada kendi kendine oynanan kısa bir oyun ---------- */
-const COVER_AUTO = { drop: 22, triad: 14, dama: 46, boxes: 36, flip: 44, pits: 24, five: 40, isle: 22, nim: 12 };
+const COVER_AUTO = { drop: 22, triad: 14, dama: 46, boxes: 36, flip: 44, pits: 24, five: 40, isle: 22, nim: 12, morris: 40, pig: 26 };
 const coverCache = new Map();
 function coverFrames(id) {
   if (coverCache.has(id)) return coverCache.get(id);
@@ -794,6 +794,8 @@ function moveSound(id, a, b, m) {
     case "pits": sfx("sow", b.path?.length || 3); if (b.cap) setTimeout(() => sfx("capture"), 90 * Math.min(12, b.path?.length || 3)); break;
     case "nim": sfx("take", b.last?.n || 1); break;
     case "isle": sfx("step"); break;
+    case "morris": sfx(b.last?.x >= 0 ? "capture" : b.last?.f >= 0 ? "slide" : "stone"); if (b.rm) setTimeout(() => sfx("box"), 160); break;
+    case "pig": if (b.last?.t === "hold") sfx("box"); else { sfx("take", 3); if (b.last?.t === "bust") setTimeout(() => sfx("vanish"), 260); } break;
     case "fleet":
       if (m?.t === "fire") sfx("fire");
       else if (m?.t === "ready") sfx("ready");

@@ -4375,6 +4375,10 @@ button.pfQ:hover { background: var(--s2); }
 .pzCardTxt small .ic { width: 13px; height: 13px; color: var(--c); flex: none; }
 .pzCardTxt small span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hm-rail.pz .hm-track .pzCard { flex: none; width: 280px; }
+.pzCardSolved { color: var(--muted); font-size: 12px; display: flex; align-items: center; gap: 5px; min-width: 0; }
+.pzCardSolved .ic { width: 12px; height: 12px; color: var(--c); flex: none; }
+.pzSolved { display: inline-flex; align-items: center; gap: 6px; margin: 2px auto 14px; padding: 5px 12px; border-radius: 99px; background: hsl(var(--h) 85% 60% / 0.14); color: var(--ink); font-size: 13px; font-weight: 700; }
+.pzSolved .ic { width: 14px; height: 14px; color: hsl(var(--h) 85% 62%); flex: none; }
 
 /* üç sütun: geniş ekranda solda ilerleme, sağda diğer testler ve quizler */
 .pzWrap { --c: hsl(var(--h) 85% 62%); display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: start; padding: 8px 0 48px; }

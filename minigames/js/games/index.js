@@ -8,6 +8,8 @@ import nim from "./nim.js";
 import fleet from "./fleet.js";
 import five from "./five.js";
 import isle from "./isle.js";
+import morris from "./morris.js";
+import pig from "./pig.js";
 
-export const GAMES = [fleet, drop, triad, dama, boxes, flip, pits, five, isle, nim];
+export const GAMES = [fleet, drop, triad, dama, boxes, flip, pits, five, isle, nim, morris, pig];
 export const byId = (id) => GAMES.find((g) => g.id === id) || null;

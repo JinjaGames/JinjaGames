@@ -10,6 +10,7 @@ export const AXES = [
   { id: "a", lo: ["Konfor", "Comfort"], hi: ["Macera", "Adventure"] },
 ];
 import { MORE } from "./persona-more.js?v=8cceee55";
+import { NEW } from "./persona-new.js?v=4cc509f1";
 const o = (tr, en, w) => [tr, en, w];
 const BASE = [
   {
@@ -806,5 +807,5 @@ export function personaResult(t, answers) {
   return { axes, ranked, sum };
 }
 
-// İlk on test elle yazıldı; geri kalanı persona-more.js'te.
-export const PERSONAS = [...BASE, ...MORE];
+// İlk on test elle yazıldı; geri kalanı persona-more.js ve persona-new.js'te.
+export const PERSONAS = [...BASE, ...MORE, ...NEW];

@@ -1,10 +1,10 @@
 // TR / EN metinler. Site kuralı: metinlerde uzun tire yok.
 export const DICT = {
   tr: {
-    title: "JinjaMiniGames | Arkadaşınla 10 mini oyun",
+    title: "JinjaMiniGames | Arkadaşınla 12 mini oyun",
     skip: "İçeriğe geç", langSwitch: "Dili değiştir (TR / EN)", themeSwitch: "Açık / koyu tema", close: "Kapat",
     eyebrow: "Web · iki kişilik · kurulum yok",
-    h1: "Arkadaşınla karşılıklı 10 mini oyun.",
+    h1: "Arkadaşınla karşılıklı 12 mini oyun.",
     lead: "Bir oyun seç, odayı kur, kodu arkadaşına gönder. Hamleler iki tarayıcı arasında doğrudan gider; hesap yok, sunucu yok. İstersen aynı cihazda sırayla da oynayabilirsiniz.",
     chip1: "Çevrimiçi lobiler ya da aynı cihaz", chip2: "Hesap yok, reklam yok", chip3: "Telefonda da rahat",
     joinTitle: "Bir oda koduna mı sahipsin?", joinPh: "ör. K7QM2", joinGo: "Katıl",
@@ -33,10 +33,10 @@ export const DICT = {
     defName: "Oyuncu", guestName: "Misafir", p1: "Oyuncu 1", p2: "Oyuncu 2",
   },
   en: {
-    title: "JinjaMiniGames | 10 mini games to play with a friend",
+    title: "JinjaMiniGames | 12 mini games to play with a friend",
     skip: "Skip to content", langSwitch: "Switch language (TR / EN)", themeSwitch: "Light / dark theme", close: "Close",
     eyebrow: "Web · two players · nothing to install",
-    h1: "10 head to head mini games for you and a friend.",
+    h1: "12 head to head mini games for you and a friend.",
     lead: "Pick a game, open a room and send the code to a friend. Moves travel directly between the two browsers; no account, no server. You can also take turns on one device.",
     chip1: "Online or on one device", chip2: "No account, no ads", chip3: "Comfortable on phones",
     joinTitle: "Got a room code?", joinPh: "e.g. K7QM2", joinGo: "Join",
@@ -89,9 +89,9 @@ export function applyI18n(rootEl = document) {
 
 // Lobi, hesap ve çok oyunculu ekran metinleri
 Object.assign(DICT.tr, {
-  title: "JinjaMiniGames | Arkadaşlarınla 10 mini oyun",
+  title: "JinjaMiniGames | Arkadaşlarınla 12 mini oyun",
   eyebrow: "Web · 2-4 kişi · kurulum yok",
-  h1: "Arkadaşlarınla karşılıklı 10 mini oyun.",
+  h1: "Arkadaşlarınla karşılıklı 12 mini oyun.",
   lead: "Bir oyun seç, 2 ile 4 kişilik bir lobi kur, kodu gönder ya da herkese açık bir lobiye katıl. Hamleler tarayıcılar arasında doğrudan gider. İstersen aynı cihazda sırayla da oynayabilirsiniz.",
   chip2: "Hesap isteğe bağlı, reklam yok",
   account: "Hesap", signIn: "Giriş", signOut: "Çıkış yap",
@@ -124,9 +124,9 @@ Object.assign(DICT.tr, {
   how3: "2 kişilik oyunlarda fazlası sırayla izler; kazanan kalır, sıradaki girer. Skor lobi kapanana kadar tutulur.",
 });
 Object.assign(DICT.en, {
-  title: "JinjaMiniGames | 10 mini games to play with friends",
+  title: "JinjaMiniGames | 12 mini games to play with friends",
   eyebrow: "Web · 2-4 players · nothing to install",
-  h1: "10 head to head mini games for you and your friends.",
+  h1: "12 head to head mini games for you and your friends.",
   lead: "Pick a game, open a lobby for 2 to 4 players and send the code, or join a public lobby. Moves travel directly between the browsers. You can also take turns on one device.",
   chip2: "Account optional, no ads",
   account: "Account", signIn: "Sign in", signOut: "Sign out",
@@ -159,8 +159,8 @@ Object.assign(DICT.en, {
 });
 
 // Oyun kutusu arayüzü
-Object.assign(DICT.tr, { turnBadge: "Sıra", peekBoard: "Tahtaya bak", h1: "Arkadaşlarınla oyun gecesi, tarayıcıda.", lead: "10 mini oyun, 2 ile 4 kişilik lobiler. Bir oyun seç, lobiyi kur, kodu gönder ya da açık bir lobiye katıl. Hamleler tarayıcılar arasında doğrudan gider; istersen aynı cihazda sırayla da oynarsınız." });
-Object.assign(DICT.en, { turnBadge: "Turn", peekBoard: "See the board", h1: "Game night with friends, in the browser.", lead: "10 mini games, lobbies for 2 to 4 players. Pick a game, open a lobby, send the code or join an open one. Moves travel directly between the browsers; you can also take turns on one device." });
+Object.assign(DICT.tr, { turnBadge: "Sıra", peekBoard: "Tahtaya bak", h1: "Arkadaşlarınla oyun gecesi, tarayıcıda.", lead: "12 mini oyun, 2 ile 4 kişilik lobiler. Bir oyun seç, lobiyi kur, kodu gönder ya da açık bir lobiye katıl. Hamleler tarayıcılar arasında doğrudan gider; istersen aynı cihazda sırayla da oynarsınız." });
+Object.assign(DICT.en, { turnBadge: "Turn", peekBoard: "See the board", h1: "Game night with friends, in the browser.", lead: "12 mini games, lobbies for 2 to 4 players. Pick a game, open a lobby, send the code or join an open one. Moves travel directly between the browsers; you can also take turns on one device." });
 
 // Profil, nasıl oynanır, çıkış onayı
 Object.assign(DICT.tr, {
@@ -174,7 +174,7 @@ Object.assign(DICT.tr, {
   howTo: "Nasıl oynanır?", stepOf: "Adım {n} / {m}", prev: "Önceki", next: "Sonraki", stay: "Kal", backJG: "JinjaGames ana sayfasına dön", backApp: "JinjaMiniGames ana sayfasına dön",
   kickTitle: "Oyuncuyu çıkar", leaveGameConfirm: "Oyun sürüyor. Çıkarsan bu oyunu bırakmış olursun.", leaveLobbyConfirm: "Lobiden çıkmak istediğine emin misin?",
   leaveConfirm: "Oyun sürüyor. Çıkarsan bu oyun kaybolur.",
-  lead: "10 klasik oyun: Amiral Battı, Dört Bir Arada, Kaybolan XOX, Dama, Çevirmece, Mangala ve dahası. 2 ile 4 kişilik lobi kur, kodu gönder ya da açık bir lobiye katıl; istersen aynı cihazda sırayla oynayın.",
+  lead: "12 klasik oyun: Amiral Battı, Dört Bir Arada, Kaybolan XOX, Dama, Çevirmece, Mangala, Dokuz Taş, Açgözlü Zar ve dahası. 2 ile 4 kişilik lobi kur, kodu gönder ya da açık bir lobiye katıl; istersen aynı cihazda sırayla oynayın.",
 });
 Object.assign(DICT.en, {
   profile: "Profile", photoUp: "Upload a photo", photoRm: "Remove photo", photoFail: "That photo could not be used. Try another image.",
@@ -187,5 +187,5 @@ Object.assign(DICT.en, {
   howTo: "How to play", stepOf: "Step {n} of {m}", prev: "Previous", next: "Next", stay: "Stay", backJG: "Back to JinjaGames", backApp: "Back to JinjaMiniGames home",
   kickTitle: "Remove player", leaveGameConfirm: "A game is in progress. Leaving abandons it.", leaveLobbyConfirm: "Are you sure you want to leave the lobby?",
   leaveConfirm: "A game is in progress. Leaving loses it.",
-  lead: "10 classic games: Sea Battle, Four in a Row, Vanishing Tic-Tac-Toe, Turkish Draughts, Reversi, Mancala and more. Open a lobby for 2 to 4 players, send the code or join an open one; or take turns on one device.",
+  lead: "12 classic games: Sea Battle, Four in a Row, Vanishing Tic-Tac-Toe, Turkish Draughts, Reversi, Mancala, Nine Men's Morris, Greedy Dice and more. Open a lobby for 2 to 4 players, send the code or join an open one; or take turns on one device.",
 });

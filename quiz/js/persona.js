@@ -2,14 +2,14 @@
 // İçerik iki dilli yazıldığı için seçili dilde doğrudan çizilir ([data-noi18n]); arayüz metinleri i18n sözlüğünden.
 // Görseller: Google Noto hareketli emojileri (fonts.gstatic.com, CC BY 4.0); yüklenemezse düz emoji kalır.
 // Soru ekranında hiçbir şey yer değiştirmez: görsel, soru ve şık kutularının ölçüleri sabittir.
-import { AXES, PERSONAS, personaResult } from "./persona-data.js?v=d282dd1d";
-import { LANG } from "./i18n.js?v=9add520b";
+import { AXES, PERSONAS, personaResult } from "./persona-data.js?v=f245a828";
+import { LANG } from "./i18n.js?v=a15e7891";
 import { sfx } from "./sfx.js?v=6879311b";
 import { app, esc, ic, sheet, sheetBody, store, toast } from "./ui.js?v=e99683d4";
-import { pushScreen, render, screen, setScreen } from "./main.js?v=49b69809";
-import { allLists, cover } from "./home.js?v=1f1b630c";
-import { plays } from "./plays.js?v=1cb9ce5a";
-import { confetti } from "./results.js?v=429e923d";
+import { pushScreen, render, screen, setScreen } from "./main.js?v=2cb20434";
+import { allLists, cover } from "./home.js?v=50cbe9d3";
+import { countPlay, onPlays, players, plays, playsLoaded } from "./plays.js?v=1cb9ce5a";
+import { confetti } from "./results.js?v=a8639bcb";
 import { openShare, setShareDeps, setShareLang } from "./persona-share.js?v=801da96e";
 
 export let pz = null; // { t, at, ans, phase: "intro" | "q" | "done", fresh }
@@ -29,6 +29,19 @@ document.addEventListener("error", (ev) => {
   if (img?.tagName === "IMG" && img.parentElement?.classList.contains("pzA")) img.replaceWith(Object.assign(document.createElement("b"), { textContent: img.dataset.e || "" }));
 }, true);
 
+// ---------- kaç kişi çözdü ----------
+// Bitirilen her test, quizlerle aynı sunucusuz sayaca "pz-<test>" anahtarıyla yazılır (plays.js);
+// gösterilen sayı testi bitiren farklı kişi sayısıdır.
+const pzKey = (id) => "pz-" + id;
+/** "N kişi çözdü" satırı (sayılar henüz gelmediyse boş). */
+export const solvedHtml = (t, cls = "pzSolved") => {
+  if (!playsLoaded()) return "";
+  const n = players(pzKey(t.id));
+  return `<span class="${cls}">${ic("users")}<span>${n ? `${n.toLocaleString("tr")} kişi çözdü` : "İlk çözen sen ol"}</span></span>`;
+};
+// sayılar gelince açık giriş ekranı güncellensin (soru ekranı yeniden çizilmez)
+onPlays(() => { if (screen === "persona" && pz?.phase === "intro") render(); });
+
 /** Bu tarayıcıda en son çıkan sonuç (kartta "Sonucun: …" olarak görünür). */
 export const lastPersona = (id) => {
   const r = store.get("jqPersona", {})[id];
@@ -40,7 +53,7 @@ export function personaCard(t, k = 0) {
   const last = lastPersona(t.id);
   return `<button class="pzCard" data-persona="${esc(t.id)}" style="--i:${Math.min(k, 20)};--h:${t.hue}">
     <span class="pzCardArt">${anim(t.emoji, 40)}</span>
-    <span class="pzCardTxt"><b data-noi18n>${esc(L(t.name))}</b><small>${last ? `${ic("check")}Sonucun: ${N(`${last.e} ${L(last.n)}`)}` : "10 soru · tek kişilik"}</small></span>
+    <span class="pzCardTxt"><b data-noi18n>${esc(L(t.name))}</b><small>${last ? `${ic("check")}Sonucun: ${N(`${last.e} ${L(last.n)}`)}` : "10 soru · tek kişilik"}</small>${solvedHtml(t, "pzCardSolved")}</span>
   </button>`;
 }
 export const personaGrid = () => `<div class="pzGrid">${PERSONAS.map(personaCard).join("")}</div>`;
@@ -76,6 +89,7 @@ export function personaAct(a, v) {
         const all = store.get("jqPersona", {});
         all[pz.t.id] = { i: res.ranked[0].i, at: Date.now() };
         store.set("jqPersona", all);
+        countPlay(pzKey(pz.t.id));
         sfx("go");
         scrollTo({ top: 0 });
       }
@@ -143,6 +157,7 @@ export function renderPersona() {
       ${anim(t.emoji, 120, "float")}
       <h1 data-noi18n>${esc(L(t.name))}</h1>
       <p data-noi18n>${esc(L(t.intro))}</p>
+      ${solvedHtml(t)}
       <ul class="pzRules">
         <li>${ic("circle-help")}<span>10 soru, her soruda 4 şık</span></li>
         <li>${ic("sliders-horizontal")}<span>Her cevap sonucu değiştirir: tek bir şık bile farklıysa eksenlerin ve eşleşme oranların değişir</span></li>

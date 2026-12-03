@@ -106,6 +106,25 @@ export const SLIDES = {
       seq: [[{ r: 2, n: 1 }, 0], [{ r: 3, n: 1 }, 1]] },
     { tr: "3 ya da 4 kişiyle de oynanır; her turda taş dizilişi değişir.", en: "Also for 3 or 4 players; the layout changes every round.", n: 3, auto: 12 },
   ],
+  morris: [
+    { tr: "Önce sırayla dokuz taşını boş noktalara yerleştirin.", en: "First take turns placing your nine stones on empty points.",
+      seq: [[{ i: 0 }, 0], [{ i: 9 }, 1], [{ i: 2 }, 0], [{ i: 17 }, 1]] },
+    { tr: "Bir çizgide üç taşını dizersen değirmen kurarsın ve rakibin bir taşını alırsın.", en: "Line up three on a line to make a mill and take one of your opponent's stones.",
+      pre: [[{ i: 0 }, 0], [{ i: 9 }, 1], [{ i: 2 }, 0], [{ i: 17 }, 1]], seq: [[{ i: 1 }, 0], [{ x: 9 }, 0]] },
+    { tr: "Taşlar bitince bir taşını çizgi boyunca komşu boş noktaya kaydır. Değirmeni açıp yeniden kapatmak da yeni bir taş alır.", en: "Once all stones are down, slide one along a line to a free neighbour. Opening and closing a mill again takes another stone.",
+      setup: (G) => { const s = G.init(1, 0); s.hand = [0, 0]; s.b = Array(24).fill(-1); [0, 1, 2, 11, 20].forEach((i) => (s.b[i] = 0)); [9, 17, 5, 13, 22].forEach((i) => (s.b[i] = 1)); return s; },
+      seq: [[{ f: 2, i: 3 }, 0], [{ f: 13, i: 12 }, 1], [{ f: 3, i: 2 }, 0], [{ x: 12 }, 0]] },
+    { tr: "Üç taşı kalan uçabilir. Taşı ikiye inen ya da oynayacak hamlesi kalmayan kaybeder.", en: "With three stones left you may fly anywhere. Drop to two, or have no move, and you lose.", auto: 40 },
+  ],
+  pig: [
+    { tr: "Sıran gelince zar at. Gelen sayılar turun kumbarasında birikir.", en: "Roll on your turn. The numbers pile up in this turn's pot.",
+      setup: (G) => G.init(3, 0), seq: [[{ t: "roll" }, 0], [{ t: "roll" }, 0], [{ t: "roll" }, 0]] },
+    { tr: "\"Yeter\" dersen kumbara hanene yazılır ve sıra rakibe geçer.", en: "Say \"Bank\" and the pot goes to your score; the turn passes.",
+      setup: (G) => G.init(2, 0), seq: [[{ t: "roll" }, 0], [{ t: "roll" }, 0], [{ t: "hold" }, 0]] },
+    { tr: "1 gelirse o turun kumbarası yanar. Ne zaman duracağını iyi seç!", en: "Roll a 1 and the pot is lost. Choose wisely when to stop!",
+      setup: (G) => G.init(13, 0), seq: [[{ t: "roll" }, 0], [{ t: "roll" }, 0]] },
+    { tr: "2 ile 4 kişi oynanır; 50 puana ilk ulaşan kazanır.", en: "For 2 to 4 players; first to 50 wins.", n: 3, auto: 30 },
+  ],
 };
 
 // Gösterimde rastgele hamle seçerken denenecek hamleler

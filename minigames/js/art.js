@@ -74,6 +74,18 @@ const ART = {
     }
     return s + disc(28.5, 63, 6, R) + disc(91.5, 19, 6, B) + `<path d="M36 56l12-10" stroke="${K}" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 6"/>`;
   },
+  morris: () => {
+    let s = `<rect x="20" y="4" width="80" height="78" rx="6" fill="#F3D9A6" ${sw}/>`;
+    s += `<g fill="none" stroke="${K}" stroke-width="2"><rect x="28" y="12" width="64" height="62"/><rect x="40" y="23" width="40" height="40"/><rect x="51" y="33" width="18" height="20"/><path d="M60 12v21M60 53v21M28 43h23M69 43h23"/></g>`;
+    s += `<path d="M28 12h64" stroke="${Y}" stroke-width="3" stroke-linecap="round" opacity=".9"/>` + disc(28, 12, 5.5, R) + disc(60, 12, 5.5, R) + disc(92, 12, 5.5, R);
+    return s + disc(80, 63, 5.5, B) + disc(40, 43, 5.5, B) + disc(69, 53, 5.5, B);
+  },
+  pig: () => {
+    const pip = (x, y) => `<circle cx="${x}" cy="${y}" r="3" fill="${K}"/>`;
+    let s = `<g transform="rotate(-14 44 46)"><rect x="22" y="24" width="44" height="44" rx="10" fill="${W}" ${sw}/>${pip(33, 35)}${pip(55, 35)}${pip(44, 46)}${pip(33, 57)}${pip(55, 57)}</g>`;
+    s += `<g transform="rotate(10 84 34)"><rect x="66" y="16" width="36" height="36" rx="8" fill="${Y}" ${sw}/>${pip(84, 34)}</g>`;
+    return s + `<path d="M74 62h30M74 70h22" stroke="${W}" stroke-width="3" stroke-linecap="round" opacity=".85"/>` + disc(106, 62, 4, R);
+  },
   nim: () => {
     let s = "";
     [[1, 18], [3, 40], [5, 62]].forEach(([n, y]) => { for (let i = 0; i < n; i++) s += disc(60 + (i - (n - 1) / 2) * 17, y, 6.5, W); });

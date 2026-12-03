@@ -916,3 +916,60 @@ html[data-theme="dark"] .t3-table{box-shadow:0 0 0 7px color-mix(in srgb,var(--b
   .t3-sway,.t3:not(.rolled) .t3-cube,.t3-c.pop .t3-m,.t3-c.win .t3-m{animation:none}
   .t3-cube,.t3-stack i{transition:none}
 }
+
+/* ---------- Dokuz Taş ---------- */
+.bd.morris{position:relative;width:min(440px,100%);aspect-ratio:1;border-radius:22px;background:#E9C58E;box-shadow:inset 0 0 0 2px rgba(0,0,0,.18),inset 0 -6px 0 rgba(0,0,0,.08)}
+html[data-theme="dark"] .bd.morris{background:#B98B52}
+.morris .mlines{position:absolute;inset:0}
+.morris .mlines svg{width:100%;height:100%;display:block}
+.morris .mlines path{stroke:rgba(40,24,10,.62);stroke-width:1.3;stroke-linecap:round;fill:none}
+.morris .mp{position:absolute;width:11%;height:11%;transform:translate(-50%,-50%);border-radius:50%!important;display:grid;padding:0;background:transparent!important;border:0!important}
+.morris .mp::before{content:"";position:absolute;inset:36%;border-radius:50%;background:rgba(40,24,10,.7)}
+.morris .mp .pc{position:relative;z-index:1;width:84%;height:84%}
+.morris .mp.tg::before{inset:28%;background:var(--hi);box-shadow:0 0 0 2px rgba(0,0,0,.35)}
+.morris .mp.tg:hover::before{inset:18%}
+.morris .mp.own .pc{box-shadow:0 0 0 3px rgba(255,255,255,.85),inset 0 -3px 0 rgba(0,0,0,.2)}
+.morris .mp.sel .pc{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--brand);animation:nudge 1.4s var(--ease) infinite}
+.morris .mp.prey .pc{animation:shake .9s var(--ease) infinite;outline:3px dashed #fff;outline-offset:2px}
+.morris .mp.mill .pc{box-shadow:0 0 0 3px var(--p3),0 0 14px 2px var(--p3)}
+.morris .mp.last .pc{outline:3px solid var(--hi);outline-offset:1px}
+.morris .pc.ghost{opacity:0}
+.fresh .morris .pc.ghost{animation:capt .6s var(--ease) both;opacity:1}
+.fresh .morris .pc.put{animation:pop .35s var(--spring) both}
+.fresh .morris .pc.slid{animation:slide .42s var(--ease) both;z-index:3}
+.mtray{display:flex;justify-content:space-between;gap:12px;width:min(440px,100%)}
+.mhand{display:flex;gap:3px;flex-wrap:wrap;min-height:18px;opacity:.55;transition:opacity .2s}
+.mhand:last-child{justify-content:flex-end}
+.mhand.on{opacity:1}
+.mhand .pc{width:16px;height:16px;margin:0;border-width:2px}
+
+/* ---------- Açgözlü Zar ---------- */
+.bd.pig{display:flex;flex-direction:column;gap:18px;width:min(460px,100%);padding:18px 16px;border-radius:22px;background:var(--card);border:1px solid var(--edge)}
+.pig .plane{display:grid;gap:8px}
+.pig .lane{--seat:var(--p0);display:grid;grid-template-columns:minmax(0,72px) 1fr 30px;align-items:center;gap:10px;opacity:.7;transition:opacity .2s}
+.pig .lane.p1{--seat:var(--p1)}.pig .lane.p2{--seat:var(--p2)}.pig .lane.p3{--seat:var(--p3)}
+.pig .lane.on,.pig .lane.won{opacity:1}
+.pig .lnm{font:800 13px var(--f-body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pig .ltr{position:relative;height:14px;border-radius:99px;background:var(--paper-2);overflow:hidden;box-shadow:inset 0 0 0 1px var(--edge)}
+.pig .ltr::after{content:"";position:absolute;right:0;top:0;bottom:0;width:3px;background:var(--ink-3);opacity:.5}
+.pig .lfill{position:absolute;left:0;top:0;bottom:0;background:var(--seat);border-radius:99px;transition:width .5s var(--ease)}
+.pig .lpot{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(45deg,var(--seat) 0 5px,transparent 5px 9px);opacity:.6;transition:width .4s var(--ease),left .5s var(--ease)}
+.pig .lsc{font:900 17px var(--f-display);text-align:right}
+.pig .lane.won .lsc{color:var(--seat)}
+.pig .pstage{display:flex;align-items:center;justify-content:center;gap:26px;padding:8px 0}
+.pig .ppot{display:grid;justify-items:center;line-height:1}
+.pig .ppot small{font:800 12px var(--f-body);color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em}
+.pig .ppot b{font:900 44px var(--f-display);color:var(--g)}
+.pig .pstage.bust .ppot b{color:var(--ink-3)}
+.die{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:4px;width:92px;height:92px;padding:13px;border-radius:20px;background:#FFFBF2;border:2.5px solid var(--pc-edge);box-shadow:inset 0 -6px 0 rgba(0,0,0,.12),0 10px 22px -12px var(--drop)}
+.die i{border-radius:50%}
+.die i.on{background:#191517}
+.die.idle{opacity:.35}
+.pstage.bust .die:not(.mini){background:#FFE0DA;border-color:var(--err)}
+.pstage.bust .die:not(.mini) i.on{background:var(--err)}
+.fresh .pig .die.rolled{animation:roll .55s var(--spring) both}
+@keyframes roll{0%{transform:translateY(-40px) rotate(-200deg) scale(.6);opacity:.3}60%{transform:translateY(4px) rotate(12deg) scale(1.06);opacity:1}100%{transform:none}}
+.pig .prolls{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.die.mini{width:28px;height:28px;padding:4px;gap:1px;border-radius:7px;border-width:1.5px;box-shadow:none}
+.die.mini.one{background:#FFE0DA;border-color:var(--err)}
+@media(prefers-reduced-motion:reduce){.fresh .pig .die.rolled,.morris .mp.prey .pc,.morris .mp.sel .pc{animation:none}}
