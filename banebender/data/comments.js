@@ -11,6 +11,13 @@ window.BB_COMMENTS={
  ],
  "board-games": [
   {
+   "id": 100055616,
+   "n": "Sky109_LC",
+   "t": "suggestion: uno skip bo and zombie dice",
+   "d": "2026-12-02",
+   "p": false
+  },
+  {
    "id": 8741978,
    "n": "depravedhavoc",
    "t": "ai is terrible.... its a always best move it can make style of ai no mistakes doesn`t fall for traps, castling doesn`t work. and for hells sake... lol... letters for pieces ? are there not enough clip arts of chess for you?",
@@ -157,9 +164,30 @@ window.BB_COMMENTS={
    "p": false
   },
   {
+   "id": 8600743,
+   "n": "iobiarg",
+   "t": "I would be great if you add some images to the gallery to see your textures and make people more interested in the mod.",
+   "d": "2026-10-25",
+   "p": false
+  },
+  {
    "id": 8534848,
    "n": "softoryce",
    "t": "Can you contact me via Discord? Discord softoryce_",
+   "d": "2026-10-12",
+   "p": false
+  },
+  {
+   "id": 8534848,
+   "n": "softoryce",
+   "t": "Can you contact me via Discord? Discord softoryce_",
+   "d": "2026-10-12",
+   "p": false
+  },
+  {
+   "id": 8534701,
+   "n": "JinjaGames",
+   "t": "An incredibly detailed furniture mod! The huge selection, functional furniture, and naturally generated furnished buildings make it feel much more complete than a simple decoration pack. Turkish language support is also a great touch. Amazing work!",
    "d": "2026-10-12",
    "p": false
   },

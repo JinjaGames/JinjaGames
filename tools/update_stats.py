@@ -6,8 +6,8 @@ listesini `banebender/data/new_mods.txt` dosyasına bırakır (iş akışı bund
 
 Kaynak sırası:
   1. CurseForge resmî API'si (CF_API_KEY ortam değişkeni varsa; console.curseforge.com'dan ücretsiz anahtar).
-  2. Yoksa ya da başarısız olursa profil sayfası (curseforge.com/members/banebender/projects).
-  3. O da Cloudflare'e takılırsa api.cfwidget.com (resmî değil; yalnız bilinen modların sayısı).
+  2. Yoksa ya da başarısız olursa api.cfwidget.com (resmî değil; proje kimliğiyle sorgulanır, tam sayı + tarih).
+  3. O da olmazsa profil sayfası (curseforge.com/members/banebender/projects; GitHub'dan Cloudflare'e takılabiliyor).
 Hiçbiri olmazsa dosyaya dokunmadan çıkar; site eski sayılarla çalışmaya devam eder.
 
 Yalnızca Python standart kütüphanesi kullanır.
@@ -109,16 +109,53 @@ def dates_from_page(slug):
     return {'created': created, 'updated': max(created, updated)}
 
 
-def from_cfwidget(slugs):
-    mods = {}
-    for s in slugs:
+def cf_iso(s):
+    """cfwidget tarihi ('2026-10-11T12:42:54.067Z') -> '2026-10-11T12:42Z'."""
+    return (s or '')[:16] + 'Z' if s and len(s) >= 16 else None
+
+
+def from_cfwidget(old_mods):
+    """api.cfwidget.com'dan proje KİMLİĞİYLE çeker (slug ile sorgu bazı modlarda 404 veriyor).
+
+    Kimlikler generated.js'ten ve cfwidget'ın yazar aramasından gelir (yeni modlar da böyle bulunur).
+    Tek tek düşen modların eski sayısı korunur; yarısından azı gelirse başarısız sayılır.
+    Sayılar tamdır (profildeki gibi '1.1K' yuvarlaması yok) ve tarihleri de verir.
+    """
+    ids = project_ids()                       # slug -> id (wikideki modlar)
+    known = set(ids.values())
+    extra = set()
+    try:
+        a = json.loads(get('https://api.cfwidget.com/author/search/' + MEMBER, tries=2))
+        extra = {p['id'] for p in a.get('projects', []) if p.get('id')} - known
+    except Exception as e:
+        print('cfwidget yazar araması başarısız:', e)
+    mods, failed = {}, []
+    for pid in sorted(known) + sorted(extra):
         try:
-            d = json.loads(get('https://api.cfwidget.com/minecraft/mc-mods/' + s, tries=2))
-            mods[s] = {'name': d.get('title', s), 'dl': int(d.get('downloads', {}).get('total', 0))}
+            d = json.loads(get('https://api.cfwidget.com/%d' % pid, tries=2))
+            url = (d.get('urls') or {}).get('curseforge') or ''
+            m = re.search(r'/minecraft/mc-mods/([a-z0-9-]+)', url)
+            if (not m or re.fullmatch(r'project-\d+', m.group(1))
+                    or not any(x.get('id') == AUTHOR_ID for x in d.get('members', []))):
+                continue                      # silinmiş/yayımlanmamış ya da başkasının projesi
+            v = {'name': d.get('title') or m.group(1), 'dl': int((d.get('downloads') or {}).get('total', 0))}
+            created = cf_iso(d.get('created_at'))
+            if created:
+                up = max([cf_iso(f.get('uploaded_at')) or '' for f in d.get('files', [])] + [created])
+                v.update(created=created, updated=up)
+            mods[m.group(1)] = v
         except Exception as e:
-            print('cfwidget', s, e)
-    if len(mods) < len(slugs):
-        raise RuntimeError('cfwidget eksik döndü')
+            if pid in known:
+                failed.append(pid)
+            print('cfwidget', pid, e)
+        time.sleep(0.5)
+    slug_of = {v: k for k, v in ids.items()}
+    for pid in failed:                        # düşen modun eski verisi kalsın
+        s = slug_of[pid]
+        if s in old_mods:
+            mods[s] = dict(old_mods[s])
+    if len(failed) * 2 > len(known):
+        raise RuntimeError('cfwidget eksik döndü (%d/%d başarısız)' % (len(failed), len(known)))
     return mods, sum(v['dl'] for v in mods.values())
 
 
@@ -195,23 +232,6 @@ def main_stats():
             mods, total = from_api(key); source = 'api'
         except Exception as e:
             print('API başarısız:', e)
-    if mods is None:
-        try:
-            mods, total = from_profile(); source = 'profile'
-        except Exception as e:
-            print('Profil başarısız:', e)
-    known = set(re.findall(r"slug: '([a-z0-9-]+)'", open(MODS_JS, encoding='utf8').read()))
-    if mods is None:
-        try:
-            mods, total = from_cfwidget(sorted(known)); source = 'cfwidget'
-        except Exception as e:
-            print('cfwidget başarısız:', e)
-            print('Güncelleme yok; mevcut sayılar kalıyor.')
-            # Sessizce yeşil kalmasın: iş akışı kırmızı olsun ki fark edilsin (CurseForge sayfa düzeni değişmiş olabilir).
-            return 1
-
-    new = sorted(s for s in mods if s not in known)
-
     # Sayılar değişmediyse dosyaya dokunma (gereksiz commit olmasın).
     old = None
     if os.path.exists(OUT):
@@ -219,8 +239,27 @@ def main_stats():
         m = re.search(r'window\.BB_STATS=(\{.*\});', t, re.S)
         if m:
             old = json.loads(m.group(1))
-    # Tarihler: API verdiyse onlar; yoksa eskiler korunur ve günde bir kez proje sayfalarından tazelenir.
     old_mods = (old or {}).get('mods', {})
+    # cfwidget profilden önce: GitHub sunucularından curseforge.com Cloudflare'e takılıyor (2026-11-30'dan beri),
+    # cfwidget ise tam sayı ve tarih veriyor.
+    if mods is None:
+        try:
+            mods, total = from_cfwidget(old_mods); source = 'cfwidget'
+        except Exception as e:
+            print('cfwidget başarısız:', e)
+    if mods is None:
+        try:
+            mods, total = from_profile(); source = 'profile'
+        except Exception as e:
+            print('Profil başarısız:', e)
+            print('Güncelleme yok; mevcut sayılar kalıyor.')
+            # Sessizce yeşil kalmasın: iş akışı kırmızı olsun ki fark edilsin.
+            return 1
+
+    known = set(re.findall(r"slug: '([a-z0-9-]+)'", open(MODS_JS, encoding='utf8').read()))
+    new = sorted(s for s in mods if s not in known)
+
+    # Tarihler: API/cfwidget verdiyse onlar; yoksa eskiler korunur ve günde bir kez proje sayfalarından tazelenir.
     now = datetime.datetime.now(datetime.timezone.utc)
     last = (old or {}).get('datesAt')
     stale = not last or (now - datetime.datetime.strptime(last, '%Y-%m-%dT%H:%MZ').replace(tzinfo=datetime.timezone.utc)).total_seconds() > 20 * 3600
