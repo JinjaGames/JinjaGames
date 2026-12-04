@@ -2,14 +2,14 @@
 // İçerik iki dilli yazıldığı için seçili dilde doğrudan çizilir ([data-noi18n]); arayüz metinleri i18n sözlüğünden.
 // Görseller: Google Noto hareketli emojileri (fonts.gstatic.com, CC BY 4.0); yüklenemezse düz emoji kalır.
 // Soru ekranında hiçbir şey yer değiştirmez: görsel, soru ve şık kutularının ölçüleri sabittir.
-import { AXES, PERSONAS, personaResult } from "./persona-data.js?v=f245a828";
-import { LANG } from "./i18n.js?v=4f4e0294";
+import { AXES, PERSONAS, personaResult } from "./persona-data.js?v=24fbf0f8";
+import { LANG } from "./i18n.js?v=0f308f8b";
 import { sfx } from "./sfx.js?v=6879311b";
 import { app, esc, ic, sheet, sheetBody, store, toast } from "./ui.js?v=e99683d4";
-import { pushScreen, render, screen, setScreen } from "./main.js?v=4c4791fe";
-import { allLists, cover } from "./home.js?v=f4d734b2";
+import { pushScreen, render, screen, setScreen } from "./main.js?v=d7d4f847";
+import { allLists, cover } from "./home.js?v=a2618d59";
 import { countPlay, onPlays, players, plays, playsLoaded } from "./plays.js?v=1cb9ce5a";
-import { confetti } from "./results.js?v=e2028051";
+import { confetti } from "./results.js?v=c23e7bac";
 import { openShare, setShareDeps, setShareLang } from "./persona-share.js?v=801da96e";
 
 export let pz = null; // { t, at, ans, phase: "intro" | "q" | "done", fresh }
@@ -46,7 +46,7 @@ export const solvedHtml = (t, cls = "pzSolved") => {
 onPlays(() => { if (screen === "persona" && pz && pz.phase !== "q") render(); });
 
 /** Testin bütün olası sonuçları ve herkesin sonuçlarının dağılımı (isim yok, yalnızca oranlar). */
-function outcomesHtml(t, title, mine = -1) {
+function outcomesHtml(t, title, mine = -1, cls = "") {
   const ns = t.r.map((_, i) => (playsLoaded() ? plays(resKey(t.id, i)) : 0));
   const sum = ns.reduce((a, b) => a + b, 0);
   const order = t.r.map((_, i) => i);
@@ -55,15 +55,15 @@ function outcomesHtml(t, title, mine = -1) {
     const r = t.r[i];
     const p = sum ? Math.round((ns[i] / sum) * 1000) / 10 : 0;
     return `<div class="pzOut${i === mine ? " mine" : ""}">
-      ${anim(r.e, 30)}
-      <span class="pzOutN"><b data-noi18n>${esc(L(r.n))}</b>${i === mine ? `<small>Senin sonucun</small>` : ""}</span>
-      ${sum ? `<span class="pzNearBar"><i style="width:${p}%"></i></span><em data-noi18n>${pctTxt(p)}</em>` : ""}
+      ${anim(r.e, 28)}
+      <span class="pzOutN"><b data-noi18n>${esc(L(r.n))}</b>${i === mine ? `<small>Senin sonucun</small>` : ""}${sum ? `<span class="pzNearBar"><i style="width:${p}%"></i></span>` : ""}</span>
+      ${sum ? `<em data-noi18n>${pctTxt(p)}</em>` : ""}
     </div>`;
   }).join("");
   const note = sum
     ? `<p class="pzOutNote">${ic("lock")}<span>Kimin ne çıktığı gösterilmez; yalnızca toplamlar.</span></p>`
     : `<p class="pzOutNote">${ic("sparkles")}<span>Henüz kimse çözmedi. İlk sonuç seninki olacak.</span></p>`;
-  return `<section class="pzCardBox pzOuts"><h3>${ic("users")}<span>${title}</span>${sum ? `<small class="pzOutSum">${sum.toLocaleString("tr")} kez çözüldü</small>` : ""}</h3>${rows}${note}</section>`;
+  return `<section class="pzCardBox pzOuts${cls}"><h3>${ic("users")}<span>${title}</span>${sum ? `<small class="pzOutSum">${sum.toLocaleString("tr")} kez çözüldü</small>` : ""}</h3>${rows}${note}</section>`;
 }
 
 /** Bu tarayıcıda en son çıkan sonuç (kartta "Sonucun: …" olarak görünür). */
@@ -77,7 +77,7 @@ export function personaCard(t, k = 0) {
   const last = lastPersona(t.id);
   return `<button class="pzCard" data-persona="${esc(t.id)}" style="--i:${Math.min(k, 20)};--h:${t.hue}">
     <span class="pzCardArt">${anim(t.emoji, 40)}</span>
-    <span class="pzCardTxt"><b data-noi18n>${esc(L(t.name))}</b><small>${last ? `${ic("check")}Sonucun: ${N(`${last.e} ${L(last.n)}`)}` : "10 soru · tek kişilik"}</small>${solvedHtml(t, "pzCardSolved")}</span>
+    <span class="pzCardTxt"><b data-noi18n>${esc(L(t.name))}</b><small>${last ? `${ic("check")}Sonucun: ${N(`${last.e} ${L(last.n)}`)}` : "15 soru · tek kişilik"}</small>${solvedHtml(t, "pzCardSolved")}</span>
   </button>`;
 }
 export const personaGrid = () => `<div class="pzGrid">${PERSONAS.map(personaCard).join("")}</div>`;
@@ -135,7 +135,7 @@ function share() {
   openShare(pz.t, personaResult(pz.t, pz.ans));
 }
 
-// ---------- yan panel (geniş ekranda; soru listesi artık yok, sonuçlar ortadaki sütunda) ----------
+// ---------- yan paneller (geniş ekranda: solda olası sonuçlar, sağda diğer testler) ----------
 function pickQuizzes(t) {
   // tekrar çizimlerde aynı kalsın: en çok oynananlardan, teste göre sabit bir kaydırmayla
   const ls = allLists().filter((l) => !l.daily && l.genre !== "Senin" && l.genre !== "Topluluk").sort((a, b) => plays(b.id) - plays(a.id)).slice(0, 24);
@@ -169,13 +169,14 @@ export function renderPersona() {
       <p data-noi18n>${esc(L(t.intro))}</p>
       ${solvedHtml(t)}
       <ul class="pzRules">
-        <li>${ic("circle-help")}<span>10 soru, her soruda 4 şık</span></li>
+        <li>${ic("circle-help")}<span>15 soru, soruya göre 4 ile 6 şık</span></li>
+        <li>${ic("layers")}<span>${t.r.length} farklı sonuç</span></li>
         <li>${ic("sliders-horizontal")}<span>Her cevap sonucu değiştirir: tek bir şık bile farklıysa eksenlerin ve eşleşme oranların değişir</span></li>
         <li>${ic("lock")}<span>Tek kişilik; sonucun yalnızca bu tarayıcıda saklanır</span></li>
       </ul>
       <button class="btn primary lg" data-pz="begin">${ic("play")}Teste başla</button>
     </div>
-    ${outcomesHtml(t, "Bu testte neler çıkıyor?", store.get("jqPersona", {})[t.id]?.i ?? -1)}`;
+    ${outcomesHtml(t, "Bu testte neler çıkıyor?", store.get("jqPersona", {})[t.id]?.i ?? -1, " pzOutsMain")}`;
   } else if (pz.phase === "q") {
     const q = t.q[pz.at];
     body = `<div class="pzQ">
@@ -184,7 +185,7 @@ export function renderPersona() {
         <div class="pzVis">${anim(q[3] || t.emoji, 92, "pop")}</div>
         <h2 data-noi18n>${esc(L(q))}</h2>
       </div>
-      <div class="pzOpts">${q[2].map((o, i) => `<button class="pzOpt${pz.ans[pz.at] === i ? " on" : ""}" data-pz="ans" data-v="${i}"><span class="pzKey">${"ABCD"[i]}</span><span class="pzOptT" data-noi18n>${esc(L(o))}</span></button>`).join("")}</div>
+      <div class="pzOpts n${q[2].length}">${q[2].map((o, i) => `<button class="pzOpt${pz.ans[pz.at] === i ? " on" : ""}" data-pz="ans" data-v="${i}"><span class="pzKey">${"ABCDEF"[i]}</span><span class="pzOptT" data-noi18n>${esc(L(o))}</span></button>`).join("")}</div>
       <div class="pzNav"><button class="btn ghost sm" data-pz="back">${ic("arrow-left")}${pz.at ? "Önceki soru" : "Başa dön"}</button></div>
     </div>`;
   } else {
@@ -205,14 +206,18 @@ export function renderPersona() {
         ${AXES.map((a, k) => `<div class="pzAxis"><span class="lo${res.axes[k] < 50 ? " on" : ""}">${N(L(a.lo))}</span><span class="pzTrack"><i style="left:${res.axes[k]}%"></i></span><span class="hi${res.axes[k] >= 50 ? " on" : ""}">${N(L(a.hi))}</span><em>${pctTxt(res.axes[k] >= 50 ? res.axes[k] : Math.round((100 - res.axes[k]) * 10) / 10)}</em></div>`).join("")}
       </section>
       <section class="pzCardBox"><h3>${ic("layers")}Diğer sonuçlara yakınlığın</h3>
-        ${rest.map((x) => `<div class="pzNear"><span>${x.r.e} ${N(L(x.r.n))}</span><span class="pzNearBar"><i style="width:${x.match}%"></i></span><em>${pctTxt(x.match)}</em></div>`).join("")}
+        ${rest.slice(0, 5).map((x) => `<div class="pzNear"><span>${x.r.e} ${N(L(x.r.n))}</span><span class="pzNearBar"><i style="width:${x.match}%"></i></span><em>${pctTxt(x.match)}</em></div>`).join("")}
       </section>
-      ${outcomesHtml(t, "Herkes ne çıktı?", top.i)}
+      ${outcomesHtml(t, "Herkes ne çıktı?", top.i, " pzOutsMain")}
       <div class="pzBtns"><button class="btn primary lg" data-pz="again">${ic("rotate-ccw")}Tekrar çöz</button><button class="btn soft lg pzShareBtn" data-pz="share">${ic("send")}Sonucu paylaş</button><button class="btn ghost lg" data-do="personaHome">Diğer testler</button></div>
       <section class="pzMore"><h3>${ic("smile-plus")}Başka bir test çöz</h3><div class="pzGrid">${PERSONAS.filter((x) => x.id !== t.id).map(personaCard).join("")}</div></section>
     </div>`;
   }
+  // geniş ekranda sonuç listesi solda durur (dar ekranda içerikte, giriş kartının ve sonucun altında)
+  const mine = pz.phase === "done" ? personaResult(t, pz.ans).ranked[0].i : pz.phase === "intro" ? store.get("jqPersona", {})[t.id]?.i ?? -1 : -1;
+  const left = `<aside class="pzSide pzLeft">${outcomesHtml(t, pz.phase === "done" ? "Herkes ne çıktı?" : "Bu testte neler çıkıyor?", mine)}</aside>`;
   app.innerHTML = `<section class="pzWrap" style="--h:${t.hue}">
+    ${left}
     <section class="pz">${head}${body}</section>
     ${rightPanel(t)}
   </section>`;

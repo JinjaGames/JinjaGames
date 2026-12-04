@@ -8,12 +8,12 @@ import { dailyStreak } from "./daily.js?v=f077d9fe";
 import { favList } from "./favs.js?v=b3c9dccd";
 import { randomName } from "./names.js?v=cd76f969";
 import { loadProfile } from "./pubprofile.js?v=ddd08e47";
-import { isStreakKey, lbOf } from "./results.js?v=e2028051";
+import { isStreakKey, lbOf } from "./results.js?v=c23e7bac";
 import { totals as statTotals } from "./stats.js?v=07f89cd5";
 import { $, COLORS, app, esc, ic, num, sheetBody, skRows, store, toast, ui } from "./ui.js?v=e99683d4";
-import { BASE, avatar, isLight, profile, pushScreen, render, screen, setScreen } from "./main.js?v=4c4791fe";
-import { allLists, cover, hue } from "./home.js?v=f4d734b2";
-import { openSheet, sheetCtx } from "./sheets.js?v=d0347a5c";
+import { BASE, avatar, isLight, profile, pushScreen, render, screen, setScreen } from "./main.js?v=d7d4f847";
+import { allLists, cover, hue } from "./home.js?v=a2618d59";
+import { openSheet, sheetCtx } from "./sheets.js?v=3743112c";
 
 // ---------- profil düzenleme: /quiz/profile sayfası ve ilk açılıştaki ad penceresi aynı düzenleyiciyi kullanır ----------
 let pfEd = null;
