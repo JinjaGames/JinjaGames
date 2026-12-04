@@ -163,11 +163,19 @@ function resetAll() {
   doReset();
 }
 let lastUrl = location.pathname;
+let leaving = false; // onaylandı: bir sonraki geri adımı sormadan başlangıca döner
 window.addEventListener('popstate', () => {
+  if (leaving) { leaving = false; doReset(); return; }
   if (view === 'start') { routePath(); return; } // ileri tuşu: /peer/send ya da /peer/receive yeniden açılır
-  if (view === 'live' && session) {
+  // yalnızca bağlantı hâlâ açıksa sorulur; kopmuş bir bağlantıdan çıkmak serbest
+  if (view === 'live' && session && session.isLive) {
     try { history.pushState({ peer: 1 }, '', lastUrl); } catch {} // sayfada kal, önce sor
-    ask({ title: t('closeConnQ'), text: t('closeConnText'), ok: t('closeConn') }).then((yes) => { if (yes && session) resetAll(); });
+    ask({ title: t('closeConnQ'), text: t('closeConnText'), ok: t('closeConn') }).then((yes) => {
+      if (!yes) return;
+      // eklenen geçmiş adımından geri çıkılır; o geri adımı bir daha sormaz (eskiden aynı soru sonsuza kadar açılıyordu)
+      leaving = true;
+      try { history.back(); } catch { leaving = false; doReset(); }
+    });
     return;
   }
   doReset();
