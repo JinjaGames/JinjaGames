@@ -13,8 +13,8 @@ import random
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 
-# Yayına çıkınca doldur: 'https://play.google.com/store/apps/details?id=com.jinjagames.jellytrails'
-PLAY_URL = {'jellytrails': '', 'jellypipes': ''}
+# Google Play sayfaları (Jelly Pipes henüz incelemede; bağlantısı yayına çıkınca çalışır).
+PLAY_URL = {s: 'https://play.google.com/store/apps/details?id=com.jinjagames.' + s for s in ('jellytrails', 'jellypipes')}
 
 GAMES = {
     'jellytrails': {

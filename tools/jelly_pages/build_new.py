@@ -14,7 +14,7 @@ import build as B  # ortak HEAD / NAV / FOOT / CTA (build.py artık yalnız doğ
 HERE = B.HERE
 ROOT = B.ROOT
 
-PLAY_URL = {s: '' for s in ('jellyjars', 'jellylogic', 'jellyloops', 'jellypark', 'jellyseek', 'jellyslide')}
+PLAY_URL = {s: 'https://play.google.com/store/apps/details?id=com.jinjagames.' + s for s in ('jellyjars', 'jellylogic', 'jellyloops', 'jellypark', 'jellyseek', 'jellyslide')}
 
 FAMILY = [
     ('jellytrails', 'Jelly Trails', 'Flow puzzle', 'Flow bulmacası (renk yolu)'),

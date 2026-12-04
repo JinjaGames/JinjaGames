@@ -88,8 +88,8 @@ Her sayfa kendi CSS ve JS'ini içinde taşır; harici bağımlılık yoktur.
   `extract_strings.py` (oyunun l10n dosyasından metin), `prep_assets.py` (çizimler `Puzzles/apps/*/assets/art`
   ve `Puzzles/store` altından `<oyun>/img/` içine), `gen_trails_puzzles.py` (tek çözümlü demo bulmacaları, bir kez),
   `build.py`. Sayfaları elle değil bu betiklerle değiştir. Oyunlar `games/` listesinde 04/05, ana sayfada 04/05
-  paneli olarak yer alır. Google Play bağlantısı yayına çıkınca `build.py` içindeki `PLAY_URL` sözlüğüne yazılıp
-  çalıştırılır (şimdilik "Yakında" rozeti).
+  paneli olarak yer alır. Google Play bağlantısı `build.py` içindeki `PLAY_URL` sözlüğüne yazılıp
+  çalıştırılır; sayfadaki düğme "Google Play'den indir" olur.
 - `jellyjars/`, `jellylogic/`, `jellyloops/`, `jellypark/`, `jellyseek/`, `jellyslide/` — altı yeni Jelly oyununun sayfaları
   (`https://jinjagames.com/<ad>/`), her biri kendi oynanabilir demosuyla: Jars'ta dök ve ayır, Logic'te 4x4/6x6 sudoku (karşılaştırma,
   tek-çift, çapraz), Loops'ta halka çiz + köprü kur, Park'ta arabaları çıkar (koni, otobüs, numaralı), Seek'te tahminsiz arama (fener,
@@ -318,9 +318,9 @@ DNS yayılması 10 dk – 24 saat sürebilir.
 - [ ] DayPot: Play yayını açılınca "Yakında Google Play'de" durumu mağaza rozetiyle
       değiştirilecek; mağaza ekran görüntüleri alınınca sayfaya galeri eklenebilir.
 - [ ] DayPot: gizlilik politikasındaki tarih, yayın gününde güncellensin.
-- [ ] Jelly Jars / Logic / Loops / Park / Seek / Slide: Play yayını açılınca `tools/jelly_pages/build_new.py` içindeki `PLAY_URL` doldurulup betik çalıştırılsın; `games/` kartlarındaki "Yayın hazırlığında" durumu ve ana sayfadaki kartlar elle güncellensin. Slide için mağaza ekran görüntüsü alınınca `prep_new.py` içindeki `shots` listesi ekran görüntülerine çevrilebilir.
+- [x] Jelly Trails, Jars, Logic, Loops, Park, Seek, Slide Google Play'de yayında (5 Aralık 2026): `PLAY_URL` dolu, `games/` kartları, karşılaştırma tablosu ve ana sayfa slaytları mağaza bağlantılı. Slide için mağaza ekran görüntüsü alınınca `prep_new.py` içindeki `shots` listesi ekran görüntülerine çevrilebilir.
 - [x] Jelly Trails / Pipes gizlilik ve silme sayfaları `make_jelly_legal.py` ile 8 oyun için aynı metinde üretiliyor (`make_jelly_privacy.py` yalnız şablon kaynağı).
-- [ ] Jelly Trails / Jelly Pipes: Play yayını açılınca `tools/jelly_pages/build.py` içindeki `PLAY_URL` doldurulup betik çalıştırılsın; `games/` kartlarındaki "Yayın hazırlığında" durumu ve ana sayfadaki "Google Play yakında" etiketi güncellensin. Mağaza ekran görüntüleri değişirse betik görselleri `Puzzles/store`'dan yeniden üretir.
+- [ ] Jelly Pipes: mağaza bağlantısı şimdiden her yerde (`build.py` `PLAY_URL`); yayına çıkınca `games/` kartındaki "Yayın hazırlığında" durumu ve karşılaştırma tablosundaki "yakında" yazısı kaldırılsın, `data-tags` `out` olsun. Mağaza ekran görüntüleri değişirse betik görselleri `Puzzles/store`'dan yeniden üretir.
 
 ## Web uygulamaları (`/apps/`)
 
