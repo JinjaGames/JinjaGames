@@ -2,12 +2,14 @@
    ?al=<paket> ile gelinirse (paketler bölümündeki "Satın al") girişten sonra ödeme başlatılır. */
 import { configured, finishSignIn, fn, rest, session, signIn, signOut } from './auth.js';
 import { PADDLE_CLIENT_TOKEN } from './config.js';
-import { lang, money, toast, tx, wire } from './i18n.js';
+import { lang, money, toast, tx, wire } from './i18n.js?v=2';
 
 const $ = (id) => document.getElementById(id);
 const fmtDate = (s) => new Date(s).toLocaleDateString(lang() === 'tr' ? 'tr-TR' : 'en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
 const tierName = (x) => (x === 'pro_plus' ? 'Pro+' : x === 'pro' ? 'Pro' : tx('Ücretsiz', 'Free'));
 const PLAN_RE = /^[a-z0-9_]{1,32}$/;
+/* Onay paneli: sitenin diğer uygulamalarındakiyle aynı (/assets/jg-shell.js). */
+const ask = (o) => (window.JG ? window.JG.ask(o) : Promise.resolve(true));
 
 function row(title, sub, actionLabel, onAction) {
   const el = document.createElement('li');
@@ -65,7 +67,15 @@ function draw() {
   else {
     ul.textContent = '';
     for (const d of cache.dev) {
-      ul.appendChild(row(d.name || d.device_id.slice(0, 8), `${tx('Son görülme', 'Last seen')} ${fmtDate(d.last_seen)}`, tx('Kaldır', 'Remove'), async (btn) => {
+      const dn = d.name || d.device_id.slice(0, 8);
+      ul.appendChild(row(dn, `${tx('Son görülme', 'Last seen')} ${fmtDate(d.last_seen)}`, tx('Kaldır', 'Remove'), async (btn) => {
+        const ok = await ask({
+          title: tx('Bilgisayar kaldırılsın mı?', 'Remove this computer?'),
+          text: tx(`${dn} bu hesaptan çıkarılır. O bilgisayarda paketini kullanmak için yeniden giriş yapman gerekir.`,
+            `${dn} is removed from this account. To use your plan there again, sign in on that computer.`),
+          ok: tx('Kaldır', 'Remove'),
+        });
+        if (!ok) return;
         btn.disabled = true;
         const r = await fn('license', { revoke_device: d.device_id }).catch(() => ({ status: 0 }));
         if (r.status === 200) { await refresh(); toast(tx('Bilgisayar kaldırıldı.', 'Computer removed.')); }
@@ -118,7 +128,17 @@ async function main() {
     return;
   }
   $('in').hidden = false;
-  $('signout').addEventListener('click', async () => { await signOut(); location.reload(); });
+  $('signout').addEventListener('click', async () => {
+    const ok = await ask({
+      title: tx('Çıkış yapılsın mı?', 'Sign out?'),
+      text: tx('Bu tarayıcıda JinjaCut hesabından çıkarsın. Paketin ve bilgisayarların etkilenmez.', 'You are signed out of JinjaCut in this browser. Your plan and computers are not affected.'),
+      ok: tx('Çıkış yap', 'Sign out'),
+      danger: false,
+    });
+    if (!ok) return;
+    await signOut();
+    location.reload();
+  });
   $('redeem').addEventListener('click', async () => {
     const code = $('code').value.trim().toUpperCase();
     if (!code) return;

@@ -2,7 +2,7 @@
    Paddle.js işlemi bu adresten tanıyıp ödeme penceresini açar. Paket, ödeme sunucuda (Paddle bildirimi + API
    sorgusu) doğrulanınca verilir; bu sayfanın gösterdiği sonuç yalnız bilgi içindir. */
 import { PADDLE_CLIENT_TOKEN, PADDLE_ENV } from './config.js';
-import { lang, wire } from './i18n.js';
+import { lang, wire } from './i18n.js?v=2';
 
 wire();
 const $ = (id) => document.getElementById(id);

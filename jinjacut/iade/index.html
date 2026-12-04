@@ -17,29 +17,27 @@
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin-400.woff2" crossorigin />
 <link rel="stylesheet" href="/assets/fonts.css?v=20261012d" />
 <script src="/jinjacut/boot.js?v=1"></script>
-<link rel="stylesheet" href="/jinjacut/jc.css?v=5" />
+<link rel="stylesheet" href="/assets/jg-shell.css?v=1" />
+<script src="/assets/jg-shell.js?v=1" defer></script>
+<link rel="stylesheet" href="/jinjacut/jc.css?v=6" />
 </head>
 <body>
 <a class="skip" href="#main"><span class="en">Skip to content</span><span class="tr">İçeriğe geç</span></a>
 
 <header class="top" id="top">
   <div class="top-in">
-    <a class="brand" href="/" aria-label="JinjaGames">
-      <img class="brand-logo" src="/brand-mark.png" alt="" width="30" height="30" />
-      <span class="brand-name">JinjaGames</span>
-    </a>
-    <span class="slash" aria-hidden="true">/</span>
-    <a class="product" href="/jinjacut/" aria-label="JinjaCut"><img src="/assets/img/apps/jinjacut.svg" alt="" width="26" height="26" /><b>Jinja</b><i>Cut</i></a>
+    <a class="jg-back" id="jg-back" href="/jinjacut/" aria-label="JinjaCut" title="JinjaCut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg><img src="/favicon-j-shuriken-32.png" width="20" height="20" alt="" /></a>
+    <a class="product jg-brand" href="/jinjacut/" aria-label="JinjaCut"><img src="/assets/img/apps/jinjacut.svg" alt="" width="26" height="26" /><b>Jinja</b><i>Cut</i></a>
     <nav class="nav-links" aria-label="JinjaCut">
       <a href="/jinjacut/#paketler"><span class="en">Pricing</span><span class="tr">Paketler</span></a>
-      <a href="/jinjacut/hesap/"><span class="en">Account</span><span class="tr">Hesabım</span></a>
     </nav>
-    <div class="top-end">
-      <button class="langbtn" id="btn-lang" type="button" aria-label="Switch language" title="Switch language"><span id="lang-cur">EN</span></button>
-      <button class="iconbtn" id="btn-theme" type="button" aria-label="Switch theme" title="Switch theme">
+    <div class="top-end jg-end">
+      <button class="jg-btn" id="btn-theme" type="button" aria-label="Switch theme" title="Switch theme">
         <svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
         <svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2 12h2.4M19.6 12H22M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/></svg>
       </button>
+      <button class="jg-btn jg-lang" id="btn-lang" type="button" aria-label="Switch language" title="Switch language"><span id="lang-cur">TR</span></button>
+      <a class="jg-me" id="btn-acct" href="/jinjacut/hesap/"><span class="av" id="acct-av"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6"/></svg></span><span class="jg-me-name" id="acct-lbl"><span class="en">Account</span><span class="tr">Hesabım</span></span></a>
     </div>
   </div>
 </header>
@@ -95,6 +93,6 @@
   </div>
 </footer>
 <div id="toasts" class="toasts" aria-live="polite" role="status"></div>
-<script type="module" src="/jinjacut/legal.js?v=3"></script>
+<script type="module" src="/jinjacut/legal.js?v=4"></script>
 </body>
 </html>

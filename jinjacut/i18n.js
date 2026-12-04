@@ -1,10 +1,16 @@
 /* JinjaCut sayfaları: dil ve tema düğmeleri. Metinler sayfada .en / .tr olarak durur, CSS dile göre gösterir.
    Betikle yazılan kısa metinler tx('Türkçe', 'English') ile seçilir. jg_lang / jg_theme anahtarları sitenin geri kalanıyla aynı.
-   Sayfa başlığı: <title data-tr="…"> (yoksa tanıtım sayfasının başlığı). */
+   Sayfa başlığı: <title data-tr="…"> (yoksa tanıtım sayfasının başlığı).
+   Üst çubuk sitenin diğer uygulamalarıyla ortak (/assets/jg-shell.css): geri → marka → bölüm → tema → dil → hesap. */
+import { session } from './auth.js';
+
 const L = {
   title: ['JinjaCut | Yapay zekâsı bilgisayarında çalışan video düzenleyici', 'JinjaCut | Video editor with on device AI'],
   lang: ['Dili değiştir', 'Switch language'],
   theme: ['Temayı değiştir', 'Switch theme'],
+  backJG: ["JinjaGames'e dön", 'Back to JinjaGames'],
+  backApp: ["JinjaCut ana sayfasına dön", 'Back to JinjaCut home'],
+  account: ['Hesabım', 'Account'],
 };
 
 export function lang() {
@@ -28,8 +34,34 @@ export function apply() {
   const tb = document.getElementById('btn-theme');
   if (lb) { lb.setAttribute('aria-label', t('lang')); lb.title = t('lang'); }
   if (tb) { tb.setAttribute('aria-label', t('theme')); tb.title = t('theme'); }
+  // JinjaQuiz gibi: düğme geçilecek dili gösterir
   const cur = document.getElementById('lang-cur');
-  if (cur) cur.textContent = lang().toUpperCase();
+  if (cur) cur.textContent = lang() === 'tr' ? 'EN' : 'TR';
+  // geri: tanıtım sayfasında JinjaGames'e, alt sayfalarda JinjaCut'a
+  const back = document.getElementById('jg-back');
+  if (back) {
+    const k = back.getAttribute('href') === '/' ? 'backJG' : 'backApp';
+    back.setAttribute('aria-label', t(k));
+    back.title = t(k);
+  }
+  me();
+}
+
+/** Hesap düğmesi: girişliyse adın ilk sözcüğü ve baş harfi, değilse "Hesabım". */
+function me() {
+  const a = document.getElementById('btn-acct');
+  if (!a) return;
+  const s = session();
+  const name = s ? String(s.name || s.email || '').trim().split(/[\s@]/)[0] : '';
+  const lbl = document.getElementById('acct-lbl');
+  const av = document.getElementById('acct-av');
+  if (name && lbl && av) {
+    lbl.textContent = name;
+    av.textContent = name.charAt(0).toLocaleUpperCase(lang() === 'tr' ? 'tr-TR' : 'en-US');
+    av.classList.add('in');
+  }
+  a.setAttribute('aria-label', name ? `${t('account')}: ${name}` : t('account'));
+  a.title = a.getAttribute('aria-label');
 }
 
 /** Düğmeleri bağlar. onLang: dil değişince (betikle yazılan metinleri yeniden çizmek için). */

@@ -1,6 +1,6 @@
 /* Paket kartları ve karşılaştırma tablosu. Tanıtım sayfası plans.json'u okur (dış istek yok);
    hesap sayfası fiyatları veritabanından da okuyabilir. Ödeme tutarı her durumda sunucuda veritabanından alınır. */
-import { money, tx } from './i18n.js';
+import { money, tx } from './i18n.js?v=2';
 
 export async function loadStatic() {
   const r = await fetch('/jinjacut/plans.json?v=2');
