@@ -219,6 +219,13 @@ window.BB_COMMENTS={
  ],
  "pale-contagion": [
   {
+   "id": 100074740,
+   "n": "hopeful_goldwasser2453791",
+   "t": "could you please add images to the gallary",
+   "d": "2026-12-06",
+   "p": false
+  },
+  {
    "id": 8597876,
    "n": "TikiTikiTikiTrace",
    "t": "can you make it work with Tissue's zombie resourepack?",
