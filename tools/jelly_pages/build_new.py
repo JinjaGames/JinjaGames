@@ -69,9 +69,9 @@ GAMES['jellyjars'] = dict(
     win_img='jars_mascot_win', win=('Jars sorted!', 'Kavanozlar tamam!', 'Every jar holds a single colour.', 'Her kavanoz tek renk oldu.'),
     shots_alt=['Home screen', 'World map', 'A level just started', 'Picking up a jar', 'Level complete'],
     gal=('From the game', 'Oyundan'),
-    cta=('Almost on Google Play.', 'Neredeyse Google Play\'de.',
-         'Jelly Jars is in release preparation for Google Play. Want to know the day it lands, or have an idea for a new twist? Write to us.',
-         'Jelly Jars\'ın Google Play yayın hazırlığı sürüyor. Çıktığı günü öğrenmek ya da yeni bir sürpriz için fikrin varsa bize yaz.'),
+    cta=('Now on Google Play.', 'Artık Google Play\'de.',
+         'Jelly Jars is out now on Google Play and free to play. An App Store version is on the way. Have an idea for a new twist? Write to us.',
+         'Jelly Jars artık Google Play\'de ve ücretsiz; App Store sürümü de yolda. Yeni bir sürpriz için fikrin varsa bize yaz.'),
     puzzles='jars',
 )
 
@@ -101,9 +101,9 @@ GAMES['jellylogic'] = dict(
     win_img='logic_owl_win', win=('Solved!', 'Çözüldü!', 'Every number found its place.', 'Her sayı yerini buldu.'),
     shots_alt=['Home screen', 'World map', 'A sudoku level', 'A bigger sudoku level', 'Level complete'],
     gal=('From the game', 'Oyundan'),
-    cta=('Almost on Google Play.', 'Neredeyse Google Play\'de.',
-         'Jelly Logic is in release preparation for Google Play. Want to know the day it lands, or have a rule you would love to see? Write to us.',
-         'Jelly Logic\'in Google Play yayın hazırlığı sürüyor. Çıktığı günü öğrenmek ya da görmek istediğin bir kural için bize yaz.'),
+    cta=('Now on Google Play.', 'Artık Google Play\'de.',
+         'Jelly Logic is out now on Google Play and free to play. An App Store version is on the way. Have a rule you would love to see? Write to us.',
+         'Jelly Logic artık Google Play\'de ve ücretsiz; App Store sürümü de yolda. Görmek istediğin bir kural varsa bize yaz.'),
     puzzles='logic',
 )
 
@@ -132,9 +132,9 @@ GAMES['jellyloops'] = dict(
     win_img='loops_hero_win', win=('Loop closed!', 'Halka kapandı!', 'Every number is happy.', 'Her sayı yerini buldu.'),
     shots_alt=['Home screen', 'World map', 'A loop puzzle', 'Level complete'],
     gal=('From the game', 'Oyundan'),
-    cta=('Almost on Google Play.', 'Neredeyse Google Play\'de.',
-         'Jelly Loops is in release preparation for Google Play. Want to know the day it lands, or have an idea for a new twist? Write to us.',
-         'Jelly Loops\'un Google Play yayın hazırlığı sürüyor. Çıktığı günü öğrenmek ya da yeni bir sürpriz için fikrin varsa bize yaz.'),
+    cta=('Now on Google Play.', 'Artık Google Play\'de.',
+         'Jelly Loops is out now on Google Play and free to play. An App Store version is on the way. Have an idea for a new twist? Write to us.',
+         'Jelly Loops artık Google Play\'de ve ücretsiz; App Store sürümü de yolda. Yeni bir sürpriz için fikrin varsa bize yaz.'),
     puzzles='loops',
 )
 
@@ -162,9 +162,9 @@ GAMES['jellypark'] = dict(
     win_img='park_car2_red', win=('Lot cleared!', 'Otopark boşaldı!', 'Every car is on its way home.', 'Her araba eve gidiyor.'),
     shots_alt=['Home screen', 'A level in progress', 'World map', 'Cones on the road', 'Level complete'],
     gal=('From the game', 'Oyundan'),
-    cta=('Almost on Google Play.', 'Neredeyse Google Play\'de.',
-         'Jelly Park is in release preparation for Google Play. Want to know the day it lands, or have an idea for a new vehicle? Write to us.',
-         'Jelly Park\'ın Google Play yayın hazırlığı sürüyor. Çıktığı günü öğrenmek ya da yeni bir araç için fikrin varsa bize yaz.'),
+    cta=('Now on Google Play.', 'Artık Google Play\'de.',
+         'Jelly Park is out now on Google Play and free to play. An App Store version is on the way. Have an idea for a new vehicle? Write to us.',
+         'Jelly Park artık Google Play\'de ve ücretsiz; App Store sürümü de yolda. Yeni bir araç için fikrin varsa bize yaz.'),
     puzzles='park',
 )
 
@@ -193,9 +193,9 @@ GAMES['jellyseek'] = dict(
     win_img='seek_hero_win', win=('All sweets found!', 'Tüm şekerler bulundu!', 'Not a single sour jelly woke up.', 'Tek bir ekşi jöle bile uyanmadı.'),
     shots_alt=['Home screen', 'World map', 'A level in progress', 'A harder board', 'Level complete'],
     gal=('From the game', 'Oyundan'),
-    cta=('Almost on Google Play.', 'Neredeyse Google Play\'de.',
-         'Jelly Seek is in release preparation for Google Play. Want to know the day it lands, or have an idea for a new clue? Write to us.',
-         'Jelly Seek\'in Google Play yayın hazırlığı sürüyor. Çıktığı günü öğrenmek ya da yeni bir ipucu için fikrin varsa bize yaz.'),
+    cta=('Now on Google Play.', 'Artık Google Play\'de.',
+         'Jelly Seek is out now on Google Play and free to play. An App Store version is on the way. Have an idea for a new clue? Write to us.',
+         'Jelly Seek artık Google Play\'de ve ücretsiz; App Store sürümü de yolda. Yeni bir ipucu için fikrin varsa bize yaz.'),
     puzzles='seek',
 )
 
@@ -223,9 +223,9 @@ GAMES['jellyslide'] = dict(
     win_img='slide_penguin_happy', win=('Made it!', 'Başardın!', 'The penguin dives into the exit hole.', 'Pengüen çıkış deliğine daldı.'),
     shots_alt=['Rocks and an exit hole', 'Snow piles and fish', 'Warp holes', 'A seal, an arrow tile and a bumper', 'A key, a gate, a button and a twin penguin'],
     gal=('Scenes', 'Sahneler'),
-    cta=('Almost on Google Play.', 'Neredeyse Google Play\'de.',
-         'Jelly Slide is in release preparation for Google Play. Want to know the day it lands, or have an idea for a new twist? Write to us.',
-         'Jelly Slide\'ın Google Play yayın hazırlığı sürüyor. Çıktığı günü öğrenmek ya da yeni bir sürpriz için fikrin varsa bize yaz.'),
+    cta=('Now on Google Play.', 'Artık Google Play\'de.',
+         'Jelly Slide is out now on Google Play and free to play. An App Store version is on the way. Have an idea for a new twist? Write to us.',
+         'Jelly Slide artık Google Play\'de ve ücretsiz; App Store sürümü de yolda. Yeni bir sürpriz için fikrin varsa bize yaz.'),
     puzzles='slide',
 )
 
@@ -341,7 +341,7 @@ def build_game(slug, g):
         'og_desc': g['og_desc'], 'bg': g['light']['bg'], 'd_bg': g['dark']['bg'], 'ld': ld,
         'claim_en': g['claim'][0], 'claim_tr': g['claim'][1], 'lead_en': g['lead'][0], 'lead_tr': g['lead'][1],
         'twist_h_en': g['twist_h'][0], 'twist_h_tr': g['twist_h'][1], 'gal_eyebrow_en': g['gal'][0], 'gal_eyebrow_tr': g['gal'][1],
-        'cta_h_en': g['cta'][0], 'cta_h_tr': g['cta'][1], 'cta_p_en': g['cta'][2], 'cta_p_tr': g['cta'][3],
+        'play': PLAY_URL[slug], 'cta_h_en': g['cta'][0], 'cta_h_tr': g['cta'][1], 'cta_p_en': g['cta'][2], 'cta_p_tr': g['cta'][3],
     }
     html = B.read('game.html')
     foot = B.FOOT.replace('<a href="privacy/">', '<a href="privacy/">')

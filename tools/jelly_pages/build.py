@@ -13,7 +13,7 @@ import random
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 
-# Google Play sayfaları (Jelly Pipes henüz incelemede; bağlantısı yayına çıkınca çalışır).
+# Google Play sayfaları (8 oyunun hepsi yayında). App Store sürümleri gelince sayfadaki son bölüme ikinci düğme eklenir.
 PLAY_URL = {s: 'https://play.google.com/store/apps/details?id=com.jinjagames.' + s for s in ('jellytrails', 'jellypipes')}
 
 GAMES = {
@@ -29,9 +29,9 @@ GAMES = {
                 ('twist.turn', 'flow_tile_turn', 141, None), ('twist.rooms', 'flow_portal_0', 181, 'room'), ('twist.gates', 'flow_gate_0', 221, None),
                 ('twist.hub', 'flow_quad_idle', 261, None), ('twist.doors', 'flow_door_closed', 301, 'door'), ('twist.bridges', 'flow_bridge', 341, None), ('twist.fence', 'flow_fence', 381, None),
                 ('twist.counter', 'flow_node_1_idle', 421, 'counter'), ('twist.turncap', 'flow_turncap_badge', 461, None)],
-        'cta_h': ('Almost on Google Play.', 'Neredeyse Google Play\'de.'),
-        'cta_p': ('Jelly Trails is in release preparation for Google Play. Want to know the day it lands, or have an idea for a new twist? Write to us.',
-                  'Jelly Trails\'in Google Play yayın hazırlığı sürüyor. Çıktığı günü öğrenmek ya da yeni bir sürpriz için fikrin varsa bize yaz.'),
+        'cta_h': ('Now on Google Play.', 'Artık Google Play\'de.'),
+        'cta_p': ('Jelly Trails is out now on Google Play and free to play. An App Store version is on the way. Have an idea for a new twist? Write to us.',
+                  'Jelly Trails artık Google Play\'de ve ücretsiz; App Store sürümü de yolda. Yeni bir sürpriz için fikrin varsa bize yaz.'),
     },
     'jellypipes': {
         'name': 'Jelly Pipes', 'bg': '#F2FAFF', 'd_bg': '#0C161C', 'tpl': 'pipes.html',
@@ -45,9 +45,9 @@ GAMES = {
                 ('twist.valve', 'pipe_valve', 141, None), ('twist.twin', 'pipe_source_1', 181, None), ('twist.link', 'pipe_link_badge', 221, None),
                 ('twist.dual', 'pipe_flower_open_dual', 261, None), ('twist.worn', 'pipe_worn_3', 301, None), ('twist.pump', 'pipe_pump_active', 341, None),
                 ('twist.cactus', 'pipe_cactus', 381, None), ('twist.swap', 'pipe_swap_badge', 421, None), ('twist.wheel', 'pipe_wheel', 461, None)],
-        'cta_h': ('Almost on Google Play.', 'Neredeyse Google Play\'de.'),
-        'cta_p': ('Jelly Pipes is in release preparation for Google Play. Want to know the day it lands, or have an idea for a new pipe? Write to us.',
-                  'Jelly Pipes\'in Google Play yayın hazırlığı sürüyor. Çıktığı günü öğrenmek ya da yeni bir boru için fikrin varsa bize yaz.'),
+        'cta_h': ('Now on Google Play.', 'Artık Google Play\'de.'),
+        'cta_p': ('Jelly Pipes is out now on Google Play and free to play. An App Store version is on the way. Have an idea for a new pipe? Write to us.',
+                  'Jelly Pipes artık Google Play\'de ve ücretsiz; App Store sürümü de yolda. Yeni bir boru için fikrin varsa bize yaz.'),
     },
 }
 
@@ -168,7 +168,8 @@ CTA = '''      <div class="endcta rv">
         <p class="en">@@cta_p_en@@</p>
         <p class="tr">@@cta_p_tr@@</p>
         <div class="cta">
-          <a class="btn p" href="mailto:jinjagamesofficial@gmail.com?subject=@@name_q@@"><span class="en i">Write to us</span><span class="tr i">Bize yaz</span> <span class="arw">&rarr;</span></a>
+          <a class="btn p" href="@@play@@" target="_blank" rel="noopener"><span class="en i">Get it on Google Play</span><span class="tr i">Google Play'den indir</span> <span class="arw">&rarr;</span></a>
+          <a class="btn g" href="mailto:jinjagamesofficial@gmail.com?subject=@@name_q@@"><span class="en i">Write to us</span><span class="tr i">Bize yaz</span></a>
           <a class="btn g" href="https://www.instagram.com/jinja.games/" target="_blank" rel="noopener">Instagram</a>
           <a class="btn g" href="../games/"><span class="en i">All games</span><span class="tr i">Tüm oyunlar</span></a>
         </div>
@@ -229,7 +230,7 @@ def build(slug, g):
     tags = {
         'slug': slug, 'name': g['name'], 'name_q': g['name'].replace(' ', '%20'), 'title': g['title'], 'desc': g['desc'], 'og_title': g['og_title'],
         'og_desc': g['og_desc'], 'bg': g['bg'], 'd_bg': g['d_bg'], 'ld': ld,
-        'cta_h_en': g['cta_h'][0], 'cta_h_tr': g['cta_h'][1], 'cta_p_en': g['cta_p'][0], 'cta_p_tr': g['cta_p'][1],
+        'play': PLAY_URL[slug], 'cta_h_en': g['cta_h'][0], 'cta_h_tr': g['cta_h'][1], 'cta_p_en': g['cta_p'][0], 'cta_p_tr': g['cta_p'][1],
     }
     html = read(g['tpl'])
     html = html.replace('@@HEAD@@', HEAD).replace('@@NAV@@', NAV).replace('@@FOOT@@', FOOT).replace('@@PRIVACY@@', PRIVACY).replace('@@CTA@@', CTA)
