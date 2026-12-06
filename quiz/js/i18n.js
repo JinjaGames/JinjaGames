@@ -304,7 +304,7 @@ const D = {
   "Tüm quizlerde ara ya da sanatçı bul…": "Search all quizzes or find an artist…", "Quizler yükleniyor…": "Loading quizzes…",
   "Quiz oluşturmaktan çıkılsın mı?": "Leave quiz creation?", "Kaydetmediğin değişiklikler kaybolur. Lobin açık kalır.": "Unsaved changes will be lost. Your lobby stays open.",
   "Açık tema": "Light theme", "Koyu tema": "Dark theme", "Açık temaya geç": "Switch to light theme", "Koyu temaya geç": "Switch to dark theme",
-  "Quizin bağlantısını kopyala": "Copy quiz link", "Quizin bağlantısı kopyalandı.": "Quiz link copied.", "Quizin yayında! Bağlantısını kopyalayıp paylaşabilirsin.": "Your quiz is live! Copy its link and share it.",
+  "Quizin bağlantısını kopyala": "Copy quiz link", "Quizin bağlantısı kopyalandı.": "Quiz link copied.", "Testin bağlantısı kopyalandı.": "Test link copied.", "Bağlantıyı kopyala": "Copy link", "Quizin yayında! Bağlantısını kopyalayıp paylaşabilirsin.": "Your quiz is live! Copy its link and share it.",
   "Bu bağlantıdaki quiz bulunamadı; adı değişmiş ya da kaldırılmış olabilir.": "The quiz at this link wasn't found; it may have been renamed or removed.",
   "Quiz adında uygunsuz bir kelime var. Lütfen değiştir.": "The quiz name has an inappropriate word. Please change it.", "Açıklamada uygunsuz bir kelime var. Lütfen değiştir.": "The description has an inappropriate word. Please change it.",
   "Yazar adında uygunsuz bir kelime var. Lütfen değiştir.": "The author name has an inappropriate word. Please change it.",

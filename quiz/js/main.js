@@ -14,7 +14,7 @@ import { validCode } from "./net.js?v=89a4c749";
 
 import { loadPlays } from "./plays.js?v=1cb9ce5a";
 import { dailyResult } from "./daily.js?v=a404e1c6";
-import { initI18n, LANG } from "./i18n.js?v=0f308f8b";
+import { initI18n, LANG } from "./i18n.js?v=0e18053e";
 import { initTabs, pidTaken } from "./tabs.js?v=cf76c530";
 import { loadFavs } from "./favs.js?v=b3c9dccd";
 import { linkSoon } from "./identity.js?v=62bf7d0b";
@@ -22,23 +22,24 @@ import { profileSource, profileDirty } from "./pubprofile.js?v=ddd08e47";
 import { seedStats } from "./stats.js?v=07f89cd5";
 import { initAccount, onAccount } from "./account.js?v=f148791d";
 import { $, COLORS, PHOTO, app, esc, fail, ic, num, sheet, store, toast, uid, ui } from "./ui.js?v=e99683d4";
-import { lbOf } from "./results.js?v=57314580";
+import { lbOf } from "./results.js?v=45909f8b";
 
-import { chat, chatVis } from "./chat.js?v=dc02fcd8";
-import { volume } from "./audio.js?v=ac5c3beb";
-import { renderNumber, setNq } from "./numquiz.js?v=397a3a7d";
-import { renderPersona } from "./persona.js?v=d21e5846";
-import { onPf, openPlayer, openProfilePage, profileSheet, pubContent, renderPlayer, renderProfile, setPfEd } from "./profile.js?v=1feedcd4";
-import { loadAnime, loadRank, lobbyNew, optsHtml, pick, renderDetail } from "./detail.js?v=ae96ff97";
-import { isHost, renderRoom } from "./cards.js?v=645617b6";
-import { loadCommunity, openSheet, setSheetCtx, sheetCtx } from "./sheets.js?v=9b68ae06";
-import { inLobbyPick, showSetup } from "./game.js?v=46f90a5b";
-import { allLists, bgRender, daily, drawLobbies, refreshLobbies, renderHome } from "./home.js?v=38032ce4";
-import { giveLobby, startGuest, startHost, unseal } from "./session.js?v=7dc818f0";
+import { chat, chatVis } from "./chat.js?v=62f3652e";
+import { volume } from "./audio.js?v=19509ff3";
+import { renderNumber, setNq } from "./numquiz.js?v=95ae4ebb";
+import { renderPersona, startPersona } from "./persona.js?v=4d8861e5";
+import { personaBySlug } from "./persona-data.js?v=a4ca7e91";
+import { onPf, openPlayer, openProfilePage, profileSheet, pubContent, renderPlayer, renderProfile, setPfEd } from "./profile.js?v=6ea8de54";
+import { loadAnime, loadRank, lobbyNew, optsHtml, pick, renderDetail } from "./detail.js?v=be00eea2";
+import { isHost, renderRoom } from "./cards.js?v=378c42de";
+import { loadCommunity, openSheet, setSheetCtx, sheetCtx } from "./sheets.js?v=932ebefe";
+import { inLobbyPick, showSetup } from "./game.js?v=edb2347c";
+import { allLists, bgRender, daily, drawLobbies, refreshLobbies, renderHome } from "./home.js?v=b62ceff2";
+import { giveLobby, startGuest, startHost, unseal } from "./session.js?v=536d8e05";
 
-import { startPaint } from "./live.js?v=ea059ebb";
+import { startPaint } from "./live.js?v=3b86f68a";
 // olay dinleyicileri en sonda kaydedilir (diğer modüllerin dinleyicilerinden sonra)
-import "./events.js?v=01149e3c";
+import "./events.js?v=969eeb1d";
 initI18n();
 
 export let profile = store.get("jqProfile", null);
@@ -162,7 +163,7 @@ export function render() {
   topbar();
   chatVis();
   document.body.dataset.phase = screen === "room" && mode && view ? view.phase : "";
-  if (screen !== "detail" && screen !== "profile" && screen !== "player" && location.pathname !== BASE) history.replaceState(history.state, "", BASE + location.search + location.hash);
+  if (screen !== "detail" && screen !== "profile" && screen !== "player" && screen !== "persona" && location.pathname !== BASE) history.replaceState(history.state, "", BASE + location.search + location.hash);
   if (screen === "pw" && pwAsk && !mode) return renderPw();
   if (screen === "room" && mode) { const out = renderRoom(); sfxTrack(); return out; }
   if (screen === "detail" && sheetCtx?.list) return renderDetail();
@@ -201,6 +202,8 @@ export const quizUrl = (l) => (slugOf(l) ? new URL(BASE + slugOf(l), location.or
 async function openSlug(s, fresh = false) {
   s = String(s || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 80);
   if (!s) return;
+  const p = personaBySlug(s); // kişilik testi: jinjagames.com/quiz/which-coffee-are-you
+  if (p) { if (screen === "home" && !mode) startPersona(p.id); return; }
   let l = slugs().bySlug.get(s);
   if (!l) { await communityP; l = slugs().bySlug.get(s); }
   if (screen !== "home" || mode) return;

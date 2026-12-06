@@ -1,14 +1,15 @@
 // Oyun sırasında canlı boyama (geri sayım, dinleme halkası, otomatik geçiş sayacı) ve oyundan yanlışlıkla çıkmayı önleme.
-import { listen, player, playsUsed, prime, reversedClip } from "./audio.js?v=ac5c3beb";
+import { listen, player, playsUsed, prime, reversedClip } from "./audio.js?v=19509ff3";
 import { cdn } from "./music.js?v=9d038163";
-import { nq } from "./numquiz.js?v=397a3a7d";
-import { openPlayer, openProfilePage } from "./profile.js?v=1feedcd4";
+import { nq } from "./numquiz.js?v=95ae4ebb";
+import { openPlayer, openProfilePage } from "./profile.js?v=6ea8de54";
 import { sfx } from "./sfx.js?v=6879311b";
-import { ytPaint } from "./stages.js?v=884f550c";
+import { ytPaint } from "./stages.js?v=c802ecb2";
 import { $, $$, sheet, store } from "./ui.js?v=e99683d4";
-import { hostNow, mode, openList, render, screen, setHomeY, showHomeFromHistory, view } from "./main.js?v=11d11735";
-import { openSheet, sheetCtx } from "./sheets.js?v=9b68ae06";
-import { spinner } from "./cards.js?v=645617b6";
+import { hostNow, mode, openList, render, screen, setHomeY, showHomeFromHistory, view } from "./main.js?v=2c166c28";
+import { startPersona } from "./persona.js?v=4d8861e5";
+import { openSheet, sheetCtx } from "./sheets.js?v=932ebefe";
+import { spinner } from "./cards.js?v=378c42de";
 
 // ---------- canlı boyama (zamanlayıcılar, dinleme halkası) ----------
 export let autoPlayedFor = null;
@@ -151,6 +152,8 @@ addEventListener("popstate", () => {
   }
   if (st?.jqScreen === "profile") { if (screen !== "profile") openProfilePage(true); return; }
   if (st?.jqScreen === "player" && /^[0-9a-f]{64}$/.test(st.pk || "")) return openPlayer(st.pk, null, true);
+  // ileri tuşu ana sayfadan bir kişilik testine dönerse o testin girişi açılır; test ekranındaysa olduğu yerde kalır
+  if (st?.jqScreen === "persona" && st.id && screen !== "persona") return startPersona(st.id, true);
   if (st?.jqScreen === "number" || st?.jqScreen === "persona") return; // ileri tuşu: sayı quizi yeniden başlamasın, olduğu yerde kal
   if (screen !== "home" && !(screen === "room" && mode)) showHomeFromHistory();
 });

@@ -1,14 +1,14 @@
 // Özel soru ekranları: Sayı Quizi (lobide), sıralama sorusu (sürükle-bırak) ve anime opening sorusu (YouTube oynatıcısı).
 import { RANK_PTS } from "./engine.js?v=98b84e63";
 import { NUMCATS, fmtNum } from "./numdata.js?v=3b722d65";
-import { confetti } from "./results.js?v=57314580";
+import { confetti } from "./results.js?v=45909f8b";
 import { sfx } from "./sfx.js?v=6879311b";
 import { flagUrl } from "./trivia.js?v=407248e6";
 import { $, esc, ic, num, toast } from "./ui.js?v=e99683d4";
-import { hostNow, screen, view } from "./main.js?v=11d11735";
-import { act } from "./tracking.js?v=2110f90f";
-import { playerMap, vchip } from "./cards.js?v=645617b6";
-import { gainOf, volume } from "./audio.js?v=ac5c3beb";
+import { hostNow, screen, view } from "./main.js?v=2c166c28";
+import { act } from "./tracking.js?v=58175a83";
+import { playerMap, vchip } from "./cards.js?v=378c42de";
+import { gainOf, volume } from "./audio.js?v=19509ff3";
 
 // ---------- Sayı Quizi sorusu (lobide): iki taraf, büyük olanı seç ----------
 export function numStage(v, q, reveal, cdHtml, set) {

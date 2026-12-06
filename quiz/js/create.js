@@ -6,7 +6,7 @@ import { TCATS, TART, EMOJIS, T_MIN, T_MAX, cleanItems, cleanCat, cleanEmoji, is
 import { cleanOps, RANK_PTS } from "./engine.js?v=98b84e63";
 import { isBadName, isBadText } from "./badwords.js?v=6a18ca32";
 import { quizSlug, slugify } from "./slug.js?v=52460850";
-import { initI18n } from "./i18n.js?v=0f308f8b";
+import { initI18n } from "./i18n.js?v=0e18053e";
 import { rankItems } from "./rank.js?v=21c8d514";
 import { OP_MIN } from "./community.js?v=6a3b6e91";
 
@@ -592,11 +592,11 @@ async function checkPublishNow() {
   let taken = RESERVED.has(slug);
   if (!taken) {
     try {
-      const [{ PRESETS, MIXES }, { TRIVIA }, { RANK_QUIZZES }, { ANIME_QUIZZES }, comm] = await Promise.all([
-        import("./music.js?v=9d038163"), import("./trivia.js?v=407248e6"), import("./rank.js?v=21c8d514"), import("./anime.js?v=fbea8bda"), fetchCommunity({ ms: 2500 }).catch(() => []),
+      const [{ PRESETS, MIXES }, { TRIVIA }, { RANK_QUIZZES }, { ANIME_QUIZZES }, comm, { PERSONAS, personaSlug }] = await Promise.all([
+        import("./music.js?v=9d038163"), import("./trivia.js?v=407248e6"), import("./rank.js?v=21c8d514"), import("./anime.js?v=fbea8bda"), fetchCommunity({ ms: 2500 }).catch(() => []), import("./persona-data.js?v=a4ca7e91"),
       ]);
       const mineNow = (x) => st.d && x.d === st.d && x.pubkey === (st.pubkey || myPubkey()); // düzenlenen quizin kendisi
-      taken = [...PRESETS, ...MIXES, ...TRIVIA, ...RANK_QUIZZES, ...ANIME_QUIZZES, ...comm].some((x) => !mineNow(x) && quizSlug(x) === slug);
+      taken = [...PRESETS, ...MIXES, ...TRIVIA, ...RANK_QUIZZES, ...ANIME_QUIZZES, ...comm].some((x) => !mineNow(x) && quizSlug(x) === slug) || PERSONAS.some((t) => personaSlug(t) === slug);
     } catch {}
   }
   if (taken) {

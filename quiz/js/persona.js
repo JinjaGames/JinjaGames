@@ -2,15 +2,15 @@
 // İçerik iki dilli yazıldığı için seçili dilde doğrudan çizilir ([data-noi18n]); arayüz metinleri i18n sözlüğünden.
 // Görseller: Google Noto hareketli emojileri (fonts.gstatic.com, CC BY 4.0); yüklenemezse düz emoji kalır.
 // Soru ekranında hiçbir şey yer değiştirmez: görsel, soru ve şık kutularının ölçüleri sabittir.
-import { AXES, PERSONAS, personaResult } from "./persona-data.js?v=24fbf0f8";
-import { LANG } from "./i18n.js?v=0f308f8b";
+import { AXES, PERSONAS, personaResult, personaSlug } from "./persona-data.js?v=a4ca7e91";
+import { LANG } from "./i18n.js?v=0e18053e";
 import { sfx } from "./sfx.js?v=6879311b";
 import { app, esc, ic, sheet, sheetBody, store, toast } from "./ui.js?v=e99683d4";
-import { pushScreen, render, screen, setScreen } from "./main.js?v=11d11735";
-import { allLists, cover } from "./home.js?v=38032ce4";
+import { BASE, copy, pushScreen, render, screen, setScreen } from "./main.js?v=2c166c28";
+import { allLists, cover } from "./home.js?v=b62ceff2";
 import { countPlay, onPlays, players, plays, playsLoaded } from "./plays.js?v=1cb9ce5a";
-import { confetti } from "./results.js?v=57314580";
-import { openShare, setShareDeps, setShareLang } from "./persona-share.js?v=801da96e";
+import { confetti } from "./results.js?v=45909f8b";
+import { openShare, setShareDeps, setShareLang } from "./persona-share.js?v=aff5d11f";
 
 export let pz = null; // { t, at, ans, phase: "intro" | "q" | "done", fresh }
 export const setPz = (v) => (pz = v);
@@ -82,11 +82,15 @@ export function personaCard(t, k = 0) {
 }
 export const personaGrid = () => `<div class="pzGrid">${PERSONAS.map(personaCard).join("")}</div>`;
 
-export function startPersona(id) {
+/** Testin herkese gönderilebilen adresi: jinjagames.com/quiz/<İngilizce adı> */
+export const personaUrl = (t) => new URL(BASE + personaSlug(t), location.origin).href;
+
+export function startPersona(id, fromHistory = false) {
   const t = PERSONAS.find((x) => x.id === id);
   if (!t) return;
   pz = { t, at: 0, ans: [], phase: "intro" };
-  if (screen !== "persona") pushScreen({ jqScreen: "persona" });
+  // başka bir testten geçince geçmişe yeni adım eklenmez, yalnızca adres değişir (pushScreen bunu kendisi seçer)
+  if (!fromHistory) pushScreen({ jqScreen: "persona", id: t.id }, BASE + personaSlug(t));
   setScreen("persona");
   render();
   scrollTo({ top: 0 });
@@ -125,6 +129,7 @@ export function personaAct(a, v) {
   else if (a === "jump") { if (Number(v) <= pz.ans.length) pz.at = Number(v); }
   else if (a === "again") { pz.phase = "q"; pz.at = 0; pz.ans = []; }
   else if (a === "share") return share();
+  else if (a === "link") return shareLink();
   render();
   if (pz.phase !== phase) scrollTo({ top: 0 });
 }
@@ -132,7 +137,13 @@ export function personaAct(a, v) {
 function share() {
   setShareDeps({ AXES, esc, ic, sheet, sheetBody, toast });
   setShareLang(LANG);
-  openShare(pz.t, personaResult(pz.t, pz.ans));
+  openShare(pz.t, personaResult(pz.t, pz.ans), personaUrl(pz.t));
+}
+// Testin bağlantısı: telefonda sistemin paylaşım menüsü, bilgisayarda panoya kopyalama
+async function shareLink() {
+  const t = pz.t, url = personaUrl(t);
+  if (navigator.share && matchMedia("(pointer:coarse)").matches) { try { await navigator.share({ title: `${L(t.name)} · JinjaQuiz`, url }); return; } catch (e) { if (e?.name === "AbortError") return; } }
+  copy(url, "Testin bağlantısı kopyalandı.");
 }
 
 // ---------- yan paneller (geniş ekranda: solda olası sonuçlar, sağda diğer testler) ----------
@@ -174,7 +185,7 @@ export function renderPersona() {
         <li>${ic("sliders-horizontal")}<span>Her cevap sonucu değiştirir: tek bir şık bile farklıysa eksenlerin ve eşleşme oranların değişir</span></li>
         <li>${ic("lock")}<span>Tek kişilik; sonucun yalnızca bu tarayıcıda saklanır</span></li>
       </ul>
-      <button class="btn primary lg" data-pz="begin">${ic("play")}Teste başla</button>
+      <div class="pzBtns"><button class="btn primary lg" data-pz="begin">${ic("play")}Teste başla</button><button class="btn soft lg" data-pz="link">${ic("copy")}Bağlantıyı kopyala</button></div>
     </div>
     ${outcomesHtml(t, "Bu testte neler çıkıyor?", store.get("jqPersona", {})[t.id]?.i ?? -1, " pzOutsMain")}`;
   } else if (pz.phase === "q") {

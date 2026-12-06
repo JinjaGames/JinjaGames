@@ -143,11 +143,11 @@ export async function drawCard(t, res) {
   return new Promise((r) => c.toBlob((b) => r(b), "image/png"));
 }
 
-const shareText = (t, top) => (tr()
-  ? `${L(t.name)} testinde sonucum: ${top.r.e} ${L(top.r.n)} (${pctTxt(top.match)} eşleşme). Sen hangisisin? https://${SITE}`
-  : `My result in "${L(t.name)}": ${top.r.e} ${L(top.r.n)} (${pctTxt(top.match)} match). Which one are you? https://${SITE}`);
+const shareText = (t, top, url) => (tr()
+  ? `${L(t.name)} testinde sonucum: ${top.r.e} ${L(top.r.n)} (${pctTxt(top.match)} eşleşme). Sen hangisisin? ${url}`
+  : `My result in "${L(t.name)}": ${top.r.e} ${L(top.r.n)} (${pctTxt(top.match)} match). Which one are you? ${url}`);
 
-export async function openShare(t, res) {
+export async function openShare(t, res, url = `https://${SITE}`) {
   const top = res.ranked[0];
   const T = tr()
     ? { title: "Sonucunu paylaş", wait: "Kart hazırlanıyor…", share: "Paylaş", save: "Görseli kaydet", wa: "WhatsApp", copy: "Metni kopyala", hint: "Telefonda “Paylaş” ile Instagram hikâyesine, WhatsApp'a ya da istediğin uygulamaya gönderebilirsin.", copied: "Metin kopyalandı.", saved: "Görsel kaydedildi." }
@@ -157,7 +157,7 @@ export async function openShare(t, res) {
     <div class="pzShareBtns">
       <button class="btn primary" data-sh="share" disabled>${ic("send")}<span data-noi18n>${esc(T.share)}</span></button>
       <button class="btn soft" data-sh="save" disabled>${ic("image")}<span data-noi18n>${esc(T.save)}</span></button>
-      <a class="btn soft wa" data-sh="wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(shareText(t, top))}">${ic("message-circle")}<span data-noi18n>${esc(T.wa)}</span></a>
+      <a class="btn soft wa" data-sh="wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(shareText(t, top, url))}">${ic("message-circle")}<span data-noi18n>${esc(T.wa)}</span></a>
       <button class="btn ghost" data-sh="copy">${ic("copy")}<span data-noi18n>${esc(T.copy)}</span></button>
     </div>
     <p class="muted pzShareHint" data-noi18n>${esc(T.hint)}</p>`;
@@ -167,9 +167,9 @@ export async function openShare(t, res) {
   if (!sheet.open || !box.isConnected) return;
   const file = blob ? new File([blob], `jinjaquiz-${t.id}.png`, { type: "image/png" }) : null;
   if (blob) {
-    const url = URL.createObjectURL(blob);
-    box.innerHTML = `<img src="${url}" alt="${esc(L(top.r.n))}" width="1080" height="1350">`;
-    sheet.addEventListener("close", () => setTimeout(() => URL.revokeObjectURL(url), 1000), { once: true });
+    const src = URL.createObjectURL(blob);
+    box.innerHTML = `<img src="${src}" alt="${esc(L(top.r.n))}" width="1080" height="1350">`;
+    sheet.addEventListener("close", () => setTimeout(() => URL.revokeObjectURL(src), 1000), { once: true });
   } else box.innerHTML = `<span class="pzShareWait">:(</span>`;
   const canFiles = !!(file && navigator.canShare && navigator.canShare({ files: [file] }));
   const btn = (k) => sheetBody.querySelector(`[data-sh="${k}"]`);
@@ -177,8 +177,8 @@ export async function openShare(t, res) {
   btn("save").disabled = !blob;
   btn("share").onclick = async () => {
     try {
-      if (canFiles) await navigator.share({ files: [file], text: shareText(t, top) });
-      else if (navigator.share) await navigator.share({ text: shareText(t, top) });
+      if (canFiles) await navigator.share({ files: [file], text: shareText(t, top, url) });
+      else if (navigator.share) await navigator.share({ text: shareText(t, top, url) });
       else btn("save").click();
     } catch (e) { if (e && e.name !== "AbortError") btn("save").click(); }
   };
@@ -191,5 +191,5 @@ export async function openShare(t, res) {
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
     toast(T.saved);
   };
-  btn("copy").onclick = () => navigator.clipboard?.writeText(shareText(t, top)).then(() => toast(T.copied), () => toast(shareText(t, top)));
+  btn("copy").onclick = () => navigator.clipboard?.writeText(shareText(t, top, url)).then(() => toast(T.copied), () => toast(shareText(t, top, url)));
 }

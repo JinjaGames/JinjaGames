@@ -9,6 +9,7 @@ export const AXES = [
   { id: "m", lo: ["Duygu", "Heart"], hi: ["Mantık", "Head"] },
   { id: "a", lo: ["Konfor", "Comfort"], hi: ["Macera", "Adventure"] },
 ];
+import { slugify } from "./slug.js?v=52460850";
 import P1 from "./persona-p1.js?v=2b1cff8d";
 import P2 from "./persona-p2.js?v=d1c71017";
 import P3 from "./persona-p3.js?v=40623330";
@@ -51,3 +52,9 @@ export function personaResult(t, answers) {
 
 // Testler üçer üçer persona-p1.js … persona-p10.js dosyalarında; sıraları ve kimlikleri değişmez.
 export const PERSONAS = [P1, P2, P3, P4, P5, P6, P7, P8, P9, P10].flat();
+
+// Her testin kendi bağlantısı var: jinjagames.com/quiz/<İngilizce adı> (ör. /quiz/which-coffee-are-you).
+// Adres, quizlerle aynı yoldan açılır (404.html → ?q=, main.js openSlug). İngilizce ad değişirse eski bağlantı
+// kırılır; tests/quiz/persona.test.mjs adresleri sabitler.
+export const personaSlug = (t) => slugify(String(t.name[1]).replace(/['’]/g, ""));
+export const personaBySlug = (s) => PERSONAS.find((t) => personaSlug(t) === s);

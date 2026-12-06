@@ -48,3 +48,24 @@ test("her sonuç çıkabiliyor", () => {
     assert.equal(seen.size, t.r.length, `${t.id}: çıkmayan ${t.r.filter((_, i) => !seen.has(i)).map((r) => r.n[0]).join(", ")}`);
   }
 });
+
+// Her testin bağlantısı jinjagames.com/quiz/<adres>. Gönderilmiş bağlantılar kırılmasın diye adresler burada sabit;
+// İngilizce ad değişirse bu test düşer (adres de değişmiş olur).
+const SLUGS = {"sehir":"which-turkish-city-are-you","kahve":"which-coffee-are-you","hayvan":"what-is-your-spirit-animal","ekip":"whats-your-role-on-a-team","film":"which-film-genre-is-your-life","muzik":"which-music-genre-are-you","tatil":"whats-your-travel-style","element":"which-element-are-you","guc":"which-superpower-is-yours","mevsim":"which-season-are-you","oyun":"which-game-genre-are-you","meslek":"which-career-suits-you","yemek":"which-turkish-dish-are-you","gezegen":"which-planet-are-you","cocuk":"which-childhood-game-are-you","bitki":"which-houseplant-are-you","spor":"which-sport-suits-you","kitap":"which-book-genre-are-you","yaratik":"which-mythical-creature-are-you","arkadas":"which-role-do-you-play-in-your-friend-group","tatli":"which-dessert-are-you","renk":"which-colour-are-you","evarkadasi":"what-kind-of-housemate-are-you","gun":"which-day-of-the-week-are-you","alisveris":"what-kind-of-shopper-are-you","hava":"what-kind-of-weather-are-you","cicek":"which-flower-are-you","enstruman":"which-musical-instrument-are-you","donem":"which-era-should-you-have-lived-in","emoji":"which-emoji-are-you"};
+
+test("her testin sabit, tekil ve quizlerle çakışmayan bir bağlantısı var", async () => {
+  const { personaSlug, personaBySlug } = await import("../../quiz/js/persona-data.js");
+  const { slugTable } = await import("../../quiz/js/slug.js");
+  const { TRIVIA } = await import("../../quiz/js/trivia.js");
+  const { PRESETS, MIXES } = await import("../../quiz/js/music.js");
+  const { RANK_QUIZZES } = await import("../../quiz/js/rank.js");
+  const { ANIME_QUIZZES } = await import("../../quiz/js/anime.js");
+  assert.deepEqual(Object.fromEntries(PERSONAS.map((t) => [t.id, personaSlug(t)])), SLUGS);
+  const quiz = slugTable([...PRESETS, ...MIXES, ...RANK_QUIZZES, ...ANIME_QUIZZES, ...TRIVIA]).bySlug;
+  for (const t of PERSONAS) {
+    const s = personaSlug(t);
+    assert.match(s, /^[a-z0-9-]{1,80}$/, s); // 404.html yalnız bu biçimdeki adresi uygulamaya iletir
+    assert.equal(personaBySlug(s), t, s);
+    assert.ok(!quiz.has(s) && !["gunun-quizi", "profile"].includes(s), `${s} bir quizin adresiyle çakışıyor`);
+  }
+});
