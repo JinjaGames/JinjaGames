@@ -1,20 +1,20 @@
 // Alt pencereler (sheet): ayarlar, onaylar, quiz düzenleme/kaldırma, lobiden ayrılma, ilk açılıştaki ad penceresi.
-import { isHost, numBest } from "./cards.js?v=7fc4b5ad";
+import { isHost, numBest } from "./cards.js?v=645617b6";
 import { fetchCommunity, hiddenList, hideQuiz, loadFull, removeQuiz } from "./community.js?v=6a3b6e91";
-import { dailyLabel, dailyResult } from "./daily.js?v=f077d9fe";
-import { drawPick, pickerSheet, setupSheet } from "./detail.js?v=896ca53c";
-import { inGame } from "./live.js?v=fbc2db9c";
+import { dailyLabel, dailyResult } from "./daily.js?v=a404e1c6";
+import { drawPick, pickerSheet, setupSheet } from "./detail.js?v=ae96ff97";
+import { inGame } from "./live.js?v=ea059ebb";
 import { cdn, removeCustom } from "./music.js?v=9d038163";
 import { randomName } from "./names.js?v=cd76f969";
-import { nq } from "./numquiz.js?v=b783dbc7";
-import { profileSheet } from "./profile.js?v=871280f7";
+import { nq } from "./numquiz.js?v=397a3a7d";
+import { profileSheet } from "./profile.js?v=1feedcd4";
 import { lobbyElsewhere } from "./tabs.js?v=cf76c530";
 import { cleanItems } from "./trivia.js?v=407248e6";
 import { $, AVATAR_ICONS, COLORS, esc, fail, ic, num, sheet, sheetBody, store, toast, ui } from "./ui.js?v=e99683d4";
-import { BASE, avatar, mode, profile, render, screen, setLastSig, setProfile, topbar, view } from "./main.js?v=d7d4f847";
-import { lobbyAnnounce, persist, startGuest, startHost, transferHost } from "./session.js?v=c2096abd";
-import { act, hostAlone } from "./tracking.js?v=30a7ff61";
-import { allLists, bgRender, cover, daily, renderHome } from "./home.js?v=a2618d59";
+import { BASE, avatar, mode, profile, render, screen, setLastSig, setProfile, topbar, view } from "./main.js?v=11d11735";
+import { lobbyAnnounce, persist, startGuest, startHost, transferHost } from "./session.js?v=7dc818f0";
+import { act, hostAlone } from "./tracking.js?v=2110f90f";
+import { allLists, bgRender, cover, daily, renderHome } from "./home.js?v=38032ce4";
 
 // ---------- alt sayfalar (sheet) ----------
 export let sheetCtx = {};

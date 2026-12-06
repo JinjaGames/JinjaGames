@@ -4,16 +4,16 @@ import { account, accountReady, googleButton, googlePrompt } from "./account.js?
 import { ICON_AVATARS, LETTER_AVATARS } from "./avatars.js?v=7a799e4a";
 import { maskName } from "./badwords.js?v=6a18ca32";
 import { isMine, playerScores } from "./board.js?v=2eec0163";
-import { dailyStreak } from "./daily.js?v=f077d9fe";
+import { dailyStreak } from "./daily.js?v=a404e1c6";
 import { favList } from "./favs.js?v=b3c9dccd";
 import { randomName } from "./names.js?v=cd76f969";
 import { loadProfile } from "./pubprofile.js?v=ddd08e47";
-import { isStreakKey, lbOf } from "./results.js?v=c23e7bac";
+import { isStreakKey, lbOf } from "./results.js?v=57314580";
 import { totals as statTotals } from "./stats.js?v=07f89cd5";
 import { $, COLORS, app, esc, ic, num, sheetBody, skRows, store, toast, ui } from "./ui.js?v=e99683d4";
-import { BASE, avatar, isLight, profile, pushScreen, render, screen, setScreen } from "./main.js?v=d7d4f847";
-import { allLists, cover, hue } from "./home.js?v=a2618d59";
-import { openSheet, sheetCtx } from "./sheets.js?v=3743112c";
+import { BASE, avatar, isLight, profile, pushScreen, render, screen, setScreen } from "./main.js?v=11d11735";
+import { allLists, cover, hue } from "./home.js?v=38032ce4";
+import { openSheet, sheetCtx } from "./sheets.js?v=9b68ae06";
 
 // ---------- profil düzenleme: /quiz/profile sayfası ve ilk açılıştaki ad penceresi aynı düzenleyiciyi kullanır ----------
 let pfEd = null;

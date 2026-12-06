@@ -35,6 +35,9 @@ export const dailyLabel = (date) => {
   return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${DAYS[d.getUTCDay()]}`;
 };
 
+/** Bu günden önceki günler (6 Aralık 2026 dahil, oynanmış ve sıralaması olan günler) eski seçimle kalır. */
+export const FILL_FROM = "2026-12-07";
+
 /** O günün quizi (trivia biçiminde). Dört şıklı sorular; her kategoriden en fazla bir soru. */
 export function dailyQuiz(TRIVIA, date = dailyDate()) {
   const r = rng("jinjaquiz-daily-" + date);
@@ -44,16 +47,30 @@ export function dailyQuiz(TRIVIA, date = dailyDate()) {
     if (!byCat.has(t.cat)) byCat.set(t.cat, []);
     byCat.get(t.cat).push(t);
   }
-  const cats = shuffle([...byCat.keys()].sort(), r).slice(0, 10);
+  const order = shuffle([...byCat.keys()].sort(), r);
   const items = [];
   const used = new Set();
-  for (const c of cats) {
+  const pool = (quiz) => (quiz.dailyItems || quiz.items).filter((it) => it.a.length === 4 && !it.img && !it.qf && !it.qs && !(it.since > date) && !used.has(it.q));
+  // Eskiden seçilen quizde uygun soru yoksa (ör. iki şıklı Doğru/Yanlış) o kategori atlanır, gün 9 soruyla kalırdı.
+  // FILL_FROM'dan itibaren aynı kategorinin başka bir quizine, o da olmazsa sıradaki kategoriye geçilir. Yedek
+  // seçimler ayrı bir tohum kullanır: ana sıra hiç değişmez, 10 soruluk günler eskisiyle birebir aynı kalır.
+  const fill = date >= FILL_FROM ? rng("jinjaquiz-daily-fill-" + date) : null;
+  const take = (c, it) => { used.add(it.q); items.push({ ...it, cat: c }); };
+  const backup = (c) => {
+    for (const q of shuffle(byCat.get(c), fill)) {
+      const it = shuffle(pool(q), fill)[0];
+      if (it) return it;
+    }
+  };
+  for (const c of order.slice(0, 10)) {
     const quiz = shuffle(byCat.get(c), r)[0];
-    const pool = (quiz.dailyItems || quiz.items).filter((it) => it.a.length === 4 && !it.img && !it.qf && !it.qs && !(it.since > date) && !used.has(it.q));
-    const it = shuffle(pool, r)[0];
-    if (!it) continue;
-    used.add(it.q);
-    items.push({ ...it, cat: c });
+    const it = shuffle(pool(quiz), r)[0] || (fill && backup(c));
+    if (it) take(c, it);
+  }
+  if (fill) for (const c of order.slice(10)) {
+    if (items.length >= 10) break;
+    const it = backup(c);
+    if (it) take(c, it);
   }
   return {
     id: "daily-" + date.replace(/-/g, ""), kind: "trivia", daily: date, cat: "Genel Kültür", genre: "Günün Quizi", emoji: "🎯",

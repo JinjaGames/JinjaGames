@@ -1,19 +1,19 @@
 // Lobide quiz ekleme penceresi, oyun kurulumu (soru sayısı, zorluk, mod) ve quiz detay sayfası.
 import { ERAS, animeItems } from "./anime.js?v=fbea8bda";
 import { LB_QUESTIONS } from "./board.js?v=2eec0163";
-import { dailyResult } from "./daily.js?v=f077d9fe";
+import { dailyResult } from "./daily.js?v=a404e1c6";
 import { NUM_BONUS, RANK_PTS } from "./engine.js?v=98b84e63";
 import { favCount, favKey, isFav } from "./favs.js?v=b3c9dccd";
 import { customLists, fold, loadTracks } from "./music.js?v=9d038163";
 import { rankItems } from "./rank.js?v=21c8d514";
-import { TEN, boardHtml, lbOf } from "./results.js?v=c23e7bac";
+import { TEN, boardHtml, lbOf } from "./results.js?v=57314580";
 import { $, $$, app, esc, ic, lvl, num, sheet, sheetBody, skRows, store, toast, ui } from "./ui.js?v=e99683d4";
-import { BASE, mode, openList, render, screen, setProfile, setScreen, slugOf, topbar, view } from "./main.js?v=d7d4f847";
-import { dtPlaysHtml, playNum, playsTag } from "./tracking.js?v=30a7ff61";
-import { allLists, cover, renderHome } from "./home.js?v=a2618d59";
-import { closeSheet, normPublished, sheetCtx } from "./sheets.js?v=3743112c";
-import { TABS, cardSub, inTab, isHost, keepVisible, numBest, resultsHtml, spinner, subsFor } from "./cards.js?v=7fc4b5ad";
-import { inGame } from "./live.js?v=fbc2db9c";
+import { BASE, mode, openList, render, screen, setProfile, setScreen, slugOf, topbar, view } from "./main.js?v=11d11735";
+import { dtPlaysHtml, playNum, playsTag } from "./tracking.js?v=2110f90f";
+import { allLists, cover, renderHome } from "./home.js?v=38032ce4";
+import { closeSheet, normPublished, sheetCtx } from "./sheets.js?v=9b68ae06";
+import { TABS, cardSub, inTab, isHost, keepVisible, numBest, resultsHtml, spinner, subsFor } from "./cards.js?v=645617b6";
+import { inGame } from "./live.js?v=ea059ebb";
 
 // ---------- lobide "Quiz ekle" penceresi: ana sayfadaki türlere ayrılmış (Sayı Quizi hariç; o tek kişilik) ----------
 export const pick = { tab: "Hepsi", cat: "", q: "" };

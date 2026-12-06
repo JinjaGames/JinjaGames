@@ -6,10 +6,10 @@ import { AXES, PERSONAS, personaResult } from "./persona-data.js?v=24fbf0f8";
 import { LANG } from "./i18n.js?v=0f308f8b";
 import { sfx } from "./sfx.js?v=6879311b";
 import { app, esc, ic, sheet, sheetBody, store, toast } from "./ui.js?v=e99683d4";
-import { pushScreen, render, screen, setScreen } from "./main.js?v=d7d4f847";
-import { allLists, cover } from "./home.js?v=a2618d59";
+import { pushScreen, render, screen, setScreen } from "./main.js?v=11d11735";
+import { allLists, cover } from "./home.js?v=38032ce4";
 import { countPlay, onPlays, players, plays, playsLoaded } from "./plays.js?v=1cb9ce5a";
-import { confetti } from "./results.js?v=c23e7bac";
+import { confetti } from "./results.js?v=57314580";
 import { openShare, setShareDeps, setShareLang } from "./persona-share.js?v=801da96e";
 
 export let pz = null; // { t, at, ans, phase: "intro" | "q" | "done", fresh }
