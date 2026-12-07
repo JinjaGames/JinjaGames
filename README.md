@@ -318,9 +318,9 @@ DNS yayılması 10 dk – 24 saat sürebilir.
 - [ ] DayPot: Play yayını açılınca "Yakında Google Play'de" durumu mağaza rozetiyle
       değiştirilecek; mağaza ekran görüntüleri alınınca sayfaya galeri eklenebilir.
 - [ ] DayPot: gizlilik politikasındaki tarih, yayın gününde güncellensin.
-- [x] Jelly Trails, Jars, Logic, Loops, Park, Seek, Slide Google Play'de yayında (5 Aralık 2026): `PLAY_URL` dolu, `games/` kartları, karşılaştırma tablosu ve ana sayfa slaytları mağaza bağlantılı. Slide için mağaza ekran görüntüsü alınınca `prep_new.py` içindeki `shots` listesi ekran görüntülerine çevrilebilir.
+- [x] Jelly Trails, Jars, Logic, Loops, Park, Seek, Slide Google Play'de yayında (5 Aralık 2026): `PLAY_URL` dolu, `games/` kartları, karşılaştırma tablosu ve ana sayfa slaytları mağaza bağlantılı. Galeri görselleri: `@` ile başlayanlar `tools/jelly_pages/shots/` içindeki 1.0.12 ekran görüntüleri, diğerleri `Puzzles/store`'dan.
 - [x] Jelly Trails / Pipes gizlilik ve silme sayfaları `make_jelly_legal.py` ile 8 oyun için aynı metinde üretiliyor (`make_jelly_privacy.py` yalnız şablon kaynağı).
-- [x] Jelly Pipes da Google Play'de (6 Aralık 2026); 8 oyunun sayfa sonu "Artık Google Play'de" + indir düğmesi. Mağaza ekran görüntüleri değişirse betik görselleri `Puzzles/store`'dan yeniden üretir.
+- [ ] Jelly Pipes ilk Google Play incelemesinde (7 Aralık 2026: mağaza sayfası 404, gönderim 6 Aralık). Yayına girince: `tools/jelly_pages/build.py` içinde `SOON = ()` yapıp betiği çalıştır; `games/` kartına ve karşılaştırma tablosuna, ana sayfadaki Pipes slaytına mağaza bağlantısını geri koy; ana sayfa SSS'si (metin ve JSON-LD), `roadmap/` ve `tools/build_company.py` içindeki "yedisi" cümlelerini "sekizi" yap.
 - [ ] Jelly oyunları App Store'a çıkınca: sayfa sonundaki metinden "App Store sürümü de yolda" kalksın, `build.py` `CTA` şablonuna App Store düğmesi eklensin; `games/` kartları, karşılaştırma tablosu, ana sayfa SSS'si (metin ve JSON-LD) ve `roadmap/` güncellensin.
 
 ## Web uygulamaları (`/apps/`)

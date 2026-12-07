@@ -306,8 +306,15 @@ html[data-theme="dark"] .win{background:rgba(20,16,24,.78)}
 .lab-card::before{content:"";position:absolute;width:380px;height:380px;left:-110px;top:-120px;border-radius:50%;background:radial-gradient(circle,rgba(var(--pop-rgb),.2),transparent 66%)}
 .lab-card>*{position:relative}
 .lab-tip{margin-top:18px;font-size:14px;font-weight:800;color:var(--ink-3)}
-.lab-art .art-row{display:flex;align-items:center;justify-content:center;gap:10px;height:190px}
-.lab-art .art-row img{width:44%;max-height:170px}
+/* mekanik tanıtımı: numaralı parçalar, yan yana arabalar, dönen kapı */
+.lab-art .art-row{display:flex;align-items:center;justify-content:center;gap:14px;width:100%;min-height:190px}
+.lab-art .art-row>img,.lab-art .art-row>span{flex:0 1 42%;min-width:0;max-width:130px}
+.lab-art .art-row>img,.lab-art .art-row>span img{width:100%;height:auto;object-fit:contain}
+.lab-art .art-row.cars>img,.lab-art .art-row.cars>span{flex-basis:27%;max-width:84px}
+.lab-art .art-row.nums>span{position:relative;display:block;flex-basis:30%}
+.lab-art .art-row.nums b{position:absolute;right:-4%;bottom:-2%;min-width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#7A3E00;font:800 18px/1 var(--f-body);box-shadow:0 3px 8px rgba(0,0,0,.28)}
+.lab-art .spin{position:relative;display:grid;place-items:center;width:200px;max-width:100%;aspect-ratio:1}
+.lab-art .spin img{grid-area:1/1;width:100%;height:auto}.lab-art .spin img+img{width:34%}
 
 /* SAKIN BASLA */
 .stickers{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
@@ -497,16 +504,16 @@ html[data-theme="dark"] .win{background:rgba(20,16,24,.78)}
         <div class="pills" role="tablist">
           <button class="lab-tab" type="button" role="tab"><img src="img/s/tw_jars_hidden.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Hidden layer</span><span class="tr i">Gizli katman</span></span></button>
           <button class="lab-tab" type="button" role="tab"><img src="img/s/tw_jars_cap.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Lidded jar</span><span class="tr i">Kapaklı kavanoz</span></span></button>
-          <button class="lab-tab" type="button" role="tab"><img src="img/s/tw_jars_lock.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Locked jar</span><span class="tr i">Kilitli kavanoz</span></span></button>
+          <button class="lab-tab" type="button" role="tab"><img src="img/s/tw_jars_padlock.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Colour padlock</span><span class="tr i">Renkli asma kilit</span></span></button>
           <button class="lab-tab" type="button" role="tab"><img src="img/s/tw_jars_mix.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Mixed jar</span><span class="tr i">Karışık kavanoz</span></span></button>
-          <button class="lab-tab" type="button" role="tab"><img src="img/s/tw_jars_neck.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Narrow neck jar</span><span class="tr i">İnce ağızlı kavanoz</span></span></button>
+          <button class="lab-tab" type="button" role="tab"><img src="img/s/tw_jars_spout.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Bottom-tap jar</span><span class="tr i">Dipten musluklu kavanoz</span></span></button>
           <button class="lab-tab" type="button" role="tab"><img src="img/s/tw_jars_mini.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Mini jar</span><span class="tr i">Mini kavanoz</span></span></button>
           <button class="lab-tab" type="button" role="tab"><img src="img/s/tw_jars_tap.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Tap jar</span><span class="tr i">Musluk kavanozu</span></span></button>
           <button class="lab-tab" type="button" role="tab"><img src="img/s/tw_jars_well.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Well jar</span><span class="tr i">Kuyu kavanozu</span></span></button>
           <button class="lab-tab" type="button" role="tab"><img src="img/s/tw_jars_solo.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Solo jar</span><span class="tr i">Yalnız kavanoz</span></span></button>
           <button class="lab-tab" type="button" role="tab"><img src="img/s/tw_jars_meter.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Counter jar</span><span class="tr i">Sayaçlı kavanoz</span></span></button>
           <button class="lab-tab" type="button" role="tab"><img src="img/s/tw_jars_ice.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Frozen jar</span><span class="tr i">Buzlu kavanoz</span></span></button>
-          <button class="lab-tab" type="button" role="tab"><img src="img/s/tw_jars_order.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Colour order</span><span class="tr i">Renk sırası</span></span></button>
+          <button class="lab-tab" type="button" role="tab"><img src="img/s/tw_jars_joker.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Rainbow jelly</span><span class="tr i">Gökkuşağı jöle</span></span></button>
         </div>
         <div class="lab-card lab-detail">
           <div class="lab-pane" role="tabpanel">
@@ -528,11 +535,11 @@ html[data-theme="dark"] .win{background:rgba(20,16,24,.78)}
             </div>
           </div>
           <div class="lab-pane" role="tabpanel">
-            <div class="lab-art"><img src="img/s/tw_jars_lock.webp" alt="" width="256" height="256" loading="lazy"></div>
+            <div class="lab-art"><img src="img/s/tw_jars_padlock.webp" alt="" width="256" height="256" loading="lazy"></div>
             <div>
-              <h3><span class="en i">Locked jar</span><span class="tr i">Kilitli kavanoz</span></h3>
-              <p class="en">Only the colour shown on the lock can be poured into a locked jar.</p>
-              <p class="tr">Kilitli kavanoza yalnız kilit noktasındaki renk dökülebilir.</p>
+              <h3><span class="en i">Colour padlock</span><span class="tr i">Renkli asma kilit</span></h3>
+              <p class="en">Complete a jar in the padlock’s colour to unlock this jar.</p>
+              <p class="tr">Kilidin rengindeki kavanozu tamamla, kilit açılsın ve kavanozu kullan.</p>
               <p class="lab-tip"><span class="en i">First shows up at level 101</span><span class="tr i">İlk 101. bölümde karşına çıkar</span></p>
             </div>
           </div>
@@ -546,11 +553,11 @@ html[data-theme="dark"] .win{background:rgba(20,16,24,.78)}
             </div>
           </div>
           <div class="lab-pane" role="tabpanel">
-            <div class="lab-art"><img src="img/s/tw_jars_neck.webp" alt="" width="256" height="256" loading="lazy"></div>
+            <div class="lab-art"><img src="img/s/tw_jars_spout.webp" alt="" width="256" height="256" loading="lazy"></div>
             <div>
-              <h3><span class="en i">Narrow neck jar</span><span class="tr i">İnce ağızlı kavanoz</span></h3>
-              <p class="en">Only one layer can be poured out of this jar each time, even if the top three layers share a colour.</p>
-              <p class="tr">Bu kavanozdan her seferinde yalnız tek katman dökülür, üstte üç aynı renk olsa bile.</p>
+              <h3><span class="en i">Bottom-tap jar</span><span class="tr i">Dipten musluklu kavanoz</span></h3>
+              <p class="en">This jar pours its bottom layer, not the top one.</p>
+              <p class="tr">Bu kavanozdan üstteki değil, en alttaki katman dökülür.</p>
               <p class="lab-tip"><span class="en i">First shows up at level 181</span><span class="tr i">İlk 181. bölümde karşına çıkar</span></p>
             </div>
           </div>
@@ -558,8 +565,8 @@ html[data-theme="dark"] .win{background:rgba(20,16,24,.78)}
             <div class="lab-art"><img src="img/s/tw_jars_mini.webp" alt="" width="256" height="256" loading="lazy"></div>
             <div>
               <h3><span class="en i">Mini jar</span><span class="tr i">Mini kavanoz</span></h3>
-              <p class="en">Half capacity, two layers. It can never complete a colour, so it must be empty when the level ends.</p>
-              <p class="tr">Yarım kapasite, iki katman. Hiçbir rengi tamamlayamaz; bölüm bittiğinde boş olmalı.</p>
+              <p class="en">A mini jar holds only two layers. It can never be completed, so it must end empty.</p>
+              <p class="tr">Mini kavanoz yalnız iki katman alır. Hiçbir rengi tamamlayamaz, sonunda boş kalmalı.</p>
               <p class="lab-tip"><span class="en i">First shows up at level 221</span><span class="tr i">İlk 221. bölümde karşına çıkar</span></p>
             </div>
           </div>
@@ -567,8 +574,8 @@ html[data-theme="dark"] .win{background:rgba(20,16,24,.78)}
             <div class="lab-art"><img src="img/s/tw_jars_tap.webp" alt="" width="256" height="256" loading="lazy"></div>
             <div>
               <h3><span class="en i">Tap jar</span><span class="tr i">Musluk kavanozu</span></h3>
-              <p class="en">It only pours out and never takes anything in. Once it is empty, it stops working.</p>
-              <p class="tr">Yalnız boşaltılır, içine hiçbir şey dökülemez. Boşalınca kullanım dışı kalır.</p>
+              <p class="en">You can only pour out of the jar with the up arrow; nothing can be poured into it.</p>
+              <p class="tr">Yukarı oklu kavanozdan yalnız dökebilirsin; içine hiçbir şey dökülemez.</p>
               <p class="lab-tip"><span class="en i">First shows up at level 261</span><span class="tr i">İlk 261. bölümde karşına çıkar</span></p>
             </div>
           </div>
@@ -576,8 +583,8 @@ html[data-theme="dark"] .win{background:rgba(20,16,24,.78)}
             <div class="lab-art"><img src="img/s/tw_jars_well.webp" alt="" width="256" height="256" loading="lazy"></div>
             <div>
               <h3><span class="en i">Well jar</span><span class="tr i">Kuyu kavanozu</span></h3>
-              <p class="en">It only fills up and nothing can be taken out of it. It must end up with a single colour.</p>
-              <p class="tr">Yalnız doldurulur, içinden bir şey alınamaz. Tek renkle dolmalı.</p>
+              <p class="en">You can only pour into the jar with the down arrow; nothing comes back out. Fill it with one colour.</p>
+              <p class="tr">Aşağı oklu kuyuya yalnız dökebilirsin; içinden bir şey alınamaz. Tek renkle doldur.</p>
               <p class="lab-tip"><span class="en i">First shows up at level 301</span><span class="tr i">İlk 301. bölümde karşına çıkar</span></p>
             </div>
           </div>
@@ -585,8 +592,8 @@ html[data-theme="dark"] .win{background:rgba(20,16,24,.78)}
             <div class="lab-art"><img src="img/s/tw_jars_solo.webp" alt="" width="256" height="256" loading="lazy"></div>
             <div>
               <h3><span class="en i">Solo jar</span><span class="tr i">Yalnız kavanoz</span></h3>
-              <p class="en">It can be filled only while it is completely empty. Nothing can be added on top of its contents.</p>
-              <p class="tr">Ancak tamamen boşken doldurulabilir; içinde bir şey varken üstüne eklenmez.</p>
+              <p class="en">A solo jar can only be poured into while it is completely empty; nothing is added on top.</p>
+              <p class="tr">Yalnız kavanoz ancak tamamen boşken doldurulabilir; içindeyken üstüne bir şey eklenmez.</p>
               <p class="lab-tip"><span class="en i">First shows up at level 341</span><span class="tr i">İlk 341. bölümde karşına çıkar</span></p>
             </div>
           </div>
@@ -594,8 +601,8 @@ html[data-theme="dark"] .win{background:rgba(20,16,24,.78)}
             <div class="lab-art"><img src="img/s/tw_jars_meter.webp" alt="" width="256" height="256" loading="lazy"></div>
             <div>
               <h3><span class="en i">Counter jar</span><span class="tr i">Sayaçlı kavanoz</span></h3>
-              <p class="en">It can take part in as many pours as its counter shows. At zero it shuts for good.</p>
-              <p class="tr">Rozetteki sayı kadar dökmeye katılabilir; sayı sıfır olunca kapanır.</p>
+              <p class="en">The badge number is how many more pours the jar can take part in (in or out). At zero it shuts.</p>
+              <p class="tr">Rozetteki sayı, kavanozun kaç dökmeye daha katılabileceğini gösterir (içine ya da içinden). Sıfırda kapanır.</p>
               <p class="lab-tip"><span class="en i">First shows up at level 381</span><span class="tr i">İlk 381. bölümde karşına çıkar</span></p>
             </div>
           </div>
@@ -603,17 +610,17 @@ html[data-theme="dark"] .win{background:rgba(20,16,24,.78)}
             <div class="lab-art"><img src="img/s/tw_jars_ice.webp" alt="" width="256" height="256" loading="lazy"></div>
             <div>
               <h3><span class="en i">Frozen jar</span><span class="tr i">Buzlu kavanoz</span></h3>
-              <p class="en">It is frozen: nothing can be poured in or out until the total pours on the board reach the number on its badge.</p>
-              <p class="tr">Donmuştur: tahtadaki toplam dökme, rozetteki sayıya ulaşınca buz erir. O zamana dek içine ya da dışına dökülemez.</p>
+              <p class="en">A frozen jar is stuck. After as many pours as the badge shows, the ice melts and it opens.</p>
+              <p class="tr">Buzlu kavanoz donuktur. Rozetteki sayı kadar dökme yapılınca buzu erir ve açılır.</p>
               <p class="lab-tip"><span class="en i">First shows up at level 421</span><span class="tr i">İlk 421. bölümde karşına çıkar</span></p>
             </div>
           </div>
           <div class="lab-pane" role="tabpanel">
-            <div class="lab-art"><img src="img/s/tw_jars_order.webp" alt="" width="256" height="256" loading="lazy"></div>
+            <div class="lab-art"><img src="img/s/tw_jars_joker.webp" alt="" width="256" height="256" loading="lazy"></div>
             <div>
-              <h3><span class="en i">Colour order</span><span class="tr i">Renk sırası</span></h3>
-              <p class="en">Colours finish from left to right on the top strip. A colour cannot fill a jar until the ones before it are done.</p>
-              <p class="tr">Üst şeritteki renkler soldan sağa sırayla tamamlanır; önceki renkler bitmeden bir renk kavanozu dolduramaz.</p>
+              <h3><span class="en i">Rainbow jelly</span><span class="tr i">Gökkuşağı jöle</span></h3>
+              <p class="en">Rainbow jelly turns into the colour it touches. Put it in the right place!</p>
+              <p class="tr">Gökkuşağı jöle değdiği rengin rengine bürünür. Doğru renge koy!</p>
               <p class="lab-tip"><span class="en i">First shows up at level 461</span><span class="tr i">İlk 461. bölümde karşına çıkar</span></p>
             </div>
           </div>
@@ -640,8 +647,8 @@ html[data-theme="dark"] .win{background:rgba(20,16,24,.78)}
         <div class="sticker rv">
           <div class="row"><img src="img/s/ic_limit_time.webp" alt=""><img src="img/s/ic_limit_moves.webp" alt=""><img src="img/s/ui_boss_badge.webp" alt=""></div>
           <h4><span class="en i">Boss levels</span><span class="tr i">Patron bölümleri</span></h4>
-          <p class="en">Boss levels bring a clock and a move limit together, for the moments you want a real challenge.</p>
-          <p class="tr">Patron bölümleri süre ve hamle sınırını bir arada getirir; gerçek bir meydan okuma istediğin anlar için.</p>
+          <p class="en">Every tenth level is a boss. From level 30 on it comes with either a clock or a move limit, never both, for when you want a real challenge.</p>
+          <p class="tr">Her onuncu bölüm bir patron bölümü. 30. bölümden itibaren ya süre ya hamle sınırı olur, ikisi asla birlikte değil; gerçek bir meydan okuma istediğin anlar için.</p>
         </div>
         <div class="sticker rv">
           <div class="row starbtn" id="stars"><button type="button" class="on" aria-label="1"><img src="img/s/ui_star_full.webp" alt=""></button><button type="button" class="on" aria-label="2"><img src="img/s/ui_star_full.webp" alt=""></button><button type="button" aria-label="3"><img src="img/s/ui_star_full.webp" alt=""></button></div>
@@ -665,8 +672,8 @@ html[data-theme="dark"] .win{background:rgba(20,16,24,.78)}
     <div class="wrap"><div class="gal rv">
       <button type="button" data-full="img/shot-1.webp" aria-label="Home screen"><img src="img/shot-1.webp" alt="Home screen" width="540" height="960" loading="lazy"></button>
       <button type="button" data-full="img/shot-2.webp" aria-label="World map"><img src="img/shot-2.webp" alt="World map" width="540" height="960" loading="lazy"></button>
-      <button type="button" data-full="img/shot-3.webp" aria-label="A level just started"><img src="img/shot-3.webp" alt="A level just started" width="540" height="960" loading="lazy"></button>
-      <button type="button" data-full="img/shot-4.webp" aria-label="Picking up a jar"><img src="img/shot-4.webp" alt="Picking up a jar" width="540" height="960" loading="lazy"></button>
+      <button type="button" data-full="img/shot-3.webp" aria-label="A jar with a bottom tap"><img src="img/shot-3.webp" alt="A jar with a bottom tap" width="540" height="960" loading="lazy"></button>
+      <button type="button" data-full="img/shot-4.webp" aria-label="Lidded jars"><img src="img/shot-4.webp" alt="Lidded jars" width="540" height="960" loading="lazy"></button>
       <button type="button" data-full="img/shot-5.webp" aria-label="Level complete"><img src="img/shot-5.webp" alt="Level complete" width="540" height="960" loading="lazy"></button>
     </div></div>
   </section>
@@ -741,7 +748,7 @@ html[data-theme="dark"] .win{background:rgba(20,16,24,.78)}
 <div class="lb" id="lb" role="dialog" aria-modal="true"><button class="lb-x" type="button" aria-label="Close">&times;</button><button class="lb-n l" type="button" aria-label="Previous">&lsaquo;</button><img alt=""><button class="lb-n r" type="button" aria-label="Next">&rsaquo;</button></div>
 
 <script>
-window.JX_PUZZLES=[{"jars":[[0,1,0,1],[2,1,0,0],[2,2,2,1],[],[]],"locks":[null,null,null,null,null],"hidden":false,"par":8},{"jars":[[0,3,3,3],[1,3,1,1],[1,0,2,2],[2,0,0,2],[],[]],"locks":[null,null,null,null,null,null],"hidden":true,"par":9},{"jars":[[2,1,3,2],[0,1,2,1],[1,3,2,3],[0,3,0,0],[],[],[]],"locks":[null,null,null,null,null,null,3],"hidden":false,"par":13}];
+window.JX_PUZZLES=[{"jars":[[0,1,0,1],[2,1,0,0],[2,2,2,1],[],[]],"locks":[null,null,null,null,null],"hidden":false,"par":8},{"jars":[[0,3,3,3],[1,3,1,1],[1,0,2,2],[2,0,0,2],[],[]],"locks":[null,null,null,null,null,null],"hidden":true,"par":9},{"jars":[[3,3,2,2],[4,4,1,3],[2,1,1,0],[2,0,3,1],[4,0,0,4],[],[],[]],"locks":[null,null,null,null,null,null,null,3],"hidden":false,"par":12}];
 </script>
 <script>
 /* Jelly sayfaları ortak betik: dil/tema/gezinti, görünme animasyonu, dünya gezgini,
@@ -868,13 +875,17 @@ window.JX_PUZZLES=[{"jars":[[0,1,0,1],[2,1,0,0],[2,2,2,1],[],[]],"locks":[null,n
       card.appendChild(im); setTimeout(function(x){return function(){x.remove();};}(im),1500);
     }
   };
+  /* kazanma paneli gecikmeli açılır; bu arada başka bulmacaya geçilir ya da geri alınırsa açılmamalı */
+  var winT=0;
+  document.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('#b-undo,#b-reset')) clearTimeout(winT); },true);
   JX.picker=function(el,labels,cur,solved,onPick){
+    clearTimeout(winT);
     el.innerHTML='';
     labels.forEach(function(lb,i){ var b=document.createElement('button'); b.type='button'; b.className='pk'+(i===cur?' on':'')+(solved[i]?' done':'');
       b.innerHTML=lb; b.addEventListener('click',function(){ onPick(i); }); el.appendChild(b); });
   };
   JX.win=function(burstImgs){
-    var w=$('#win'); setTimeout(function(){ w.classList.add('on'); JX.burst($('#bcard'),burstImgs); },450);
+    var w=$('#win'); clearTimeout(winT); winT=setTimeout(function(){ w.classList.add('on'); JX.burst($('#bcard'),burstImgs); },450);
   };
   JX.sleep=function(ms){ return new Promise(function(r){ setTimeout(r,ms); }); };
   JX.reduce=reduce;
@@ -885,7 +896,7 @@ window.JX_PUZZLES=[{"jars":[[0,1,0,1],[2,1,0,0],[2,2,2,1],[],[]],"locks":[null,n
 <script>
 /* ============ Jelly Jars: oynanabilir bulmaca ============
    Kurallar oyunun kendi kodundan (jars.dart): üstteki aynı renkli katmanlar aynı renge ya da boş kavanoza dökülür,
-   yer yoksa dökülmez; kilitli kavanoza yalnız kilidin rengi dökülür; gizli katmanlar '?' görünür, üstleri
+   yer yoksa dökülmez; asma kilitli kavanoz, kilidin rengindeki kavanoz tamamlanınca açılır; gizli katmanlar '?' görünür, üstleri
    boşalınca açılır. Her kavanoz tek renk (ya da boş) olunca bölüm biter. */
 (function(){
   'use strict';
@@ -893,27 +904,29 @@ window.JX_PUZZLES=[{"jars":[[0,1,0,1],[2,1,0,0],[2,2,2,1],[],[]],"locks":[null,n
   var P=window.JX_PUZZLES; if(!P||!P.length) return;
   var CAP=4, board=$('#board'), mascot=$('#jb-mascot');
   var cur=0, st, locks, hidden, sel=-1, hist=[], moves=0, par=0, solved=P.map(function(){return false;}), busy=false, won=false;
-  var NAMES=[['Classic','Klasik'],['Hidden layers','Gizli katman'],['Locked jar','Kilitli kavanoz']];
+  var NAMES=[['Classic','Klasik'],['Hidden layers','Gizli katman'],['Colour padlock','Renkli kilit']];
 
   function copy(s){ return s.map(function(j){return j.slice();}); }
   function top(j){ return j[j.length-1]; }
   function runLen(j){ var c=top(j), n=0; while(n<j.length && j[j.length-1-n]===c) n++; return n; }
+  function full(j){ return j.length===CAP && j.every(function(x){return x===j[0];}); }
+  function shut(s,i){ return locks[i]!==null && !s.some(function(j){ return full(j) && j[0]===locks[i]; }); }
   function canPour(s,a,b){
-    if(a===b||!s[a].length) return 0; var c=top(s[a]);
-    if(locks[b]!==null && locks[b]!==c) return 0;
+    if(a===b||!s[a].length||full(s[a])||shut(s,a)||shut(s,b)) return 0; var c=top(s[a]);
     if(s[b].length && top(s[b])!==c) return 0;
     var room=CAP-s[b].length; if(room<=0) return 0;
     return Math.min(runLen(s[a]),room);
   }
   function isDone(s){ return s.every(function(j){ return !j.length || (j.length===CAP && j.every(function(x){return x===j[0];})); }); }
-  function key(s){ return s.map(function(j){return j.join('');}).join('|'); }
+  /* kavanozların sırası önemsiz: aynı dizilişin yer değiştirmiş hâlleri tek durum sayılır, arama küçülür */
+  function key(s){ return s.map(function(j,i){return j.join('')+(locks[i]!==null?'k'+locks[i]:'');}).sort().join('|'); }
   function solve(s0){
     var seen={}, q=[{s:s0,f:null}], h=0; seen[key(s0)]=1;
     while(h<q.length && q.length<60000){
       var e=q[h++]; if(isDone(e.s)) return e.f;
       for(var a=0;a<e.s.length;a++) for(var b=0;b<e.s.length;b++){
         var k=canPour(e.s,a,b); if(!k) continue;
-        if(!e.s[b].length && runLen(e.s[a])===e.s[a].length && locks[b]===null) continue;
+        if(!e.s[b].length && runLen(e.s[a])===e.s[a].length) continue;
         var n=copy(e.s), c=top(n[a]); for(var i=0;i<k;i++){ n[a].pop(); n[b].push(c); }
         var kk=key(n); if(seen[kk]) continue; seen[kk]=1; q.push({s:n,f:e.f||[a,b]});
       }
@@ -931,7 +944,7 @@ window.JX_PUZZLES=[{"jars":[[0,1,0,1],[2,1,0,0],[2,2,2,1],[],[]],"locks":[null,n
         h+='<img class="ly'+(q?' qm':'')+((newJar===i&&k===j.length-1)?' new':'')+'" style="--k:'+k+'" src="img/s/'+(q?'jars_layer_hidden':'jars_layer_'+c)+'.webp" alt="">';
       });
       h+='</div><img class="jf" src="img/s/jars_jar_front.webp" alt="">';
-      if(locks[i]!==null){ h+='<img class="lock" src="img/s/jars_lock.webp" alt=""><span class="lockdot" style="--c:'+COL[locks[i]]+'"></span>'; }
+      if(shut(st,i)){ h+='<img class="lock" src="img/s/jars_padlock.webp" alt=""><span class="lockdot" style="--c:'+COL[locks[i]]+'"></span>'; }
       if(j.length===CAP&&j.every(function(x){return x===j[0];})) h+='<img class="done" src="img/s/jars_done.webp" alt="">';
       d.innerHTML=h; board.appendChild(d);
       d.addEventListener('click',function(){ tap(i); });
@@ -952,10 +965,11 @@ window.JX_PUZZLES=[{"jars":[[0,1,0,1],[2,1,0,0],[2,2,2,1],[],[]],"locks":[null,n
   }
   function tap(i){
     if(busy||won) return;
-    if(sel<0){ if(!st[i].length) return; sel=i; render(); return; }
+    if(sel<0 && shut(st,i)){ JX.hint('This jar is padlocked. Complete a jar in the colour of the dot to open it.','Bu kavanoz kilitli. Noktanın rengindeki kavanozu tamamla, kilit açılsın.'); return; }
+    if(sel<0){ if(!st[i].length||full(st[i])) return; sel=i; render(); return; }
     if(sel===i){ sel=-1; render(); return; }
     var k=canPour(st,sel,i), el=board.children[sel];
-    if(!k){ var bad=board.children[i]; sel=-1; render(); var b2=board.children[i]; b2.classList.add('no'); JX.hint('That jar cannot take it: the colours differ, it is locked for another colour, or it is full.','Bu kavanoz alamaz: renkler farklı, başka renge kilitli ya da dolu.'); return; }
+    if(!k){ var bad=board.children[i]; sel=-1; render(); var b2=board.children[i]; b2.classList.add('no'); JX.hint('That jar cannot take it: the colours differ, it is padlocked, or it is full.','Bu kavanoz alamaz: renkler farklı, kavanoz kilitli ya da dolu.'); return; }
     pour(sel,i,k);
   }
   function pour(a,b,k){

@@ -21,9 +21,18 @@ def save(name, data):
 CAP = 4
 
 
+def jar_full(j):
+    return len(j) == CAP and len(set(j)) == 1
+
+
+def jar_shut(st, locks, i):
+    """Renkli asma kilit: kilidin rengindeki bir kavanoz tamamlanana dek kavanoz kapalı."""
+    return locks[i] is not None and not any(jar_full(j) and j[0] == locks[i] for j in st)
+
+
 def jar_moves(st, locks):
     for a in range(len(st)):
-        if not st[a]:
+        if not st[a] or jar_full(st[a]):
             continue
         col = st[a][-1]
         run = 0
@@ -32,14 +41,14 @@ def jar_moves(st, locks):
         for b in range(len(st)):
             if a == b:
                 continue
-            if locks[b] is not None and locks[b] != col:
+            if jar_shut(st, locks, a) or jar_shut(st, locks, b):
                 continue
             if st[b] and st[b][-1] != col:
                 continue
             room = CAP - len(st[b])
             if room <= 0:
                 continue
-            if not st[b] and run == len(st[a]) and not locks[b] is not None:
+            if not st[b] and run == len(st[a]):
                 continue  # boş kavanoza taşımak yararsız
             yield a, b, min(run, room)
 
@@ -83,7 +92,7 @@ def gen_jars():
     specs = [
         dict(colors=3, extra=2, hidden=False, lock=False, min=6, max=14),
         dict(colors=4, extra=2, hidden=True, lock=False, min=8, max=18),
-        dict(colors=4, extra=3, hidden=False, lock=True, min=9, max=20),
+        dict(colors=5, extra=3, hidden=False, lock=True, min=10, max=20),
     ]
     rnd = random.Random(11)
     for sp in specs:
@@ -520,102 +529,92 @@ def gen_loops():
 DIRS = {'u': (-1, 0), 'd': (1, 0), 'l': (0, -1), 'r': (0, 1)}
 
 
-def park_order(n, cars, cones, numbered):
-    """Açgözlü sıra: yoksa None. Araç: cells (baş önde), dir, num."""
-    alive = set(range(len(cars)))
-    order = []
-    nxt = 1
-    while alive:
-        moved = False
-        occ = {}
-        for i in alive:
-            for cell in cars[i]['cells']:
-                occ[tuple(cell)] = i
-        for i in sorted(alive):
-            car = cars[i]
-            if numbered and car.get('num') and car['num'] != nxt:
-                continue
-            dr, dc = DIRS[car['dir']]
-            r, c = car['cells'][0]
-            free = True
-            r += dr
-            c += dc
-            while 0 <= r < n and 0 <= c < n:
-                if (r, c) in occ or (r, c) in cones:
-                    free = False
-                    break
-                r += dr
-                c += dc
-            if free:
-                alive.remove(i)
-                order.append(i)
-                if numbered and car.get('num'):
-                    nxt += 1
-                moved = True
-                break
-        if not moved:
-            return None
-    return order
+def park_drive(n, cars, cones, st, i):
+    """Oyunun kuralı (park.dart): araba gidebildiği kadar gider; yolu açıksa çıkar, değilse durduğu yerde kalır.
+    st: her araba için ilerlediği hücre sayısı, -1 = çıktı. Koni, üstündeki sayı kadar araba çıkınca çekilir.
+    Dönüş: (yeni durum ya da None, geçilen koni yeri var mı)."""
+    car = cars[i]
+    if st[i] < 0:
+        return None, False
+    if car.get('num') and any(st[k] >= 0 and c.get('num') and c['num'] < car['num'] for k, c in enumerate(cars)):
+        return None, False
+    exits = sum(1 for x in st if x < 0)
+    occ = {(r, c) for r, c, k in cones if k > exits}
+    for k, o in enumerate(cars):
+        if k != i and st[k] >= 0:
+            dr, dc = DIRS[o['dir']]
+            occ |= {(r + dr * st[k], c + dc * st[k]) for r, c in o['cells']}
+    dr, dc = DIRS[car['dir']]
+    r, c = car['cells'][0][0] + dr * st[i], car['cells'][0][1] + dc * st[i]
+    gone = {(a, b) for a, b, k in cones if k <= exits}
+    step, over = 0, False
+    while True:
+        r += dr
+        c += dc
+        if not (0 <= r < n and 0 <= c < n):
+            return st[:i] + (-1,) + st[i + 1:], over
+        if (r, c) in occ:
+            return (st[:i] + (st[i] + step,) + st[i + 1:] if step else None), over
+        over = over or (r, c) in gone
+        step += 1
 
 
-def gen_park_one(n, ncars, ncones, bus, numbers, seed):
+def park_solve(n, cars, cones, limit=60000):
+    s0 = (0,) * len(cars)
+    seen = {s0: None}
+    q = deque([s0])
+    while q and len(seen) < limit:
+        cur = q.popleft()
+        if all(x < 0 for x in cur):
+            path, over = [], False
+            while seen[cur]:
+                cur, i, ov = seen[cur]
+                path.append(i)
+                over = over or ov
+            return path[::-1], over
+        for i in range(len(cars)):
+            nx, ov = park_drive(n, cars, cones, cur, i)
+            if nx and nx not in seen:
+                seen[nx] = (cur, i, ov)
+                q.append(nx)
+    return None, False
+
+
+def gen_park_one(n, ncars, ncones, bus, numbers, extra, seed):
+    """extra: en iyi çözüm araba sayısından en az bu kadar fazla hamle ister (bir araba önce kenara çekilir)."""
     rnd = random.Random(seed)
     while True:
-        cones = set()
-        occ = set()
-        while len(cones) < ncones:
-            cones.add((rnd.randrange(n), rnd.randrange(n)))
-        occ |= cones
+        cells = [(r, c) for r in range(n) for c in range(n)]
+        cones = [(r, c, rnd.randint(2, 4)) for r, c in rnd.sample(cells, ncones)]
+        occ = {(r, c) for r, c, _ in cones}
         cars = []
         guard = 0
         while len(cars) < ncars and guard < 400:
             guard += 1
-            ln = 3 if (bus and len(cars) < bus) else 2
+            ln = 3 if len(cars) < bus else 2
             d = rnd.choice('udlr')
             dr, dc = DIRS[d]
-            r, c = rnd.randrange(n), rnd.randrange(n)
-            cells = [(r - dr * i, c - dc * i) for i in range(ln)]  # baş (r,c), gövde arkada
-            if all(0 <= a < n and 0 <= b < n and (a, b) not in occ for a, b in cells):
-                cars.append({'cells': [list(x) for x in cells], 'dir': d, 'len': ln})
-                occ |= set(cells)
+            r, c = rnd.choice(cells)
+            body = [(r - dr * i, c - dc * i) for i in range(ln)]
+            if all(0 <= a < n and 0 <= b < n and (a, b) not in occ for a, b in body):
+                cars.append({'cells': [list(x) for x in body], 'dir': d, 'len': ln, 'color': len(cars) % 8})
+                occ |= set(body)
         if len(cars) < ncars:
             continue
-        for i, car in enumerate(cars):
-            car['color'] = i % 8
-        order = park_order(n, cars, cones, False)
-        if order is None:
+        s0 = (0,) * ncars
+        out0 = sum(1 for i in range(ncars) if -1 in (park_drive(n, cars, cones, s0, i)[0] or ()))
+        if not 1 <= out0 <= 3:
             continue
-        free0 = sum(1 for i in range(len(cars)) if park_order(n, [cars[i]], cones, False) is not None and True)
-        # kaç araç hemen çıkabilir (başka araç yokken değil, gerçek durumda)
-        occ_cells = {tuple(x): i for i, car in enumerate(cars) for x in car['cells']}
-        now_free = 0
-        for i, car in enumerate(cars):
-            dr, dc = DIRS[car['dir']]
-            r, c = car['cells'][0]
-            r += dr
-            c += dc
-            ok = True
-            while 0 <= r < n and 0 <= c < n:
-                if (r, c) in occ_cells or (r, c) in cones:
-                    ok = False
-                    break
-                r += dr
-                c += dc
-            now_free += ok
-        if now_free > max(3, ncars // 3) or now_free < 1:
+        for k, i in enumerate(rnd.sample(range(ncars), numbers), 1):
+            cars[i]['num'] = k
+        path, over = park_solve(n, cars, cones)
+        if not path or len(path) < ncars + extra or (ncones and not over):
             continue
-        if numbers:
-            # sıralı numaralar: ilk sıradaki çıkışa göre ilk 3-4 araç
-            pick = order[:numbers]
-            for k, i in enumerate(pick, 1):
-                cars[i]['num'] = k
-            if park_order(n, cars, cones, True) is None:
-                continue
-        return {'n': n, 'cars': cars, 'cones': [list(x) for x in sorted(cones)], 'numbered': bool(numbers)}
+        return {'n': n, 'cars': cars, 'cones': [list(x) for x in cones], 'par': len(path)}
 
 
 def gen_park():
-    out = [gen_park_one(6, 8, 0, 0, 0, 3), gen_park_one(6, 8, 5, 0, 0, 8), gen_park_one(6, 8, 2, 2, 0, 12), gen_park_one(6, 9, 2, 0, 4, 17)]
+    out = [gen_park_one(5, 6, 0, 0, 0, 0, 3), gen_park_one(6, 7, 2, 0, 0, 1, 8), gen_park_one(6, 7, 0, 2, 0, 1, 12), gen_park_one(6, 7, 0, 0, 3, 1, 17)]
     save('park', out)
 
 
@@ -629,10 +628,15 @@ def region_of(rows, cols, i, kind):
     r, c = divmod(i, cols)
     if kind == 'n':
         return nbrs(rows, cols, i)
-    if kind == 'l':  # fener: bütün satır (kendisi hariç)
-        return [r * cols + cc for cc in range(cols) if cc != c]
-    if kind == 's':  # dürbün: 5x5
-        return [(r + a) * cols + c + b for a in range(-2, 3) for b in range(-2, 3) if (a or b) and 0 <= r + a < rows and 0 <= c + b < cols]
+    if kind == 'l':  # fener: bütün satır ve bütün sütun (kendisi hariç)
+        return [r * cols + cc for cc in range(cols) if cc != c] + [rr * cols + c for rr in range(rows) if rr != r]
+    dr, dc = DIRS[kind[1]]  # dürbün 'su' 'sd' 'sl' 'sr': okun yönünde kenara kadar
+    out = []
+    r, c = r + dr, c + dc
+    while 0 <= r < rows and 0 <= c < cols:
+        out.append(r * cols + c)
+        r, c = r + dr, c + dc
+    return out
 
 
 def seek_solve(rows, cols, mines, kinds, starts):
@@ -657,7 +661,7 @@ def seek_solve(rows, cols, mines, kinds, starts):
     for s in starts:
         open_cell(s)
     for i, k in kinds.items():
-        if k in ('l', 's'):
+        if k != 'n':
             open_cell(i)
     total = len(mines)
     while True:
@@ -724,12 +728,15 @@ def gen_seek_one(rows, cols, nm, spec, seed):
                 kinds[i] = 'l'
         if spec == 's':
             for i in rnd.sample(pool, 2):
-                kinds[i] = 's'
+                kinds[i] = 's' + rnd.choice('udlr')
+            if any(len(region_of(rows, cols, i, k)) < 3 or not any(y in mines for y in region_of(rows, cols, i, k)) for i, k in kinds.items()):
+                continue
         zeros = [i for i in pool if kinds.get(i, 'n') == 'n' and not any(y in mines for y in nbrs(rows, cols, i))]
         if not zeros:
             continue
         start = rnd.choice(zeros)
-        if seek_solve(rows, cols, mines, kinds, [start]):
+        # özel karolar gerçekten gereksin: onlar sıradan karo olsaydı çözülmemeli
+        if seek_solve(rows, cols, mines, kinds, [start]) and not (kinds and seek_solve(rows, cols, mines, {}, [start] + list(kinds))):
             # başlangıçta açılan her şeyi tahmin etmeden çözülebildi
             return {'rows': rows, 'cols': cols, 'mines': sorted(mines), 'kinds': {str(k): v for k, v in kinds.items()}, 'start': start}
 

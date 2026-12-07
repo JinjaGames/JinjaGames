@@ -306,8 +306,15 @@ html[data-theme="dark"] .win{background:rgba(20,16,24,.78)}
 .lab-card::before{content:"";position:absolute;width:380px;height:380px;left:-110px;top:-120px;border-radius:50%;background:radial-gradient(circle,rgba(var(--pop-rgb),.2),transparent 66%)}
 .lab-card>*{position:relative}
 .lab-tip{margin-top:18px;font-size:14px;font-weight:800;color:var(--ink-3)}
-.lab-art .art-row{display:flex;align-items:center;justify-content:center;gap:10px;height:190px}
-.lab-art .art-row img{width:44%;max-height:170px}
+/* mekanik tanıtımı: numaralı parçalar, yan yana arabalar, dönen kapı */
+.lab-art .art-row{display:flex;align-items:center;justify-content:center;gap:14px;width:100%;min-height:190px}
+.lab-art .art-row>img,.lab-art .art-row>span{flex:0 1 42%;min-width:0;max-width:130px}
+.lab-art .art-row>img,.lab-art .art-row>span img{width:100%;height:auto;object-fit:contain}
+.lab-art .art-row.cars>img,.lab-art .art-row.cars>span{flex-basis:27%;max-width:84px}
+.lab-art .art-row.nums>span{position:relative;display:block;flex-basis:30%}
+.lab-art .art-row.nums b{position:absolute;right:-4%;bottom:-2%;min-width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#7A3E00;font:800 18px/1 var(--f-body);box-shadow:0 3px 8px rgba(0,0,0,.28)}
+.lab-art .spin{position:relative;display:grid;place-items:center;width:200px;max-width:100%;aspect-ratio:1}
+.lab-art .spin img{grid-area:1/1;width:100%;height:auto}.lab-art .spin img+img{width:34%}
 
 /* SAKIN BASLA */
 .stickers{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
@@ -477,26 +484,26 @@ html[data-theme="dark"] .win{background:rgba(20,16,24,.78)}
       </div>
       <div id="lab" class="rv">
         <div class="pills" role="tablist">
-          <button class="lab-tab" type="button" role="tab"><img src="img/s/loops_cell.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Corners and straights</span><span class="tr i">Köşe ve düz</span></span></button>
+          <button class="lab-tab" type="button" role="tab"><img src="img/s/tw_loops_length.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Loop length</span><span class="tr i">Uzunluk ipucu</span></span></button>
           <button class="lab-tab" type="button" role="tab"><img src="img/s/tw_loops_wall.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Blocked edges</span><span class="tr i">Yasak kenar</span></span></button>
           <button class="lab-tab" type="button" role="tab"><img src="img/s/tw_loops_stitch.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Ready stitches</span><span class="tr i">Hazır dikiş</span></span></button>
           <button class="lab-tab" type="button" role="tab"><img src="img/s/tw_loops_knot.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Knots</span><span class="tr i">Düğüm noktası</span></span></button>
           <button class="lab-tab" type="button" role="tab"><img src="img/s/tw_loops_hole.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Holes</span><span class="tr i">Delik</span></span></button>
           <button class="lab-tab" type="button" role="tab"><img src="img/s/tw_loops_parity.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Odd / even cells</span><span class="tr i">Tek / çift hücre</span></span></button>
-          <button class="lab-tab" type="button" role="tab"><img src="img/s/loops_cell_even.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Inside and outside</span><span class="tr i">İç ve dış</span></span></button>
-          <button class="lab-tab" type="button" role="tab"><img src="img/s/loops_bridge_1.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Diagonal sums</span><span class="tr i">Çapraz toplam</span></span></button>
-          <button class="lab-tab" type="button" role="tab"><img src="img/s/loops_island.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Region of three cells</span><span class="tr i">Üç hücreli bölge</span></span></button>
-          <button class="lab-tab" type="button" role="tab"><img src="img/s/tw_loops_double.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Equal pair</span><span class="tr i">Eşit ikili</span></span></button>
-          <button class="lab-tab" type="button" role="tab"><img src="img/s/tw_loops_loop.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Half turn</span><span class="tr i">Yarım dönüş</span></span></button>
-          <button class="lab-tab" type="button" role="tab"><img src="img/s/loops_edge_h.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Row count</span><span class="tr i">Satır sayacı</span></span></button>
+          <button class="lab-tab" type="button" role="tab"><img src="img/s/tw_loops_inside2.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Inside / outside</span><span class="tr i">İç / dış</span></span></button>
+          <button class="lab-tab" type="button" role="tab"><img src="img/s/tw_loops_turn.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Turn dots</span><span class="tr i">Dönüş noktası</span></span></button>
+          <button class="lab-tab" type="button" role="tab"><img src="img/s/tw_loops_straight.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Straight dots</span><span class="tr i">Düz geçiş</span></span></button>
+          <button class="lab-tab" type="button" role="tab"><img src="img/s/tw_loops_color.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Colour zones</span><span class="tr i">Renkli bölgeler</span></span></button>
+          <button class="lab-tab" type="button" role="tab"><img src="img/s/tw_loops_sym.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Symmetry</span><span class="tr i">Simetri</span></span></button>
+          <button class="lab-tab" type="button" role="tab"><img src="img/s/tw_loops_rowcount.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Row / column counter</span><span class="tr i">Satır / sütun sayacı</span></span></button>
         </div>
         <div class="lab-card lab-detail">
           <div class="lab-pane" role="tabpanel">
-            <div class="lab-art"><img src="img/s/loops_cell.webp" alt="" width="256" height="256" loading="lazy"></div>
+            <div class="lab-art"><img src="img/s/tw_loops_length.webp" alt="" width="256" height="256" loading="lazy"></div>
             <div>
-              <h3><span class="en i">Corners and straights</span><span class="tr i">Köşe ve düz</span></h3>
-              <p class="en">A cell showing 2 has its two threads either forming a corner or running straight.</p>
-              <p class="tr">2 yazan hücrenin iki ipi ya köşe yapar ya da düz gider.</p>
+              <h3><span class="en i">Loop length</span><span class="tr i">Uzunluk ipucu</span></h3>
+              <p class="en">The counter at the top right tells how many edges long the loop is. It fills as you draw and turns green when it matches.</p>
+              <p class="tr">Sağ üstteki sayaç halkanın kaç kenar uzunluğunda olacağını söyler. Çizdikçe sayaç dolar; tam tutunca yeşile döner.</p>
               <p class="lab-tip"><span class="en i">First shows up at level 21</span><span class="tr i">İlk 21. bölümde karşına çıkar</span></p>
             </div>
           </div>
@@ -504,8 +511,8 @@ html[data-theme="dark"] .win{background:rgba(20,16,24,.78)}
             <div class="lab-art"><img src="img/s/tw_loops_wall.webp" alt="" width="256" height="256" loading="lazy"></div>
             <div>
               <h3><span class="en i">Blocked edges</span><span class="tr i">Yasak kenar</span></h3>
-              <p class="en">No thread can cross an edge with a barrier; if you try, the board shakes.</p>
-              <p class="tr">Engelli kenardan ip geçmez; oraya ip çekmeye çalışırsan tahta sallanır.</p>
+              <p class="en">No thread can cross an edge with a red dashed line and a fence; if you try, the board shakes.</p>
+              <p class="tr">Kırmızı kesikli çizgili, ortasında çit olan kenardan ip geçmez; oraya ip çekmeye çalışırsan tahta sallanır.</p>
               <p class="lab-tip"><span class="en i">First shows up at level 61</span><span class="tr i">İlk 61. bölümde karşına çıkar</span></p>
             </div>
           </div>
@@ -522,8 +529,8 @@ html[data-theme="dark"] .win{background:rgba(20,16,24,.78)}
             <div class="lab-art"><img src="img/s/tw_loops_knot.webp" alt="" width="256" height="256" loading="lazy"></div>
             <div>
               <h3><span class="en i">Knots</span><span class="tr i">Düğüm noktası</span></h3>
-              <p class="en">The thread must pass through a dot with a golden ring.</p>
-              <p class="tr">Altın halkalı noktadan ip mutlaka geçer.</p>
+              <p class="en">The thread must pass through the dot with a big white pearl. The pearl glows pink when it does.</p>
+              <p class="tr">Büyük beyaz inci olan noktadan ip mutlaka geçer. İp geçince inci pembe parlar.</p>
               <p class="lab-tip"><span class="en i">First shows up at level 141</span><span class="tr i">İlk 141. bölümde karşına çıkar</span></p>
             </div>
           </div>
@@ -546,56 +553,56 @@ html[data-theme="dark"] .win{background:rgba(20,16,24,.78)}
             </div>
           </div>
           <div class="lab-pane" role="tabpanel">
-            <div class="lab-art"><img src="img/s/loops_cell_even.webp" alt="" width="256" height="256" loading="lazy"></div>
+            <div class="lab-art"><img src="img/s/tw_loops_inside2.webp" alt="" width="256" height="256" loading="lazy"></div>
             <div>
-              <h3><span class="en i">Inside and outside</span><span class="tr i">İç ve dış</span></h3>
-              <p class="en">A filled circle sits inside the loop, an empty circle sits outside it.</p>
-              <p class="tr">Dolu daire halkanın içinde, boş daire dışında kalır.</p>
+              <h3><span class="en i">Inside / outside</span><span class="tr i">İç / dış</span></h3>
+              <p class="en">A cell with a dot INSIDE a little ring stays inside the loop; a dot BESIDE the ring means outside. When the loop closes, wrong cells get a red ! and right ones a green frame.</p>
+              <p class="tr">Yeşil halkanın ORTASINDA nokta olan hücre halkanın içinde, halkanın YANINDA nokta olan hücre dışında kalır. Halka kapanınca yanlış hücre kırmızı ünlemle, doğru hücre yeşil çerçeveyle gösterilir.</p>
               <p class="lab-tip"><span class="en i">First shows up at level 261</span><span class="tr i">İlk 261. bölümde karşına çıkar</span></p>
             </div>
           </div>
           <div class="lab-pane" role="tabpanel">
-            <div class="lab-art"><img src="img/s/loops_bridge_1.webp" alt="" width="256" height="256" loading="lazy"></div>
+            <div class="lab-art"><img src="img/s/tw_loops_turn.webp" alt="" width="256" height="256" loading="lazy"></div>
             <div>
-              <h3><span class="en i">Diagonal sums</span><span class="tr i">Çapraz toplam</span></h3>
-              <p class="en">A corner number counts the threads touching the two diagonal neighbour cells.</p>
-              <p class="tr">Köşedeki sayı, iki çapraz komşu hücrenin ip toplamını gösterir.</p>
+              <h3><span class="en i">Turn dots</span><span class="tr i">Dönüş noktası</span></h3>
+              <p class="en">The thread must pass through a dark purple dot and turn a corner there (L). You cannot go straight through it.</p>
+              <p class="tr">Koyu mor noktadan ip mutlaka geçer ve köşe yapıp döner (L). Bu noktadan düz geçilemez.</p>
               <p class="lab-tip"><span class="en i">First shows up at level 301</span><span class="tr i">İlk 301. bölümde karşına çıkar</span></p>
             </div>
           </div>
           <div class="lab-pane" role="tabpanel">
-            <div class="lab-art"><img src="img/s/loops_island.webp" alt="" width="256" height="256" loading="lazy"></div>
+            <div class="lab-art"><img src="img/s/tw_loops_straight.webp" alt="" width="256" height="256" loading="lazy"></div>
             <div>
-              <h3><span class="en i">Region of three cells</span><span class="tr i">Üç hücreli bölge</span></h3>
-              <p class="en">A number counts the threads touching a region of three cells.</p>
-              <p class="tr">Sayı, üç hücrelik bir bölgeye değen ip toplamını söyler.</p>
+              <h3><span class="en i">Straight dots</span><span class="tr i">Düz geçiş</span></h3>
+              <p class="en">The thread must pass through a white dot with a line and go straight. You cannot turn there.</p>
+              <p class="tr">Beyaz çizgili noktadan ip mutlaka geçer ve dümdüz gider. Bu noktada dönüş yapılamaz.</p>
               <p class="lab-tip"><span class="en i">First shows up at level 341</span><span class="tr i">İlk 341. bölümde karşına çıkar</span></p>
             </div>
           </div>
           <div class="lab-pane" role="tabpanel">
-            <div class="lab-art"><img src="img/s/tw_loops_double.webp" alt="" width="256" height="256" loading="lazy"></div>
+            <div class="lab-art"><img src="img/s/tw_loops_color.webp" alt="" width="256" height="256" loading="lazy"></div>
             <div>
-              <h3><span class="en i">Equal pair</span><span class="tr i">Eşit ikili</span></h3>
-              <p class="en">Two cells marked with an equals sign hold the same number of threads.</p>
-              <p class="tr">= işaretli iki hücre aynı sayıda ip taşır.</p>
+              <h3><span class="en i">Colour zones</span><span class="tr i">Renkli bölgeler</span></h3>
+              <p class="en">Cells of the same colour are all on the same side of the loop (all inside or all outside). Pink and blue are on opposite sides. When the loop closes, a cell on the wrong side gets a red !.</p>
+              <p class="tr">Aynı renkteki hücrelerin hepsi halkanın aynı yanındadır (hepsi içte ya da hepsi dışta). Pembe ile mavi ise karşı yanlardadır. Halka kapanınca yanlış yerde kalan hücre kırmızı ünlemle işaretlenir.</p>
               <p class="lab-tip"><span class="en i">First shows up at level 381</span><span class="tr i">İlk 381. bölümde karşına çıkar</span></p>
             </div>
           </div>
           <div class="lab-pane" role="tabpanel">
-            <div class="lab-art"><img src="img/s/tw_loops_loop.webp" alt="" width="256" height="256" loading="lazy"></div>
+            <div class="lab-art"><img src="img/s/tw_loops_sym.webp" alt="" width="256" height="256" loading="lazy"></div>
             <div>
-              <h3><span class="en i">Half turn</span><span class="tr i">Yarım dönüş</span></h3>
-              <p class="en">The loop is symmetric under a half turn around the centre.</p>
-              <p class="tr">Halka, merkez etrafında yarım tur simetriktir.</p>
+              <h3><span class="en i">Symmetry</span><span class="tr i">Simetri</span></h3>
+              <p class="en">Draw half, get the rest for free: every thread you draw makes its purple twin appear right across the centre mark. Erase one and its twin goes too.</p>
+              <p class="tr">Tahtanın yarısını çiz, gerisi kendiliğinden gelsin: çektiğin her ipin mor ikizi, ortadaki işaretin tam karşısında belirir. Birini silersen ikizi de silinir.</p>
               <p class="lab-tip"><span class="en i">First shows up at level 421</span><span class="tr i">İlk 421. bölümde karşına çıkar</span></p>
             </div>
           </div>
           <div class="lab-pane" role="tabpanel">
-            <div class="lab-art"><img src="img/s/loops_edge_h.webp" alt="" width="256" height="256" loading="lazy"></div>
+            <div class="lab-art"><img src="img/s/tw_loops_rowcount.webp" alt="" width="256" height="256" loading="lazy"></div>
             <div>
-              <h3><span class="en i">Row count</span><span class="tr i">Satır sayacı</span></h3>
-              <p class="en">A number on the edge counts the threads along that row or column.</p>
-              <p class="tr">Kenardaki sayı, o satır ya da sütundaki ip sayısıdır.</p>
+              <h3><span class="en i">Row / column counter</span><span class="tr i">Satır / sütun sayacı</span></h3>
+              <p class="en">The edge badge counts the threads lying along the highlighted row of dots (horizontal) or column of dots (vertical). It turns green when it matches.</p>
+              <p class="tr">Kenardaki rozet, soluk şeritle gösterilen nokta satırında (yatay) ya da sütununda (dikey) kaç ip olduğunu söyler. Tutunca rozet yeşile döner.</p>
               <p class="lab-tip"><span class="en i">First shows up at level 461</span><span class="tr i">İlk 461. bölümde karşına çıkar</span></p>
             </div>
           </div>
@@ -622,8 +629,8 @@ html[data-theme="dark"] .win{background:rgba(20,16,24,.78)}
         <div class="sticker rv">
           <div class="row"><img src="img/s/ic_limit_time.webp" alt=""><img src="img/s/ic_limit_moves.webp" alt=""><img src="img/s/ui_boss_badge.webp" alt=""></div>
           <h4><span class="en i">Boss levels</span><span class="tr i">Patron bölümleri</span></h4>
-          <p class="en">Boss levels bring a clock and a move limit together, for the moments you want a real challenge.</p>
-          <p class="tr">Patron bölümleri süre ve hamle sınırını bir arada getirir; gerçek bir meydan okuma istediğin anlar için.</p>
+          <p class="en">Every tenth level is a boss. From level 30 on it comes with either a clock or a move limit, never both, for when you want a real challenge.</p>
+          <p class="tr">Her onuncu bölüm bir patron bölümü. 30. bölümden itibaren ya süre ya hamle sınırı olur, ikisi asla birlikte değil; gerçek bir meydan okuma istediğin anlar için.</p>
         </div>
         <div class="sticker rv">
           <div class="row starbtn" id="stars"><button type="button" class="on" aria-label="1"><img src="img/s/ui_star_full.webp" alt=""></button><button type="button" class="on" aria-label="2"><img src="img/s/ui_star_full.webp" alt=""></button><button type="button" aria-label="3"><img src="img/s/ui_star_full.webp" alt=""></button></div>
@@ -647,8 +654,9 @@ html[data-theme="dark"] .win{background:rgba(20,16,24,.78)}
     <div class="wrap"><div class="gal rv">
       <button type="button" data-full="img/shot-1.webp" aria-label="Home screen"><img src="img/shot-1.webp" alt="Home screen" width="540" height="960" loading="lazy"></button>
       <button type="button" data-full="img/shot-2.webp" aria-label="World map"><img src="img/shot-2.webp" alt="World map" width="540" height="960" loading="lazy"></button>
-      <button type="button" data-full="img/shot-3.webp" aria-label="A loop puzzle"><img src="img/shot-3.webp" alt="A loop puzzle" width="540" height="960" loading="lazy"></button>
-      <button type="button" data-full="img/shot-4.webp" aria-label="Level complete"><img src="img/shot-4.webp" alt="Level complete" width="540" height="960" loading="lazy"></button>
+      <button type="button" data-full="img/shot-3.webp" aria-label="Drawing the loop"><img src="img/shot-3.webp" alt="Drawing the loop" width="540" height="960" loading="lazy"></button>
+      <button type="button" data-full="img/shot-4.webp" aria-label="Colour zones"><img src="img/shot-4.webp" alt="Colour zones" width="540" height="960" loading="lazy"></button>
+      <button type="button" data-full="img/shot-5.webp" aria-label="Level complete"><img src="img/shot-5.webp" alt="Level complete" width="540" height="960" loading="lazy"></button>
     </div></div>
   </section>
 
@@ -849,13 +857,17 @@ window.JX_PUZZLES=[{"type":"line","n":3,"clues":[[0,1,2],[0,2,0],[1,0,2],[2,0,2]
       card.appendChild(im); setTimeout(function(x){return function(){x.remove();};}(im),1500);
     }
   };
+  /* kazanma paneli gecikmeli açılır; bu arada başka bulmacaya geçilir ya da geri alınırsa açılmamalı */
+  var winT=0;
+  document.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('#b-undo,#b-reset')) clearTimeout(winT); },true);
   JX.picker=function(el,labels,cur,solved,onPick){
+    clearTimeout(winT);
     el.innerHTML='';
     labels.forEach(function(lb,i){ var b=document.createElement('button'); b.type='button'; b.className='pk'+(i===cur?' on':'')+(solved[i]?' done':'');
       b.innerHTML=lb; b.addEventListener('click',function(){ onPick(i); }); el.appendChild(b); });
   };
   JX.win=function(burstImgs){
-    var w=$('#win'); setTimeout(function(){ w.classList.add('on'); JX.burst($('#bcard'),burstImgs); },450);
+    var w=$('#win'); clearTimeout(winT); winT=setTimeout(function(){ w.classList.add('on'); JX.burst($('#bcard'),burstImgs); },450);
   };
   JX.sleep=function(ms){ return new Promise(function(r){ setTimeout(r,ms); }); };
   JX.reduce=reduce;

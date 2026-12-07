@@ -12,7 +12,7 @@ PUZ = r'C:\Users\user\Desktop\Puzzles'
 GAMES = {
     'jellytrails': {
         'app': 'jelly_trails', 'store': 'jelly_trails', 'logo': 'logo_trails.png',
-        'shots': ['01_home', '02_map', '04_play', '03_new_item', '05_result'],
+        'shots': ['01_home', '02_map', '03_play', '04_play2', '05_result'],
         'sprites': ['flow_node_%d_idle' % i for i in range(8)] + ['flow_node_%d_done' % i for i in range(8)] + [
             'flow_fence', 'flow_turncap_badge', 'flow_gate_0', 'flow_gate_1', 'flow_gate_2', 'flow_door_closed', 'flow_door_open',
             'flow_key_badge', 'flow_bridge', 'flow_wanderer_idle', 'flow_wanderer_hop', 'flow_multi_triple_idle', 'flow_multi_quad_idle',

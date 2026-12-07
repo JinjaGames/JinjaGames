@@ -356,8 +356,8 @@
   "en": "Cracked ice"
  },
  "twist.crack.desc": {
-  "tr": "Üstünden bir kez kayabilirsin; sonra kırılıp su çukuru olur ve yol kapanır.",
-  "en": "You can cross it once; then it breaks into a hole and blocks the way."
+  "tr": "Üstünden bir kez kayabilirsin; sonra kırılıp delik olur. Deliğe kayarsan düşersin!",
+  "en": "You can cross it once; then it breaks into a hole. Slide into the hole and you fall in!"
  },
  "twist.warp": {
   "tr": "Işınlanma deliği",
@@ -383,6 +383,22 @@
   "tr": "Ok karosuna giren penguenin yönü okun gösterdiği yöne döner.",
   "en": "Slide onto an arrow tile and your direction turns to where it points."
  },
+ "twist.order": {
+  "tr": "Balık sırası",
+  "en": "Fish in order"
+ },
+ "twist.order.desc": {
+  "tr": "Numaralı balıkları 1, 2, 3 sırasıyla topla. Sırası gelmeyen balığın üstünden geçersin.",
+  "en": "Collect the numbered fish in order: 1, 2, 3. You slide past a fish that isn’t next."
+ },
+ "twist.plate": {
+  "tr": "Basınç plakası",
+  "en": "Pressure plate"
+ },
+ "twist.plate.desc": {
+  "tr": "Plakanın üstünde bir penguen ya da kar topu varken yeşil buz duvarları iner. Plakadan kalkınca duvarlar geri çıkar.",
+  "en": "While a penguin or snowball sits on the plate, the green ice walls go down. Leave the plate and they rise again."
+ },
  "twist.twin": {
   "tr": "İkiz penguen",
   "en": "Twin penguin"
@@ -396,8 +412,8 @@
   "en": "Key and gate"
  },
  "twist.key.desc": {
-  "tr": "Anahtarı topla, kapı açılsın. Anahtarsız kapıdan geçilmez.",
-  "en": "Grab the key to open the gate. No key, no way through."
+  "tr": "Kapı yolu kapatıyor. Önce anahtarı al, kapı açılsın, sonra çıkışa git.",
+  "en": "The gate blocks the way. Grab the key first to open it, then reach the exit."
  },
  "twist.seal": {
   "tr": "Fok",

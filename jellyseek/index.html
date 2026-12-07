@@ -306,8 +306,15 @@ html[data-theme="dark"] .win{background:rgba(20,16,24,.78)}
 .lab-card::before{content:"";position:absolute;width:380px;height:380px;left:-110px;top:-120px;border-radius:50%;background:radial-gradient(circle,rgba(var(--pop-rgb),.2),transparent 66%)}
 .lab-card>*{position:relative}
 .lab-tip{margin-top:18px;font-size:14px;font-weight:800;color:var(--ink-3)}
-.lab-art .art-row{display:flex;align-items:center;justify-content:center;gap:10px;height:190px}
-.lab-art .art-row img{width:44%;max-height:170px}
+/* mekanik tanıtımı: numaralı parçalar, yan yana arabalar, dönen kapı */
+.lab-art .art-row{display:flex;align-items:center;justify-content:center;gap:14px;width:100%;min-height:190px}
+.lab-art .art-row>img,.lab-art .art-row>span{flex:0 1 42%;min-width:0;max-width:130px}
+.lab-art .art-row>img,.lab-art .art-row>span img{width:100%;height:auto;object-fit:contain}
+.lab-art .art-row.cars>img,.lab-art .art-row.cars>span{flex-basis:27%;max-width:84px}
+.lab-art .art-row.nums>span{position:relative;display:block;flex-basis:30%}
+.lab-art .art-row.nums b{position:absolute;right:-4%;bottom:-2%;min-width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#7A3E00;font:800 18px/1 var(--f-body);box-shadow:0 3px 8px rgba(0,0,0,.28)}
+.lab-art .spin{position:relative;display:grid;place-items:center;width:200px;max-width:100%;aspect-ratio:1}
+.lab-art .spin img{grid-area:1/1;width:100%;height:auto}.lab-art .spin img+img{width:34%}
 
 /* SAKIN BASLA */
 .stickers{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
@@ -335,7 +342,7 @@ html[data-theme="dark"] .win{background:rgba(20,16,24,.78)}
 
 /* JELLY SEEK: çimen, şeker karoları */
 .hero-grass{position:absolute;left:0;right:0;bottom:0;height:120px;z-index:1;pointer-events:none;background:radial-gradient(60% 100% at 20% 100%,rgba(var(--accent-rgb),.22),transparent 70%),radial-gradient(50% 90% at 80% 100%,rgba(var(--pop-rgb),.16),transparent 70%)}
-.sk-wrap{position:relative;padding:14%;background:url(img/s/seek_board_frame.webp) center/100% 100% no-repeat}
+.sk-wrap{position:relative;margin:-5%;padding:20%;background:url(img/s/seek_board_frame.webp) center/100% 100% no-repeat}
 .sk-board{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:3px;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 .sk{position:relative;aspect-ratio:1;border:0;padding:0;background:url(img/s/seek_tile_covered_a.webp) center/100% 100% no-repeat;transition:transform .15s var(--ease),filter .2s;-webkit-tap-highlight-color:transparent}
 .sk.b{background-image:url(img/s/seek_tile_covered_b.webp)}
@@ -349,6 +356,10 @@ html[data-theme="dark"] .win{background:rgba(20,16,24,.78)}
 .sk .fg{position:absolute;inset:6%;width:88%;height:88%;pointer-events:none;object-fit:contain}
 .sk .sp{position:absolute;inset:8%;width:84%;height:84%;pointer-events:none;object-fit:contain;filter:drop-shadow(0 4px 4px rgba(0,0,0,.25))}
 .sk.lt .nb,.sk.sy .nb{font-size:clamp(17px,4.2vw,26px);transform:translateY(22%);color:#8A4B00}
+.sk.za::after,.sk.zb::after{content:"";position:absolute;inset:1px;border-radius:18%;pointer-events:none;background:rgba(255,176,32,.34);box-shadow:inset 0 0 0 2px rgba(224,138,0,.75)}
+.sk.zb::after{background:rgba(64,140,255,.3);box-shadow:inset 0 0 0 2px rgba(40,108,224,.75)}
+.sk.za.zb::after{background:linear-gradient(135deg,rgba(255,176,32,.42) 50%,rgba(64,140,255,.38) 50%)}
+.sk .ar{position:absolute;right:2%;top:2%;width:36%;aspect-ratio:1;border-radius:50%;background:#fff;color:#8A4B00;display:grid;place-items:center;font:800 clamp(10px,2.4vw,15px)/1 var(--f-body);box-shadow:0 1px 3px rgba(0,0,0,.35);pointer-events:none;z-index:2}
 .sk.hint{animation:pulse .7s ease-in-out 4}
 @keyframes pulse{50%{transform:scale(1.14);filter:drop-shadow(0 0 10px rgba(var(--pop-rgb),1)) brightness(1.1)}}
 .sk.pop{background-image:url(img/s/seek_tile_open_a.webp)}
@@ -440,10 +451,10 @@ html[data-theme="dark"] .win{background:rgba(20,16,24,.78)}
           <span class="eyebrow"><span class="en i">Play it right here</span><span class="tr i">Tam burada oyna</span></span>
           <h2 class="en">Your turn. <span class="hl">Find the safe tiles.</span></h2>
           <h2 class="tr">Sıra sende. <span class="hl">Güvenli karoları bul.</span></h2>
-          <p class="lead2 en">Tap a tile to open it. A number counts the surprises on the tiles touching it. Open every safe tile without waking a sour jelly. Every board here can be solved by logic alone, so no guessing.</p>
-          <p class="lead2 tr">Bir karoya dokunup aç. Sayı, ona değen karolardaki sürprizleri sayar. Ekşi bir jöleyi uyandırmadan tüm güvenli karoları aç. Buradaki her tahta yalnızca mantıkla çözülür, tahmin gerekmez.</p>
+          <p class="lead2 en">Tap a tile to open it. A number counts the surprises on the tiles touching it. Open every safe tile; you can wake at most two sour jellies, the third ends the board. Every board here can be solved by logic alone, so no guessing.</p>
+          <p class="lead2 tr">Bir karoya dokunup aç. Sayı, ona değen karolardaki sürprizleri sayar. Tüm güvenli karoları aç; en çok iki ekşi jöle uyandırabilirsin, üçüncüde tahta biter. Buradaki her tahta yalnızca mantıkla çözülür, tahmin gerekmez.</p>
           <div class="picker" id="picker"></div>
-          <div class="meter"><span><span class="en i">Safe tiles left</span><span class="tr i">Kalan güvenli karo</span> <b id="m-left">0</b></span><span><span class="en i">Flags</span><span class="tr i">Bayrak</span> <b id="m-flag">0</b></span></div>
+          <div class="meter"><span><span class="en i">Safe tiles left</span><span class="tr i">Kalan güvenli karo</span> <b id="m-left">0</b></span><span><span class="en i">Flags</span><span class="tr i">Bayrak</span> <b id="m-flag">0</b></span><span><span class="en i">Tries left</span><span class="tr i">Basma hakkı</span> <b id="m-pop">3</b></span></div>
           <div class="actions">
             <button class="btn g sk-flagbtn" id="b-flag" type="button"><img src="img/s/seek_flag.webp" alt=""><span class="en i">Flag mode</span><span class="tr i">Bayrak modu</span></button>
             <button class="btn g" id="b-reset" type="button"><span class="en i">Start over</span><span class="tr i">Baştan başla</span></button>
@@ -484,22 +495,22 @@ html[data-theme="dark"] .win{background:rgba(20,16,24,.78)}
           <button class="lab-tab" type="button" role="tab"><img src="img/s/tw_seek_camp.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Campfire</span><span class="tr i">Kamp ateşi</span></span></button>
           <button class="lab-tab" type="button" role="tab"><img src="img/s/tw_seek_spyglass.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Spyglass</span><span class="tr i">Dürbün</span></span></button>
           <button class="lab-tab" type="button" role="tab"><img src="img/s/tw_seek_scale.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Scale</span><span class="tr i">Terazi</span></span></button>
-          <button class="lab-tab" type="button" role="tab"><img src="img/s/seek_num_bg.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Odd and even</span><span class="tr i">Tek ve çift</span></span></button>
-          <button class="lab-tab" type="button" role="tab"><img src="img/s/seek_hex_open.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Diagonals</span><span class="tr i">Çaprazlar</span></span></button>
-          <button class="lab-tab" type="button" role="tab"><img src="img/s/seek_surprise.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Seal</span><span class="tr i">Mühür</span></span></button>
-          <button class="lab-tab" type="button" role="tab"><img src="img/s/seek_board_frame.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Zone</span><span class="tr i">Bölge</span></span></button>
-          <button class="lab-tab" type="button" role="tab"><img src="img/s/seek_flag.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Range</span><span class="tr i">Aralık</span></span></button>
-          <button class="lab-tab" type="button" role="tab"><img src="img/s/seek_pop.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Knight</span><span class="tr i">At</span></span></button>
-          <button class="lab-tab" type="button" role="tab"><img src="img/s/seek_spyglass_zone.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Ring</span><span class="tr i">Halka</span></span></button>
-          <button class="lab-tab" type="button" role="tab"><img src="img/s/seek_tree.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Twins</span><span class="tr i">İkizler</span></span></button>
+          <button class="lab-tab" type="button" role="tab"><img src="img/s/tw_seek_parity.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Even / odd</span><span class="tr i">Çift / tek</span></span></button>
+          <button class="lab-tab" type="button" role="tab"><img src="img/s/tw_seek_diag.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Diagonal</span><span class="tr i">Çapraz</span></span></button>
+          <button class="lab-tab" type="button" role="tab"><img src="img/s/tw_seek_seal.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Seal</span><span class="tr i">Mühür</span></span></button>
+          <button class="lab-tab" type="button" role="tab"><img src="img/s/tw_seek_zone.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Zone</span><span class="tr i">Bölge</span></span></button>
+          <button class="lab-tab" type="button" role="tab"><img src="img/s/tw_seek_range.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Range</span><span class="tr i">Aralık</span></span></button>
+          <button class="lab-tab" type="button" role="tab"><img src="img/s/tw_seek_knight.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Knight</span><span class="tr i">At</span></span></button>
+          <button class="lab-tab" type="button" role="tab"><img src="img/s/tw_seek_ring.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Ring</span><span class="tr i">Halka</span></span></button>
+          <button class="lab-tab" type="button" role="tab"><img src="img/s/tw_seek_twin.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Twins</span><span class="tr i">İkiz</span></span></button>
         </div>
         <div class="lab-card lab-detail">
           <div class="lab-pane" role="tabpanel">
             <div class="lab-art"><img src="img/s/tw_seek_lantern.webp" alt="" width="256" height="256" loading="lazy"></div>
             <div>
               <h3><span class="en i">Lantern</span><span class="tr i">Fener</span></h3>
-              <p class="en">A lantern is always safe. Its number counts the surprises in its whole row, not just its neighbours.</p>
-              <p class="tr">Fener hep güvenlidir. Açınca sayısı komşuları değil, bütün satırdaki sürprizleri söyler.</p>
+              <p class="en">The lantern starts open. Its number counts every surprise in its row and column, painted in the same colour. Tap it to see its squares.</p>
+              <p class="tr">Fener baştan açıktır. Sayısı, aynı renge boyanan satırındaki ve sütunundaki bütün sürprizleri söyler. Karelerini görmek için fenere dokun.</p>
               <p class="lab-tip"><span class="en i">First shows up at level 21</span><span class="tr i">İlk 21. bölümde karşına çıkar</span></p>
             </div>
           </div>
@@ -516,8 +527,8 @@ html[data-theme="dark"] .win{background:rgba(20,16,24,.78)}
             <div class="lab-art"><img src="img/s/tw_seek_spyglass.webp" alt="" width="256" height="256" loading="lazy"></div>
             <div>
               <h3><span class="en i">Spyglass</span><span class="tr i">Dürbün</span></h3>
-              <p class="en">A spyglass is always safe. Its number counts the surprises up to two tiles away in every direction.</p>
-              <p class="tr">Dürbün hep güvenlidir. Açınca sayısı, iki kare uzaklığa kadar olan bölgedeki sürprizleri söyler.</p>
+              <p class="en">The spyglass starts open and looks where its arrow points. Its number counts the surprises in the coloured squares up to the edge.</p>
+              <p class="tr">Dürbün baştan açıktır ve okun yönüne bakar. Sayısı, o yönde kenara kadar aynı renge boyanan karelerdeki sürprizleri söyler.</p>
               <p class="lab-tip"><span class="en i">First shows up at level 101</span><span class="tr i">İlk 101. bölümde karşına çıkar</span></p>
             </div>
           </div>
@@ -525,80 +536,80 @@ html[data-theme="dark"] .win{background:rgba(20,16,24,.78)}
             <div class="lab-art"><img src="img/s/tw_seek_scale.webp" alt="" width="256" height="256" loading="lazy"></div>
             <div>
               <h3><span class="en i">Scale</span><span class="tr i">Terazi</span></h3>
-              <p class="en">A number on the edge tells you how many surprises hide in that whole row or column.</p>
-              <p class="tr">Kenardaki sayı, o satırda ya da sütunda toplam kaç sürpriz olduğunu söyler.</p>
+              <p class="en">The edge number says how many surprises hide in the highlighted row or column. Flag them all and the stripe turns green.</p>
+              <p class="tr">Kenardaki sayı, soluk şeritle gösterilen satırda ya da sütunda toplam kaç sürpriz olduğunu söyler. Hepsini bayraklayınca şerit yeşile döner.</p>
               <p class="lab-tip"><span class="en i">First shows up at level 141</span><span class="tr i">İlk 141. bölümde karşına çıkar</span></p>
             </div>
           </div>
           <div class="lab-pane" role="tabpanel">
-            <div class="lab-art"><img src="img/s/seek_num_bg.webp" alt="" width="256" height="256" loading="lazy"></div>
+            <div class="lab-art"><img src="img/s/tw_seek_parity.webp" alt="" width="256" height="256" loading="lazy"></div>
             <div>
-              <h3><span class="en i">Odd and even</span><span class="tr i">Tek ve çift</span></h3>
-              <p class="en">A safe tile. Its dots say whether the surprises around it are odd (one dot) or even (two dots).</p>
-              <p class="tr">Güvenli karo. Noktalar, çevresindeki sürprizlerin tek (bir nokta) mi çift (iki nokta) mi olduğunu söyler.</p>
+              <h3><span class="en i">Even / odd</span><span class="tr i">Çift / tek</span></h3>
+              <p class="en">This tile starts open. It shows dots instead of a number: one dot = an ODD number of surprises around it, two dots = an EVEN number (zero counts).</p>
+              <p class="tr">Bu karo baştan açıktır. Sayı yerine nokta gösterir: bir nokta = çevresinde TEK sayıda sürpriz, iki nokta = ÇİFT sayıda (sıfır dahil).</p>
               <p class="lab-tip"><span class="en i">First shows up at level 181</span><span class="tr i">İlk 181. bölümde karşına çıkar</span></p>
             </div>
           </div>
           <div class="lab-pane" role="tabpanel">
-            <div class="lab-art"><img src="img/s/seek_hex_open.webp" alt="" width="256" height="256" loading="lazy"></div>
+            <div class="lab-art"><img src="img/s/tw_seek_diag.webp" alt="" width="256" height="256" loading="lazy"></div>
             <div>
-              <h3><span class="en i">Diagonals</span><span class="tr i">Çaprazlar</span></h3>
-              <p class="en">A safe tile. Its number counts the surprises on both diagonal lines through it.</p>
-              <p class="tr">Güvenli karo. Sayısı, içinden geçen iki çapraz hattaki sürprizleri sayar.</p>
+              <h3><span class="en i">Diagonal</span><span class="tr i">Çapraz</span></h3>
+              <p class="en">The diagonal tile starts open. Its number counts every surprise on the two diagonals painted in its colour like an X, not the squares beside it.</p>
+              <p class="tr">Çapraz karo baştan açıktır. Sayısı, X biçiminde aynı renge boyanan iki çaprazdaki bütün sürprizleri söyler. Yanındaki kareleri saymaz.</p>
               <p class="lab-tip"><span class="en i">First shows up at level 221</span><span class="tr i">İlk 221. bölümde karşına çıkar</span></p>
             </div>
           </div>
           <div class="lab-pane" role="tabpanel">
-            <div class="lab-art"><img src="img/s/seek_surprise.webp" alt="" width="256" height="256" loading="lazy"></div>
+            <div class="lab-art"><img src="img/s/tw_seek_seal.webp" alt="" width="256" height="256" loading="lazy"></div>
             <div>
               <h3><span class="en i">Seal</span><span class="tr i">Mühür</span></h3>
-              <p class="en">A closed tile that is still certainly safe, marked with a seal.</p>
-              <p class="tr">Kapalı ama kesin güvenli olan, mühürle işaretli karo.</p>
+              <p class="en">A tile with a golden seal is certainly safe, so open it freely. The number under it is a normal clue about its neighbours.</p>
+              <p class="tr">Altın mühürlü karo kesin güvenlidir: gönül rahatlığıyla aç. Altından çıkan sayı komşularına dair normal bir ipucudur.</p>
               <p class="lab-tip"><span class="en i">First shows up at level 261</span><span class="tr i">İlk 261. bölümde karşına çıkar</span></p>
             </div>
           </div>
           <div class="lab-pane" role="tabpanel">
-            <div class="lab-art"><img src="img/s/seek_board_frame.webp" alt="" width="256" height="256" loading="lazy"></div>
+            <div class="lab-art"><img src="img/s/tw_seek_zone.webp" alt="" width="256" height="256" loading="lazy"></div>
             <div>
               <h3><span class="en i">Zone</span><span class="tr i">Bölge</span></h3>
-              <p class="en">A coloured rectangle shows in one corner how many surprises hide inside it.</p>
-              <p class="tr">Renkli dikdörtgenin köşesindeki sayı, içindeki sürpriz toplamını söyler.</p>
+              <p class="en">The number on a coloured rectangle says how many surprises it holds in total. Flag them all and the frame turns green.</p>
+              <p class="tr">Renkli dikdörtgenin köşesindeki sayı, o bölgede toplam kaç sürpriz olduğunu söyler. Hepsini bayraklayınca çerçeve yeşile döner.</p>
               <p class="lab-tip"><span class="en i">First shows up at level 301</span><span class="tr i">İlk 301. bölümde karşına çıkar</span></p>
             </div>
           </div>
           <div class="lab-pane" role="tabpanel">
-            <div class="lab-art"><img src="img/s/seek_flag.webp" alt="" width="256" height="256" loading="lazy"></div>
+            <div class="lab-art"><img src="img/s/tw_seek_range.webp" alt="" width="256" height="256" loading="lazy"></div>
             <div>
               <h3><span class="en i">Range</span><span class="tr i">Aralık</span></h3>
-              <p class="en">A safe tile showing two possible counts, like 2 or 3. The real count is one of the two.</p>
-              <p class="tr">İki olası sayı gösteren güvenli karo, örneğin 2 ya da 3. Gerçek sayı bu ikisinden biridir.</p>
+              <p class="en">The range tile starts open. If it says "2–3", there are 2 or 3 surprises around it, nothing else.</p>
+              <p class="tr">Aralık karosu baştan açıktır. "2–3" yazarsa komşularında 2 ya da 3 sürpriz vardır, başka bir sayı değil.</p>
               <p class="lab-tip"><span class="en i">First shows up at level 341</span><span class="tr i">İlk 341. bölümde karşına çıkar</span></p>
             </div>
           </div>
           <div class="lab-pane" role="tabpanel">
-            <div class="lab-art"><img src="img/s/seek_pop.webp" alt="" width="256" height="256" loading="lazy"></div>
+            <div class="lab-art"><img src="img/s/tw_seek_knight.webp" alt="" width="256" height="256" loading="lazy"></div>
             <div>
               <h3><span class="en i">Knight</span><span class="tr i">At</span></h3>
-              <p class="en">A safe tile. It counts the tiles a chess knight could reach from it.</p>
-              <p class="tr">Güvenli karo. Satranç atının bu karodan ulaşabileceği kareleri sayar.</p>
+              <p class="en">The knight tile starts open. Its number counts only the squares a chess knight could jump to, painted in its colour, not its neighbours.</p>
+              <p class="tr">At karosu baştan açıktır. Sayısı yalnız satranç atının gidebileceği, aynı renge boyanan kareleri sayar; komşularını saymaz.</p>
               <p class="lab-tip"><span class="en i">First shows up at level 381</span><span class="tr i">İlk 381. bölümde karşına çıkar</span></p>
             </div>
           </div>
           <div class="lab-pane" role="tabpanel">
-            <div class="lab-art"><img src="img/s/seek_spyglass_zone.webp" alt="" width="256" height="256" loading="lazy"></div>
+            <div class="lab-art"><img src="img/s/tw_seek_ring.webp" alt="" width="256" height="256" loading="lazy"></div>
             <div>
               <h3><span class="en i">Ring</span><span class="tr i">Halka</span></h3>
-              <p class="en">A safe tile. It counts the ring of tiles exactly two steps away.</p>
-              <p class="tr">Güvenli karo. Tam iki adım uzaktaki halkadaki kareleri sayar.</p>
+              <p class="en">The ring tile starts open. Its number counts only the coloured ring exactly two squares away, not the close neighbours.</p>
+              <p class="tr">Halka karosu baştan açıktır. Sayısı yalnız tam iki kare uzaktaki, aynı renge boyanan halkayı sayar; yakın komşuları saymaz.</p>
               <p class="lab-tip"><span class="en i">First shows up at level 421</span><span class="tr i">İlk 421. bölümde karşına çıkar</span></p>
             </div>
           </div>
           <div class="lab-pane" role="tabpanel">
-            <div class="lab-art"><img src="img/s/seek_tree.webp" alt="" width="256" height="256" loading="lazy"></div>
+            <div class="lab-art"><img src="img/s/tw_seek_twin.webp" alt="" width="256" height="256" loading="lazy"></div>
             <div>
-              <h3><span class="en i">Twins</span><span class="tr i">İkizler</span></h3>
-              <p class="en">Two safe tiles joined by a thread. The shared number counts surprises around both of them.</p>
-              <p class="tr">İple bağlı iki güvenli karo. Ortak sayı, ikisinin çevresindeki sürprizleri sayar.</p>
+              <h3><span class="en i">Twins</span><span class="tr i">İkiz</span></h3>
+              <p class="en">Twin tiles start open and share a colour. They also share one number: all the surprises in the two framed areas together.</p>
+              <p class="tr">İkiz karolar baştan açıktır ve aynı renktedir. İkisi tek bir sayıyı paylaşır: çerçeveli iki alandaki sürprizlerin toplamı.</p>
               <p class="lab-tip"><span class="en i">First shows up at level 461</span><span class="tr i">İlk 461. bölümde karşına çıkar</span></p>
             </div>
           </div>
@@ -625,8 +636,8 @@ html[data-theme="dark"] .win{background:rgba(20,16,24,.78)}
         <div class="sticker rv">
           <div class="row"><img src="img/s/ic_limit_time.webp" alt=""><img src="img/s/ic_limit_moves.webp" alt=""><img src="img/s/ui_boss_badge.webp" alt=""></div>
           <h4><span class="en i">Boss levels</span><span class="tr i">Patron bölümleri</span></h4>
-          <p class="en">Boss levels bring a clock and a move limit together, for the moments you want a real challenge.</p>
-          <p class="tr">Patron bölümleri süre ve hamle sınırını bir arada getirir; gerçek bir meydan okuma istediğin anlar için.</p>
+          <p class="en">Every tenth level is a boss. From level 30 on it comes with either a clock or a move limit, never both, for when you want a real challenge.</p>
+          <p class="tr">Her onuncu bölüm bir patron bölümü. 30. bölümden itibaren ya süre ya hamle sınırı olur, ikisi asla birlikte değil; gerçek bir meydan okuma istediğin anlar için.</p>
         </div>
         <div class="sticker rv">
           <div class="row starbtn" id="stars"><button type="button" class="on" aria-label="1"><img src="img/s/ui_star_full.webp" alt=""></button><button type="button" class="on" aria-label="2"><img src="img/s/ui_star_full.webp" alt=""></button><button type="button" aria-label="3"><img src="img/s/ui_star_full.webp" alt=""></button></div>
@@ -650,8 +661,8 @@ html[data-theme="dark"] .win{background:rgba(20,16,24,.78)}
     <div class="wrap"><div class="gal rv">
       <button type="button" data-full="img/shot-1.webp" aria-label="Home screen"><img src="img/shot-1.webp" alt="Home screen" width="540" height="960" loading="lazy"></button>
       <button type="button" data-full="img/shot-2.webp" aria-label="World map"><img src="img/shot-2.webp" alt="World map" width="540" height="960" loading="lazy"></button>
-      <button type="button" data-full="img/shot-3.webp" aria-label="A level in progress"><img src="img/shot-3.webp" alt="A level in progress" width="540" height="960" loading="lazy"></button>
-      <button type="button" data-full="img/shot-4.webp" aria-label="A harder board"><img src="img/shot-4.webp" alt="A harder board" width="540" height="960" loading="lazy"></button>
+      <button type="button" data-full="img/shot-3.webp" aria-label="A lantern lights its row and column"><img src="img/shot-3.webp" alt="A lantern lights its row and column" width="540" height="960" loading="lazy"></button>
+      <button type="button" data-full="img/shot-4.webp" aria-label="Scale: a number on the edge"><img src="img/shot-4.webp" alt="Scale: a number on the edge" width="540" height="960" loading="lazy"></button>
       <button type="button" data-full="img/shot-5.webp" aria-label="Level complete"><img src="img/shot-5.webp" alt="Level complete" width="540" height="960" loading="lazy"></button>
     </div></div>
   </section>
@@ -726,7 +737,7 @@ html[data-theme="dark"] .win{background:rgba(20,16,24,.78)}
 <div class="lb" id="lb" role="dialog" aria-modal="true"><button class="lb-x" type="button" aria-label="Close">&times;</button><button class="lb-n l" type="button" aria-label="Previous">&lsaquo;</button><img alt=""><button class="lb-n r" type="button" aria-label="Next">&rsaquo;</button></div>
 
 <script>
-window.JX_PUZZLES=[{"rows":5,"cols":5,"mines":[4,7,17,18],"kinds":{},"start":10},{"rows":6,"cols":6,"mines":[1,7,16,22,24,29,33],"kinds":{},"start":3},{"rows":6,"cols":6,"mines":[8,11,17,21,23,27,29],"kinds":{"0":"l","12":"l"},"start":25},{"rows":6,"cols":6,"mines":[5,11,12,16,18,28,34],"kinds":{"14":"s","9":"s"},"start":20}];
+window.JX_PUZZLES=[{"rows":5,"cols":5,"mines":[4,7,17,18],"kinds":{},"start":10},{"rows":6,"cols":6,"mines":[1,7,16,22,24,29,33],"kinds":{},"start":3},{"rows":6,"cols":6,"mines":[3,4,7,10,15,16,35],"kinds":{"33":"l","24":"l"},"start":19},{"rows":6,"cols":6,"mines":[2,4,10,13,18,23,24],"kinds":{"11":"sd","17":"sl"},"start":34}];
 </script>
 <script>
 /* Jelly sayfaları ortak betik: dil/tema/gezinti, görünme animasyonu, dünya gezgini,
@@ -853,13 +864,17 @@ window.JX_PUZZLES=[{"rows":5,"cols":5,"mines":[4,7,17,18],"kinds":{},"start":10}
       card.appendChild(im); setTimeout(function(x){return function(){x.remove();};}(im),1500);
     }
   };
+  /* kazanma paneli gecikmeli açılır; bu arada başka bulmacaya geçilir ya da geri alınırsa açılmamalı */
+  var winT=0;
+  document.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('#b-undo,#b-reset')) clearTimeout(winT); },true);
   JX.picker=function(el,labels,cur,solved,onPick){
+    clearTimeout(winT);
     el.innerHTML='';
     labels.forEach(function(lb,i){ var b=document.createElement('button'); b.type='button'; b.className='pk'+(i===cur?' on':'')+(solved[i]?' done':'');
       b.innerHTML=lb; b.addEventListener('click',function(){ onPick(i); }); el.appendChild(b); });
   };
   JX.win=function(burstImgs){
-    var w=$('#win'); setTimeout(function(){ w.classList.add('on'); JX.burst($('#bcard'),burstImgs); },450);
+    var w=$('#win'); clearTimeout(winT); winT=setTimeout(function(){ w.classList.add('on'); JX.burst($('#bcard'),burstImgs); },450);
   };
   JX.sleep=function(ms){ return new Promise(function(r){ setTimeout(r,ms); }); };
   JX.reduce=reduce;
@@ -870,7 +885,8 @@ window.JX_PUZZLES=[{"rows":5,"cols":5,"mines":[4,7,17,18],"kinds":{},"start":10}
 <script>
 /* ============ Jelly Seek: oynanabilir bulmaca ============
    Kurallar oyunun kendi kodundan (seek.dart): açılan karonun sayısı ona değen sekiz komşudaki sürprizleri sayar, sayısı 0 olan
-   karo komşularını da açar; fener (hep güvenli) bütün SATIRI, dürbün (hep güvenli) iki kare uzaklıktaki 5x5 bölgeyi sayar.
+   karo komşularını da açar; fener (baştan açık) satırını ve SÜTUNUNU, dürbün (baştan açık) okunun yönünde kenara kadar sayar; saydıkları
+   kareler boyalıdır. Üç basma hakkı var: ekşi jöleye üçüncü basışta tahta biter.
    Bulmacalar tahminsiz: oyunun çözücüsüne benzer çıkarımla (sayım ve küme farkı) tamamen çözülebilir. */
 (function(){
   'use strict';
@@ -880,18 +896,19 @@ window.JX_PUZZLES=[{"rows":5,"cols":5,"mines":[4,7,17,18],"kinds":{},"start":10}
   var cur=0, pz, R, C, mines, kinds, opened, flags, tiles, over, won, flagMode=false, solved=P.map(function(){return false;});
   var NAMES=[['Starter 5×5','Başlangıç 5×5'],['Classic 6×6','Klasik 6×6'],['Lanterns','Fenerler'],['Spyglass','Dürbün']];
 
+  var DIR={u:[-1,0],d:[1,0],l:[0,-1],r:[0,1]}, ARR={u:'↑',d:'↓',l:'←',r:'→'}, pops=0, popped={}, zone={};
   function nb(i){ var r=Math.floor(i/C), c=i%C, o=[]; for(var a=-1;a<=1;a++) for(var b=-1;b<=1;b++){ if((a||b)&&r+a>=0&&r+a<R&&c+b>=0&&c+b<C) o.push((r+a)*C+c+b); } return o; }
   function region(i,k){
     var r=Math.floor(i/C), c=i%C, o=[];
-    if(k==='l'){ for(var cc=0;cc<C;cc++) if(cc!==c) o.push(r*C+cc); return o; }
-    if(k==='s'){ for(var a=-2;a<=2;a++) for(var b=-2;b<=2;b++){ if((a||b)&&r+a>=0&&r+a<R&&c+b>=0&&c+b<C) o.push((r+a)*C+c+b); } return o; }
+    if(k==='l'){ for(var cc=0;cc<C;cc++) if(cc!==c) o.push(r*C+cc); for(var rr=0;rr<R;rr++) if(rr!==r) o.push(rr*C+c); return o; }
+    if(k[0]==='s'){ var d=DIR[k[1]]; for(r+=d[0],c+=d[1];r>=0&&r<R&&c>=0&&c<C;r+=d[0],c+=d[1]) o.push(r*C+c); return o; }
     return nb(i);
   }
   function countAt(i){ return region(i,kinds[i]||'n').filter(function(j){ return mines[j]; }).length; }
 
   function load(i){
     cur=i; pz=P[i]; R=pz.rows; C=pz.cols; mines={}; pz.mines.forEach(function(m){ mines[m]=1; }); kinds={}; Object.keys(pz.kinds).forEach(function(k){ kinds[k]=pz.kinds[k]; });
-    opened={}; flags={}; over=false; won=false; $('#win').classList.remove('on'); hero.src='img/s/seek_hero_idle.webp'; JX.hint('','');
+    opened={}; flags={}; pops=0; popped={}; zone={}; over=false; won=false; $('#win').classList.remove('on'); hero.src='img/s/seek_hero_idle.webp'; JX.hint('','');
     JX.picker($('#picker'),P.map(function(p,k){ return '<span class="en i">'+NAMES[k][0]+'</span><span class="tr i">'+NAMES[k][1]+'</span>'; }),cur,solved,load);
     board.style.setProperty('--cols',C); board.innerHTML=''; tiles=[];
     for(var k=0;k<R*C;k++){ var t=document.createElement('button'); t.type='button'; t.className='sk'+(((Math.floor(k/C)+k%C)%2)?' b':''); t.setAttribute('aria-label','tile '+(k+1));
@@ -900,7 +917,7 @@ window.JX_PUZZLES=[{"rows":5,"cols":5,"mines":[4,7,17,18],"kinds":{},"start":10}
         ['pointerup','pointerleave','pointercancel'].forEach(function(ev){ t.addEventListener(ev,function(){ if(lp){ clearTimeout(lp); lp=null; } }); });
         t.addEventListener('click',function(e){ if(t.__lp){ t.__lp=0; e.stopImmediatePropagation(); } },true); })(k);
       board.appendChild(t); tiles.push(t); }
-    Object.keys(kinds).forEach(function(k){ reveal(+k); });
+    Object.keys(kinds).forEach(function(k,n){ reveal(+k); region(+k,kinds[k]).concat(+k).forEach(function(j){ zone[j]=(zone[j]||'')+(n?' zb':' za'); }); });
     openCell(pz.start); render();
   }
   function openCell(i){
@@ -913,26 +930,28 @@ window.JX_PUZZLES=[{"rows":5,"cols":5,"mines":[4,7,17,18],"kinds":{},"start":10}
     var left=0;
     tiles.forEach(function(t,i){
       var o=opened[i], k=kinds[i], h='';
-      t.className='sk'+(((Math.floor(i/C)+i%C)%2)?' b':'')+(o?' op':'')+(k==='l'?' lt':'')+(k==='s'?' sy':'');
+      t.className='sk'+(((Math.floor(i/C)+i%C)%2)?' b':'')+(o?' op':'')+(k==='l'?' lt':'')+(k&&k[0]==='s'?' sy':'')+(zone[i]||'');
       if(o){ var cnt=countAt(i);
         if(k==='l') h='<img class="sp" src="img/s/seek_lantern.webp" alt=""><span class="nb">'+cnt+'</span>';
-        else if(k==='s') h='<img class="sp" src="img/s/seek_hero_search.webp" alt=""><span class="nb">'+cnt+'</span>';
+        else if(k) h='<img class="sp" src="img/s/seek_spyglass.webp" alt=""><span class="ar">'+ARR[k[1]]+'</span><span class="nb">'+cnt+'</span>';
         else h=cnt?'<span class="nb n'+cnt+'">'+cnt+'</span>':'';
       } else { if(!mines[i]) left++; if(flags[i]) h='<img class="fg" src="img/s/seek_flag.webp" alt="">'; }
-      if(over && mines[i]) { h='<img class="sp" src="img/s/seek_surprise.webp" alt="">'; t.classList.add('op'); }
+      if(mines[i] && (over||popped[i])) { h='<img class="sp" src="img/s/seek_surprise.webp" alt="">'; t.classList.add('op'); }
       t.innerHTML=h;
     });
-    $('#m-left').textContent=left; $('#m-flag').textContent=Object.keys(flags).length+'/'+pz.mines.length;
+    $('#m-left').textContent=left; $('#m-flag').textContent=(Object.keys(flags).length+pops)+'/'+pz.mines.length; $('#m-pop').textContent=3-pops;
     if(!over && !won && left===0) win();
   }
   function press(i){
-    if(over||won||opened[i]) return;
+    if(over||won||opened[i]||popped[i]) return;
     if(flagMode){ toggleFlag(i); return; }
     if(flags[i]){ return; }
-    if(mines[i]){ over=true; hero.src='img/s/seek_hero_scared.webp'; render(); JX.hint('A sour jelly woke up! That tile was a surprise. Start over and use the numbers.','Ekşi bir jöle uyandı! O karo bir sürprizdi. Baştan başla ve sayılara güven.'); setTimeout(function(){ if(over) load(cur); },2600); return; }
+    if(mines[i] && ++pops<3){ popped[i]=1; hero.src='img/s/seek_hero_scared.webp'; setTimeout(function(){ if(!over&&!won) hero.src='img/s/seek_hero_idle.webp'; },900); render();
+      JX.hint('Oops, a sour jelly woke up! It stays open as a clue. Tries left: '+(3-pops)+'.','Ekşi bir jöle uyandı! Açık kalır, ipucu say. Kalan hakkın: '+(3-pops)+'.'); return; }
+    if(mines[i]){ over=true; hero.src='img/s/seek_hero_scared.webp'; render(); JX.hint('That was the third sour jelly. The board starts over; trust the numbers.','Üçüncü ekşi jöle de uyandı. Tahta baştan başlıyor; sayılara güven.'); setTimeout(function(){ if(over) load(cur); },2600); return; }
     openCell(i); hero.src='img/s/seek_hero_happy.webp'; setTimeout(function(){ if(!over&&!won) hero.src='img/s/seek_hero_idle.webp'; },600); render();
   }
-  function toggleFlag(i){ if(over||won||opened[i]) return; if(flags[i]) delete flags[i]; else flags[i]=1; render(); }
+  function toggleFlag(i){ if(over||won||opened[i]||popped[i]) return; if(flags[i]) delete flags[i]; else flags[i]=1; render(); }
   function win(){
     won=true; solved[cur]=true; hero.src='img/s/seek_hero_win.webp';
     JX.picker($('#picker'),P.map(function(p,k){ return '<span class="en i">'+NAMES[k][0]+'</span><span class="tr i">'+NAMES[k][1]+'</span>'; }),cur,solved,load);
@@ -940,12 +959,15 @@ window.JX_PUZZLES=[{"rows":5,"cols":5,"mines":[4,7,17,18],"kinds":{},"start":10}
   }
   /* ipucu: sayımlardan kesin güvenli bir karo bul (oyundaki ipucu gibi, mantıkla emin olunan bir karoyu gösterir) */
   function safeTile(){
-    var N=R*C, mk={}, sf={}, prog=true, guard=0;
+    var N=R*C, mk={}, sf={}, prog=true, guard=0; Object.keys(popped).forEach(function(x){ mk[x]=1; });
     while(prog && guard++<40){
       prog=false; var cons=[];
       Object.keys(opened).forEach(function(x){ x=+x; var reg=region(x,kinds[x]||'n'), cnt=countAt(x), unk=reg.filter(function(y){ return !opened[y]&&!mk[y]; }), rem=cnt-reg.filter(function(y){ return mk[y]; }).length; if(unk.length) cons.push([unk,rem]); });
       cons.forEach(function(c){ if(c[1]===0) c[0].forEach(function(y){ if(!sf[y]){ sf[y]=1; prog=true; } }); else if(c[1]===c[0].length) c[0].forEach(function(y){ if(!mk[y]){ mk[y]=1; prog=true; } }); });
       cons.forEach(function(a){ cons.forEach(function(b){ if(a===b) return; var sub=a[0].every(function(y){ return b[0].indexOf(y)>-1; }); if(sub&&a[0].length<b[0].length){ var d=b[0].filter(function(y){ return a[0].indexOf(y)<0; }), dr=b[1]-a[1]; if(dr===0) d.forEach(function(y){ if(!sf[y]){ sf[y]=1; prog=true; } }); else if(dr===d.length) d.forEach(function(y){ if(!mk[y]){ mk[y]=1; prog=true; } }); } }); });
+      /* toplam jöle sayısı da bilgidir (bayrak sayacında yazar) */
+      var left=pz.mines.length-Object.keys(mk).length, un=[]; for(var u=0;u<N;u++) if(!opened[u]&&!mk[u]&&!sf[u]) un.push(u);
+      if(un.length&&left===0){ un.forEach(function(y){ sf[y]=1; }); prog=true; } else if(un.length&&left===un.length){ un.forEach(function(y){ mk[y]=1; }); prog=true; }
     }
     for(var k in sf){ if(!opened[k]) return +k; } return -1;
   }

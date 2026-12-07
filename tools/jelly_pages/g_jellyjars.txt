@@ -77,7 +77,7 @@
 @@@ JS
 /* ============ Jelly Jars: oynanabilir bulmaca ============
    Kurallar oyunun kendi kodundan (jars.dart): üstteki aynı renkli katmanlar aynı renge ya da boş kavanoza dökülür,
-   yer yoksa dökülmez; kilitli kavanoza yalnız kilidin rengi dökülür; gizli katmanlar '?' görünür, üstleri
+   yer yoksa dökülmez; asma kilitli kavanoz, kilidin rengindeki kavanoz tamamlanınca açılır; gizli katmanlar '?' görünür, üstleri
    boşalınca açılır. Her kavanoz tek renk (ya da boş) olunca bölüm biter. */
 (function(){
   'use strict';
@@ -85,27 +85,29 @@
   var P=window.JX_PUZZLES; if(!P||!P.length) return;
   var CAP=4, board=$('#board'), mascot=$('#jb-mascot');
   var cur=0, st, locks, hidden, sel=-1, hist=[], moves=0, par=0, solved=P.map(function(){return false;}), busy=false, won=false;
-  var NAMES=[['Classic','Klasik'],['Hidden layers','Gizli katman'],['Locked jar','Kilitli kavanoz']];
+  var NAMES=[['Classic','Klasik'],['Hidden layers','Gizli katman'],['Colour padlock','Renkli kilit']];
 
   function copy(s){ return s.map(function(j){return j.slice();}); }
   function top(j){ return j[j.length-1]; }
   function runLen(j){ var c=top(j), n=0; while(n<j.length && j[j.length-1-n]===c) n++; return n; }
+  function full(j){ return j.length===CAP && j.every(function(x){return x===j[0];}); }
+  function shut(s,i){ return locks[i]!==null && !s.some(function(j){ return full(j) && j[0]===locks[i]; }); }
   function canPour(s,a,b){
-    if(a===b||!s[a].length) return 0; var c=top(s[a]);
-    if(locks[b]!==null && locks[b]!==c) return 0;
+    if(a===b||!s[a].length||full(s[a])||shut(s,a)||shut(s,b)) return 0; var c=top(s[a]);
     if(s[b].length && top(s[b])!==c) return 0;
     var room=CAP-s[b].length; if(room<=0) return 0;
     return Math.min(runLen(s[a]),room);
   }
   function isDone(s){ return s.every(function(j){ return !j.length || (j.length===CAP && j.every(function(x){return x===j[0];})); }); }
-  function key(s){ return s.map(function(j){return j.join('');}).join('|'); }
+  /* kavanozların sırası önemsiz: aynı dizilişin yer değiştirmiş hâlleri tek durum sayılır, arama küçülür */
+  function key(s){ return s.map(function(j,i){return j.join('')+(locks[i]!==null?'k'+locks[i]:'');}).sort().join('|'); }
   function solve(s0){
     var seen={}, q=[{s:s0,f:null}], h=0; seen[key(s0)]=1;
     while(h<q.length && q.length<60000){
       var e=q[h++]; if(isDone(e.s)) return e.f;
       for(var a=0;a<e.s.length;a++) for(var b=0;b<e.s.length;b++){
         var k=canPour(e.s,a,b); if(!k) continue;
-        if(!e.s[b].length && runLen(e.s[a])===e.s[a].length && locks[b]===null) continue;
+        if(!e.s[b].length && runLen(e.s[a])===e.s[a].length) continue;
         var n=copy(e.s), c=top(n[a]); for(var i=0;i<k;i++){ n[a].pop(); n[b].push(c); }
         var kk=key(n); if(seen[kk]) continue; seen[kk]=1; q.push({s:n,f:e.f||[a,b]});
       }
@@ -123,7 +125,7 @@
         h+='<img class="ly'+(q?' qm':'')+((newJar===i&&k===j.length-1)?' new':'')+'" style="--k:'+k+'" src="img/s/'+(q?'jars_layer_hidden':'jars_layer_'+c)+'.webp" alt="">';
       });
       h+='</div><img class="jf" src="img/s/jars_jar_front.webp" alt="">';
-      if(locks[i]!==null){ h+='<img class="lock" src="img/s/jars_lock.webp" alt=""><span class="lockdot" style="--c:'+COL[locks[i]]+'"></span>'; }
+      if(shut(st,i)){ h+='<img class="lock" src="img/s/jars_padlock.webp" alt=""><span class="lockdot" style="--c:'+COL[locks[i]]+'"></span>'; }
       if(j.length===CAP&&j.every(function(x){return x===j[0];})) h+='<img class="done" src="img/s/jars_done.webp" alt="">';
       d.innerHTML=h; board.appendChild(d);
       d.addEventListener('click',function(){ tap(i); });
@@ -144,10 +146,11 @@
   }
   function tap(i){
     if(busy||won) return;
-    if(sel<0){ if(!st[i].length) return; sel=i; render(); return; }
+    if(sel<0 && shut(st,i)){ JX.hint('This jar is padlocked. Complete a jar in the colour of the dot to open it.','Bu kavanoz kilitli. Noktanın rengindeki kavanozu tamamla, kilit açılsın.'); return; }
+    if(sel<0){ if(!st[i].length||full(st[i])) return; sel=i; render(); return; }
     if(sel===i){ sel=-1; render(); return; }
     var k=canPour(st,sel,i), el=board.children[sel];
-    if(!k){ var bad=board.children[i]; sel=-1; render(); var b2=board.children[i]; b2.classList.add('no'); JX.hint('That jar cannot take it: the colours differ, it is locked for another colour, or it is full.','Bu kavanoz alamaz: renkler farklı, başka renge kilitli ya da dolu.'); return; }
+    if(!k){ var bad=board.children[i]; sel=-1; render(); var b2=board.children[i]; b2.classList.add('no'); JX.hint('That jar cannot take it: the colours differ, it is padlocked, or it is full.','Bu kavanoz alamaz: renkler farklı, kavanoz kilitli ya da dolu.'); return; }
     pour(sel,i,k);
   }
   function pour(a,b,k){

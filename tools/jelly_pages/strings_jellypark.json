@@ -348,8 +348,8 @@
   "en": "Cones"
  },
  "twist.cones.desc": {
-  "tr": "Koniler hareket etmez. Arabalar konilerin içinden geçemez.",
-  "en": "Cones never move. Cars cannot drive through them."
+  "tr": "Koni yolu kapatır. Çıkan her araba koninin sayısını bir düşürür; sayı bitince koni yoldan çekilir.",
+  "en": "A cone blocks the road. Every car that leaves lowers its number by one; at zero the cone hops away."
  },
  "twist.bus": {
   "tr": "Otobüs",
@@ -408,20 +408,44 @@
   "en": "A frozen car melts once two cars have left. Free the others first."
  },
  "twist.traffic": {
-  "tr": "Geçen trafik",
-  "en": "Passing traffic"
+  "tr": "Devriye kamyonu",
+  "en": "Patrol truck"
  },
  "twist.traffic.desc": {
-  "tr": "Şeritte bir kamyon her dokunuşta bir adım ilerler. Zamanlamana dikkat et.",
-  "en": "A truck crosses the lane one step per tap. Mind your timing."
+  "tr": "Kamyon her hamlede şeridinde bir kare gider; önü kapanınca geri döner. Yolunu kapatmadığı anı yakala.",
+  "en": "Each move, the truck rolls one square along its lane and turns back when blocked. Go when it is out of the way."
+ },
+ "twist.oil": {
+  "tr": "Yağ lekesi",
+  "en": "Oil slick"
+ },
+ "twist.oil.desc": {
+  "tr": "Yağdan geçen araba duramaz: önüne çıkan arabaya çarpar ve onu bir kare iter.",
+  "en": "A car that crosses oil cannot stop: it bumps the car ahead and pushes it one square."
+ },
+ "twist.stop": {
+  "tr": "Otobüs durağı",
+  "en": "Bus stop"
+ },
+ "twist.stop.desc": {
+  "tr": "Otobüs durakta durup yolcu bekler. Üstündeki sayı kadar araba çıkınca yeniden hareket edebilir.",
+  "en": "The bus stops to wait for passengers. It can move again after as many cars leave as its number shows."
+ },
+ "twist.oneway": {
+  "tr": "Tek yönlü kapı",
+  "en": "One-way gate"
+ },
+ "twist.oneway.desc": {
+  "tr": "Kapıdan yalnız ok yönünde geçilir. Bir araba geçince ok saat yönünde döner.",
+  "en": "You can only pass in the arrow’s direction. Each time a car passes, the arrow turns clockwise."
  },
  "twist.honk": {
   "tr": "Korna",
   "en": "Horn"
  },
  "twist.honk.desc": {
-  "tr": "Korna basan araba çıkarken komşu arabaları bir kare iter.",
-  "en": "A horn car nudges neighbouring cars one square as it leaves."
+  "tr": "Korna çalan araba çıkınca bütün arabalar önlerindeki boş kareye bir kare ilerler.",
+  "en": "When the honking car leaves, every car moves one square forward if the way is free."
  },
  "twist.tow": {
   "tr": "Çekici",

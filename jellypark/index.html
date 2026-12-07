@@ -27,7 +27,7 @@ if ((location.protocol === 'https:' || location.protocol === 'http:') && locatio
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/nunito-latin-400.woff2" crossorigin />
 <link rel="stylesheet" href="../assets/fonts.css?v=20261012d" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"MobileApplication","name":"Jelly Park","url":"https://jinjagames.com/jellypark/","image":"https://jinjagames.com/jellypark/img/og.jpg","description":"A cheerful car-jam puzzle: tap a jelly car and, if its road is clear, it honks and drives out. Figure out the right order and get every car home. 500 handcrafted levels in 50 worlds.","applicationCategory":"GameApplication","genre":"Puzzle","operatingSystem":"Android","inLanguage":["en","tr","de","es","pt","fr"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"JinjaGames"},"publisher":{"@type":"Organization","name":"JinjaGames","url":"https://jinjagames.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"JinjaGames","item":"https://jinjagames.com/"},{"@type":"ListItem","position":2,"name":"Games","item":"https://jinjagames.com/games/"},{"@type":"ListItem","position":3,"name":"Jelly Park","item":"https://jinjagames.com/jellypark/"}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"MobileApplication","name":"Jelly Park","url":"https://jinjagames.com/jellypark/","image":"https://jinjagames.com/jellypark/img/og.jpg","description":"A cheerful car-jam puzzle: tap a jelly car and it drives as far as it can; if its road is clear, it honks and leaves the lot. Figure out the right order and get every car home. 500 handcrafted levels in 50 worlds.","applicationCategory":"GameApplication","genre":"Puzzle","operatingSystem":"Android","inLanguage":["en","tr","de","es","pt","fr"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"JinjaGames"},"publisher":{"@type":"Organization","name":"JinjaGames","url":"https://jinjagames.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"JinjaGames","item":"https://jinjagames.com/"},{"@type":"ListItem","position":2,"name":"Games","item":"https://jinjagames.com/games/"},{"@type":"ListItem","position":3,"name":"Jelly Park","item":"https://jinjagames.com/jellypark/"}]}]}
 </script>
 <script>
 /* Tema + dil, ana siteyle AYNI anahtarlardan okunur → sayfalar arası tutarlı. */
@@ -306,8 +306,15 @@ html[data-theme="dark"] .win{background:rgba(20,16,24,.78)}
 .lab-card::before{content:"";position:absolute;width:380px;height:380px;left:-110px;top:-120px;border-radius:50%;background:radial-gradient(circle,rgba(var(--pop-rgb),.2),transparent 66%)}
 .lab-card>*{position:relative}
 .lab-tip{margin-top:18px;font-size:14px;font-weight:800;color:var(--ink-3)}
-.lab-art .art-row{display:flex;align-items:center;justify-content:center;gap:10px;height:190px}
-.lab-art .art-row img{width:44%;max-height:170px}
+/* mekanik tanıtımı: numaralı parçalar, yan yana arabalar, dönen kapı */
+.lab-art .art-row{display:flex;align-items:center;justify-content:center;gap:14px;width:100%;min-height:190px}
+.lab-art .art-row>img,.lab-art .art-row>span{flex:0 1 42%;min-width:0;max-width:130px}
+.lab-art .art-row>img,.lab-art .art-row>span img{width:100%;height:auto;object-fit:contain}
+.lab-art .art-row.cars>img,.lab-art .art-row.cars>span{flex-basis:27%;max-width:84px}
+.lab-art .art-row.nums>span{position:relative;display:block;flex-basis:30%}
+.lab-art .art-row.nums b{position:absolute;right:-4%;bottom:-2%;min-width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#7A3E00;font:800 18px/1 var(--f-body);box-shadow:0 3px 8px rgba(0,0,0,.28)}
+.lab-art .spin{position:relative;display:grid;place-items:center;width:200px;max-width:100%;aspect-ratio:1}
+.lab-art .spin img{grid-area:1/1;width:100%;height:auto}.lab-art .spin img+img{width:34%}
 
 /* SAKIN BASLA */
 .stickers{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
@@ -344,6 +351,9 @@ html[data-theme="dark"] .hero-road{background:linear-gradient(180deg,#4A4560,#3E
 .pk-board{position:relative;aspect-ratio:1;border-radius:22px;overflow:hidden;background:var(--bg-soft);user-select:none;-webkit-user-select:none;touch-action:manipulation}
 .pk-tile{position:absolute;width:calc(100%/var(--n));height:calc(100%/var(--n));background:center/100% 100% no-repeat}
 .pk-cone{position:absolute;width:calc(100%/var(--n));height:calc(100%/var(--n));display:grid;place-items:center;pointer-events:none}
+.pk-cone{transition:transform .4s var(--ease),opacity .3s}
+.pk-cone.off{transform:scale(.2) translateY(-60%);opacity:0}
+.pk-cone b{position:absolute;right:6%;bottom:6%;min-width:40%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:#fff;color:#B8470A;font:800 clamp(11px,2.6vw,17px)/1 var(--f-body);box-shadow:0 1px 4px rgba(0,0,0,.35)}
 .pk-cone img{width:78%;filter:drop-shadow(0 6px 5px rgba(0,0,0,.25))}
 .pk-car{position:absolute;display:grid;place-items:center;border:0;padding:0;background:none;cursor:pointer;transition:transform .55s cubic-bezier(.5,0,.8,.4),opacity .3s .3s;-webkit-tap-highlight-color:transparent}
 .pk-car img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 5px rgba(0,0,0,.28));pointer-events:none}
@@ -418,8 +428,8 @@ html[data-theme="dark"] .hero-road{background:linear-gradient(180deg,#4A4560,#3E
         <h1 class="logo"><img src="img/logo.webp" alt="Jelly Park" width="720" height="360"></h1>
         <p class="claim en">Honk, roll and clear the lot!</p>
         <p class="claim tr">Korna çal, yuvarlan, otoparkı boşalt!</p>
-        <p class="lead en">The parking lot is packed with squishy jelly cars. Tap a car and, if the road ahead is clear, it honks and drives out. A blocked car just bonks and wiggles. Find the right order and get every car home.</p>
-        <p class="lead tr">Otopark ezilebilir jöle arabalarla dolu. Bir arabaya dokun; önü açıksa korna çalıp çıkar. Sıkışık araba yalnızca "bonk" der ve sallanır. Doğru sırayı bul, her arabayı eve gönder.</p>
+        <p class="lead en">The parking lot is packed with squishy jelly cars. Tap a car and it drives as far as it can: if the road is clear it honks and leaves, if not it stops and stays there. Find the right order and get every car home.</p>
+        <p class="lead tr">Otopark ezilebilir jöle arabalarla dolu. Bir arabaya dokun, gidebildiği kadar gitsin: yolu açıksa korna çalıp çıkar, değilse durduğu yerde kalır. Doğru sırayı bul, her arabayı eve gönder.</p>
         <div class="cta">
           <a class="btn p" href="https://play.google.com/store/apps/details?id=com.jinjagames.jellypark" target="_blank" rel="noopener"><span class="en i">Get it on Google Play</span><span class="tr i">Google Play'den indir</span> <span class="arw">&rarr;</span></a>
           <a class="btn g" href="#try"><span class="en i">Try a puzzle now</span><span class="tr i">Hemen bir bulmaca dene</span></a>
@@ -449,11 +459,12 @@ html[data-theme="dark"] .hero-road{background:linear-gradient(180deg,#4A4560,#3E
           <span class="eyebrow"><span class="en i">Play it right here</span><span class="tr i">Tam burada oyna</span></span>
           <h2 class="en">Your turn. <span class="hl">Clear the lot.</span></h2>
           <h2 class="tr">Sıra sende. <span class="hl">Otoparkı boşalt.</span></h2>
-          <p class="lead2 en">Tap a car. If the road in front of it is clear, it honks and drives off the board. If something is in the way, it just bonks. Get every car out in as few taps as you can.</p>
-          <p class="lead2 tr">Bir arabaya dokun. Önündeki yol açıksa korna çalıp tahtadan çıkar; bir şey varsa yalnızca "bonk" der. Her arabayı en az dokunuşla dışarı çıkar.</p>
+          <p class="lead2 en">Tap a car and it drives as far as it can. If its road is clear, it honks and leaves the lot; if not, it stops behind whatever is in the way and stays there. Get every car out in as few moves as you can.</p>
+          <p class="lead2 tr">Bir arabaya dokun, gidebildiği kadar gitsin. Yolu açıksa korna çalıp otoparktan çıkar; değilse önündeki engelde durur ve orada kalır. Bütün arabaları en az hamleyle çıkar.</p>
           <div class="picker" id="picker"></div>
-          <div class="meter"><span><span class="en i">Cars left</span><span class="tr i">Kalan araba</span> <b id="m-left">0</b></span><span><span class="en i">Taps</span><span class="tr i">Dokunuş</span> <b id="m-taps">0</b></span><span><span class="en i">Best</span><span class="tr i">En iyi</span> <b id="m-par">0</b></span></div>
+          <div class="meter"><span><span class="en i">Cars left</span><span class="tr i">Kalan araba</span> <b id="m-left">0</b></span><span><span class="en i">Moves</span><span class="tr i">Hamle</span> <b id="m-taps">0</b></span><span><span class="en i">Best</span><span class="tr i">En iyi</span> <b id="m-par">0</b></span></div>
           <div class="actions">
+            <button class="btn g" id="b-undo" type="button"><span class="en i">Undo</span><span class="tr i">Geri al</span></button>
             <button class="btn g" id="b-reset" type="button"><span class="en i">Start over</span><span class="tr i">Baştan başla</span></button>
             <button class="btn g" id="b-hint" type="button"><span class="en i">Show a hint</span><span class="tr i">İpucu göster</span></button>
           </div>
@@ -492,26 +503,26 @@ html[data-theme="dark"] .hero-road{background:linear-gradient(180deg,#4A4560,#3E
           <button class="lab-tab" type="button" role="tab"><img src="img/s/park_num_badge.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Numbered cars</span><span class="tr i">Numaralı arabalar</span></span></button>
           <button class="lab-tab" type="button" role="tab"><img src="img/s/park_arrow.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Road arrow</span><span class="tr i">Yol oku</span></span></button>
           <button class="lab-tab" type="button" role="tab"><img src="img/s/park_gate_blue.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Colour barrier</span><span class="tr i">Renkli bariyer</span></span></button>
-          <button class="lab-tab" type="button" role="tab"><img src="img/s/park_sleep2.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Sleepy car</span><span class="tr i">Uyuyan araba</span></span></button>
-          <button class="lab-tab" type="button" role="tab"><img src="img/s/park_bridge.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Bridge</span><span class="tr i">Köprü</span></span></button>
-          <button class="lab-tab" type="button" role="tab"><img src="img/s/park_ice2.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Frozen car</span><span class="tr i">Donmuş araba</span></span></button>
-          <button class="lab-tab" type="button" role="tab"><img src="img/s/park_truck.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Passing traffic</span><span class="tr i">Geçen trafik</span></span></button>
+          <button class="lab-tab" type="button" role="tab"><img src="img/s/park_zzz.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Sleepy car</span><span class="tr i">Uyuyan araba</span></span></button>
+          <button class="lab-tab" type="button" role="tab"><img src="img/s/park_oil.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Oil slick</span><span class="tr i">Yağ lekesi</span></span></button>
+          <button class="lab-tab" type="button" role="tab"><img src="img/s/park_busstop.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Bus stop</span><span class="tr i">Otobüs durağı</span></span></button>
+          <button class="lab-tab" type="button" role="tab"><img src="img/s/park_truck.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Patrol truck</span><span class="tr i">Devriye kamyonu</span></span></button>
           <button class="lab-tab" type="button" role="tab"><img src="img/s/park_honk.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Horn</span><span class="tr i">Korna</span></span></button>
           <button class="lab-tab" type="button" role="tab"><img src="img/s/park_tow.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Tow truck</span><span class="tr i">Çekici</span></span></button>
-          <button class="lab-tab" type="button" role="tab"><img src="img/s/park_round.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Roundabout</span><span class="tr i">Dönel kavşak</span></span></button>
+          <button class="lab-tab" type="button" role="tab"><img src="img/s/park_oneway.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">One-way gate</span><span class="tr i">Tek yönlü kapı</span></span></button>
         </div>
         <div class="lab-card lab-detail">
           <div class="lab-pane" role="tabpanel">
-            <div class="lab-art"><img src="img/s/park_cone_0.webp" alt="" width="256" height="256" loading="lazy"></div>
+            <div class="lab-art"><span class="art-row nums"><span><img src="img/s/park_cone_0.webp" alt="" width="192" height="192" loading="lazy"><b>2</b></span><span><img src="img/s/park_cone_1.webp" alt="" width="192" height="192" loading="lazy"><b>1</b></span></span></div>
             <div>
               <h3><span class="en i">Cones</span><span class="tr i">Koniler</span></h3>
-              <p class="en">Cones never move. Cars cannot drive through them.</p>
-              <p class="tr">Koniler hareket etmez. Arabalar konilerin içinden geçemez.</p>
+              <p class="en">A cone blocks the road. Every car that leaves lowers its number by one; at zero the cone hops away.</p>
+              <p class="tr">Koni yolu kapatır. Çıkan her araba koninin sayısını bir düşürür; sayı bitince koni yoldan çekilir.</p>
               <p class="lab-tip"><span class="en i">First shows up at level 21</span><span class="tr i">İlk 21. bölümde karşına çıkar</span></p>
             </div>
           </div>
           <div class="lab-pane" role="tabpanel">
-            <div class="lab-art"><img src="img/s/park_car3_orange.webp" alt="" width="256" height="256" loading="lazy"></div>
+            <div class="lab-art"><span class="art-row cars"><img src="img/s/park_car3_orange.webp" alt="" width="192" height="192" loading="lazy"><img src="img/s/park_car2_blue.webp" alt="" width="192" height="192" loading="lazy"></span></div>
             <div>
               <h3><span class="en i">Bus</span><span class="tr i">Otobüs</span></h3>
               <p class="en">Buses are three squares long and need a longer clear road.</p>
@@ -520,7 +531,7 @@ html[data-theme="dark"] .hero-road{background:linear-gradient(180deg,#4A4560,#3E
             </div>
           </div>
           <div class="lab-pane" role="tabpanel">
-            <div class="lab-art"><span class="art-row"><img src="img/s/park_car2_red.webp" alt="" width="192" height="192" loading="lazy"><img src="img/s/park_num_badge.webp" alt="" width="192" height="192" loading="lazy"><img src="img/s/park_car2_blue.webp" alt="" width="192" height="192" loading="lazy"></span></div>
+            <div class="lab-art"><span class="art-row nums cars"><span><img src="img/s/park_car2_red.webp" alt="" width="192" height="192" loading="lazy"><b>1</b></span><span><img src="img/s/park_car2_blue.webp" alt="" width="192" height="192" loading="lazy"><b>2</b></span><span><img src="img/s/park_car2_mint.webp" alt="" width="192" height="192" loading="lazy"><b>3</b></span></span></div>
             <div>
               <h3><span class="en i">Numbered cars</span><span class="tr i">Numaralı arabalar</span></h3>
               <p class="en">Numbered cars leave in order: 1 first, then 2, then 3…</p>
@@ -547,7 +558,7 @@ html[data-theme="dark"] .hero-road{background:linear-gradient(180deg,#4A4560,#3E
             </div>
           </div>
           <div class="lab-pane" role="tabpanel">
-            <div class="lab-art"><img src="img/s/park_sleep2.webp" alt="" width="256" height="256" loading="lazy"></div>
+            <div class="lab-art"><span class="art-row cars"><img src="img/s/park_car2_lilac.webp" alt="" width="192" height="192" loading="lazy"><img class="zzz" src="img/s/park_zzz.webp" alt="" width="192" height="192" loading="lazy"></span></div>
             <div>
               <h3><span class="en i">Sleepy car</span><span class="tr i">Uyuyan araba</span></h3>
               <p class="en">A sleepy car wakes when a neighbour drives out. It cannot go while asleep.</p>
@@ -556,43 +567,43 @@ html[data-theme="dark"] .hero-road{background:linear-gradient(180deg,#4A4560,#3E
             </div>
           </div>
           <div class="lab-pane" role="tabpanel">
-            <div class="lab-art"><img src="img/s/park_bridge.webp" alt="" width="256" height="256" loading="lazy"></div>
+            <div class="lab-art"><img src="img/s/park_oil.webp" alt="" width="256" height="256" loading="lazy"></div>
             <div>
-              <h3><span class="en i">Bridge</span><span class="tr i">Köprü</span></h3>
-              <p class="en">Cars driving over a bridge are not blocked by a car parked on it.</p>
-              <p class="tr">Köprüden geçen araba, köprü üstündeki arabaya takılmaz.</p>
+              <h3><span class="en i">Oil slick</span><span class="tr i">Yağ lekesi</span></h3>
+              <p class="en">A car that crosses oil cannot stop: it bumps the car ahead and pushes it one square.</p>
+              <p class="tr">Yağdan geçen araba duramaz: önüne çıkan arabaya çarpar ve onu bir kare iter.</p>
               <p class="lab-tip"><span class="en i">First shows up at level 261</span><span class="tr i">İlk 261. bölümde karşına çıkar</span></p>
             </div>
           </div>
           <div class="lab-pane" role="tabpanel">
-            <div class="lab-art"><img src="img/s/park_ice2.webp" alt="" width="256" height="256" loading="lazy"></div>
+            <div class="lab-art"><img src="img/s/park_busstop.webp" alt="" width="256" height="256" loading="lazy"></div>
             <div>
-              <h3><span class="en i">Frozen car</span><span class="tr i">Donmuş araba</span></h3>
-              <p class="en">A frozen car melts once two cars have left. Free the others first.</p>
-              <p class="tr">Buzlu araba, iki araba çıkınca erir. Önce başkalarını çıkar.</p>
+              <h3><span class="en i">Bus stop</span><span class="tr i">Otobüs durağı</span></h3>
+              <p class="en">The bus stops to wait for passengers. It can move again after as many cars leave as its number shows.</p>
+              <p class="tr">Otobüs durakta durup yolcu bekler. Üstündeki sayı kadar araba çıkınca yeniden hareket edebilir.</p>
               <p class="lab-tip"><span class="en i">First shows up at level 301</span><span class="tr i">İlk 301. bölümde karşına çıkar</span></p>
             </div>
           </div>
           <div class="lab-pane" role="tabpanel">
             <div class="lab-art"><img src="img/s/park_truck.webp" alt="" width="256" height="256" loading="lazy"></div>
             <div>
-              <h3><span class="en i">Passing traffic</span><span class="tr i">Geçen trafik</span></h3>
-              <p class="en">A truck crosses the lane one step per tap. Mind your timing.</p>
-              <p class="tr">Şeritte bir kamyon her dokunuşta bir adım ilerler. Zamanlamana dikkat et.</p>
+              <h3><span class="en i">Patrol truck</span><span class="tr i">Devriye kamyonu</span></h3>
+              <p class="en">Each move, the truck rolls one square along its lane and turns back when blocked. Go when it is out of the way.</p>
+              <p class="tr">Kamyon her hamlede şeridinde bir kare gider; önü kapanınca geri döner. Yolunu kapatmadığı anı yakala.</p>
               <p class="lab-tip"><span class="en i">First shows up at level 341</span><span class="tr i">İlk 341. bölümde karşına çıkar</span></p>
             </div>
           </div>
           <div class="lab-pane" role="tabpanel">
-            <div class="lab-art"><img src="img/s/park_honk.webp" alt="" width="256" height="256" loading="lazy"></div>
+            <div class="lab-art"><span class="art-row cars"><img src="img/s/park_car2_yellow.webp" alt="" width="192" height="192" loading="lazy"><img class="zzz" src="img/s/park_honk.webp" alt="" width="192" height="192" loading="lazy"></span></div>
             <div>
               <h3><span class="en i">Horn</span><span class="tr i">Korna</span></h3>
-              <p class="en">A horn car nudges neighbouring cars one square as it leaves.</p>
-              <p class="tr">Korna basan araba çıkarken komşu arabaları bir kare iter.</p>
+              <p class="en">When the honking car leaves, every car moves one square forward if the way is free.</p>
+              <p class="tr">Korna çalan araba çıkınca bütün arabalar önlerindeki boş kareye bir kare ilerler.</p>
               <p class="lab-tip"><span class="en i">First shows up at level 381</span><span class="tr i">İlk 381. bölümde karşına çıkar</span></p>
             </div>
           </div>
           <div class="lab-pane" role="tabpanel">
-            <div class="lab-art"><img src="img/s/park_tow.webp" alt="" width="256" height="256" loading="lazy"></div>
+            <div class="lab-art"><span class="art-row cars"><img src="img/s/park_tow.webp" alt="" width="192" height="192" loading="lazy"><img src="img/s/park_car2_pink.webp" alt="" width="192" height="192" loading="lazy"></span></div>
             <div>
               <h3><span class="en i">Tow truck</span><span class="tr i">Çekici</span></h3>
               <p class="en">A tow truck takes the car right behind it along when it leaves.</p>
@@ -601,11 +612,11 @@ html[data-theme="dark"] .hero-road{background:linear-gradient(180deg,#4A4560,#3E
             </div>
           </div>
           <div class="lab-pane" role="tabpanel">
-            <div class="lab-art"><img src="img/s/park_round.webp" alt="" width="256" height="256" loading="lazy"></div>
+            <div class="lab-art"><img src="img/s/park_oneway.webp" alt="" width="256" height="256" loading="lazy"></div>
             <div>
-              <h3><span class="en i">Roundabout</span><span class="tr i">Dönel kavşak</span></h3>
-              <p class="en">Tap a roundabout to flip the direction of the cars around it.</p>
-              <p class="tr">Kavşağa dokununca komşu arabaların yönü ters döner.</p>
+              <h3><span class="en i">One-way gate</span><span class="tr i">Tek yönlü kapı</span></h3>
+              <p class="en">You can only pass in the arrow’s direction. Each time a car passes, the arrow turns clockwise.</p>
+              <p class="tr">Kapıdan yalnız ok yönünde geçilir. Bir araba geçince ok saat yönünde döner.</p>
               <p class="lab-tip"><span class="en i">First shows up at level 461</span><span class="tr i">İlk 461. bölümde karşına çıkar</span></p>
             </div>
           </div>
@@ -632,8 +643,8 @@ html[data-theme="dark"] .hero-road{background:linear-gradient(180deg,#4A4560,#3E
         <div class="sticker rv">
           <div class="row"><img src="img/s/ic_limit_time.webp" alt=""><img src="img/s/ic_limit_moves.webp" alt=""><img src="img/s/ui_boss_badge.webp" alt=""></div>
           <h4><span class="en i">Boss levels</span><span class="tr i">Patron bölümleri</span></h4>
-          <p class="en">Boss levels bring a clock and a move limit together, for the moments you want a real challenge.</p>
-          <p class="tr">Patron bölümleri süre ve hamle sınırını bir arada getirir; gerçek bir meydan okuma istediğin anlar için.</p>
+          <p class="en">Every tenth level is a boss. From level 30 on it comes with either a clock or a move limit, never both, for when you want a real challenge.</p>
+          <p class="tr">Her onuncu bölüm bir patron bölümü. 30. bölümden itibaren ya süre ya hamle sınırı olur, ikisi asla birlikte değil; gerçek bir meydan okuma istediğin anlar için.</p>
         </div>
         <div class="sticker rv">
           <div class="row starbtn" id="stars"><button type="button" class="on" aria-label="1"><img src="img/s/ui_star_full.webp" alt=""></button><button type="button" class="on" aria-label="2"><img src="img/s/ui_star_full.webp" alt=""></button><button type="button" aria-label="3"><img src="img/s/ui_star_full.webp" alt=""></button></div>
@@ -656,9 +667,9 @@ html[data-theme="dark"] .hero-road{background:linear-gradient(180deg,#4A4560,#3E
     </div>
     <div class="wrap"><div class="gal rv">
       <button type="button" data-full="img/shot-1.webp" aria-label="Home screen"><img src="img/shot-1.webp" alt="Home screen" width="540" height="960" loading="lazy"></button>
-      <button type="button" data-full="img/shot-2.webp" aria-label="A level in progress"><img src="img/shot-2.webp" alt="A level in progress" width="540" height="960" loading="lazy"></button>
-      <button type="button" data-full="img/shot-3.webp" aria-label="World map"><img src="img/shot-3.webp" alt="World map" width="540" height="960" loading="lazy"></button>
-      <button type="button" data-full="img/shot-4.webp" aria-label="Cones on the road"><img src="img/shot-4.webp" alt="Cones on the road" width="540" height="960" loading="lazy"></button>
+      <button type="button" data-full="img/shot-2.webp" aria-label="World map"><img src="img/shot-2.webp" alt="World map" width="540" height="960" loading="lazy"></button>
+      <button type="button" data-full="img/shot-3.webp" aria-label="Numbered cars"><img src="img/shot-3.webp" alt="Numbered cars" width="540" height="960" loading="lazy"></button>
+      <button type="button" data-full="img/shot-4.webp" aria-label="A busy lot with a one-way gate"><img src="img/shot-4.webp" alt="A busy lot with a one-way gate" width="540" height="960" loading="lazy"></button>
       <button type="button" data-full="img/shot-5.webp" aria-label="Level complete"><img src="img/shot-5.webp" alt="Level complete" width="540" height="960" loading="lazy"></button>
     </div></div>
   </section>
@@ -733,7 +744,7 @@ html[data-theme="dark"] .hero-road{background:linear-gradient(180deg,#4A4560,#3E
 <div class="lb" id="lb" role="dialog" aria-modal="true"><button class="lb-x" type="button" aria-label="Close">&times;</button><button class="lb-n l" type="button" aria-label="Previous">&lsaquo;</button><img alt=""><button class="lb-n r" type="button" aria-label="Next">&rsaquo;</button></div>
 
 <script>
-window.JX_PUZZLES=[{"n":6,"cars":[{"cells":[[0,3],[1,3]],"dir":"u","len":2,"color":0},{"cells":[[1,4],[2,4]],"dir":"u","len":2,"color":1},{"cells":[[4,4],[5,4]],"dir":"u","len":2,"color":2},{"cells":[[2,1],[3,1]],"dir":"u","len":2,"color":3},{"cells":[[1,0],[1,1]],"dir":"l","len":2,"color":4},{"cells":[[0,2],[0,1]],"dir":"r","len":2,"color":5},{"cells":[[5,3],[5,2]],"dir":"r","len":2,"color":6},{"cells":[[2,2],[2,3]],"dir":"l","len":2,"color":7}],"cones":[],"numbered":false},{"n":6,"cars":[{"cells":[[2,0],[3,0]],"dir":"u","len":2,"color":0},{"cells":[[0,4],[1,4]],"dir":"u","len":2,"color":1},{"cells":[[2,4],[3,4]],"dir":"u","len":2,"color":2},{"cells":[[3,2],[2,2]],"dir":"d","len":2,"color":3},{"cells":[[0,5],[1,5]],"dir":"u","len":2,"color":4},{"cells":[[4,1],[3,1]],"dir":"d","len":2,"color":5},{"cells":[[0,1],[0,0]],"dir":"r","len":2,"color":6},{"cells":[[5,1],[5,2]],"dir":"l","len":2,"color":7}],"cones":[[2,3],[3,3],[4,0],[5,3],[5,5]],"numbered":false},{"n":6,"cars":[{"cells":[[4,5],[3,5],[2,5]],"dir":"d","len":3,"color":0},{"cells":[[3,4],[3,3],[3,2]],"dir":"r","len":3,"color":1},{"cells":[[1,3],[2,3]],"dir":"u","len":2,"color":2},{"cells":[[4,4],[5,4]],"dir":"u","len":2,"color":3},{"cells":[[4,1],[3,1]],"dir":"d","len":2,"color":4},{"cells":[[1,1],[1,2]],"dir":"l","len":2,"color":5},{"cells":[[5,0],[5,1]],"dir":"l","len":2,"color":6},{"cells":[[2,0],[1,0]],"dir":"d","len":2,"color":7}],"cones":[[2,1],[5,3]],"numbered":false},{"n":6,"cars":[{"cells":[[2,4],[2,3]],"dir":"r","len":2,"color":0,"num":4},{"cells":[[5,0],[5,1]],"dir":"l","len":2,"color":1,"num":1},{"cells":[[4,5],[3,5]],"dir":"d","len":2,"color":2,"num":2},{"cells":[[2,5],[1,5]],"dir":"d","len":2,"color":3,"num":3},{"cells":[[4,1],[4,2]],"dir":"l","len":2,"color":4},{"cells":[[2,1],[1,1]],"dir":"d","len":2,"color":5},{"cells":[[3,2],[3,3]],"dir":"l","len":2,"color":6},{"cells":[[4,0],[3,0]],"dir":"d","len":2,"color":7},{"cells":[[1,0],[2,0]],"dir":"u","len":2,"color":0}],"cones":[[0,3],[0,4]],"numbered":true}];
+window.JX_PUZZLES=[{"n":5,"cars":[{"cells":[[3,3],[2,3]],"dir":"d","len":2,"color":0},{"cells":[[2,1],[1,1]],"dir":"d","len":2,"color":1},{"cells":[[3,4],[4,4]],"dir":"u","len":2,"color":2},{"cells":[[3,0],[4,0]],"dir":"u","len":2,"color":3},{"cells":[[3,2],[3,1]],"dir":"r","len":2,"color":4},{"cells":[[1,2],[0,2]],"dir":"d","len":2,"color":5}],"cones":[],"par":6},{"n":6,"cars":[{"cells":[[1,1],[1,0]],"dir":"r","len":2,"color":0},{"cells":[[4,5],[5,5]],"dir":"u","len":2,"color":1},{"cells":[[3,3],[2,3]],"dir":"d","len":2,"color":2},{"cells":[[1,2],[0,2]],"dir":"d","len":2,"color":3},{"cells":[[2,4],[2,5]],"dir":"l","len":2,"color":4},{"cells":[[3,4],[4,4]],"dir":"u","len":2,"color":5},{"cells":[[1,5],[1,4]],"dir":"r","len":2,"color":6}],"cones":[[4,2,3],[2,2,3]],"par":8},{"n":6,"cars":[{"cells":[[0,4],[1,4],[2,4]],"dir":"u","len":3,"color":0},{"cells":[[4,2],[4,3],[4,4]],"dir":"l","len":3,"color":1},{"cells":[[2,2],[1,2]],"dir":"d","len":2,"color":2},{"cells":[[3,4],[3,5]],"dir":"l","len":2,"color":3},{"cells":[[1,1],[1,0]],"dir":"r","len":2,"color":4},{"cells":[[3,0],[4,0]],"dir":"u","len":2,"color":5},{"cells":[[2,1],[3,1]],"dir":"u","len":2,"color":6}],"cones":[],"par":8},{"n":6,"cars":[{"cells":[[0,5],[0,4]],"dir":"r","len":2,"color":0,"num":3},{"cells":[[2,0],[3,0]],"dir":"u","len":2,"color":1,"num":2},{"cells":[[4,4],[3,4]],"dir":"d","len":2,"color":2},{"cells":[[4,5],[5,5]],"dir":"u","len":2,"color":3},{"cells":[[1,0],[1,1]],"dir":"l","len":2,"color":4},{"cells":[[2,1],[2,2]],"dir":"l","len":2,"color":5},{"cells":[[5,4],[5,3]],"dir":"r","len":2,"color":6,"num":1}],"cones":[],"par":8}];
 </script>
 <script>
 /* Jelly sayfaları ortak betik: dil/tema/gezinti, görünme animasyonu, dünya gezgini,
@@ -860,13 +871,17 @@ window.JX_PUZZLES=[{"n":6,"cars":[{"cells":[[0,3],[1,3]],"dir":"u","len":2,"colo
       card.appendChild(im); setTimeout(function(x){return function(){x.remove();};}(im),1500);
     }
   };
+  /* kazanma paneli gecikmeli açılır; bu arada başka bulmacaya geçilir ya da geri alınırsa açılmamalı */
+  var winT=0;
+  document.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('#b-undo,#b-reset')) clearTimeout(winT); },true);
   JX.picker=function(el,labels,cur,solved,onPick){
+    clearTimeout(winT);
     el.innerHTML='';
     labels.forEach(function(lb,i){ var b=document.createElement('button'); b.type='button'; b.className='pk'+(i===cur?' on':'')+(solved[i]?' done':'');
       b.innerHTML=lb; b.addEventListener('click',function(){ onPick(i); }); el.appendChild(b); });
   };
   JX.win=function(burstImgs){
-    var w=$('#win'); setTimeout(function(){ w.classList.add('on'); JX.burst($('#bcard'),burstImgs); },450);
+    var w=$('#win'); clearTimeout(winT); winT=setTimeout(function(){ w.classList.add('on'); JX.burst($('#bcard'),burstImgs); },450);
   };
   JX.sleep=function(ms){ return new Promise(function(r){ setTimeout(r,ms); }); };
   JX.reduce=reduce;
@@ -876,78 +891,92 @@ window.JX_PUZZLES=[{"n":6,"cars":[{"cells":[[0,3],[1,3]],"dir":"u","len":2,"colo
 </script>
 <script>
 /* ============ Jelly Park: oynanabilir otopark ============
-   Kurallar oyunun kendi kodundan (park.dart): bir arabaya dokununca baktığı yönde yol AÇIKSA korna çalıp tahtadan çıkar,
-   değilse "bonk"; koniler sabit engeldir, otobüs 3 hücre uzunluğundadır, numaralı arabalar yalnız sırayla çıkar.
-   En az dokunuş = araba sayısı. */
+   Kurallar oyunun kendi kodundan (park.dart): dokunulan araba baktığı yönde gidebildiği kadar gider; yolu açıksa korna çalıp çıkar,
+   değilse durduğu yerde kalır, hiç gidemiyorsa "bonk". Koninin üstündeki sayı kadar araba çıkınca koni çekilir, otobüs 3 hücre
+   uzunluğundadır, numaralı arabalar sırayla hareket eder. "En iyi" sayısı bulmacanın en kısa çözümüdür. */
 (function(){
   'use strict';
   var JG=window.JG,$=JG.$,$$=JG.$$,JX=window.JX;
   var P=window.JX_PUZZLES; if(!P||!P.length) return;
   var board=$('#board'), COLORS=['red','blue','mint','orange','pink','teal','yellow','lilac'];
   var DIRS={u:[-1,0],d:[1,0],l:[0,-1],r:[0,1]}, ROT={u:0,r:90,d:180,l:270};
-  var cur=0, pz, n, alive, taps, nextNum, solved=P.map(function(){return false;}), els, won=false, busy=0;
+  /* st[i]: arabanın başlangıçtan beri ilerlediği hücre, -1 = çıktı */
+  var cur=0, pz, n, st, moves, hist, solved=P.map(function(){return false;}), els, coneEls, won=false;
   var NAMES=[['Easy lot','Kolay otopark'],['Cones','Koniler'],['Bus','Otobüs'],['Numbered','Numaralı']];
+  function picker(){ JX.picker($('#picker'),P.map(function(p,k){ return '<span class="en i">'+NAMES[k][0]+'</span><span class="tr i">'+NAMES[k][1]+'</span>'; }),cur,solved,load); }
 
   function load(i){
-    cur=i; pz=P[i]; n=pz.n; alive=pz.cars.map(function(){return true;}); taps=0; nextNum=1; won=false; busy=0;
-    $('#win').classList.remove('on'); JX.hint('','');
-    JX.picker($('#picker'),P.map(function(p,k){ return '<span class="en i">'+NAMES[k][0]+'</span><span class="tr i">'+NAMES[k][1]+'</span>'; }),cur,solved,load);
+    cur=i; pz=P[i]; n=pz.n; st=pz.cars.map(function(){return 0;}); moves=0; hist=[]; won=false;
+    $('#win').classList.remove('on'); JX.hint('',''); picker();
     board.innerHTML=''; board.style.setProperty('--n',n);
     for(var r=0;r<n;r++) for(var c=0;c<n;c++){ var t=document.createElement('i'); t.className='pk-tile'; t.style.cssText='left:'+(c/n*100)+'%;top:'+(r/n*100)+'%;background-image:url(img/s/park_tile_'+((r+c)%2?'b':'a')+'.webp)'; board.appendChild(t); }
-    pz.cones.forEach(function(q,k){ var d=document.createElement('div'); d.className='pk-cone'; d.style.cssText='left:'+(q[1]/n*100)+'%;top:'+(q[0]/n*100)+'%'; d.innerHTML='<img src="img/s/park_cone_'+(k%2)+'.webp" alt="">'; board.appendChild(d); });
+    coneEls=pz.cones.map(function(q,k){ var d=document.createElement('div'); d.className='pk-cone'; d.style.left=(q[1]/n*100)+'%'; d.style.top=(q[0]/n*100)+'%'; d.innerHTML='<img src="img/s/park_cone_'+(k%2)+'.webp" alt=""><b></b>'; board.appendChild(d); return d; });
     els=pz.cars.map(function(car,idx){
       var len=car.len, cx=0, cy=0; car.cells.forEach(function(q){ cy+=q[0]+.5; cx+=q[1]+.5; }); cx/=len; cy/=len;
       var b=document.createElement('button'); b.type='button'; b.className='pk-car'; b.setAttribute('aria-label','car '+(idx+1));
-      b.style.cssText='width:'+(100/n)+'%;height:'+(100/n*len)+'%;left:'+((cx-.5)/n*100)+'%;top:'+((cy-len/2)/n*100)+'%;transform:rotate('+ROT[car.dir]+'deg);--unrot:'+(-ROT[car.dir])+'deg';
+      b.style.cssText='width:'+(100/n)+'%;height:'+(100/n*len)+'%;left:'+((cx-.5)/n*100)+'%;top:'+((cy-len/2)/n*100)+'%;--unrot:'+(-ROT[car.dir])+'deg';
       b.innerHTML='<img src="img/s/park_car'+len+'_'+COLORS[car.color%8]+'.webp" alt="">'+(car.num?'<span class="num"><img src="img/s/park_num_badge.webp" alt=""><b>'+car.num+'</b></span>':'');
       b.addEventListener('click',function(){ tap(idx); }); board.appendChild(b); return b;
     });
     var ex=document.createElement('div'); ex.className='pk-exit'; board.appendChild(ex);
-    stats();
+    render();
   }
-  function stats(){ var left=alive.filter(Boolean).length; $('#m-left').textContent=left; $('#m-taps').textContent=taps; $('#m-par').textContent=pz.cars.length; }
-  function occ(skip){
-    var m={}; pz.cars.forEach(function(car,i){ if(alive[i]&&i!==skip) car.cells.forEach(function(q){ m[q[0]+','+q[1]]=i; }); });
-    pz.cones.forEach(function(q){ m[q[0]+','+q[1]]=-1; }); return m;
+  function exits(s){ return s.filter(function(x){ return x<0; }).length; }
+  function render(){
+    /* yüzdeler kutunun kendisine göre: genişlik 1 hücre, yükseklik len hücre */
+    pz.cars.forEach(function(car,i){
+      var d=DIRS[car.dir], k=st[i]<0?n+car.len:st[i], b=els[i];
+      b.style.transform='translate('+(d[1]*k*100)+'%,'+(d[0]*k*100/car.len)+'%) rotate('+ROT[car.dir]+'deg)';
+      b.style.opacity=st[i]<0?0:1; b.classList.toggle('go',st[i]<0); b.tabIndex=st[i]<0?-1:0;
+    });
+    var e=exits(st); pz.cones.forEach(function(q,k){ var left=q[2]-e; coneEls[k].classList.toggle('off',left<=0); if(left>0) coneEls[k].querySelector('b').textContent=left; });
+    $('#m-left').textContent=pz.cars.length-e; $('#m-taps').textContent=moves; $('#m-par').textContent=pz.par;
   }
-  function pathFree(i){
-    var car=pz.cars[i], d=DIRS[car.dir], m=occ(i), r=car.cells[0][0]+d[0], c=car.cells[0][1]+d[1], steps=0;
-    while(r>=0&&r<n&&c>=0&&c<n){ if(m[r+','+c]!==undefined) return -1; r+=d[0]; c+=d[1]; steps++; }
-    return steps;
+  function nextNum(s){ var m=99; pz.cars.forEach(function(c,i){ if(s[i]>=0&&c.num&&c.num<m) m=c.num; }); return m; }
+  /* oyunla aynı hamle: yeni durum ya da (kıpırdayamıyorsa) null */
+  function drive(s,i){
+    var car=pz.cars[i]; if(s[i]<0||(car.num&&car.num!==nextNum(s))) return null;
+    var occ={}, e=exits(s), d=DIRS[car.dir], step=0;
+    pz.cones.forEach(function(q){ if(q[2]>e) occ[q[0]+','+q[1]]=1; });
+    pz.cars.forEach(function(o,k){ if(k!==i&&s[k]>=0){ var v=DIRS[o.dir]; o.cells.forEach(function(q){ occ[(q[0]+v[0]*s[k])+','+(q[1]+v[1]*s[k])]=1; }); } });
+    var r=car.cells[0][0]+d[0]*s[i], c=car.cells[0][1]+d[1]*s[i], t=s.slice();
+    while(true){ r+=d[0]; c+=d[1]; if(r<0||r>=n||c<0||c>=n){ t[i]=-1; return t; } if(occ[r+','+c]){ if(!step) return null; t[i]=s[i]+step; return t; } step++; }
   }
+  /* en kısa çözümün ilk hamlesi; yoksa -1 */
+  function best(){
+    var seen={}, q=[[st,-1]], h=0; seen[st.join()]=1;
+    while(h<q.length&&q.length<60000){ var e=q[h++]; if(exits(e[0])===n_()) return e[1];
+      for(var i=0;i<pz.cars.length;i++){ var t=drive(e[0],i); if(!t||seen[t.join()]) continue; seen[t.join()]=1; q.push([t,e[1]<0?i:e[1]]); } }
+    return -1;
+  }
+  function n_(){ return pz.cars.length; }
   function tap(i){
-    if(won||!alive[i]||els[i].classList.contains('go')) return; taps++;
-    var car=pz.cars[i];
-    if(car.num && car.num!==nextNum){ bonk(i); JX.hint('Numbered cars leave in order: car '+nextNum+' goes first.','Numaralı arabalar sırayla çıkar: önce '+nextNum+' numaralı araba.'); stats(); return; }
-    var steps=pathFree(i);
-    if(steps<0){ bonk(i); JX.hint('Bonk! Something is in the way. Try another car.','Bonk! Önünde bir şey var. Başka bir arabayı dene.'); stats(); return; }
-    JX.hint('','');
-    alive[i]=false; if(car.num) nextNum++;
-    var d=DIRS[car.dir], dist=steps+car.len+1, b=els[i]; b.classList.add('go'); b.classList.remove('glow');
-    honk(car);
-    b.style.transform='translate('+(d[1]*dist*100)+'%,'+(d[0]*dist*100)+'%) rotate('+ROT[car.dir]+'deg)';
-    /* dönüş kesin: translate önce, rotate sonra; yüzde eksenler kutuya göre, bu yüzden dönüş sonrası yönü elle çözüyoruz */
-    var cellPx=board.getBoundingClientRect().width/n; b.style.transform='translate('+(d[1]*dist*cellPx)+'px,'+(d[0]*dist*cellPx)+'px) rotate('+ROT[car.dir]+'deg)';
-    b.style.opacity=0; setTimeout(function(){ b.style.display='none'; },900);
-    stats(); if(!alive.some(Boolean)) setTimeout(win,650);
+    if(won||st[i]<0) return;
+    var car=pz.cars[i], t=drive(st,i); els[i].classList.remove('glow');
+    if(!t){
+      bonk(i); if(car.num&&car.num!==nextNum(st)) JX.hint('Numbered cars go in order: car '+nextNum(st)+' is next.','Numaralı arabalar sırayla gider: sıra '+nextNum(st)+' numaralı arabada.');
+      else JX.hint('Bonk! Something is right in front of it. Try another car.','Bonk! Hemen önünde bir şey var. Başka bir arabayı dene.'); return;
+    }
+    JX.hint('',''); hist.push(st); st=t; moves++;
+    if(st[i]<0) honk(car,hist[hist.length-1][i]);
+    render();
+    if(exits(st)===n_()){ won=true; setTimeout(win,650); }
+    else if(!pz.cars.some(function(c,k){ return drive(st,k); })) JX.hint('Jammed! No car can move. Undo a move and try another order.','Sıkıştı! Hiçbir araba kıpırdayamıyor. Bir hamle geri al, başka bir sıra dene.');
   }
   function bonk(i){ var b=els[i]; b.classList.remove('bonk'); void b.offsetWidth; b.classList.add('bonk'); }
-  function honk(car){
-    var h=document.createElement('img'); h.src='img/s/park_honk_flash.webp'; h.className='pk-honk'; h.alt='';
-    h.style.left=((car.cells[0][1]-.1)/n*100)+'%'; h.style.top=((car.cells[0][0]-.1)/n*100)+'%'; board.appendChild(h); setTimeout(function(){ h.remove(); },650);
+  function honk(car,k){
+    var d=DIRS[car.dir], h=document.createElement('img'); h.src='img/s/park_honk_flash.webp'; h.className='pk-honk'; h.alt='';
+    h.style.left=((car.cells[0][1]+d[1]*k+.05)/n*100)+'%'; h.style.top=((car.cells[0][0]+d[0]*k+.05)/n*100)+'%'; board.appendChild(h); setTimeout(function(){ h.remove(); },650);
   }
-  function win(){
-    won=true; solved[cur]=true;
-    JX.picker($('#picker'),P.map(function(p,k){ return '<span class="en i">'+NAMES[k][0]+'</span><span class="tr i">'+NAMES[k][1]+'</span>'; }),cur,solved,load);
-    JX.win(['fx_star','fx_heart','park_honk_flash','park_num_badge']);
-  }
+  function win(){ if(!won) return; solved[cur]=true; picker(); JX.win(['fx_star','fx_heart','park_honk_flash','park_num_badge']); }
   $('#b-reset').addEventListener('click',function(){ load(cur); });
+  $('#b-undo').addEventListener('click',function(){ if(!hist.length) return; st=hist.pop(); moves--; won=false; $('#win').classList.remove('on'); JX.hint('',''); render(); });
   $('#b-next').addEventListener('click',function(){ load((cur+1)%P.length); });
   $('#b-hint').addEventListener('click',function(){
-    if(won) return;
-    for(var i=0;i<pz.cars.length;i++){ if(!alive[i]) continue; var car=pz.cars[i]; if(car.num&&car.num!==nextNum) continue; if(pathFree(i)>=0){
-      els.forEach(function(e){ e.classList.remove('glow'); }); els[i].classList.add('glow'); setTimeout(function(){ els[i].classList.remove('glow'); },2200);
-      JX.hint('This car has a clear road. Tap it!','Bu arabanın yolu açık. Dokun!'); return; } }
+    if(won) return; var i=best();
+    if(i<0){ JX.hint('No way out from here. Undo a move or start over.','Buradan çıkış yok. Geri al ya da baştan başla.'); return; }
+    els.forEach(function(e){ e.classList.remove('glow'); }); els[i].classList.add('glow'); setTimeout(function(){ els[i]&&els[i].classList.remove('glow'); },2200);
+    JX.hint('Try the glowing car.','Parlayan arabayı dene.');
   });
   load(0);
 })();

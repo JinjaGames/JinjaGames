@@ -306,8 +306,15 @@ html[data-theme="dark"] .win{background:rgba(20,16,24,.78)}
 .lab-card::before{content:"";position:absolute;width:380px;height:380px;left:-110px;top:-120px;border-radius:50%;background:radial-gradient(circle,rgba(var(--pop-rgb),.2),transparent 66%)}
 .lab-card>*{position:relative}
 .lab-tip{margin-top:18px;font-size:14px;font-weight:800;color:var(--ink-3)}
-.lab-art .art-row{display:flex;align-items:center;justify-content:center;gap:10px;height:190px}
-.lab-art .art-row img{width:44%;max-height:170px}
+/* mekanik tanıtımı: numaralı parçalar, yan yana arabalar, dönen kapı */
+.lab-art .art-row{display:flex;align-items:center;justify-content:center;gap:14px;width:100%;min-height:190px}
+.lab-art .art-row>img,.lab-art .art-row>span{flex:0 1 42%;min-width:0;max-width:130px}
+.lab-art .art-row>img,.lab-art .art-row>span img{width:100%;height:auto;object-fit:contain}
+.lab-art .art-row.cars>img,.lab-art .art-row.cars>span{flex-basis:27%;max-width:84px}
+.lab-art .art-row.nums>span{position:relative;display:block;flex-basis:30%}
+.lab-art .art-row.nums b{position:absolute;right:-4%;bottom:-2%;min-width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#7A3E00;font:800 18px/1 var(--f-body);box-shadow:0 3px 8px rgba(0,0,0,.28)}
+.lab-art .spin{position:relative;display:grid;place-items:center;width:200px;max-width:100%;aspect-ratio:1}
+.lab-art .spin img{grid-area:1/1;width:100%;height:auto}.lab-art .spin img+img{width:34%}
 
 /* SAKIN BASLA */
 .stickers{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
@@ -501,19 +508,19 @@ html[data-theme="dark"] .win{background:rgba(20,16,24,.78)}
       </div>
       <div id="lab" class="rv">
         <div class="pills" role="tablist">
-          <button class="lab-tab" type="button" role="tab"><img src="img/s/logic_cell_given.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Sudoku</span><span class="tr i">Sudoku</span></span></button>
+          <button class="lab-tab" type="button" role="tab"><img src="img/s/tw_logic_sudoku.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Sudoku</span><span class="tr i">Sudoku</span></span></button>
           <button class="lab-tab" type="button" role="tab"><img src="img/s/tw_logic_compare.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Bigger or Smaller</span><span class="tr i">Büyük-Küçük</span></span></button>
           <button class="lab-tab" type="button" role="tab"><img src="img/s/tw_logic_parity.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Odd &amp; Even</span><span class="tr i">Tek-Çift</span></span></button>
           <button class="lab-tab" type="button" role="tab"><img src="img/s/tw_logic_diag.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Diagonal Sudoku</span><span class="tr i">Çapraz Sudoku</span></span></button>
-          <button class="lab-tab" type="button" role="tab"><img src="img/s/logic_cmp_left.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Consecutive pair</span><span class="tr i">Sıralı komşu</span></span></button>
-          <button class="lab-tab" type="button" role="tab"><img src="img/s/logic_cell_normal.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Thermometer</span><span class="tr i">Termometre</span></span></button>
+          <button class="lab-tab" type="button" role="tab"><img src="img/s/tw_logic_next.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Consecutive Dots</span><span class="tr i">Sıralı Komşu</span></span></button>
+          <button class="lab-tab" type="button" role="tab"><img src="img/s/tw_logic_thermo.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Thermometers</span><span class="tr i">Termometre</span></span></button>
           <button class="lab-tab" type="button" role="tab"><img src="img/s/tw_logic_cage.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Sum Cages</span><span class="tr i">Toplam Kafesi</span></span></button>
-          <button class="lab-tab" type="button" role="tab"><img src="img/s/logic_cell_error.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">No consecutive</span><span class="tr i">Ardışık yok</span></span></button>
-          <button class="lab-tab" type="button" role="tab"><img src="img/s/logic_diag_tint.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Windows</span><span class="tr i">Pencereler</span></span></button>
-          <button class="lab-tab" type="button" role="tab"><img src="img/s/logic_cell_same.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Knight moves</span><span class="tr i">Satranç atı</span></span></button>
+          <button class="lab-tab" type="button" role="tab"><img src="img/s/tw_logic_nocons.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">No Neighbours in a Row</span><span class="tr i">Ardışık Yok</span></span></button>
+          <button class="lab-tab" type="button" role="tab"><img src="img/s/tw_logic_whisper.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Big Gap Line</span><span class="tr i">Büyük Fark Çizgisi</span></span></button>
+          <button class="lab-tab" type="button" role="tab"><img src="img/s/tw_logic_knight.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Knight Moves</span><span class="tr i">Satranç Atı</span></span></button>
           <button class="lab-tab" type="button" role="tab"><img src="img/s/tw_logic_jigsaw.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Jigsaw Regions</span><span class="tr i">Şekilli Bölgeler</span></span></button>
-          <button class="lab-tab" type="button" role="tab"><img src="img/s/logic_cell_selected.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">King moves</span><span class="tr i">Kral</span></span></button>
-          <button class="lab-tab" type="button" role="tab"><img src="img/s/logic_clue_plate.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Sandwich</span><span class="tr i">Sandviç</span></span></button>
+          <button class="lab-tab" type="button" role="tab"><img src="img/s/tw_logic_king.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">King Rule</span><span class="tr i">Kral Kuralı</span></span></button>
+          <button class="lab-tab" type="button" role="tab"><img src="img/s/tw_logic_sandwich.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Edge Sum</span><span class="tr i">Kenar Toplamı</span></span></button>
         </div>
         <div class="lab-card lab-detail">
           <div class="lab-pane" role="tabpanel">
@@ -526,7 +533,7 @@ html[data-theme="dark"] .win{background:rgba(20,16,24,.78)}
             </div>
           </div>
           <div class="lab-pane" role="tabpanel">
-            <div class="lab-art"><span class="art-row cmp"><img src="img/s/logic_cell_given.webp" alt="" width="192" height="192" loading="lazy"><b>2</b><img class="cmpi" src="img/s/logic_cmp_left.webp" alt="" width="192" height="192" loading="lazy"><img src="img/s/logic_cell_normal.webp" alt="" width="192" height="192" loading="lazy"><b>?</b></span></div>
+            <div class="lab-art"><img src="img/s/tw_logic_compare.webp" alt="" width="256" height="256" loading="lazy"></div>
             <div>
               <h3><span class="en i">Bigger or Smaller</span><span class="tr i">Büyük-Küçük</span></h3>
               <p class="en">The arrow between two cells points to the smaller number. Normal sudoku rules still apply.</p>
@@ -535,16 +542,16 @@ html[data-theme="dark"] .win{background:rgba(20,16,24,.78)}
             </div>
           </div>
           <div class="lab-pane" role="tabpanel">
-            <div class="lab-art"><span class="art-row par"><span class="sq"><b>3</b></span><span class="ci"><b>4</b></span></span></div>
+            <div class="lab-art"><img src="img/s/tw_logic_parity.webp" alt="" width="256" height="256" loading="lazy"></div>
             <div>
               <h3><span class="en i">Odd &amp; Even</span><span class="tr i">Tek-Çift</span></h3>
-              <p class="en">A square cell holds an ODD number, a circle cell holds an EVEN number.</p>
-              <p class="tr">Kare işaretli hücre TEK, daire işaretli hücre ÇİFT sayı olur.</p>
+              <p class="en">A cell with a square badge and ONE dot holds an ODD number (1, 3, 5…); a round badge with TWO dots means an EVEN number (2, 4, 6…). A wrong number turns the badge red.</p>
+              <p class="tr">Köşesinde TEK noktalı kare rozet olan hücre TEK sayı (1, 3, 5…), İKİ noktalı yuvarlak rozet olan hücre ÇİFT sayı (2, 4, 6…) olur. Yanlış sayı girersen rozet kırmızı yanar.</p>
               <p class="lab-tip"><span class="en i">First shows up at level 61</span><span class="tr i">İlk 61. bölümde karşına çıkar</span></p>
             </div>
           </div>
           <div class="lab-pane" role="tabpanel">
-            <div class="lab-art"><div class="mg" style="--c:4"><span><img src="img/s/logic_cell_selected.webp" alt="" width="192" height="192" loading="lazy"></span><span><img src="img/s/logic_cell_normal.webp" alt="" width="192" height="192" loading="lazy"></span><span><img src="img/s/logic_cell_normal.webp" alt="" width="192" height="192" loading="lazy"></span><span><img src="img/s/logic_cell_selected.webp" alt="" width="192" height="192" loading="lazy"></span><span><img src="img/s/logic_cell_normal.webp" alt="" width="192" height="192" loading="lazy"></span><span><img src="img/s/logic_cell_selected.webp" alt="" width="192" height="192" loading="lazy"></span><span><img src="img/s/logic_cell_selected.webp" alt="" width="192" height="192" loading="lazy"></span><span><img src="img/s/logic_cell_normal.webp" alt="" width="192" height="192" loading="lazy"></span><span><img src="img/s/logic_cell_normal.webp" alt="" width="192" height="192" loading="lazy"></span><span><img src="img/s/logic_cell_selected.webp" alt="" width="192" height="192" loading="lazy"></span><span><img src="img/s/logic_cell_selected.webp" alt="" width="192" height="192" loading="lazy"></span><span><img src="img/s/logic_cell_normal.webp" alt="" width="192" height="192" loading="lazy"></span><span><img src="img/s/logic_cell_selected.webp" alt="" width="192" height="192" loading="lazy"></span><span><img src="img/s/logic_cell_normal.webp" alt="" width="192" height="192" loading="lazy"></span><span><img src="img/s/logic_cell_normal.webp" alt="" width="192" height="192" loading="lazy"></span><span><img src="img/s/logic_cell_selected.webp" alt="" width="192" height="192" loading="lazy"></span></div></div>
+            <div class="lab-art"><img src="img/s/tw_logic_diag.webp" alt="" width="256" height="256" loading="lazy"></div>
             <div>
               <h3><span class="en i">Diagonal Sudoku</span><span class="tr i">Çapraz Sudoku</span></h3>
               <p class="en">Each of the two blue diagonals also holds every number exactly once.</p>
@@ -553,25 +560,25 @@ html[data-theme="dark"] .win{background:rgba(20,16,24,.78)}
             </div>
           </div>
           <div class="lab-pane" role="tabpanel">
-            <div class="lab-art"><img src="img/s/logic_cmp_left.webp" alt="" width="256" height="256" loading="lazy"></div>
+            <div class="lab-art"><img src="img/s/tw_logic_next.webp" alt="" width="256" height="256" loading="lazy"></div>
             <div>
-              <h3><span class="en i">Consecutive pair</span><span class="tr i">Sıralı komşu</span></h3>
-              <p class="en">A white dot between two cells means their numbers differ by exactly one.</p>
-              <p class="tr">İki hücre arasındaki beyaz nokta, sayıların tam olarak bir farklı olduğunu gösterir.</p>
+              <h3><span class="en i">Consecutive Dots</span><span class="tr i">Sıralı Komşu</span></h3>
+              <p class="en">A white dot between two cells means their numbers are consecutive (they differ by 1). No dot: no such promise.</p>
+              <p class="tr">İki hücre arasındaki beyaz nokta, bu iki sayının ardışık olduğunu (farkın 1 olduğunu) söyler. Nokta yoksa ardışık olmak zorunda değil.</p>
               <p class="lab-tip"><span class="en i">First shows up at level 141</span><span class="tr i">İlk 141. bölümde karşına çıkar</span></p>
             </div>
           </div>
           <div class="lab-pane" role="tabpanel">
-            <div class="lab-art"><img src="img/s/logic_cell_normal.webp" alt="" width="256" height="256" loading="lazy"></div>
+            <div class="lab-art"><img src="img/s/tw_logic_thermo.webp" alt="" width="256" height="256" loading="lazy"></div>
             <div>
-              <h3><span class="en i">Thermometer</span><span class="tr i">Termometre</span></h3>
-              <p class="en">Numbers on a thermometer rise steadily from the bulb toward the tip.</p>
-              <p class="tr">Termometrede sayılar balondan uca doğru kesin olarak artar.</p>
+              <h3><span class="en i">Thermometers</span><span class="tr i">Termometre</span></h3>
+              <p class="en">Numbers on a thermometer grow from the bulb to the tip: each cell is bigger than the one before.</p>
+              <p class="tr">Termometrede sayılar balondan uca doğru büyür: her hücre bir öncekinden büyüktür.</p>
               <p class="lab-tip"><span class="en i">First shows up at level 181</span><span class="tr i">İlk 181. bölümde karşına çıkar</span></p>
             </div>
           </div>
           <div class="lab-pane" role="tabpanel">
-            <div class="lab-art"><div class="mg cagebox" style="--c:3"><span><img src="img/s/logic_cell_hint.webp" alt="" width="192" height="192" loading="lazy"><i>9</i></span><span><img src="img/s/logic_cell_hint.webp" alt="" width="192" height="192" loading="lazy"></span><span><img src="img/s/logic_cell_normal.webp" alt="" width="192" height="192" loading="lazy"></span><span><img src="img/s/logic_cell_hint.webp" alt="" width="192" height="192" loading="lazy"></span><span><img src="img/s/logic_cell_normal.webp" alt="" width="192" height="192" loading="lazy"></span><span><img src="img/s/logic_cell_normal.webp" alt="" width="192" height="192" loading="lazy"></span><span><img src="img/s/logic_cell_normal.webp" alt="" width="192" height="192" loading="lazy"></span><span><img src="img/s/logic_cell_normal.webp" alt="" width="192" height="192" loading="lazy"></span><span><img src="img/s/logic_cell_normal.webp" alt="" width="192" height="192" loading="lazy"></span></div></div>
+            <div class="lab-art"><img src="img/s/tw_logic_cage.webp" alt="" width="256" height="256" loading="lazy"></div>
             <div>
               <h3><span class="en i">Sum Cages</span><span class="tr i">Toplam Kafesi</span></h3>
               <p class="en">Numbers in a dashed cage add up to the small number in its corner; no repeats inside a cage.</p>
@@ -580,34 +587,34 @@ html[data-theme="dark"] .win{background:rgba(20,16,24,.78)}
             </div>
           </div>
           <div class="lab-pane" role="tabpanel">
-            <div class="lab-art"><img src="img/s/logic_cell_error.webp" alt="" width="256" height="256" loading="lazy"></div>
+            <div class="lab-art"><img src="img/s/tw_logic_nocons.webp" alt="" width="256" height="256" loading="lazy"></div>
             <div>
-              <h3><span class="en i">No consecutive</span><span class="tr i">Ardışık yok</span></h3>
-              <p class="en">Cells side by side or stacked on top of each other cannot hold consecutive numbers.</p>
-              <p class="tr">Yan yana ya da alt alta duran hücreler ardışık sayı olamaz.</p>
+              <h3><span class="en i">No Neighbours in a Row</span><span class="tr i">Ardışık Yok</span></h3>
+              <p class="en">Two cells side by side or one above the other can never hold consecutive numbers (like 3 and 4). If they do, a red ±1 mark appears between them.</p>
+              <p class="tr">Yan yana ya da alt alta iki hücrede ardışık sayılar (örneğin 3 ve 4) bulunamaz. Böyle iki sayı yazarsan aralarında kırmızı ±1 işareti çıkar.</p>
               <p class="lab-tip"><span class="en i">First shows up at level 261</span><span class="tr i">İlk 261. bölümde karşına çıkar</span></p>
             </div>
           </div>
           <div class="lab-pane" role="tabpanel">
-            <div class="lab-art"><img src="img/s/logic_diag_tint.webp" alt="" width="256" height="256" loading="lazy"></div>
+            <div class="lab-art"><img src="img/s/tw_logic_whisper.webp" alt="" width="256" height="256" loading="lazy"></div>
             <div>
-              <h3><span class="en i">Windows</span><span class="tr i">Pencereler</span></h3>
-              <p class="en">Four extra 3x3 windows must each also hold every number exactly once.</p>
-              <p class="tr">Dört ek 3x3 pencerenin her biri de her sayıyı bir kez içerir.</p>
+              <h3><span class="en i">Big Gap Line</span><span class="tr i">Büyük Fark Çizgisi</span></h3>
+              <p class="en">On a green line, two neighbouring numbers differ by at least 5 (3 on 6×6, 2 on 4×4). Next to a 2 you can put 7, 8 or 9. If the gap is too small, the line turns red.</p>
+              <p class="tr">Yeşil çizgi üzerinde yan yana iki sayının farkı en az 5 olur (6×6’da 3, 4×4’te 2). Örneğin 2’nin yanına 7, 8 ya da 9 gelir. Fark yetmezse çizgi kırmızı yanar.</p>
               <p class="lab-tip"><span class="en i">First shows up at level 301</span><span class="tr i">İlk 301. bölümde karşına çıkar</span></p>
             </div>
           </div>
           <div class="lab-pane" role="tabpanel">
-            <div class="lab-art"><img src="img/s/logic_cell_same.webp" alt="" width="256" height="256" loading="lazy"></div>
+            <div class="lab-art"><img src="img/s/tw_logic_knight.webp" alt="" width="256" height="256" loading="lazy"></div>
             <div>
-              <h3><span class="en i">Knight moves</span><span class="tr i">Satranç atı</span></h3>
-              <p class="en">Cells that are one knight move apart cannot hold the same number.</p>
-              <p class="tr">Satranç atı hamlesiyle ulaşılan hücreler aynı sayıyı taşıyamaz.</p>
+              <h3><span class="en i">Knight Moves</span><span class="tr i">Satranç Atı</span></h3>
+              <p class="en">Two cells a chess knight apart (an L-jump) can never hold the same number. Select a cell to see pink L-paths to the knight’s cells; a repeat shows a red L.</p>
+              <p class="tr">Satrançtaki at gibi L çizerek ulaşılan iki hücrede aynı sayı olamaz. Bir hücre seçince atın gidebildiği hücrelere pembe L yolları çizilir; aynı sayı varsa aralarında kırmızı L yanar.</p>
               <p class="lab-tip"><span class="en i">First shows up at level 341</span><span class="tr i">İlk 341. bölümde karşına çıkar</span></p>
             </div>
           </div>
           <div class="lab-pane" role="tabpanel">
-            <div class="lab-art"><div class="mg" style="--c:4"><span><img src="img/s/logic_cell_given.webp" alt="" width="192" height="192" loading="lazy"></span><span><img src="img/s/logic_cell_given.webp" alt="" width="192" height="192" loading="lazy"></span><span><img src="img/s/logic_cell_hint.webp" alt="" width="192" height="192" loading="lazy"></span><span><img src="img/s/logic_cell_hint.webp" alt="" width="192" height="192" loading="lazy"></span><span><img src="img/s/logic_cell_given.webp" alt="" width="192" height="192" loading="lazy"></span><span><img src="img/s/logic_cell_same.webp" alt="" width="192" height="192" loading="lazy"></span><span><img src="img/s/logic_cell_hint.webp" alt="" width="192" height="192" loading="lazy"></span><span><img src="img/s/logic_cell_hint.webp" alt="" width="192" height="192" loading="lazy"></span><span><img src="img/s/logic_cell_same.webp" alt="" width="192" height="192" loading="lazy"></span><span><img src="img/s/logic_cell_same.webp" alt="" width="192" height="192" loading="lazy"></span><span><img src="img/s/logic_cell_selected.webp" alt="" width="192" height="192" loading="lazy"></span><span><img src="img/s/logic_cell_selected.webp" alt="" width="192" height="192" loading="lazy"></span><span><img src="img/s/logic_cell_same.webp" alt="" width="192" height="192" loading="lazy"></span><span><img src="img/s/logic_cell_selected.webp" alt="" width="192" height="192" loading="lazy"></span><span><img src="img/s/logic_cell_selected.webp" alt="" width="192" height="192" loading="lazy"></span><span><img src="img/s/logic_cell_selected.webp" alt="" width="192" height="192" loading="lazy"></span></div></div>
+            <div class="lab-art"><img src="img/s/tw_logic_jigsaw.webp" alt="" width="256" height="256" loading="lazy"></div>
             <div>
               <h3><span class="en i">Jigsaw Regions</span><span class="tr i">Şekilli Bölgeler</span></h3>
               <p class="en">The boxes are now irregular coloured regions. Every region also holds each number once.</p>
@@ -616,20 +623,20 @@ html[data-theme="dark"] .win{background:rgba(20,16,24,.78)}
             </div>
           </div>
           <div class="lab-pane" role="tabpanel">
-            <div class="lab-art"><img src="img/s/logic_cell_selected.webp" alt="" width="256" height="256" loading="lazy"></div>
+            <div class="lab-art"><img src="img/s/tw_logic_king.webp" alt="" width="256" height="256" loading="lazy"></div>
             <div>
-              <h3><span class="en i">King moves</span><span class="tr i">Kral</span></h3>
-              <p class="en">The eight cells around a cell, diagonals included, cannot hold the same number.</p>
-              <p class="tr">Bir hücrenin çevresindeki sekiz hücre, çaprazlar dahil, aynı sayıyı taşıyamaz.</p>
+              <h3><span class="en i">King Rule</span><span class="tr i">Kral Kuralı</span></h3>
+              <p class="en">The eight cells around any cell (diagonals too) can never repeat its number. Select a cell to see them glow pink.</p>
+              <p class="tr">Bir hücrenin çevresindeki sekiz hücrede (çaprazlar dahil) aynı sayı olamaz. Hücre seçince yasak hücreler pembe yanar.</p>
               <p class="lab-tip"><span class="en i">First shows up at level 421</span><span class="tr i">İlk 421. bölümde karşına çıkar</span></p>
             </div>
           </div>
           <div class="lab-pane" role="tabpanel">
-            <div class="lab-art"><img src="img/s/logic_clue_plate.webp" alt="" width="256" height="256" loading="lazy"></div>
+            <div class="lab-art"><img src="img/s/tw_logic_sandwich.webp" alt="" width="256" height="256" loading="lazy"></div>
             <div>
-              <h3><span class="en i">Sandwich</span><span class="tr i">Sandviç</span></h3>
-              <p class="en">The number on the edge is the sum of the cells between the 1 and the largest number in that row or column.</p>
-              <p class="tr">Kenardaki sayı, o satır ya da sütunda 1 ile en büyük sayı arasında kalan hücrelerin toplamıdır.</p>
+              <h3><span class="en i">Edge Sum</span><span class="tr i">Kenar Toplamı</span></h3>
+              <p class="en">The number on the edge is the sum of the first 3 cells from that edge (first 2 on 4×4). The orange line marks the counted cells; the plate turns green when it is right.</p>
+              <p class="tr">Kenardaki sayı, o kenardan başlayan ilk 3 hücrenin toplamıdır (4×4’te ilk 2). Turuncu çizgi sayılan hücreleri gösterir; doğru olunca levha yeşile döner.</p>
               <p class="lab-tip"><span class="en i">First shows up at level 461</span><span class="tr i">İlk 461. bölümde karşına çıkar</span></p>
             </div>
           </div>
@@ -656,8 +663,8 @@ html[data-theme="dark"] .win{background:rgba(20,16,24,.78)}
         <div class="sticker rv">
           <div class="row"><img src="img/s/ic_limit_time.webp" alt=""><img src="img/s/ic_limit_moves.webp" alt=""><img src="img/s/ui_boss_badge.webp" alt=""></div>
           <h4><span class="en i">Boss levels</span><span class="tr i">Patron bölümleri</span></h4>
-          <p class="en">Boss levels bring a clock and a move limit together, for the moments you want a real challenge.</p>
-          <p class="tr">Patron bölümleri süre ve hamle sınırını bir arada getirir; gerçek bir meydan okuma istediğin anlar için.</p>
+          <p class="en">Every tenth level is a boss. From level 30 on it comes with either a clock or a move limit, never both, for when you want a real challenge.</p>
+          <p class="tr">Her onuncu bölüm bir patron bölümü. 30. bölümden itibaren ya süre ya hamle sınırı olur, ikisi asla birlikte değil; gerçek bir meydan okuma istediğin anlar için.</p>
         </div>
         <div class="sticker rv">
           <div class="row starbtn" id="stars"><button type="button" class="on" aria-label="1"><img src="img/s/ui_star_full.webp" alt=""></button><button type="button" class="on" aria-label="2"><img src="img/s/ui_star_full.webp" alt=""></button><button type="button" aria-label="3"><img src="img/s/ui_star_full.webp" alt=""></button></div>
@@ -681,8 +688,8 @@ html[data-theme="dark"] .win{background:rgba(20,16,24,.78)}
     <div class="wrap"><div class="gal rv">
       <button type="button" data-full="img/shot-1.webp" aria-label="Home screen"><img src="img/shot-1.webp" alt="Home screen" width="540" height="960" loading="lazy"></button>
       <button type="button" data-full="img/shot-2.webp" aria-label="World map"><img src="img/shot-2.webp" alt="World map" width="540" height="960" loading="lazy"></button>
-      <button type="button" data-full="img/shot-3.webp" aria-label="A sudoku level"><img src="img/shot-3.webp" alt="A sudoku level" width="540" height="960" loading="lazy"></button>
-      <button type="button" data-full="img/shot-4.webp" aria-label="A bigger sudoku level"><img src="img/shot-4.webp" alt="A bigger sudoku level" width="540" height="960" loading="lazy"></button>
+      <button type="button" data-full="img/shot-3.webp" aria-label="Big Gap Line sudoku"><img src="img/shot-3.webp" alt="Big Gap Line sudoku" width="540" height="960" loading="lazy"></button>
+      <button type="button" data-full="img/shot-4.webp" aria-label="Edge Sum sudoku"><img src="img/shot-4.webp" alt="Edge Sum sudoku" width="540" height="960" loading="lazy"></button>
       <button type="button" data-full="img/shot-5.webp" aria-label="Level complete"><img src="img/shot-5.webp" alt="Level complete" width="540" height="960" loading="lazy"></button>
     </div></div>
   </section>
@@ -884,13 +891,17 @@ window.JX_PUZZLES=[{"key":"sudoku","n":4,"br":2,"bc":2,"diag":false,"givens":[1,
       card.appendChild(im); setTimeout(function(x){return function(){x.remove();};}(im),1500);
     }
   };
+  /* kazanma paneli gecikmeli açılır; bu arada başka bulmacaya geçilir ya da geri alınırsa açılmamalı */
+  var winT=0;
+  document.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('#b-undo,#b-reset')) clearTimeout(winT); },true);
   JX.picker=function(el,labels,cur,solved,onPick){
+    clearTimeout(winT);
     el.innerHTML='';
     labels.forEach(function(lb,i){ var b=document.createElement('button'); b.type='button'; b.className='pk'+(i===cur?' on':'')+(solved[i]?' done':'');
       b.innerHTML=lb; b.addEventListener('click',function(){ onPick(i); }); el.appendChild(b); });
   };
   JX.win=function(burstImgs){
-    var w=$('#win'); setTimeout(function(){ w.classList.add('on'); JX.burst($('#bcard'),burstImgs); },450);
+    var w=$('#win'); clearTimeout(winT); winT=setTimeout(function(){ w.classList.add('on'); JX.burst($('#bcard'),burstImgs); },450);
   };
   JX.sleep=function(ms){ return new Promise(function(r){ setTimeout(r,ms); }); };
   JX.reduce=reduce;

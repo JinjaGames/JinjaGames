@@ -4,8 +4,8 @@
   "en": "Blocked edges"
  },
  "twist.wall.desc": {
-  "tr": "Engelli kenardan ip geçmez; oraya ip çekmeye çalışırsan tahta sallanır.",
-  "en": "No thread can cross an edge with a barrier; if you try, the board shakes."
+  "tr": "Kırmızı kesikli çizgili, ortasında çit olan kenardan ip geçmez; oraya ip çekmeye çalışırsan tahta sallanır.",
+  "en": "No thread can cross an edge with a red dashed line and a fence; if you try, the board shakes."
  },
  "twist.stitch": {
   "tr": "Hazır dikiş",
@@ -20,8 +20,8 @@
   "en": "Knots"
  },
  "twist.knot.desc": {
-  "tr": "Altın halkalı noktadan ip mutlaka geçer.",
-  "en": "The thread must pass through a dot with a golden ring."
+  "tr": "Büyük beyaz inci olan noktadan ip mutlaka geçer. İp geçince inci pembe parlar.",
+  "en": "The thread must pass through the dot with a big white pearl. The pearl glows pink when it does."
  },
  "twist.hole": {
   "tr": "Delik",
@@ -239,13 +239,45 @@
   "tr": "Jöle Halka Şöleni",
   "en": "Jelly Loop Jubilee"
  },
- "twist.pearl": {
-  "tr": "İnci",
-  "en": "Pearls"
+ "twist.inside": {
+  "tr": "İç / dış",
+  "en": "Inside / outside"
  },
- "twist.pearl.desc": {
-  "tr": "Beyaz inciden ip düz geçer, siyah incide köşe döner. İnciler halkanın üstündedir.",
-  "en": "The thread goes straight through a white pearl and turns at a black one. Every pearl is on the loop."
+ "twist.inside.desc": {
+  "tr": "Yeşil halkanın ORTASINDA nokta olan hücre halkanın içinde, halkanın YANINDA nokta olan hücre dışında kalır. Halka kapanınca yanlış hücre kırmızı ünlemle, doğru hücre yeşil çerçeveyle gösterilir.",
+  "en": "A cell with a dot INSIDE a little ring stays inside the loop; a dot BESIDE the ring means outside. When the loop closes, wrong cells get a red ! and right ones a green frame."
+ },
+ "twist.sym": {
+  "tr": "Simetri",
+  "en": "Symmetry"
+ },
+ "twist.sym.desc": {
+  "tr": "Tahtanın yarısını çiz, gerisi kendiliğinden gelsin: çektiğin her ipin mor ikizi, ortadaki işaretin tam karşısında belirir. Birini silersen ikizi de silinir.",
+  "en": "Draw half, get the rest for free: every thread you draw makes its purple twin appear right across the centre mark. Erase one and its twin goes too."
+ },
+ "twist.rowcount": {
+  "tr": "Satır / sütun sayacı",
+  "en": "Row / column counter"
+ },
+ "twist.rowcount.desc": {
+  "tr": "Kenardaki rozet, soluk şeritle gösterilen nokta satırında (yatay) ya da sütununda (dikey) kaç ip olduğunu söyler. Tutunca rozet yeşile döner.",
+  "en": "The edge badge counts the threads lying along the highlighted row of dots (horizontal) or column of dots (vertical). It turns green when it matches."
+ },
+ "twist.length": {
+  "tr": "Uzunluk ipucu",
+  "en": "Loop length"
+ },
+ "twist.length.desc": {
+  "tr": "Sağ üstteki sayaç halkanın kaç kenar uzunluğunda olacağını söyler. Çizdikçe sayaç dolar; tam tutunca yeşile döner.",
+  "en": "The counter at the top right tells how many edges long the loop is. It fills as you draw and turns green when it matches."
+ },
+ "twist.color": {
+  "tr": "Renkli bölgeler",
+  "en": "Colour zones"
+ },
+ "twist.color.desc": {
+  "tr": "Aynı renkteki hücrelerin hepsi halkanın aynı yanındadır (hepsi içte ya da hepsi dışta). Pembe ile mavi ise karşı yanlardadır. Halka kapanınca yanlış yerde kalan hücre kırmızı ünlemle işaretlenir.",
+  "en": "Cells of the same colour are all on the same side of the loop (all inside or all outside). Pink and blue are on opposite sides. When the loop closes, a cell on the wrong side gets a red !."
  },
  "twist.fence": {
   "tr": "Çit",
@@ -336,20 +368,20 @@
   "en": "Both colors must reach this jelly. Connect both paths to it."
  },
  "twist.straight": {
-  "tr": "Düz jöle",
-  "en": "Straight jelly"
+  "tr": "Düz geçiş",
+  "en": "Straight dots"
  },
  "twist.straight.desc": {
-  "tr": "Yol bu kareden DÜZ geçmeli: sağdan sola ya da yukarıdan aşağıya.",
-  "en": "The path must go STRAIGHT through this square."
+  "tr": "Beyaz çizgili noktadan ip mutlaka geçer ve dümdüz gider. Bu noktada dönüş yapılamaz.",
+  "en": "The thread must pass through a white dot with a line and go straight. You cannot turn there."
  },
  "twist.turn": {
-  "tr": "Köşe jölesi",
-  "en": "Corner jelly"
+  "tr": "Dönüş noktası",
+  "en": "Turn dots"
  },
  "twist.turn.desc": {
-  "tr": "Yol bu karede DÖNMELİ. Düz geçemez.",
-  "en": "The path must TURN on this square. It cannot go straight."
+  "tr": "Koyu mor noktadan ip mutlaka geçer ve köşe yapıp döner (L). Bu noktadan düz geçilemez.",
+  "en": "The thread must pass through a dark purple dot and turn a corner there (L). You cannot go straight through it."
  },
  "twist.portal": {
   "tr": "Portal",
@@ -390,61 +422,5 @@
  "twist.snow.desc": {
   "tr": "Kar yığınına girince patenci durur.",
   "en": "The skater stops when it enters a snow pile."
- },
- "twist.shape": {
-  "tr": "Köşe ve düz",
-  "en": "Corners and straights"
- },
- "twist.shape.desc": {
-  "tr": "2 yazan hücrenin iki ipi ya köşe yapar ya da düz gider.",
-  "en": "A cell showing 2 has its two threads either forming a corner or running straight."
- },
- "twist.inside": {
-  "tr": "İç ve dış",
-  "en": "Inside and outside"
- },
- "twist.inside.desc": {
-  "tr": "Dolu daire halkanın içinde, boş daire dışında kalır.",
-  "en": "A filled circle sits inside the loop, an empty circle sits outside it."
- },
- "twist.diag": {
-  "tr": "Çapraz toplam",
-  "en": "Diagonal sums"
- },
- "twist.diag.desc": {
-  "tr": "Köşedeki sayı, iki çapraz komşu hücrenin ip toplamını gösterir.",
-  "en": "A corner number counts the threads touching the two diagonal neighbour cells."
- },
- "twist.region": {
-  "tr": "Üç hücreli bölge",
-  "en": "Region of three cells"
- },
- "twist.region.desc": {
-  "tr": "Sayı, üç hücrelik bir bölgeye değen ip toplamını söyler.",
-  "en": "A number counts the threads touching a region of three cells."
- },
- "twist.twin": {
-  "tr": "Eşit ikili",
-  "en": "Equal pair"
- },
- "twist.twin.desc": {
-  "tr": "= işaretli iki hücre aynı sayıda ip taşır.",
-  "en": "Two cells marked with an equals sign hold the same number of threads."
- },
- "twist.sym": {
-  "tr": "Yarım dönüş",
-  "en": "Half turn"
- },
- "twist.sym.desc": {
-  "tr": "Halka, merkez etrafında yarım tur simetriktir.",
-  "en": "The loop is symmetric under a half turn around the centre."
- },
- "twist.rowcount": {
-  "tr": "Satır sayacı",
-  "en": "Row count"
- },
- "twist.rowcount.desc": {
-  "tr": "Kenardaki sayı, o satır ya da sütundaki ip sayısıdır.",
-  "en": "A number on the edge counts the threads along that row or column."
  }
 }

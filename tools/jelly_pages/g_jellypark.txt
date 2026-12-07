@@ -10,6 +10,9 @@ html[data-theme="dark"] .hero-road{background:linear-gradient(180deg,#4A4560,#3E
 .pk-board{position:relative;aspect-ratio:1;border-radius:22px;overflow:hidden;background:var(--bg-soft);user-select:none;-webkit-user-select:none;touch-action:manipulation}
 .pk-tile{position:absolute;width:calc(100%/var(--n));height:calc(100%/var(--n));background:center/100% 100% no-repeat}
 .pk-cone{position:absolute;width:calc(100%/var(--n));height:calc(100%/var(--n));display:grid;place-items:center;pointer-events:none}
+.pk-cone{transition:transform .4s var(--ease),opacity .3s}
+.pk-cone.off{transform:scale(.2) translateY(-60%);opacity:0}
+.pk-cone b{position:absolute;right:6%;bottom:6%;min-width:40%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:#fff;color:#B8470A;font:800 clamp(11px,2.6vw,17px)/1 var(--f-body);box-shadow:0 1px 4px rgba(0,0,0,.35)}
 .pk-cone img{width:78%;filter:drop-shadow(0 6px 5px rgba(0,0,0,.25))}
 .pk-car{position:absolute;display:grid;place-items:center;border:0;padding:0;background:none;cursor:pointer;transition:transform .55s cubic-bezier(.5,0,.8,.4),opacity .3s .3s;-webkit-tap-highlight-color:transparent}
 .pk-car img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 5px rgba(0,0,0,.28));pointer-events:none}
@@ -49,11 +52,12 @@ html[data-theme="dark"] .hero-road{background:linear-gradient(180deg,#4A4560,#3E
           <span class="eyebrow"><span class="en i">Play it right here</span><span class="tr i">Tam burada oyna</span></span>
           <h2 class="en">Your turn. <span class="hl">Clear the lot.</span></h2>
           <h2 class="tr">Sıra sende. <span class="hl">Otoparkı boşalt.</span></h2>
-          <p class="lead2 en">Tap a car. If the road in front of it is clear, it honks and drives off the board. If something is in the way, it just bonks. Get every car out in as few taps as you can.</p>
-          <p class="lead2 tr">Bir arabaya dokun. Önündeki yol açıksa korna çalıp tahtadan çıkar; bir şey varsa yalnızca "bonk" der. Her arabayı en az dokunuşla dışarı çıkar.</p>
+          <p class="lead2 en">Tap a car and it drives as far as it can. If its road is clear, it honks and leaves the lot; if not, it stops behind whatever is in the way and stays there. Get every car out in as few moves as you can.</p>
+          <p class="lead2 tr">Bir arabaya dokun, gidebildiği kadar gitsin. Yolu açıksa korna çalıp otoparktan çıkar; değilse önündeki engelde durur ve orada kalır. Bütün arabaları en az hamleyle çıkar.</p>
           <div class="picker" id="picker"></div>
-          <div class="meter"><span><span class="en i">Cars left</span><span class="tr i">Kalan araba</span> <b id="m-left">0</b></span><span><span class="en i">Taps</span><span class="tr i">Dokunuş</span> <b id="m-taps">0</b></span><span><span class="en i">Best</span><span class="tr i">En iyi</span> <b id="m-par">0</b></span></div>
+          <div class="meter"><span><span class="en i">Cars left</span><span class="tr i">Kalan araba</span> <b id="m-left">0</b></span><span><span class="en i">Moves</span><span class="tr i">Hamle</span> <b id="m-taps">0</b></span><span><span class="en i">Best</span><span class="tr i">En iyi</span> <b id="m-par">0</b></span></div>
           <div class="actions">
+            <button class="btn g" id="b-undo" type="button"><span class="en i">Undo</span><span class="tr i">Geri al</span></button>
             <button class="btn g" id="b-reset" type="button"><span class="en i">Start over</span><span class="tr i">Baştan başla</span></button>
             <button class="btn g" id="b-hint" type="button"><span class="en i">Show a hint</span><span class="tr i">İpucu göster</span></button>
           </div>
@@ -68,78 +72,92 @@ html[data-theme="dark"] .hero-road{background:linear-gradient(180deg,#4A4560,#3E
 
 @@@ JS
 /* ============ Jelly Park: oynanabilir otopark ============
-   Kurallar oyunun kendi kodundan (park.dart): bir arabaya dokununca baktığı yönde yol AÇIKSA korna çalıp tahtadan çıkar,
-   değilse "bonk"; koniler sabit engeldir, otobüs 3 hücre uzunluğundadır, numaralı arabalar yalnız sırayla çıkar.
-   En az dokunuş = araba sayısı. */
+   Kurallar oyunun kendi kodundan (park.dart): dokunulan araba baktığı yönde gidebildiği kadar gider; yolu açıksa korna çalıp çıkar,
+   değilse durduğu yerde kalır, hiç gidemiyorsa "bonk". Koninin üstündeki sayı kadar araba çıkınca koni çekilir, otobüs 3 hücre
+   uzunluğundadır, numaralı arabalar sırayla hareket eder. "En iyi" sayısı bulmacanın en kısa çözümüdür. */
 (function(){
   'use strict';
   var JG=window.JG,$=JG.$,$$=JG.$$,JX=window.JX;
   var P=window.JX_PUZZLES; if(!P||!P.length) return;
   var board=$('#board'), COLORS=['red','blue','mint','orange','pink','teal','yellow','lilac'];
   var DIRS={u:[-1,0],d:[1,0],l:[0,-1],r:[0,1]}, ROT={u:0,r:90,d:180,l:270};
-  var cur=0, pz, n, alive, taps, nextNum, solved=P.map(function(){return false;}), els, won=false, busy=0;
+  /* st[i]: arabanın başlangıçtan beri ilerlediği hücre, -1 = çıktı */
+  var cur=0, pz, n, st, moves, hist, solved=P.map(function(){return false;}), els, coneEls, won=false;
   var NAMES=[['Easy lot','Kolay otopark'],['Cones','Koniler'],['Bus','Otobüs'],['Numbered','Numaralı']];
+  function picker(){ JX.picker($('#picker'),P.map(function(p,k){ return '<span class="en i">'+NAMES[k][0]+'</span><span class="tr i">'+NAMES[k][1]+'</span>'; }),cur,solved,load); }
 
   function load(i){
-    cur=i; pz=P[i]; n=pz.n; alive=pz.cars.map(function(){return true;}); taps=0; nextNum=1; won=false; busy=0;
-    $('#win').classList.remove('on'); JX.hint('','');
-    JX.picker($('#picker'),P.map(function(p,k){ return '<span class="en i">'+NAMES[k][0]+'</span><span class="tr i">'+NAMES[k][1]+'</span>'; }),cur,solved,load);
+    cur=i; pz=P[i]; n=pz.n; st=pz.cars.map(function(){return 0;}); moves=0; hist=[]; won=false;
+    $('#win').classList.remove('on'); JX.hint('',''); picker();
     board.innerHTML=''; board.style.setProperty('--n',n);
     for(var r=0;r<n;r++) for(var c=0;c<n;c++){ var t=document.createElement('i'); t.className='pk-tile'; t.style.cssText='left:'+(c/n*100)+'%;top:'+(r/n*100)+'%;background-image:url(img/s/park_tile_'+((r+c)%2?'b':'a')+'.webp)'; board.appendChild(t); }
-    pz.cones.forEach(function(q,k){ var d=document.createElement('div'); d.className='pk-cone'; d.style.cssText='left:'+(q[1]/n*100)+'%;top:'+(q[0]/n*100)+'%'; d.innerHTML='<img src="img/s/park_cone_'+(k%2)+'.webp" alt="">'; board.appendChild(d); });
+    coneEls=pz.cones.map(function(q,k){ var d=document.createElement('div'); d.className='pk-cone'; d.style.left=(q[1]/n*100)+'%'; d.style.top=(q[0]/n*100)+'%'; d.innerHTML='<img src="img/s/park_cone_'+(k%2)+'.webp" alt=""><b></b>'; board.appendChild(d); return d; });
     els=pz.cars.map(function(car,idx){
       var len=car.len, cx=0, cy=0; car.cells.forEach(function(q){ cy+=q[0]+.5; cx+=q[1]+.5; }); cx/=len; cy/=len;
       var b=document.createElement('button'); b.type='button'; b.className='pk-car'; b.setAttribute('aria-label','car '+(idx+1));
-      b.style.cssText='width:'+(100/n)+'%;height:'+(100/n*len)+'%;left:'+((cx-.5)/n*100)+'%;top:'+((cy-len/2)/n*100)+'%;transform:rotate('+ROT[car.dir]+'deg);--unrot:'+(-ROT[car.dir])+'deg';
+      b.style.cssText='width:'+(100/n)+'%;height:'+(100/n*len)+'%;left:'+((cx-.5)/n*100)+'%;top:'+((cy-len/2)/n*100)+'%;--unrot:'+(-ROT[car.dir])+'deg';
       b.innerHTML='<img src="img/s/park_car'+len+'_'+COLORS[car.color%8]+'.webp" alt="">'+(car.num?'<span class="num"><img src="img/s/park_num_badge.webp" alt=""><b>'+car.num+'</b></span>':'');
       b.addEventListener('click',function(){ tap(idx); }); board.appendChild(b); return b;
     });
     var ex=document.createElement('div'); ex.className='pk-exit'; board.appendChild(ex);
-    stats();
+    render();
   }
-  function stats(){ var left=alive.filter(Boolean).length; $('#m-left').textContent=left; $('#m-taps').textContent=taps; $('#m-par').textContent=pz.cars.length; }
-  function occ(skip){
-    var m={}; pz.cars.forEach(function(car,i){ if(alive[i]&&i!==skip) car.cells.forEach(function(q){ m[q[0]+','+q[1]]=i; }); });
-    pz.cones.forEach(function(q){ m[q[0]+','+q[1]]=-1; }); return m;
+  function exits(s){ return s.filter(function(x){ return x<0; }).length; }
+  function render(){
+    /* yüzdeler kutunun kendisine göre: genişlik 1 hücre, yükseklik len hücre */
+    pz.cars.forEach(function(car,i){
+      var d=DIRS[car.dir], k=st[i]<0?n+car.len:st[i], b=els[i];
+      b.style.transform='translate('+(d[1]*k*100)+'%,'+(d[0]*k*100/car.len)+'%) rotate('+ROT[car.dir]+'deg)';
+      b.style.opacity=st[i]<0?0:1; b.classList.toggle('go',st[i]<0); b.tabIndex=st[i]<0?-1:0;
+    });
+    var e=exits(st); pz.cones.forEach(function(q,k){ var left=q[2]-e; coneEls[k].classList.toggle('off',left<=0); if(left>0) coneEls[k].querySelector('b').textContent=left; });
+    $('#m-left').textContent=pz.cars.length-e; $('#m-taps').textContent=moves; $('#m-par').textContent=pz.par;
   }
-  function pathFree(i){
-    var car=pz.cars[i], d=DIRS[car.dir], m=occ(i), r=car.cells[0][0]+d[0], c=car.cells[0][1]+d[1], steps=0;
-    while(r>=0&&r<n&&c>=0&&c<n){ if(m[r+','+c]!==undefined) return -1; r+=d[0]; c+=d[1]; steps++; }
-    return steps;
+  function nextNum(s){ var m=99; pz.cars.forEach(function(c,i){ if(s[i]>=0&&c.num&&c.num<m) m=c.num; }); return m; }
+  /* oyunla aynı hamle: yeni durum ya da (kıpırdayamıyorsa) null */
+  function drive(s,i){
+    var car=pz.cars[i]; if(s[i]<0||(car.num&&car.num!==nextNum(s))) return null;
+    var occ={}, e=exits(s), d=DIRS[car.dir], step=0;
+    pz.cones.forEach(function(q){ if(q[2]>e) occ[q[0]+','+q[1]]=1; });
+    pz.cars.forEach(function(o,k){ if(k!==i&&s[k]>=0){ var v=DIRS[o.dir]; o.cells.forEach(function(q){ occ[(q[0]+v[0]*s[k])+','+(q[1]+v[1]*s[k])]=1; }); } });
+    var r=car.cells[0][0]+d[0]*s[i], c=car.cells[0][1]+d[1]*s[i], t=s.slice();
+    while(true){ r+=d[0]; c+=d[1]; if(r<0||r>=n||c<0||c>=n){ t[i]=-1; return t; } if(occ[r+','+c]){ if(!step) return null; t[i]=s[i]+step; return t; } step++; }
   }
+  /* en kısa çözümün ilk hamlesi; yoksa -1 */
+  function best(){
+    var seen={}, q=[[st,-1]], h=0; seen[st.join()]=1;
+    while(h<q.length&&q.length<60000){ var e=q[h++]; if(exits(e[0])===n_()) return e[1];
+      for(var i=0;i<pz.cars.length;i++){ var t=drive(e[0],i); if(!t||seen[t.join()]) continue; seen[t.join()]=1; q.push([t,e[1]<0?i:e[1]]); } }
+    return -1;
+  }
+  function n_(){ return pz.cars.length; }
   function tap(i){
-    if(won||!alive[i]||els[i].classList.contains('go')) return; taps++;
-    var car=pz.cars[i];
-    if(car.num && car.num!==nextNum){ bonk(i); JX.hint('Numbered cars leave in order: car '+nextNum+' goes first.','Numaralı arabalar sırayla çıkar: önce '+nextNum+' numaralı araba.'); stats(); return; }
-    var steps=pathFree(i);
-    if(steps<0){ bonk(i); JX.hint('Bonk! Something is in the way. Try another car.','Bonk! Önünde bir şey var. Başka bir arabayı dene.'); stats(); return; }
-    JX.hint('','');
-    alive[i]=false; if(car.num) nextNum++;
-    var d=DIRS[car.dir], dist=steps+car.len+1, b=els[i]; b.classList.add('go'); b.classList.remove('glow');
-    honk(car);
-    b.style.transform='translate('+(d[1]*dist*100)+'%,'+(d[0]*dist*100)+'%) rotate('+ROT[car.dir]+'deg)';
-    /* dönüş kesin: translate önce, rotate sonra; yüzde eksenler kutuya göre, bu yüzden dönüş sonrası yönü elle çözüyoruz */
-    var cellPx=board.getBoundingClientRect().width/n; b.style.transform='translate('+(d[1]*dist*cellPx)+'px,'+(d[0]*dist*cellPx)+'px) rotate('+ROT[car.dir]+'deg)';
-    b.style.opacity=0; setTimeout(function(){ b.style.display='none'; },900);
-    stats(); if(!alive.some(Boolean)) setTimeout(win,650);
+    if(won||st[i]<0) return;
+    var car=pz.cars[i], t=drive(st,i); els[i].classList.remove('glow');
+    if(!t){
+      bonk(i); if(car.num&&car.num!==nextNum(st)) JX.hint('Numbered cars go in order: car '+nextNum(st)+' is next.','Numaralı arabalar sırayla gider: sıra '+nextNum(st)+' numaralı arabada.');
+      else JX.hint('Bonk! Something is right in front of it. Try another car.','Bonk! Hemen önünde bir şey var. Başka bir arabayı dene.'); return;
+    }
+    JX.hint('',''); hist.push(st); st=t; moves++;
+    if(st[i]<0) honk(car,hist[hist.length-1][i]);
+    render();
+    if(exits(st)===n_()){ won=true; setTimeout(win,650); }
+    else if(!pz.cars.some(function(c,k){ return drive(st,k); })) JX.hint('Jammed! No car can move. Undo a move and try another order.','Sıkıştı! Hiçbir araba kıpırdayamıyor. Bir hamle geri al, başka bir sıra dene.');
   }
   function bonk(i){ var b=els[i]; b.classList.remove('bonk'); void b.offsetWidth; b.classList.add('bonk'); }
-  function honk(car){
-    var h=document.createElement('img'); h.src='img/s/park_honk_flash.webp'; h.className='pk-honk'; h.alt='';
-    h.style.left=((car.cells[0][1]-.1)/n*100)+'%'; h.style.top=((car.cells[0][0]-.1)/n*100)+'%'; board.appendChild(h); setTimeout(function(){ h.remove(); },650);
+  function honk(car,k){
+    var d=DIRS[car.dir], h=document.createElement('img'); h.src='img/s/park_honk_flash.webp'; h.className='pk-honk'; h.alt='';
+    h.style.left=((car.cells[0][1]+d[1]*k+.05)/n*100)+'%'; h.style.top=((car.cells[0][0]+d[0]*k+.05)/n*100)+'%'; board.appendChild(h); setTimeout(function(){ h.remove(); },650);
   }
-  function win(){
-    won=true; solved[cur]=true;
-    JX.picker($('#picker'),P.map(function(p,k){ return '<span class="en i">'+NAMES[k][0]+'</span><span class="tr i">'+NAMES[k][1]+'</span>'; }),cur,solved,load);
-    JX.win(['fx_star','fx_heart','park_honk_flash','park_num_badge']);
-  }
+  function win(){ if(!won) return; solved[cur]=true; picker(); JX.win(['fx_star','fx_heart','park_honk_flash','park_num_badge']); }
   $('#b-reset').addEventListener('click',function(){ load(cur); });
+  $('#b-undo').addEventListener('click',function(){ if(!hist.length) return; st=hist.pop(); moves--; won=false; $('#win').classList.remove('on'); JX.hint('',''); render(); });
   $('#b-next').addEventListener('click',function(){ load((cur+1)%P.length); });
   $('#b-hint').addEventListener('click',function(){
-    if(won) return;
-    for(var i=0;i<pz.cars.length;i++){ if(!alive[i]) continue; var car=pz.cars[i]; if(car.num&&car.num!==nextNum) continue; if(pathFree(i)>=0){
-      els.forEach(function(e){ e.classList.remove('glow'); }); els[i].classList.add('glow'); setTimeout(function(){ els[i].classList.remove('glow'); },2200);
-      JX.hint('This car has a clear road. Tap it!','Bu arabanın yolu açık. Dokun!'); return; } }
+    if(won) return; var i=best();
+    if(i<0){ JX.hint('No way out from here. Undo a move or start over.','Buradan çıkış yok. Geri al ya da baştan başla.'); return; }
+    els.forEach(function(e){ e.classList.remove('glow'); }); els[i].classList.add('glow'); setTimeout(function(){ els[i]&&els[i].classList.remove('glow'); },2200);
+    JX.hint('Try the glowing car.','Parlayan arabayı dene.');
   });
   load(0);
 })();

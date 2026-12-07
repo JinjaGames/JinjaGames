@@ -45,7 +45,7 @@ html[data-theme="dark"] .hero-ice{background:linear-gradient(180deg,transparent,
         <button class="fj" style="--x:-9%;--y:58%;--s:88px;--t:5.8s;--dl:-2s" data-d="18" aria-label="Seal"><img src="img/s/slide_seal_idle.webp" alt="" width="192" height="192"></button>
         <button class="fj" style="--x:90%;--y:50%;--s:92px;--t:5s;--dl:-.5s" data-d="26" aria-label="Penguin"><img src="img/s/slide_twin_idle.webp" alt="" width="192" height="192"></button>
         <button class="fj" style="--x:12%;--y:92%;--s:70px;--t:4.4s;--dl:-3s" data-d="12" aria-label="Key"><img src="img/s/slide_key.webp" alt="" width="192" height="192"></button>
-        <button class="fj" style="--x:72%;--y:93%;--s:78px;--t:5.4s;--dl:-1.6s" data-d="20" aria-label="Bumper"><img src="img/s/slide_bumper_idle.webp" alt="" width="192" height="192"></button>
+        <button class="fj" style="--x:72%;--y:93%;--s:78px;--t:5.4s;--dl:-1.6s" data-d="20" aria-label="Pressure plate"><img src="img/s/slide_plate.webp" alt="" width="192" height="192"></button>
         <i class="spark" style="--x:8%;--y:30%;--s:22px;--t:3.2s"></i><i class="spark" style="--x:92%;--y:24%;--s:16px;--t:2.7s;--dl:-1s"></i><i class="spark" style="--x:20%;--y:78%;--s:14px;--t:3.6s;--dl:-2s"></i><i class="spark" style="--x:80%;--y:80%;--s:20px;--t:3s;--dl:-.6s"></i>
 
 @@@ TRY
@@ -131,7 +131,7 @@ html[data-theme="dark"] .hero-ice{background:linear-gradient(180deg,transparent,
       pos=res.to; fishLeft=res.fl; res.got.forEach(function(k){ fishEls[k].classList.add('gone'); });
       if(pz.fish.length && fishLeft.every(function(x){return !x;})) exitEl.querySelector('img').src='img/s/slide_exit_open.webp';
       stats();
-      if(res.done){ won=true; solved[cur]=true; penEl.classList.add('dive'); setTimeout(function(){ JX.picker($('#picker'),P.map(function(p,k){ return '<span class="en i">'+NAMES[k][0]+'</span><span class="tr i">'+NAMES[k][1]+'</span>'; }),cur,solved,load); JX.win(['fx_star','fx_heart','fx_flake','fx_glint']); },450); }
+      if(res.done){ won=true; solved[cur]=true; penEl.classList.add('dive'); setTimeout(function(){ if(!won) return; JX.picker($('#picker'),P.map(function(p,k){ return '<span class="en i">'+NAMES[k][0]+'</span><span class="tr i">'+NAMES[k][1]+'</span>'; }),cur,solved,load); JX.win(['fx_star','fx_heart','fx_flake','fx_glint']); },450); }
       else img.src='img/s/slide_penguin_idle.webp';
       busy=false;
     },dur*1000+30);

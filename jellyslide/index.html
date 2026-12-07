@@ -306,8 +306,15 @@ html[data-theme="dark"] .win{background:rgba(20,16,24,.78)}
 .lab-card::before{content:"";position:absolute;width:380px;height:380px;left:-110px;top:-120px;border-radius:50%;background:radial-gradient(circle,rgba(var(--pop-rgb),.2),transparent 66%)}
 .lab-card>*{position:relative}
 .lab-tip{margin-top:18px;font-size:14px;font-weight:800;color:var(--ink-3)}
-.lab-art .art-row{display:flex;align-items:center;justify-content:center;gap:10px;height:190px}
-.lab-art .art-row img{width:44%;max-height:170px}
+/* mekanik tanıtımı: numaralı parçalar, yan yana arabalar, dönen kapı */
+.lab-art .art-row{display:flex;align-items:center;justify-content:center;gap:14px;width:100%;min-height:190px}
+.lab-art .art-row>img,.lab-art .art-row>span{flex:0 1 42%;min-width:0;max-width:130px}
+.lab-art .art-row>img,.lab-art .art-row>span img{width:100%;height:auto;object-fit:contain}
+.lab-art .art-row.cars>img,.lab-art .art-row.cars>span{flex-basis:27%;max-width:84px}
+.lab-art .art-row.nums>span{position:relative;display:block;flex-basis:30%}
+.lab-art .art-row.nums b{position:absolute;right:-4%;bottom:-2%;min-width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#7A3E00;font:800 18px/1 var(--f-body);box-shadow:0 3px 8px rgba(0,0,0,.28)}
+.lab-art .spin{position:relative;display:grid;place-items:center;width:200px;max-width:100%;aspect-ratio:1}
+.lab-art .spin img{grid-area:1/1;width:100%;height:auto}.lab-art .spin img+img{width:34%}
 
 /* SAKIN BASLA */
 .stickers{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
@@ -436,7 +443,7 @@ html[data-theme="dark"] .hero-ice{background:linear-gradient(180deg,transparent,
         <button class="fj" style="--x:-9%;--y:58%;--s:88px;--t:5.8s;--dl:-2s" data-d="18" aria-label="Seal"><img src="img/s/slide_seal_idle.webp" alt="" width="192" height="192"></button>
         <button class="fj" style="--x:90%;--y:50%;--s:92px;--t:5s;--dl:-.5s" data-d="26" aria-label="Penguin"><img src="img/s/slide_twin_idle.webp" alt="" width="192" height="192"></button>
         <button class="fj" style="--x:12%;--y:92%;--s:70px;--t:4.4s;--dl:-3s" data-d="12" aria-label="Key"><img src="img/s/slide_key.webp" alt="" width="192" height="192"></button>
-        <button class="fj" style="--x:72%;--y:93%;--s:78px;--t:5.4s;--dl:-1.6s" data-d="20" aria-label="Bumper"><img src="img/s/slide_bumper_idle.webp" alt="" width="192" height="192"></button>
+        <button class="fj" style="--x:72%;--y:93%;--s:78px;--t:5.4s;--dl:-1.6s" data-d="20" aria-label="Pressure plate"><img src="img/s/slide_plate.webp" alt="" width="192" height="192"></button>
         <i class="spark" style="--x:8%;--y:30%;--s:22px;--t:3.2s"></i><i class="spark" style="--x:92%;--y:24%;--s:16px;--t:2.7s;--dl:-1s"></i><i class="spark" style="--x:20%;--y:78%;--s:14px;--t:3.6s;--dl:-2s"></i><i class="spark" style="--x:80%;--y:80%;--s:20px;--t:3s;--dl:-.6s"></i>
       </div>
     </div>
@@ -497,13 +504,13 @@ html[data-theme="dark"] .hero-ice{background:linear-gradient(180deg,transparent,
           <button class="lab-tab" type="button" role="tab"><img src="img/s/slide_fish_0.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Fish</span><span class="tr i">Balık</span></span></button>
           <button class="lab-tab" type="button" role="tab"><img src="img/s/slide_crack_0.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Cracked ice</span><span class="tr i">Çatlak buz</span></span></button>
           <button class="lab-tab" type="button" role="tab"><img src="img/s/slide_warp_0.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Warp hole</span><span class="tr i">Işınlanma deliği</span></span></button>
-          <button class="lab-tab" type="button" role="tab"><img src="img/s/slide_bumper_idle.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Bumper</span><span class="tr i">Zıplatıcı</span></span></button>
-          <button class="lab-tab" type="button" role="tab"><img src="img/s/slide_arrow.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Arrow tile</span><span class="tr i">Ok karosu</span></span></button>
+          <button class="lab-tab" type="button" role="tab"><img src="img/s/slide_fish_1.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Fish in order</span><span class="tr i">Balık sırası</span></span></button>
+          <button class="lab-tab" type="button" role="tab"><img src="img/s/slide_plate.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Pressure plate</span><span class="tr i">Basınç plakası</span></span></button>
           <button class="lab-tab" type="button" role="tab"><img src="img/s/slide_twin_idle.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Twin penguin</span><span class="tr i">İkiz penguen</span></span></button>
           <button class="lab-tab" type="button" role="tab"><img src="img/s/slide_key.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Key and gate</span><span class="tr i">Anahtar ve kapı</span></span></button>
           <button class="lab-tab" type="button" role="tab"><img src="img/s/slide_seal_idle.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Seal</span><span class="tr i">Fok</span></span></button>
           <button class="lab-tab" type="button" role="tab"><img src="img/s/slide_btn_0.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Colour button</span><span class="tr i">Renkli düğme</span></span></button>
-          <button class="lab-tab" type="button" role="tab"><img src="img/s/slide_gate_closed.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Spinning gate</span><span class="tr i">Dönen kapı</span></span></button>
+          <button class="lab-tab" type="button" role="tab"><img src="img/s/slide_gate_hub.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Spinning gate</span><span class="tr i">Dönen kapı</span></span></button>
           <button class="lab-tab" type="button" role="tab"><img src="img/s/slide_snowball.webp" alt="" width="192" height="192" loading="lazy"><span><span class="en i">Snowball</span><span class="tr i">Kar topu</span></span></button>
         </div>
         <div class="lab-card lab-detail">
@@ -529,13 +536,13 @@ html[data-theme="dark"] .hero-ice{background:linear-gradient(180deg,transparent,
             <div class="lab-art"><img src="img/s/slide_crack_0.webp" alt="" width="256" height="256" loading="lazy"></div>
             <div>
               <h3><span class="en i">Cracked ice</span><span class="tr i">Çatlak buz</span></h3>
-              <p class="en">You can cross it once; then it breaks into a hole and blocks the way.</p>
-              <p class="tr">Üstünden bir kez kayabilirsin; sonra kırılıp su çukuru olur ve yol kapanır.</p>
+              <p class="en">You can cross it once; then it breaks into a hole. Slide into the hole and you fall in!</p>
+              <p class="tr">Üstünden bir kez kayabilirsin; sonra kırılıp delik olur. Deliğe kayarsan düşersin!</p>
               <p class="lab-tip"><span class="en i">First shows up at level 101</span><span class="tr i">İlk 101. bölümde karşına çıkar</span></p>
             </div>
           </div>
           <div class="lab-pane" role="tabpanel">
-            <div class="lab-art"><img src="img/s/slide_warp_0.webp" alt="" width="256" height="256" loading="lazy"></div>
+            <div class="lab-art"><span class="art-row"><img src="img/s/slide_warp_0.webp" alt="" width="192" height="192" loading="lazy"><img src="img/s/slide_warp_0.webp" alt="" width="192" height="192" loading="lazy"></span></div>
             <div>
               <h3><span class="en i">Warp hole</span><span class="tr i">Işınlanma deliği</span></h3>
               <p class="en">Slide into one hole and pop out of its twin, still sliding the same way.</p>
@@ -544,25 +551,25 @@ html[data-theme="dark"] .hero-ice{background:linear-gradient(180deg,transparent,
             </div>
           </div>
           <div class="lab-pane" role="tabpanel">
-            <div class="lab-art"><img src="img/s/slide_bumper_idle.webp" alt="" width="256" height="256" loading="lazy"></div>
+            <div class="lab-art"><span class="art-row nums"><span><img src="img/s/slide_fish_0.webp" alt="" width="192" height="192" loading="lazy"><b>1</b></span><span><img src="img/s/slide_fish_1.webp" alt="" width="192" height="192" loading="lazy"><b>2</b></span><span><img src="img/s/slide_fish_0.webp" alt="" width="192" height="192" loading="lazy"><b>3</b></span></span></div>
             <div>
-              <h3><span class="en i">Bumper</span><span class="tr i">Zıplatıcı</span></h3>
-              <p class="en">Hit a bumper and you bounce back the other way.</p>
-              <p class="tr">Zıplatıcıya çarpan penguen ters yöne fırlar.</p>
+              <h3><span class="en i">Fish in order</span><span class="tr i">Balık sırası</span></h3>
+              <p class="en">Collect the numbered fish in order: 1, 2, 3. You slide past a fish that isn’t next.</p>
+              <p class="tr">Numaralı balıkları 1, 2, 3 sırasıyla topla. Sırası gelmeyen balığın üstünden geçersin.</p>
               <p class="lab-tip"><span class="en i">First shows up at level 181</span><span class="tr i">İlk 181. bölümde karşına çıkar</span></p>
             </div>
           </div>
           <div class="lab-pane" role="tabpanel">
-            <div class="lab-art"><img src="img/s/slide_arrow.webp" alt="" width="256" height="256" loading="lazy"></div>
+            <div class="lab-art"><span class="art-row"><img src="img/s/slide_plate.webp" alt="" width="192" height="192" loading="lazy"><img src="img/s/slide_pwall_up.webp" alt="" width="192" height="192" loading="lazy"></span></div>
             <div>
-              <h3><span class="en i">Arrow tile</span><span class="tr i">Ok karosu</span></h3>
-              <p class="en">Slide onto an arrow tile and your direction turns to where it points.</p>
-              <p class="tr">Ok karosuna giren penguenin yönü okun gösterdiği yöne döner.</p>
+              <h3><span class="en i">Pressure plate</span><span class="tr i">Basınç plakası</span></h3>
+              <p class="en">While a penguin or snowball sits on the plate, the green ice walls go down. Leave the plate and they rise again.</p>
+              <p class="tr">Plakanın üstünde bir penguen ya da kar topu varken yeşil buz duvarları iner. Plakadan kalkınca duvarlar geri çıkar.</p>
               <p class="lab-tip"><span class="en i">First shows up at level 221</span><span class="tr i">İlk 221. bölümde karşına çıkar</span></p>
             </div>
           </div>
           <div class="lab-pane" role="tabpanel">
-            <div class="lab-art"><img src="img/s/slide_twin_idle.webp" alt="" width="256" height="256" loading="lazy"></div>
+            <div class="lab-art"><span class="art-row"><img src="img/s/slide_penguin_idle.webp" alt="" width="192" height="192" loading="lazy"><img src="img/s/slide_twin_idle.webp" alt="" width="192" height="192" loading="lazy"></span></div>
             <div>
               <h3><span class="en i">Twin penguin</span><span class="tr i">İkiz penguen</span></h3>
               <p class="en">Two penguins slide together. Both must reach their own exit.</p>
@@ -571,11 +578,11 @@ html[data-theme="dark"] .hero-ice{background:linear-gradient(180deg,transparent,
             </div>
           </div>
           <div class="lab-pane" role="tabpanel">
-            <div class="lab-art"><img src="img/s/slide_key.webp" alt="" width="256" height="256" loading="lazy"></div>
+            <div class="lab-art"><span class="art-row"><img src="img/s/slide_key.webp" alt="" width="192" height="192" loading="lazy"><img src="img/s/slide_gate_closed.webp" alt="" width="192" height="192" loading="lazy"></span></div>
             <div>
               <h3><span class="en i">Key and gate</span><span class="tr i">Anahtar ve kapı</span></h3>
-              <p class="en">Grab the key to open the gate. No key, no way through.</p>
-              <p class="tr">Anahtarı topla, kapı açılsın. Anahtarsız kapıdan geçilmez.</p>
+              <p class="en">The gate blocks the way. Grab the key first to open it, then reach the exit.</p>
+              <p class="tr">Kapı yolu kapatıyor. Önce anahtarı al, kapı açılsın, sonra çıkışa git.</p>
               <p class="lab-tip"><span class="en i">First shows up at level 301</span><span class="tr i">İlk 301. bölümde karşına çıkar</span></p>
             </div>
           </div>
@@ -589,7 +596,7 @@ html[data-theme="dark"] .hero-ice{background:linear-gradient(180deg,transparent,
             </div>
           </div>
           <div class="lab-pane" role="tabpanel">
-            <div class="lab-art"><img src="img/s/slide_btn_0.webp" alt="" width="256" height="256" loading="lazy"></div>
+            <div class="lab-art"><span class="art-row"><img src="img/s/slide_btn_0.webp" alt="" width="192" height="192" loading="lazy"><img src="img/s/slide_wall_up_0.webp" alt="" width="192" height="192" loading="lazy"></span></div>
             <div>
               <h3><span class="en i">Colour button</span><span class="tr i">Renkli düğme</span></h3>
               <p class="en">Slide over a button to raise or lower the ice walls of the same colour.</p>
@@ -598,7 +605,7 @@ html[data-theme="dark"] .hero-ice{background:linear-gradient(180deg,transparent,
             </div>
           </div>
           <div class="lab-pane" role="tabpanel">
-            <div class="lab-art"><img src="img/s/slide_gate_closed.webp" alt="" width="256" height="256" loading="lazy"></div>
+            <div class="lab-art"><span class="spin"><img src="img/s/slide_gate_bar.webp" alt="" width="192" height="192" loading="lazy"><img src="img/s/slide_gate_hub.webp" alt="" width="192" height="192" loading="lazy"></span></div>
             <div>
               <h3><span class="en i">Spinning gate</span><span class="tr i">Dönen kapı</span></h3>
               <p class="en">The gate turns 90° every move, blocking one direction at a time.</p>
@@ -638,8 +645,8 @@ html[data-theme="dark"] .hero-ice{background:linear-gradient(180deg,transparent,
         <div class="sticker rv">
           <div class="row"><img src="img/s/ic_limit_time.webp" alt=""><img src="img/s/ic_limit_moves.webp" alt=""><img src="img/s/ui_boss_badge.webp" alt=""></div>
           <h4><span class="en i">Boss levels</span><span class="tr i">Patron bölümleri</span></h4>
-          <p class="en">Boss levels bring a clock and a move limit together, for the moments you want a real challenge.</p>
-          <p class="tr">Patron bölümleri süre ve hamle sınırını bir arada getirir; gerçek bir meydan okuma istediğin anlar için.</p>
+          <p class="en">Every tenth level is a boss. From level 30 on it comes with either a clock or a move limit, never both, for when you want a real challenge.</p>
+          <p class="tr">Her onuncu bölüm bir patron bölümü. 30. bölümden itibaren ya süre ya hamle sınırı olur, ikisi asla birlikte değil; gerçek bir meydan okuma istediğin anlar için.</p>
         </div>
         <div class="sticker rv">
           <div class="row starbtn" id="stars"><button type="button" class="on" aria-label="1"><img src="img/s/ui_star_full.webp" alt=""></button><button type="button" class="on" aria-label="2"><img src="img/s/ui_star_full.webp" alt=""></button><button type="button" aria-label="3"><img src="img/s/ui_star_full.webp" alt=""></button></div>
@@ -655,17 +662,17 @@ html[data-theme="dark"] .hero-ice{background:linear-gradient(180deg,transparent,
   <section class="blk gwrap" style="padding-top:30px">
     <div class="wrap">
       <div class="head rv">
-        <span class="eyebrow"><span class="en i">Scenes</span><span class="tr i">Sahneler</span></span>
+        <span class="eyebrow"><span class="en i">From the game</span><span class="tr i">Oyundan</span></span>
         <h2 class="en">Soft, glossy and <span class="hl">a little bit squishy.</span></h2>
         <h2 class="tr">Yumuşak, parlak ve <span class="hl">biraz da jöle gibi.</span></h2>
       </div>
     </div>
     <div class="wrap"><div class="gal rv">
-      <button type="button" data-full="img/shot-1.webp" aria-label="Rocks and an exit hole"><img src="img/shot-1.webp" alt="Rocks and an exit hole" width="540" height="960" loading="lazy"></button>
-      <button type="button" data-full="img/shot-2.webp" aria-label="Snow piles and fish"><img src="img/shot-2.webp" alt="Snow piles and fish" width="540" height="960" loading="lazy"></button>
-      <button type="button" data-full="img/shot-3.webp" aria-label="Warp holes"><img src="img/shot-3.webp" alt="Warp holes" width="540" height="960" loading="lazy"></button>
-      <button type="button" data-full="img/shot-4.webp" aria-label="A seal, an arrow tile and a bumper"><img src="img/shot-4.webp" alt="A seal, an arrow tile and a bumper" width="540" height="960" loading="lazy"></button>
-      <button type="button" data-full="img/shot-5.webp" aria-label="A key, a gate, a button and a twin penguin"><img src="img/shot-5.webp" alt="A key, a gate, a button and a twin penguin" width="540" height="960" loading="lazy"></button>
+      <button type="button" data-full="img/shot-1.webp" aria-label="Home screen"><img src="img/shot-1.webp" alt="Home screen" width="540" height="960" loading="lazy"></button>
+      <button type="button" data-full="img/shot-2.webp" aria-label="World map"><img src="img/shot-2.webp" alt="World map" width="540" height="960" loading="lazy"></button>
+      <button type="button" data-full="img/shot-3.webp" aria-label="Pressure plates and ice walls"><img src="img/shot-3.webp" alt="Pressure plates and ice walls" width="540" height="960" loading="lazy"></button>
+      <button type="button" data-full="img/shot-4.webp" aria-label="Colour buttons and ice walls"><img src="img/shot-4.webp" alt="Colour buttons and ice walls" width="540" height="960" loading="lazy"></button>
+      <button type="button" data-full="img/shot-5.webp" aria-label="Level complete"><img src="img/shot-5.webp" alt="Level complete" width="540" height="960" loading="lazy"></button>
     </div></div>
   </section>
 
@@ -866,13 +873,17 @@ window.JX_PUZZLES=[{"n":5,"rocks":[[0,0],[1,2],[1,3],[2,4],[3,4],[4,2]],"snow":[
       card.appendChild(im); setTimeout(function(x){return function(){x.remove();};}(im),1500);
     }
   };
+  /* kazanma paneli gecikmeli açılır; bu arada başka bulmacaya geçilir ya da geri alınırsa açılmamalı */
+  var winT=0;
+  document.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('#b-undo,#b-reset')) clearTimeout(winT); },true);
   JX.picker=function(el,labels,cur,solved,onPick){
+    clearTimeout(winT);
     el.innerHTML='';
     labels.forEach(function(lb,i){ var b=document.createElement('button'); b.type='button'; b.className='pk'+(i===cur?' on':'')+(solved[i]?' done':'');
       b.innerHTML=lb; b.addEventListener('click',function(){ onPick(i); }); el.appendChild(b); });
   };
   JX.win=function(burstImgs){
-    var w=$('#win'); setTimeout(function(){ w.classList.add('on'); JX.burst($('#bcard'),burstImgs); },450);
+    var w=$('#win'); clearTimeout(winT); winT=setTimeout(function(){ w.classList.add('on'); JX.burst($('#bcard'),burstImgs); },450);
   };
   JX.sleep=function(ms){ return new Promise(function(r){ setTimeout(r,ms); }); };
   JX.reduce=reduce;
@@ -939,7 +950,7 @@ window.JX_PUZZLES=[{"n":5,"rocks":[[0,0],[1,2],[1,3],[2,4],[3,4],[4,2]],"snow":[
       pos=res.to; fishLeft=res.fl; res.got.forEach(function(k){ fishEls[k].classList.add('gone'); });
       if(pz.fish.length && fishLeft.every(function(x){return !x;})) exitEl.querySelector('img').src='img/s/slide_exit_open.webp';
       stats();
-      if(res.done){ won=true; solved[cur]=true; penEl.classList.add('dive'); setTimeout(function(){ JX.picker($('#picker'),P.map(function(p,k){ return '<span class="en i">'+NAMES[k][0]+'</span><span class="tr i">'+NAMES[k][1]+'</span>'; }),cur,solved,load); JX.win(['fx_star','fx_heart','fx_flake','fx_glint']); },450); }
+      if(res.done){ won=true; solved[cur]=true; penEl.classList.add('dive'); setTimeout(function(){ if(!won) return; JX.picker($('#picker'),P.map(function(p,k){ return '<span class="en i">'+NAMES[k][0]+'</span><span class="tr i">'+NAMES[k][1]+'</span>'; }),cur,solved,load); JX.win(['fx_star','fx_heart','fx_flake','fx_glint']); },450); }
       else img.src='img/s/slide_penguin_idle.webp';
       busy=false;
     },dur*1000+30);

@@ -364,8 +364,8 @@
   "en": "Odd & Even"
  },
  "twist.parity.desc": {
-  "tr": "Kare işaretli hücre TEK, daire işaretli hücre ÇİFT sayı olur.",
-  "en": "A square cell holds an ODD number, a circle cell holds an EVEN number."
+  "tr": "Köşesinde TEK noktalı kare rozet olan hücre TEK sayı (1, 3, 5…), İKİ noktalı yuvarlak rozet olan hücre ÇİFT sayı (2, 4, 6…) olur. Yanlış sayı girersen rozet kırmızı yanar.",
+  "en": "A cell with a square badge and ONE dot holds an ODD number (1, 3, 5…); a round badge with TWO dots means an EVEN number (2, 4, 6…). A wrong number turns the badge red."
  },
  "twist.diag": {
   "tr": "Çapraz Sudoku",
@@ -392,59 +392,59 @@
   "en": "The boxes are now irregular coloured regions. Every region also holds each number once."
  },
  "twist.next": {
-  "tr": "Sıralı komşu",
-  "en": "Consecutive pair"
+  "tr": "Sıralı Komşu",
+  "en": "Consecutive Dots"
  },
  "twist.next.desc": {
-  "tr": "İki hücre arasındaki beyaz nokta, sayıların tam olarak bir farklı olduğunu gösterir.",
-  "en": "A white dot between two cells means their numbers differ by exactly one."
+  "tr": "İki hücre arasındaki beyaz nokta, bu iki sayının ardışık olduğunu (farkın 1 olduğunu) söyler. Nokta yoksa ardışık olmak zorunda değil.",
+  "en": "A white dot between two cells means their numbers are consecutive (they differ by 1). No dot: no such promise."
  },
  "twist.thermo": {
   "tr": "Termometre",
-  "en": "Thermometer"
+  "en": "Thermometers"
  },
  "twist.thermo.desc": {
-  "tr": "Termometrede sayılar balondan uca doğru kesin olarak artar.",
-  "en": "Numbers on a thermometer rise steadily from the bulb toward the tip."
+  "tr": "Termometrede sayılar balondan uca doğru büyür: her hücre bir öncekinden büyüktür.",
+  "en": "Numbers on a thermometer grow from the bulb to the tip: each cell is bigger than the one before."
  },
  "twist.nocons": {
-  "tr": "Ardışık yok",
-  "en": "No consecutive"
+  "tr": "Ardışık Yok",
+  "en": "No Neighbours in a Row"
  },
  "twist.nocons.desc": {
-  "tr": "Yan yana ya da alt alta duran hücreler ardışık sayı olamaz.",
-  "en": "Cells side by side or stacked on top of each other cannot hold consecutive numbers."
+  "tr": "Yan yana ya da alt alta iki hücrede ardışık sayılar (örneğin 3 ve 4) bulunamaz. Böyle iki sayı yazarsan aralarında kırmızı ±1 işareti çıkar.",
+  "en": "Two cells side by side or one above the other can never hold consecutive numbers (like 3 and 4). If they do, a red ±1 mark appears between them."
  },
- "twist.window": {
-  "tr": "Pencereler",
-  "en": "Windows"
+ "twist.whisper": {
+  "tr": "Büyük Fark Çizgisi",
+  "en": "Big Gap Line"
  },
- "twist.window.desc": {
-  "tr": "Dört ek 3x3 pencerenin her biri de her sayıyı bir kez içerir.",
-  "en": "Four extra 3x3 windows must each also hold every number exactly once."
+ "twist.whisper.desc": {
+  "tr": "Yeşil çizgi üzerinde yan yana iki sayının farkı en az 5 olur (6×6’da 3, 4×4’te 2). Örneğin 2’nin yanına 7, 8 ya da 9 gelir. Fark yetmezse çizgi kırmızı yanar.",
+  "en": "On a green line, two neighbouring numbers differ by at least 5 (3 on 6×6, 2 on 4×4). Next to a 2 you can put 7, 8 or 9. If the gap is too small, the line turns red."
  },
  "twist.knight": {
-  "tr": "Satranç atı",
-  "en": "Knight moves"
+  "tr": "Satranç Atı",
+  "en": "Knight Moves"
  },
  "twist.knight.desc": {
-  "tr": "Satranç atı hamlesiyle ulaşılan hücreler aynı sayıyı taşıyamaz.",
-  "en": "Cells that are one knight move apart cannot hold the same number."
+  "tr": "Satrançtaki at gibi L çizerek ulaşılan iki hücrede aynı sayı olamaz. Bir hücre seçince atın gidebildiği hücrelere pembe L yolları çizilir; aynı sayı varsa aralarında kırmızı L yanar.",
+  "en": "Two cells a chess knight apart (an L-jump) can never hold the same number. Select a cell to see pink L-paths to the knight’s cells; a repeat shows a red L."
  },
  "twist.king": {
-  "tr": "Kral",
-  "en": "King moves"
+  "tr": "Kral Kuralı",
+  "en": "King Rule"
  },
  "twist.king.desc": {
-  "tr": "Bir hücrenin çevresindeki sekiz hücre, çaprazlar dahil, aynı sayıyı taşıyamaz.",
-  "en": "The eight cells around a cell, diagonals included, cannot hold the same number."
+  "tr": "Bir hücrenin çevresindeki sekiz hücrede (çaprazlar dahil) aynı sayı olamaz. Hücre seçince yasak hücreler pembe yanar.",
+  "en": "The eight cells around any cell (diagonals too) can never repeat its number. Select a cell to see them glow pink."
  },
  "twist.sandwich": {
-  "tr": "Sandviç",
-  "en": "Sandwich"
+  "tr": "Kenar Toplamı",
+  "en": "Edge Sum"
  },
  "twist.sandwich.desc": {
-  "tr": "Kenardaki sayı, o satır ya da sütunda 1 ile en büyük sayı arasında kalan hücrelerin toplamıdır.",
-  "en": "The number on the edge is the sum of the cells between the 1 and the largest number in that row or column."
+  "tr": "Kenardaki sayı, o kenardan başlayan ilk 3 hücrenin toplamıdır (4×4’te ilk 2). Turuncu çizgi sayılan hücreleri gösterir; doğru olunca levha yeşile döner.",
+  "en": "The number on the edge is the sum of the first 3 cells from that edge (first 2 on 4×4). The orange line marks the counted cells; the plate turns green when it is right."
  }
 }

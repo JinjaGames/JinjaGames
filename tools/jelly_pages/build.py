@@ -13,8 +13,11 @@ import random
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 
-# Google Play sayfaları (8 oyunun hepsi yayında). App Store sürümleri gelince sayfadaki son bölüme ikinci düğme eklenir.
+# Google Play sayfaları. Pipes'ın ilk incelemesi sürüyor (7 Aralık 2026, mağaza sayfası 404): yayına girince SOON boşaltılır. App Store sürümleri gelince sayfadaki son bölüme ikinci düğme eklenir.
 PLAY_URL = {s: 'https://play.google.com/store/apps/details?id=com.jinjagames.' + s for s in ('jellytrails', 'jellypipes')}
+SOON = ('jellypipes',)
+for _s in SOON:
+    PLAY_URL[_s] = ''
 
 GAMES = {
     'jellytrails': {
@@ -24,7 +27,7 @@ GAMES = {
         'og_title': 'Jelly Trails: Renk Yolu | JinjaGames',
         'og_desc': 'Şirin jöleleri aynı renkle bağla, tüm kareleri doldur. 500 bölüm, 50 dünya. Android için ücretsiz bulmaca.',
         'ld_desc': 'A cozy flow puzzle: drag a finger between two matching jellies, link every pair and fill every square. 500 handcrafted levels in 50 worlds.',
-        'shots_alt': ['Home screen', 'World map', 'A level in progress', 'A new twist arrives', 'Level complete'],
+        'shots_alt': ['Home screen', 'World map', 'Stones on the board', 'A two-colour jelly', 'Level complete'],
         'lab': [('twist.stones', 'flow_stone', 21, None), ('twist.dual', 'flow_node_0_idle', 61, 'dual'), ('twist.straight', 'flow_tile_straight', 101, None),
                 ('twist.turn', 'flow_tile_turn', 141, None), ('twist.rooms', 'flow_portal_0', 181, 'room'), ('twist.gates', 'flow_gate_0', 221, None),
                 ('twist.hub', 'flow_quad_idle', 261, None), ('twist.doors', 'flow_door_closed', 301, 'door'), ('twist.bridges', 'flow_bridge', 341, None), ('twist.fence', 'flow_fence', 381, None),
@@ -46,6 +49,9 @@ GAMES = {
                 ('twist.dual', 'pipe_flower_open_dual', 261, None), ('twist.worn', 'pipe_worn_3', 301, None), ('twist.pump', 'pipe_pump_active', 341, None),
                 ('twist.cactus', 'pipe_cactus', 381, None), ('twist.swap', 'pipe_swap_badge', 421, None), ('twist.wheel', 'pipe_wheel', 461, None)],
         'cta_h': ('Now on Google Play.', 'Artık Google Play\'de.'),
+        'soon_h': ('Coming soon to Google Play.', "Yakında Google Play'de."),
+        'soon_p': ('Jelly Pipes is finished and in review at Google Play. It will be free to play, and an App Store version is on the way. Have an idea for a new pipe? Write to us.',
+                   'Jelly Pipes hazır ve Google Play incelemesinde. Ücretsiz olacak; App Store sürümü de yolda. Yeni bir boru için fikrin varsa bize yaz.'),
         'cta_p': ('Jelly Pipes is out now on Google Play and free to play. An App Store version is on the way. Have an idea for a new pipe? Write to us.',
                   'Jelly Pipes artık Google Play\'de ve ücretsiz; App Store sürümü de yolda. Yeni bir boru için fikrin varsa bize yaz.'),
     },
@@ -227,10 +233,13 @@ def build(slug, g):
     puzzles = '[]'
     if slug == 'jellytrails':
         puzzles = open(os.path.join(HERE, 'puzzles_trails.json'), encoding='utf8').read()
+    cta_h, cta_p = g['cta_h'], g['cta_p']
+    if not play:
+        cta_h, cta_p = g['soon_h'], g['soon_p']
     tags = {
         'slug': slug, 'name': g['name'], 'name_q': g['name'].replace(' ', '%20'), 'title': g['title'], 'desc': g['desc'], 'og_title': g['og_title'],
         'og_desc': g['og_desc'], 'bg': g['bg'], 'd_bg': g['d_bg'], 'ld': ld,
-        'play': PLAY_URL[slug], 'cta_h_en': g['cta_h'][0], 'cta_h_tr': g['cta_h'][1], 'cta_p_en': g['cta_p'][0], 'cta_p_tr': g['cta_p'][1],
+        'play': PLAY_URL[slug], 'cta_h_en': cta_h[0], 'cta_h_tr': cta_h[1], 'cta_p_en': cta_p[0], 'cta_p_tr': cta_p[1],
     }
     html = read(g['tpl'])
     html = html.replace('@@HEAD@@', HEAD).replace('@@NAV@@', NAV).replace('@@FOOT@@', FOOT).replace('@@PRIVACY@@', PRIVACY).replace('@@CTA@@', CTA)
