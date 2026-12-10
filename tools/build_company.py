@@ -257,7 +257,7 @@ pub = hero("publishers", "For publishers", "Yayıncılar için",
 pub += f'''
 <section class="csec"><span class="label">{t("What we bring", "Neler getiriyoruz")}</span>
   <div class="cgrid">
-    <div class="ccard">{h("h3", "Shipping experience", "Yayın deneyimi")}{p("A live Early Access game on Steam and seven released mobile games on Google Play, with an eighth in review.", "Steam'de Erken Erişim'de bir oyun ve Google Play'de yayında yedi, incelemede bir mobil oyun.")}</div>
+    <div class="ccard">{h("h3", "Shipping experience", "Yayın deneyimi")}{p("A live Early Access game on Steam and eight released mobile games on Google Play.", "Steam'de Erken Erişim'de bir oyun ve Google Play'de yayında sekiz mobil oyun.")}</div>
     <div class="ccard">{h("h3", "Localization from day one", "Baştan yerelleştirme")}{p("Cyber Academy ships in 25 languages; our pipeline is built for it.", "Cyber Academy 25 dilde; geliştirme sürecimiz buna göre kurulu.")}</div>
     <div class="ccard">{h("h3", "Distinct ideas", "Özgün fikirler")}{p("Games built around real skills and puzzles: cyber security, detective work, logic.", "Gerçek beceriler ve bulmacalar etrafında kurulan oyunlar: siber güvenlik, dedektiflik, mantık.")}</div>
     <div class="ccard">{h("h3", "Fast iteration", "Hızlı geliştirme")}{p("A lean team means short feedback loops and quick builds.", "Küçük ekip, kısa geri bildirim döngüsü ve hızlı sürümler demek.")}</div>
@@ -297,7 +297,7 @@ rm += f'''
   <div class="rm">
     {row("Cyber Academy", "PC · Steam", "PC · Steam", "ea", "Early Access", "Erken Erişim", [("Regular content and balance updates during Early Access", "Erken Erişim boyunca düzenli içerik ve denge güncellemeleri"), ("More missions in the Dark Net", "Karanlık Ağ'da daha fazla görev"), ("Full release after Early Access feedback", "Erken Erişim geri bildirimleriyle tam sürüm")])}
     {row("Locard", "PC · Steam · 1–4", "PC · Steam · 1–4", "dev", "In development", "Geliştiriliyor", [("Early Access planned for 2027 Q1", "Erken Erişim 2027 Q1 için planlanıyor"), ("Steam wishlist open now", "Steam istek listesi şimdiden açık")])}
-    {row(t("Jelly games", "Jelly oyunları"), "Android", "Android", "live", "Released", "Yayında", [("Seven of eight games live on Google Play, Jelly Pipes in review; 500 levels each", "Sekiz oyunun yedisi Google Play'de, Jelly Pipes incelemede; her birinde 500 bölüm"), ("Fixes and quality updates based on player feedback", "Oyuncu geri bildirimine göre düzeltmeler ve iyileştirmeler")])}
+    {row(t("Jelly games", "Jelly oyunları"), "Android", "Android", "live", "Released", "Yayında", [("All eight games live on Google Play; 500 levels each", "Sekiz oyunun hepsi Google Play'de; her birinde 500 bölüm"), ("Fixes and quality updates based on player feedback", "Oyuncu geri bildirimine göre düzeltmeler ve iyileştirmeler")])}
     {row("DayPot", "Android · kitchen helper", "Android · mutfak yardımcısı", "dev", "In development", "Yapımda", [("250+ recipes, offline, no account and no ads", "250+ tarif, internetsiz, hesapsız ve reklamsız"), ("Release on Google Play", "Google Play'de yayın")])}
   </div>
 </section>

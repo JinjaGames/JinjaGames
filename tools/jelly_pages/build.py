@@ -13,9 +13,9 @@ import random
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 
-# Google Play sayfaları. Pipes'ın ilk incelemesi sürüyor (7 Aralık 2026, mağaza sayfası 404): yayına girince SOON boşaltılır. App Store sürümleri gelince sayfadaki son bölüme ikinci düğme eklenir.
+# Google Play sayfaları. Hepsi yayında (Pipes 11 Aralık 2026); yeni bir oyun incelemedeyse slug'ı SOON'a yazılır. App Store sürümleri gelince sayfadaki son bölüme ikinci düğme eklenir.
 PLAY_URL = {s: 'https://play.google.com/store/apps/details?id=com.jinjagames.' + s for s in ('jellytrails', 'jellypipes')}
-SOON = ('jellypipes',)
+SOON = ()
 for _s in SOON:
     PLAY_URL[_s] = ''
 
