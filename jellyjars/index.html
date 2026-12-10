@@ -9,8 +9,8 @@ if ((location.protocol === 'https:' || location.protocol === 'http:') && locatio
 }
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Jelly Jars: Sort Puzzle | Cozy Jelly Sorting Game for Android | JinjaGames</title>
-<meta name="description" content="Jelly Jars is a relaxing sorting puzzle for Android. Pour glossy jelly layers between glass jars until every jar is one colour. 500 handcrafted levels across 50 sweet worlds. Free, in six languages." />
+<title>Jelly Jars: Sort Puzzle | Cozy Jelly Sorting Game for Android & iOS | JinjaGames</title>
+<meta name="description" content="Jelly Jars is a relaxing sorting puzzle for Android and iOS. Pour glossy jelly layers between glass jars until every jar is one colour. 500 handcrafted levels across 50 sweet worlds. Free, in six languages." />
 <meta name="robots" content="index,follow" />
 <link rel="canonical" href="https://jinjagames.com/jellyjars/" />
 <meta name="theme-color" content="#FFF8EE" media="(prefers-color-scheme: light)" />
@@ -18,7 +18,7 @@ if ((location.protocol === 'https:' || location.protocol === 'http:') && locatio
 <link rel="icon" type="image/png" href="img/icon.png" />
 <link rel="apple-touch-icon" href="img/icon.png" />
 <meta property="og:title" content="Jelly Jars: Jöle Sıralama | JinjaGames" />
-<meta property="og:description" content="Jöle katmanlarını kavanozlar arasında dök, her kavanoz tek renk olsun. 500 bölüm, 50 dünya. Android için ücretsiz bulmaca." />
+<meta property="og:description" content="Jöle katmanlarını kavanozlar arasında dök, her kavanoz tek renk olsun. 500 bölüm, 50 dünya. Android ve iOS için ücretsiz bulmaca." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://jinjagames.com/jellyjars/" />
 <meta property="og:image" content="https://jinjagames.com/jellyjars/img/og.jpg" />
@@ -27,7 +27,7 @@ if ((location.protocol === 'https:' || location.protocol === 'http:') && locatio
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/nunito-latin-400.woff2" crossorigin />
 <link rel="stylesheet" href="../assets/fonts.css?v=20261012d" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"MobileApplication","name":"Jelly Jars","url":"https://jinjagames.com/jellyjars/","image":"https://jinjagames.com/jellyjars/img/og.jpg","description":"A relaxing sorting puzzle: pour glossy jelly layers between glass jars until every jar holds a single colour. 500 handcrafted levels in 50 worlds.","applicationCategory":"GameApplication","genre":"Puzzle","operatingSystem":"Android","inLanguage":["en","tr","de","es","pt","fr"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"JinjaGames"},"publisher":{"@type":"Organization","name":"JinjaGames","url":"https://jinjagames.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"JinjaGames","item":"https://jinjagames.com/"},{"@type":"ListItem","position":2,"name":"Games","item":"https://jinjagames.com/games/"},{"@type":"ListItem","position":3,"name":"Jelly Jars","item":"https://jinjagames.com/jellyjars/"}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"MobileApplication","name":"Jelly Jars","url":"https://jinjagames.com/jellyjars/","image":"https://jinjagames.com/jellyjars/img/og.jpg","description":"A relaxing sorting puzzle: pour glossy jelly layers between glass jars until every jar holds a single colour. 500 handcrafted levels in 50 worlds.","applicationCategory":"GameApplication","genre":"Puzzle","operatingSystem":"Android, iOS","inLanguage":["en","tr","de","es","pt","fr"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"JinjaGames"},"publisher":{"@type":"Organization","name":"JinjaGames","url":"https://jinjagames.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"JinjaGames","item":"https://jinjagames.com/"},{"@type":"ListItem","position":2,"name":"Games","item":"https://jinjagames.com/games/"},{"@type":"ListItem","position":3,"name":"Jelly Jars","item":"https://jinjagames.com/jellyjars/"}]}]}
 </script>
 <script>
 /* Tema + dil, ana siteyle AYNI anahtarlardan okunur → sayfalar arası tutarlı. */
@@ -391,6 +391,7 @@ html[data-theme="dark"] .win{background:rgba(20,16,24,.78)}
   .win{border-radius:28px}
   .stage{min-height:320px}
 }
+a.ios[data-ios="soon"] .ios-live,a.ios[data-ios="live"] .ios-soon{display:none!important}a.ios[data-ios="soon"]{pointer-events:none;cursor:default;opacity:.85}.btn .apl{width:17px;height:17px;fill:currentColor;flex:none;margin-top:-2px}
 </style>
 <script src="../assets/clean-scroll.js?v=20261012d" defer></script>
 <script src="../assets/local-links.js?v=20261012d"></script><script src="../assets/to-top.js?v=2" defer></script>
@@ -434,6 +435,7 @@ html[data-theme="dark"] .win{background:rgba(20,16,24,.78)}
         <p class="lead tr">Rahatlatıcı bir jöle sıralama bulmacası. Bir kavanoza dokun, nereye dökeceğine dokun: kavanoz yatar, parlak bir jöle şeridi akar ve katmanlar üst üste dizilir. Her kavanoz tek renk olana kadar ayır.</p>
         <div class="cta">
           <a class="btn p" href="https://play.google.com/store/apps/details?id=com.jinjagames.jellyjars" target="_blank" rel="noopener"><span class="en i">Get it on Google Play</span><span class="tr i">Google Play'den indir</span> <span class="arw">&rarr;</span></a>
+          <a class="btn g ios" data-ios="soon" href="https://apps.apple.com/app/id6845199175" target="_blank" rel="noopener" aria-label="App Store"><svg class="apl" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.83-.81-3-.79-1.55.02-2.97.9-3.77 2.28-1.6 2.79-.41 6.92 1.16 9.18.76 1.1 1.67 2.35 2.87 2.3 1.15-.05 1.59-.74 2.98-.74 1.39 0 1.78.74 3 .72 1.24-.02 2.02-1.12 2.78-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.43-3.71zM14.1 5.86c.64-.77 1.07-1.84.95-2.91-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.02.08 2.07-.52 2.71-1.29z"/></svg><span class="ios-soon"><span class="en i">Coming soon to the App Store</span><span class="tr i">Yakında App Store'da</span></span><span class="ios-live"><span class="en i">Download on the App Store</span><span class="tr i">App Store'dan indir</span> <span class="arw">&rarr;</span></span></a>
           <a class="btn g" href="#try"><span class="en i">Try a puzzle now</span><span class="tr i">Hemen bir bulmaca dene</span></a>
         </div>
       </div>
@@ -730,6 +732,7 @@ html[data-theme="dark"] .win{background:rgba(20,16,24,.78)}
         <p class="tr">Jelly Jars artık Google Play'de ve ücretsiz; App Store sürümü de yolda. Yeni bir sürpriz için fikrin varsa bize yaz.</p>
         <div class="cta">
           <a class="btn p" href="https://play.google.com/store/apps/details?id=com.jinjagames.jellyjars" target="_blank" rel="noopener"><span class="en i">Get it on Google Play</span><span class="tr i">Google Play'den indir</span> <span class="arw">&rarr;</span></a>
+          <a class="btn g ios" data-ios="soon" href="https://apps.apple.com/app/id6845199175" target="_blank" rel="noopener" aria-label="App Store"><svg class="apl" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.83-.81-3-.79-1.55.02-2.97.9-3.77 2.28-1.6 2.79-.41 6.92 1.16 9.18.76 1.1 1.67 2.35 2.87 2.3 1.15-.05 1.59-.74 2.98-.74 1.39 0 1.78.74 3 .72 1.24-.02 2.02-1.12 2.78-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.43-3.71zM14.1 5.86c.64-.77 1.07-1.84.95-2.91-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.02.08 2.07-.52 2.71-1.29z"/></svg><span class="ios-soon"><span class="en i">Coming soon to the App Store</span><span class="tr i">Yakında App Store'da</span></span><span class="ios-live"><span class="en i">Download on the App Store</span><span class="tr i">App Store'dan indir</span> <span class="arw">&rarr;</span></span></a>
           <a class="btn g" href="mailto:jinjagamesofficial@gmail.com?subject=Jelly%20Jars"><span class="en i">Write to us</span><span class="tr i">Bize yaz</span></a>
           <a class="btn g" href="https://www.instagram.com/jinja.games/" target="_blank" rel="noopener">Instagram</a>
           <a class="btn g" href="../games/"><span class="en i">All games</span><span class="tr i">Tüm oyunlar</span></a>
