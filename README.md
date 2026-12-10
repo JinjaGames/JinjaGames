@@ -111,6 +111,7 @@ Her sayfa kendi CSS ve JS'ini içinde taşır; harici bağımlılık yoktur.
   GitHub Actions bunu 6 saatte bir çalıştırıp commit'ler. Mod sayfasında "CurseForge yorumları" bölümü olarak görünür.
   Yeni mod eklerken: jar elindeyse `BB_ONLY=<slug> python tools/build_banebender.py` (JARS listesine ekle), yoksa
   `python tools/add_cf_mod.py <slug> <logo>`; sonra metni `banebender/data/mods.js`'e yaz. Sayfadaki mod sayısı veriden gelir.
+- `cyberacademy/verify/index.html`: Cyber Academy sertifika doğrulama (`https://jinjagames.com/cyberacademy/verify/?id=CA-07-1A2B-3C4D`). Oyundaki "LinkedIn'e ekle" bu adresi kullanır (`kCertificateVerifyBase`), adres değişirse oyun da değişmeli. Numarayı oyunun Supabase `certificates` fonksiyonuna sorar; site haritasında yok, `noindex`, ziyaret sayımı bilerek bağlanmadı (adres kişiye özel numara taşır). Gizlilik sayfasında kendi paragrafı var.
 - **Adreslerde `.html` yok:** her sayfa klasör adresiyle açılır (`/privacy/`, `/daypot/privacy/`). Adres yolları İngilizce; eski Türkçe yollar yönlendirme olarak durur.
 - `sitemap.xml`, `robots.txt` — yeni sayfa eklenince sitemap da güncellenmeli.
 - `CNAME` — özel domain (`jinjagames.com`); GitHub Pages bunu okur.

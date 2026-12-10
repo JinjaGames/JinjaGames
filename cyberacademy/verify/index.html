@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<script>
+if ((location.protocol === 'https:' || location.protocol === 'http:') && location.pathname.endsWith('/index.html')) {
+  history.replaceState(history.state, '', location.pathname.replace(/index\.html$/, '') + location.search + location.hash);
+}
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Verify a certificate | Cyber Academy | JinjaGames</title>
+<meta name="description" content="Check that a Cyber Academy module certificate issued by JinjaGames is genuine." />
+<!-- Araç sayfası: adres ?id= ile kişiye özel numara taşır. Arama motorlarına ve
+     site haritasına girmez; ziyaret sayımı (analytics.js) bilerek bağlanmadı. -->
+<meta name="robots" content="noindex,follow" />
+<meta name="referrer" content="no-referrer" />
+<link rel="canonical" href="https://jinjagames.com/cyberacademy/verify/" />
+<meta name="theme-color" content="#FFFCFB" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0F0C0D" media="(prefers-color-scheme: dark)" />
+<link rel="icon" type="image/png" href="../../app_icon.png?v=20260825" />
+<link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/jetbrains-mono-latin-700.woff2" crossorigin />
+<link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/inter-latin-400.woff2" crossorigin />
+<link rel="stylesheet" href="../../assets/fonts.css?v=20261012d" />
+<script>
+/* Tema + dil, ana siteyle AYNI anahtarlardan okunur. */
+(function(){
+  var d=document.documentElement;
+  try{
+    var t=localStorage.getItem('jg_theme');
+    if(t!=='light'&&t!=='dark'){ t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'; }
+    d.setAttribute('data-theme',t);
+    var l=localStorage.getItem('jg_lang');
+    if(l!=='tr'&&l!=='en') l=((navigator.language||'').toLowerCase().indexOf('tr')===0)?'tr':'en';
+    d.setAttribute('data-lang',l); d.lang=l;
+  }catch(e){}
+})();
+</script>
+<style>
+:root{
+  --brand:#CE2B2B; --brand-2:#E85C4E; --brand-rgb:206,43,43;
+  --ok:#17795F; --ok-soft:#E3F4EE; --bad:#B4232F; --bad-soft:#FCEBE9;
+  --bg:#FFFCFB; --bg-soft:#FBF3F2; --surface:#FFFFFF; --surface-2:#FDF7F6;
+  --ink:#1C1517; --ink-2:#5B4C4E; --ink-3:#7E6C6A;
+  --line:#EFE2E0; --line-2:#E4D4D2; --brand-soft:#FCEBE9;
+  --nav-bg:rgba(255,252,251,.78); --nav-bg-solid:rgba(255,252,251,.96);
+  --shadow-1:0 1px 2px rgba(28,21,23,.04), 0 6px 18px rgba(28,21,23,.05);
+  --shadow-2:0 16px 44px rgba(28,21,23,.10);
+  --W:760px; --ease:cubic-bezier(.22,1,.36,1); --navh:66px;
+  --f-body:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --f-mono:'JetBrains Mono',Consolas,ui-monospace,Menlo,monospace;
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --brand:#FF6055; --brand-2:#FF9279; --brand-rgb:255,96,85;
+  --ok:#4FD1A5; --ok-soft:#12251F; --bad:#FF7A70; --bad-soft:#2A1817;
+  --bg:#0F0C0D; --bg-soft:#151112; --surface:#191415; --surface-2:#201819;
+  --ink:#F7F1F0; --ink-2:#C2B2B1; --ink-3:#9A8988;
+  --line:#2B2223; --line-2:#3A2D2E; --brand-soft:#2A1817;
+  --nav-bg:rgba(15,12,13,.74); --nav-bg-solid:rgba(15,12,13,.95);
+  --shadow-1:0 1px 2px rgba(0,0,0,.34), 0 6px 18px rgba(0,0,0,.28);
+  --shadow-2:0 18px 46px rgba(0,0,0,.5);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;overflow-x:hidden;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.7;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column;transition:background .35s ease,color .35s ease}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--brand);outline-offset:3px;border-radius:8px}
+.tr,.en{display:block}
+html[data-lang="en"] .tr{display:none!important}
+html[data-lang="tr"] .en{display:none!important}
+.tr.i,.en.i{display:inline}
+html[data-lang="en"] .tr.i{display:none!important}
+html[data-lang="tr"] .en.i{display:none!important}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
+}
+
+/* NAV (Cyber Academy sayfasıyla aynı) */
+nav#nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--nav-bg-solid);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1180px;margin:0 auto;padding:0 24px;height:var(--navh);display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px;letter-spacing:-.02em;min-height:44px}
+.brand img{height:30px;width:auto}
+.nav-end{display:flex;align-items:center;gap:9px}
+.back{font-family:var(--f-mono);font-size:14px;font-weight:700;color:var(--ink-2);padding:8px 13px;border-radius:10px;transition:.2s;white-space:nowrap}
+.back:hover{color:var(--brand);background:var(--brand-soft)}
+.lang-menu{position:relative}
+.lang-trigger{font-family:var(--f-mono);min-width:82px;height:38px;display:flex;align-items:center;justify-content:center;gap:7px;padding:0 10px;background:var(--surface-2);border:1px solid var(--line);border-radius:11px;cursor:pointer;color:var(--ink);font-size:11.5px;font-weight:900;letter-spacing:.05em;transition:.22s}
+.lang-trigger:hover,.lang-menu.open .lang-trigger{color:var(--brand);border-color:var(--brand)}
+.lang-globe{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8}
+.lang-chev{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;transition:transform .22s}
+.lang-menu.open .lang-chev{transform:rotate(180deg)}
+.lang-popover{position:absolute;right:0;top:calc(100% + 10px);width:230px;padding:8px;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-2);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s var(--ease),transform .2s var(--ease),visibility .2s;z-index:220}
+.lang-menu.open .lang-popover{opacity:1;visibility:visible;transform:none}
+.lang-menu-title{font-family:var(--f-mono);padding:6px 9px 8px;color:var(--ink-3);font-size:10px;font-weight:900;letter-spacing:.13em;text-transform:uppercase}
+.lang-option{width:100%;display:flex;align-items:center;gap:10px;padding:10px 9px;border:0;border-radius:10px;background:transparent;cursor:pointer;text-align:left;color:var(--ink-2);font-size:13px;font-weight:800;transition:.2s}
+.lang-option:hover,.lang-option.on{background:var(--brand-soft);color:var(--ink)}
+.lang-code{font-family:var(--f-mono);min-width:24px;color:var(--brand);font-size:10px;font-weight:900;letter-spacing:.08em}
+.lang-option.on::after{content:"✓";margin-left:auto;color:var(--brand);font-weight:900}
+.iconbtn{width:38px;height:38px;border-radius:11px;background:var(--surface-2);border:1px solid var(--line);display:grid;place-items:center;cursor:pointer;color:var(--ink-2);transition:.22s}
+.iconbtn:hover{color:var(--brand);border-color:var(--brand)}
+.iconbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ic-sun{display:none}.ic-moon{display:block}
+html[data-theme="dark"] .ic-sun{display:block}
+html[data-theme="dark"] .ic-moon{display:none}
+
+/* SAYFA */
+main{flex:1;width:100%;max-width:var(--W);margin:0 auto;padding:calc(var(--navh) + 56px) 24px 64px}
+.eyebrow{font-family:var(--f-mono);font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--brand);margin-bottom:14px}
+h1{font-family:var(--f-mono);font-weight:700;font-size:clamp(30px,5vw,44px);line-height:1.1;letter-spacing:-.055em;margin-bottom:14px}
+.lead{color:var(--ink-2);font-size:17px;max-width:600px;margin-bottom:30px}
+form{display:flex;gap:10px;margin-bottom:22px}
+.field{flex:1;min-width:0;height:54px;padding:0 18px;border-radius:14px;border:1.5px solid var(--line-2);background:var(--surface);font-family:var(--f-mono);font-size:17px;letter-spacing:.06em;text-transform:uppercase;transition:border-color .2s,box-shadow .2s}
+.field::placeholder{color:var(--ink-3);opacity:.8}
+.field:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 4px rgba(var(--brand-rgb),.12)}
+.btn{font-family:var(--f-mono);height:54px;padding:0 26px;border-radius:14px;border:0;background:var(--brand);color:#FFFFFF;font-weight:700;font-size:14px;letter-spacing:.02em;cursor:pointer;box-shadow:0 14px 34px rgba(var(--brand-rgb),.24);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+html[data-theme="dark"] .btn{color:#1C1517}
+.card{border:1px solid var(--line);background:var(--surface);border-radius:20px;padding:26px 28px;box-shadow:var(--shadow-1)}
+.card[hidden]{display:none}
+.status{display:flex;align-items:center;gap:12px;font-family:var(--f-mono);font-weight:700;font-size:18px;letter-spacing:-.02em;margin-bottom:6px}
+.badge{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center}
+.badge svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.ok .badge{background:var(--ok-soft);color:var(--ok)} .ok{color:var(--ok)}
+.bad .badge{background:var(--bad-soft);color:var(--bad)} .bad{color:var(--bad)}
+.wait{color:var(--ink-2)}
+.msg{color:var(--ink-2);font-size:15.5px}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:12px 22px;margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
+dt{color:var(--ink-3);font-size:14px;font-family:var(--f-mono);letter-spacing:.02em}
+dd{font-weight:600;overflow-wrap:anywhere}
+.serial{font-family:var(--f-mono);letter-spacing:.04em}
+.how{margin-top:34px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.how div{border:1px solid var(--line);background:var(--surface-2);border-radius:16px;padding:16px 18px}
+.how b{display:block;font-family:var(--f-mono);font-size:20px;color:var(--brand);letter-spacing:.02em;margin-bottom:2px}
+.how span{color:var(--ink-2);font-size:14px;line-height:1.5}
+.note{margin-top:22px;color:var(--ink-3);font-size:14px}
+.note a{color:var(--brand);font-weight:600}
+footer{border-top:1px solid var(--line);padding:22px 0}
+.foot2{max-width:1180px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;color:var(--ink-3);font-size:14px;font-family:var(--f-mono)}
+.foot2 a{color:var(--ink-3);font-weight:600}
+.foot2 a:hover{color:var(--brand)}
+@media (max-width:640px){
+  .back{display:none}
+  form{flex-direction:column}
+  .field{flex:none;width:100%}
+  .btn{width:100%}
+  .how{grid-template-columns:1fr}
+  dl{grid-template-columns:1fr;gap:2px}
+  dd{margin-bottom:10px}
+  .card{padding:22px 20px}
+}
+</style>
+<script src="../../assets/local-links.js?v=20261012d"></script>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nav-in">
+    <a class="brand" href="../../">
+      <img src="../../brand-mark.png" alt="" onerror="this.style.display='none'">
+      JinjaGames
+    </a>
+    <div class="nav-end">
+      <a class="back" href="../">&larr; Cyber Academy</a>
+      <div class="lang-menu">
+        <button class="lang-trigger" type="button" data-lang-toggle aria-expanded="false" aria-controls="language-menu"><svg class="lang-globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.6 2.5 3.9 5.5 3.9 9S14.6 18.5 12 21M12 3C9.4 5.5 8.1 8.5 8.1 12s1.3 6.5 3.9 9"></path></svg><span data-current-lang>EN</span><svg class="lang-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg></button>
+        <div class="lang-popover" id="language-menu" role="menu">
+          <div class="lang-menu-title"><span class="en i">Site language</span><span class="tr i">Site dili</span></div>
+          <button class="lang-option" type="button" role="menuitem" data-lang-set="en"><span class="lang-code">GB</span> English</button>
+          <button class="lang-option" type="button" role="menuitem" data-lang-set="tr"><span class="lang-code">TR</span> Türkçe</button>
+        </div>
+      </div>
+      <button class="iconbtn" data-theme-toggle aria-label="Toggle theme" title="Light / Dark">
+        <svg class="ic-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="ic-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2 12h2.4M19.6 12H22M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <div class="eyebrow">Cyber Academy · <span class="en i">Certificates</span><span class="tr i">Sertifikalar</span></div>
+  <h1><span class="en">Verify a certificate</span><span class="tr">Sertifika doğrula</span></h1>
+  <p class="lead"><span class="en">Enter the certificate number to confirm that a Cyber Academy module certificate is genuine and see who it was issued to.</span><span class="tr">Bir Cyber Academy modül sertifikasının gerçek olduğunu ve kime verildiğini görmek için sertifika numarasını girin.</span></p>
+
+  <form id="f" autocomplete="off">
+    <input class="field" id="id" placeholder="CA-07-1A2B-3C4D" spellcheck="false" autocapitalize="characters" maxlength="24" aria-label="Certificate number">
+    <button class="btn" type="submit"><span class="en i">Verify</span><span class="tr i">Doğrula</span></button>
+  </form>
+
+  <div class="card" id="out" hidden aria-live="polite"></div>
+
+  <div class="how">
+    <div><b>CA</b><span class="en">Cyber Academy</span><span class="tr">Cyber Academy</span></div>
+    <div><b>07</b><span class="en">Module number, 01 to 25</span><span class="tr">Modül numarası, 01 ile 25 arası</span></div>
+    <div><b>1A2B·3C4D</b><span class="en">The holder's unique code</span><span class="tr">Sahibine özel kod</span></div>
+  </div>
+
+  <p class="note"><span class="en">Certificates are issued by JinjaGames when a player completes a module of <a href="../">Cyber Academy</a>. A certificate appears here once its holder chooses <em>Add to LinkedIn</em> in the game, which also confirms the name shown.</span><span class="tr">Sertifikalar, oyuncu <a href="../">Cyber Academy</a>'de bir modülü bitirdiğinde JinjaGames tarafından verilir. Sertifika, sahibi oyunda <em>LinkedIn'e ekle</em> seçeneğini kullandığında burada görünür; gösterilen adı da o sırada onaylar.</span></p>
+</main>
+
+<footer>
+  <div class="foot2">
+    <div>&copy; <span id="yr"></span> JinjaGames, Ankara, Türkiye</div>
+    <div><a href="../">&larr; Cyber Academy</a> · <a href="../../">JinjaGames</a> · <a href="../../privacy/"><span class="en i">Privacy</span><span class="tr i">Gizlilik</span></a></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var d=document, root=d.documentElement;
+  function $(s,c){return (c||d).querySelector(s);}
+  function $$(s){return Array.prototype.slice.call(d.querySelectorAll(s));}
+  function store(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+
+  /* dil */
+  function closeLangMenus(){ $$('.lang-menu.open').forEach(function(m){ m.classList.remove('open'); var t=$('[data-lang-toggle]',m); if(t) t.setAttribute('aria-expanded','false'); }); }
+  function paintLang(l){ $$('[data-lang-set]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-lang-set')===l); }); $$('[data-current-lang]').forEach(function(el){ el.textContent=l.toUpperCase(); }); }
+  $$('[data-lang-set]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var l=b.getAttribute('data-lang-set');
+      root.setAttribute('data-lang',l); root.lang=l; store('jg_lang',l); paintLang(l); closeLangMenus();
+      if(last) render(last);
+    });
+  });
+  paintLang(root.getAttribute('data-lang')||'en');
+  $$('[data-lang-toggle]').forEach(function(t){ t.addEventListener('click',function(e){ var m=t.closest('.lang-menu'), o=!m.classList.contains('open'); closeLangMenus(); if(o){ m.classList.add('open'); t.setAttribute('aria-expanded','true'); } e.stopPropagation(); }); });
+  d.addEventListener('click',function(e){ if(!e.target.closest('.lang-menu')) closeLangMenus(); });
+
+  /* tema */
+  $$('[data-theme-toggle]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var t=root.getAttribute('data-theme')==='dark'?'light':'dark';
+      root.setAttribute('data-theme',t); store('jg_theme',t);
+    });
+  });
+  $('#yr').textContent=new Date().getFullYear();
+
+  /* doğrulama: Cyber Academy sunucusundaki herkese açık okuma uç noktası */
+  var API='https://ikiqphobfhmkbbguuzgg.supabase.co/functions/v1/certificates';
+  var SERIAL=/^CA-\d{2}-[0-9A-F]{4}-[0-9A-F]{4}$/;
+  var out=$('#out'), input=$('#id'), last=null;
+  var T={
+    en:{wait:'Checking…', ok:'Valid certificate', none:'No certificate with this number',
+        fmt:'The number should look like CA-07-1A2B-3C4D.',
+        nf:'Check the number for typos. If it is correct, the holder may not have made it verifiable yet: in the game, Profile › My Certificates › Add to LinkedIn.',
+        net:'Could not reach the verification server', netb:'Please try again in a moment.',
+        holder:'Holder', course:'Course', issued:'Issued', number:'Number', issuer:'Issuer', mod:'Module'},
+    tr:{wait:'Kontrol ediliyor…', ok:'Geçerli sertifika', none:'Bu numarayla bir sertifika yok',
+        fmt:'Numara CA-07-1A2B-3C4D biçiminde olmalı.',
+        nf:'Numarada yazım hatası olup olmadığına bakın. Numara doğruysa sahibi henüz doğrulanabilir yapmamış olabilir: oyunda Profil › Sertifikalarım › LinkedIn\'e ekle.',
+        net:'Doğrulama sunucusuna ulaşılamadı', netb:'Lütfen birazdan yeniden deneyin.',
+        holder:'Sahibi', course:'Kurs', issued:'Veriliş', number:'Numara', issuer:'Veren', mod:'Modül'}
+  };
+  var ICON_OK='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  var ICON_BAD='<svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg>';
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  function lang(){ return root.getAttribute('data-lang')==='tr'?'tr':'en'; }
+  function head(cls,icon,text){ return '<div class="status '+cls+'">'+(icon?'<span class="badge">'+icon+'</span>':'')+esc(text)+'</div>'; }
+  function render(st){
+    var t=T[lang()], h='';
+    if(st.kind==='wait') h=head('wait','',t.wait);
+    else if(st.kind==='net') h=head('bad',ICON_BAD,t.net)+'<p class="msg">'+esc(t.netb)+'</p>';
+    else if(st.kind==='fmt') h=head('bad',ICON_BAD,t.none)+'<p class="msg">'+esc(t.fmt)+'</p>';
+    else if(st.kind==='nf') h=head('bad',ICON_BAD,t.none)+'<p class="msg">'+esc(t.nf)+'</p>';
+    else {
+      var j=st.data, date=j.issuedOn;
+      try{ date=new Date(j.issuedOn+'T00:00:00Z').toLocaleDateString(lang()==='tr'?'tr-TR':'en-GB',{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'}); }catch(e){}
+      var no=('0'+j.moduleNo).slice(-2);
+      h=head('ok',ICON_OK,t.ok)+'<dl>'+
+        '<dt>'+t.holder+'</dt><dd>'+esc(j.holder)+'</dd>'+
+        '<dt>'+t.course+'</dt><dd>Cyber Academy · '+t.mod+' '+esc(no)+': '+esc(j.moduleTitle)+'</dd>'+
+        '<dt>'+t.issued+'</dt><dd>'+esc(date)+'</dd>'+
+        '<dt>'+t.number+'</dt><dd class="serial">'+esc(j.serial)+'</dd>'+
+        '<dt>'+t.issuer+'</dt><dd>JinjaGames</dd></dl>';
+    }
+    out.innerHTML=h; out.hidden=false;
+  }
+  function show(st){ last=st; render(st); }
+  async function check(raw){
+    var id=String(raw||'').trim().toUpperCase().replace(/^CQA-/,'CA-');
+    if(!id){ out.hidden=true; last=null; return; }
+    history.replaceState(null,'','?id='+encodeURIComponent(id));
+    if(!SERIAL.test(id)){ show({kind:'fmt'}); return; }
+    show({kind:'wait'});
+    try{
+      var r=await fetch(API+'?id='+encodeURIComponent(id),{referrerPolicy:'no-referrer'});
+      var j=await r.json();
+      if(j && j.valid===true) show({kind:'ok',data:j});
+      else show({kind: j && j.reason==='format' ? 'fmt' : (j && j.reason==='not_found' ? 'nf' : 'net')});
+    }catch(e){ show({kind:'net'}); }
+  }
+  $('#f').addEventListener('submit',function(e){ e.preventDefault(); check(input.value); });
+  var q=new URLSearchParams(location.search).get('id');
+  if(q){ input.value=q.toUpperCase(); check(q); }
+})();
+</script>
+</body>
+</html>
