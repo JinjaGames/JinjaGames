@@ -32,9 +32,9 @@ GAMES = {
                 ('twist.turn', 'flow_tile_turn', 141, None), ('twist.rooms', 'flow_portal_0', 181, 'room'), ('twist.gates', 'flow_gate_0', 221, None),
                 ('twist.hub', 'flow_quad_idle', 261, None), ('twist.doors', 'flow_door_closed', 301, 'door'), ('twist.bridges', 'flow_bridge', 341, None), ('twist.fence', 'flow_fence', 381, None),
                 ('twist.counter', 'flow_node_1_idle', 421, 'counter'), ('twist.turncap', 'flow_turncap_badge', 461, None)],
-        'cta_h': ('Now on Google Play.', 'Artık Google Play\'de.'),
-        'cta_p': ('Jelly Trails is out now on Google Play and free to play. An App Store version is on the way. Have an idea for a new twist? Write to us.',
-                  'Jelly Trails artık Google Play\'de ve ücretsiz; App Store sürümü de yolda. Yeni bir sürpriz için fikrin varsa bize yaz.'),
+        'cta_h': ('Now on Google Play and the App Store.', 'Artık Google Play ve App Store\'da.'),
+        'cta_p': ('Jelly Trails is out now on Google Play and the App Store, free to play. Have an idea for a new twist? Write to us.',
+                  'Jelly Trails artık Google Play ve App Store\'da, ücretsiz. Yeni bir sürpriz için fikrin varsa bize yaz.'),
     },
     'jellypipes': {
         'name': 'Jelly Pipes', 'bg': '#F2FAFF', 'd_bg': '#0C161C', 'tpl': 'pipes.html',
@@ -48,12 +48,12 @@ GAMES = {
                 ('twist.valve', 'pipe_valve', 141, None), ('twist.twin', 'pipe_source_1', 181, None), ('twist.link', 'pipe_link_badge', 221, None),
                 ('twist.dual', 'pipe_flower_open_dual', 261, None), ('twist.worn', 'pipe_worn_3', 301, None), ('twist.pump', 'pipe_pump_active', 341, None),
                 ('twist.cactus', 'pipe_cactus', 381, None), ('twist.swap', 'pipe_swap_badge', 421, None), ('twist.wheel', 'pipe_wheel', 461, None)],
-        'cta_h': ('Now on Google Play.', 'Artık Google Play\'de.'),
+        'cta_h': ('Now on Google Play and the App Store.', 'Artık Google Play ve App Store\'da.'),
         'soon_h': ('Coming soon to Google Play.', "Yakında Google Play'de."),
         'soon_p': ('Jelly Pipes is finished and in review at Google Play. It will be free to play, and an App Store version is on the way. Have an idea for a new pipe? Write to us.',
                    'Jelly Pipes hazır ve Google Play incelemesinde. Ücretsiz olacak; App Store sürümü de yolda. Yeni bir boru için fikrin varsa bize yaz.'),
-        'cta_p': ('Jelly Pipes is out now on Google Play and free to play. An App Store version is on the way. Have an idea for a new pipe? Write to us.',
-                  'Jelly Pipes artık Google Play\'de ve ücretsiz; App Store sürümü de yolda. Yeni bir boru için fikrin varsa bize yaz.'),
+        'cta_p': ('Jelly Pipes is out now on Google Play and the App Store, free to play. Have an idea for a new pipe? Write to us.',
+                  'Jelly Pipes artık Google Play ve App Store\'da, ücretsiz. Yeni bir boru için fikrin varsa bize yaz.'),
     },
 }
 
