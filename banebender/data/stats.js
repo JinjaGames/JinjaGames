@@ -1,6 +1,6 @@
 /* Otomatik: tools/update_stats.py (6 saatte bir, GitHub Actions). Elle düzenleme. */
 window.BB_STATS={
- "total": 10251,
+ "total": 10310,
  "projects": 24,
  "mods": {
   "all-irons": {
@@ -59,7 +59,7 @@ window.BB_STATS={
   },
   "gilded-gambit": {
    "name": "Gilded Gambit",
-   "dl": 121,
+   "dl": 125,
    "created": "2026-10-11T12:41Z",
    "updated": "2026-10-11T12:41Z"
   },
@@ -71,7 +71,7 @@ window.BB_STATS={
   },
   "hearthly": {
    "name": "Hearthly",
-   "dl": 1147,
+   "dl": 1169,
    "created": "2026-10-12T12:44Z",
    "updated": "2026-10-24T21:07Z"
   },
@@ -89,7 +89,7 @@ window.BB_STATS={
   },
   "pale-contagion": {
    "name": "Pale Contagion",
-   "dl": 196,
+   "dl": 198,
    "created": "2026-10-11T12:42Z",
    "updated": "2026-10-11T12:42Z"
   },
@@ -101,13 +101,13 @@ window.BB_STATS={
   },
   "power-generators": {
    "name": "Power generators",
-   "dl": 388,
+   "dl": 389,
    "created": "2026-09-18T06:42Z",
    "updated": "2026-10-24T10:10Z"
   },
   "real-animals": {
    "name": "Real Animals",
-   "dl": 1230,
+   "dl": 1260,
    "created": "2026-10-09T10:52Z",
    "updated": "2026-11-07T18:12Z"
   },
@@ -151,7 +151,7 @@ window.BB_STATS={
  "unlisted": [
   "vivacity"
  ],
- "updated": "2026-12-13T09:02Z",
+ "updated": "2026-12-14T05:32Z",
  "source": "cfwidget",
  "datesAt": "2026-11-29T22:06Z"
 };
