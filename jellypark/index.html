@@ -384,6 +384,14 @@ html[data-theme="dark"] .hero-road{background:linear-gradient(180deg,#4A4560,#3E
   .stage{min-height:320px}
 }
 a.ios[data-ios="soon"] .ios-live,a.ios[data-ios="live"] .ios-soon{display:none!important}a.ios[data-ios="soon"]{pointer-events:none;cursor:default;opacity:.85}.btn .apl{width:17px;height:17px;fill:currentColor;flex:none;margin-top:-2px}
+/*vs:css*/
+.vid{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,340px);gap:clamp(28px,6vw,84px);align-items:center}
+.vid .head{margin-bottom:26px}
+.vid-links{display:flex;gap:13px;flex-wrap:wrap}
+.vid video{display:block;width:100%;aspect-ratio:9/16;height:auto;object-fit:cover;border-radius:32px;background:var(--bg-soft);border:6px solid var(--surface);box-shadow:var(--shadow-2)}
+.btn .soc{width:18px;height:18px;fill:currentColor;flex:none}
+@media (max-width:760px){.vid{grid-template-columns:minmax(0,1fr)}.vid video{max-width:330px;margin:0 auto}}
+/*vs:css-end*/
 </style>
 <script src="../assets/clean-scroll.js?v=20261012d" defer></script>
 <script src="../assets/local-links.js?v=20261012d"></script><script src="../assets/to-top.js?v=2" defer></script>
@@ -487,6 +495,24 @@ a.ios[data-ios="soon"] .ios-live,a.ios[data-ios="live"] .ios-soon{display:none!i
       </div>
     </div>
   </section>
+
+  <!-- VIDEO -->
+  <section id="video" class="blk">
+    <div class="wrap vid">
+      <div>
+        <div class="head rv">
+          <span class="eyebrow"><span class="en i">24 seconds of play</span><span class="tr i">24 saniyelik oynanış</span></span>
+          <h2 class="en">Watch the jam <span class="hl">come undone.</span></h2>
+          <h2 class="tr">Park çıkmazının <span class="hl">çözülüşünü izle.</span></h2>
+          <p class="en">Real gameplay, recorded from the game itself. New clips go up on TikTok and YouTube.</p>
+          <p class="tr">Doğrudan oyunun içinden kaydedilmiş gerçek oynanış. Yeni videolar TikTok ve YouTube'da.</p>
+        </div>
+        <div class="vid-links rv"><a class="btn g" href="https://www.youtube.com/shorts/JeZ-BukhJ9Y" target="_blank" rel="noopener"><svg class="soc" viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.3V8.7l5.7 3.3z"/></svg>YouTube</a><a class="btn g" href="https://www.tiktok.com/@jinjagames" target="_blank" rel="noopener"><svg class="soc" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 2h-3.3v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.2a6.3 6.3 0 1 0 5.3 6.2V8.6a7.5 7.5 0 0 0 4.4 1.4V6.7a4.4 4.4 0 0 1-4.4-4.4z"/></svg>TikTok</a></div>
+      </div>
+      <video class="rv" controls playsinline preload="none" poster="img/trailer.jpg" width="540" height="960" aria-label="Jelly Park gameplay video"><source src="img/trailer.mp4" type="video/mp4"></video>
+    </div>
+  </section>
+  <!-- /VIDEO -->
 
   <!-- SURPRIZLER -->
   <section class="blk">
@@ -731,6 +757,8 @@ a.ios[data-ios="soon"] .ios-live,a.ios[data-ios="live"] .ios-soon{display:none!i
           <a class="btn g ios" data-ios="live" href="https://apps.apple.com/app/id6845199281" target="_blank" rel="noopener" aria-label="App Store"><svg class="apl" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.83-.81-3-.79-1.55.02-2.97.9-3.77 2.28-1.6 2.79-.41 6.92 1.16 9.18.76 1.1 1.67 2.35 2.87 2.3 1.15-.05 1.59-.74 2.98-.74 1.39 0 1.78.74 3 .72 1.24-.02 2.02-1.12 2.78-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.43-3.71zM14.1 5.86c.64-.77 1.07-1.84.95-2.91-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.02.08 2.07-.52 2.71-1.29z"/></svg><span class="ios-soon"><span class="en i">Coming soon to the App Store</span><span class="tr i">Yakında App Store'da</span></span><span class="ios-live"><span class="en i">Download on the App Store</span><span class="tr i">App Store'dan indir</span> <span class="arw">&rarr;</span></span></a>
           <a class="btn g" href="mailto:jinjagamesofficial@gmail.com?subject=Jelly%20Park"><span class="en i">Write to us</span><span class="tr i">Bize yaz</span></a>
           <a class="btn g" href="https://www.instagram.com/jinja.games/" target="_blank" rel="noopener">Instagram</a>
+          <a class="btn g" href="https://www.tiktok.com/@jinjagames" target="_blank" rel="noopener"><svg class="soc" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 2h-3.3v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.2a6.3 6.3 0 1 0 5.3 6.2V8.6a7.5 7.5 0 0 0 4.4 1.4V6.7a4.4 4.4 0 0 1-4.4-4.4z"/></svg>TikTok</a><!--vs-->
+          <a class="btn g" href="https://www.youtube.com/@JinjaGames" target="_blank" rel="noopener"><svg class="soc" viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.3V8.7l5.7 3.3z"/></svg>YouTube</a><!--vs-->
           <a class="btn g" href="../games/"><span class="en i">All games</span><span class="tr i">Tüm oyunlar</span></a>
         </div>
       </div>
