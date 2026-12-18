@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Jinja Games · Invite</title>
+<link rel="icon" href="/favicon-32.png">
+<style>
+  :root { --ink:#3D3A4B; --sub:#7A7690; --mint:#34C77B; --pink:#FF5C8A; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink);
+    background: radial-gradient(circle at 30% 20%, #FFE3F0, #E8E1FF 55%, #D9F3FF); }
+  .card { width:min(92vw,420px); background:#fff; border-radius:28px; padding:28px 24px 24px; text-align:center;
+    box-shadow:0 18px 50px rgba(80,50,120,.18); border:4px solid #fff; outline:3px solid #F2D7FF; }
+  .icon { width:112px; height:112px; border-radius:26px; box-shadow:0 8px 22px rgba(0,0,0,.15); animation:bob 2.4s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(-6px) rotate(-2deg); } }
+  h1 { font-size:24px; margin:16px 0 6px; }
+  p { color:var(--sub); font-weight:600; margin:6px 0; line-height:1.4; }
+  .code { display:inline-block; margin:14px 0 4px; padding:10px 18px; border-radius:16px; background:#F4F0FA;
+    font-size:30px; font-weight:900; letter-spacing:4px; border:2px dashed #CDB4DB; }
+  .btn { display:block; width:100%; margin:12px 0 0; padding:15px; border-radius:18px; border:0; font-size:18px;
+    font-weight:800; color:#fff; text-decoration:none; cursor:pointer; box-shadow:0 5px 0 rgba(0,0,0,.15); }
+  .play { background:var(--mint); } .ios { background:#2C2C34; } .copy { background:var(--pink); }
+  .hint { font-size:13px; margin-top:14px; }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<main class="card">
+  <img id="icon" class="icon" alt="" src="/icon-512.png" onerror="this.onerror=null;this.src='/icon-512.png'">
+  <h1 id="title">Jelly</h1>
+  <p id="lead"></p>
+  <div id="codeBox" class="code hidden"></div>
+  <a id="play" class="btn play hidden" href="#">Google Play</a>
+  <button id="ios" class="btn ios hidden" type="button">App Store</button>
+  <p id="hint" class="hint"></p>
+</main>
+<script>
+(function () {
+  // ?g=jellytrails&c=ABC123 — oyun içindeki "Arkadaşını çağır" bağlantısı (apps/*/lib/services/invites.dart)
+  var games = {
+    jellytrails: { name: 'Jelly Trails', ios: '6845198418' },
+    jellypipes:  { name: 'Jelly Pipes',  ios: '6845198584' },
+    jellyslide:  { name: 'Jelly Slide',  ios: '6845199051' },
+    jellypark:   { name: 'Jelly Park',   ios: '6845199281' },
+    jellyjars:   { name: 'Jelly Jars',   ios: '6845199175' },
+    jellylogic:  { name: 'Jelly Logic',  ios: '6845199435' },
+    jellyseek:   { name: 'Jelly Seek',   ios: '6845199651' },
+    jellyloops:  { name: 'Jelly Loops',  ios: '6845199854' },
+    jellycube:   { name: 'Jelly Cube',   ios: '' }
+  };
+  var q = new URLSearchParams(location.search);
+  var slug = (q.get('g') || '').toLowerCase().replace(/[^a-z]/g, '');
+  var code = (q.get('c') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+  var game = games[slug];
+  var tr = (navigator.language || '').toLowerCase().indexOf('tr') === 0;
+  var T = tr ? {
+    lead: 'Arkadaşın seni davet etti! Oyunu indir, 20. bölüme gel, ikiniz de elmas kazanın.',
+    hintAndroid: 'Davet kodun indirince kendiliğinden gelir.',
+    hintIos: 'Önce kodu kopyala. Oyunda Ayarlar → Arkadaşını çağır → "Davet kodun var mı?" kutusuna yapıştır.',
+    copy: 'Kodu kopyala ve App Store\'a git', copied: 'Kod kopyalandı!', none: 'Bu oyun bu cihazda henüz yok.'
+  } : {
+    lead: 'A friend invited you! Install the game, reach level 20 and you both earn gems.',
+    hintAndroid: 'Your invite code comes with the install automatically.',
+    hintIos: 'Copy the code first. In the game: Settings → Invite friends → paste it in "Got an invite code?".',
+    copy: 'Copy code & open App Store', copied: 'Code copied!', none: 'This game is not available on this device yet.'
+  };
+  var ua = navigator.userAgent || '';
+  var isIos = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/.test(ua);
+  if (!game) { document.getElementById('title').textContent = 'Jinja Games'; document.getElementById('lead').textContent = T.lead; return; }
+  document.title = game.name + ' · Invite';
+  document.getElementById('title').textContent = game.name;
+  document.getElementById('lead').textContent = T.lead;
+  document.getElementById('icon').src = '/' + slug + '/img/icon.png';
+  var box = document.getElementById('codeBox');
+  if (code.length === 6) { box.textContent = code; box.classList.remove('hidden'); }
+  var pkg = 'com.jinjagames.' + slug;
+  var playUrl = 'https://play.google.com/store/apps/details?id=' + pkg +
+    (code.length === 6 ? '&referrer=' + encodeURIComponent('jinvite=' + code) : '');
+  var iosUrl = game.ios ? 'https://apps.apple.com/app/id' + game.ios : '';
+  var play = document.getElementById('play'), ios = document.getElementById('ios'), hint = document.getElementById('hint');
+  play.href = playUrl;
+  if (!isIos) play.classList.remove('hidden');
+  if (!isAndroid && iosUrl) {
+    ios.classList.remove('hidden');
+    ios.textContent = code.length === 6 ? T.copy : 'App Store';
+    ios.onclick = function () {
+      var go = function () { location.href = iosUrl; };
+      if (code.length === 6 && navigator.clipboard) {
+        navigator.clipboard.writeText(code).then(function () { ios.textContent = T.copied; setTimeout(go, 500); }, go);
+      } else { go(); }
+    };
+  }
+  hint.textContent = isAndroid ? T.hintAndroid : (isIos ? (iosUrl ? T.hintIos : T.none) : T.hintIos);
+  // Android'de doğrudan mağazaya (kod yönlendirmeyle gider)
+  if (isAndroid) setTimeout(function () { location.href = playUrl; }, 900);
+})();
+</script>
+</body>
+</html>
