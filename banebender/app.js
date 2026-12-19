@@ -9,12 +9,14 @@
   var ST = window.BB_STATS, ASOF = { en: '12 Oct 2026', tr: '12 Eki 2026' };
   if (ST && ST.mods) {
     MODS.forEach(function (m) { var x = ST.mods[m.slug]; if (!x) return; if (typeof x.dl === 'number') m.dl = x.dl; if (x.created) m.created = x.created; if (x.updated) m.updatedAt = x.updated; });
-    if (ST.total) PROF.downloads = ST.total >= 10000 ? (Math.floor(ST.total / 100) / 10) + 'K' : String(ST.total);
+    if (ST.total) PROF.downloads = ST.total;
     if (ST.updated) {
       var p = ST.updated.slice(0, 10).split('-'), mo = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], ay = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
       ASOF = { en: (+p[2]) + ' ' + mo[+p[1] - 1] + ' ' + p[0], tr: (+p[2]) + ' ' + ay[+p[1] - 1] + ' ' + p[0] };
     }
   }
+  /* indirme sayıları kısaltılmadan yazılır: EN 10,932 · TR 10.932 */
+  function num(n) { return typeof n === 'number' ? { en: n.toLocaleString('en-US'), tr: n.toLocaleString('tr-TR') } : { en: String(n), tr: String(n) }; }
   var COLS = 12, CELL = 32;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fine = window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches;
@@ -71,10 +73,10 @@
   var stats = [
     { b: String(MODS.length), en: 'Mods', tr: 'Mod' },
     { b: totalBosses + '+', en: 'Bosses', tr: 'Boss' },
-    { b: PROF.downloads + (ST && ST.total ? '' : '+'), en: 'Downloads', tr: 'İndirme' },
+    { b: ST && ST.total ? num(PROF.downloads) : PROF.downloads + '+', en: 'Downloads', tr: 'İndirme' },
     { b: '1.20.1', en: 'Forge', tr: 'Forge' }
   ];
-  $('#stats').innerHTML = stats.map(function (s) { return '<div class="stat"><b>' + esc(s.b) + '</b><span>' + bi(s) + '</span></div>'; }).join('');
+  $('#stats').innerHTML = stats.map(function (s) { return '<div class="stat"><b>' + bi(s.b) + '</b><span>' + bi(s) + '</span></div>'; }).join('');
 
   $('#ribbon').innerHTML = (function () { var h = MODS.map(function (m) { return '<span>' + esc(m.g.name || m.slug) + '</span>'; }).join(''); return h + h; })();
 
@@ -91,7 +93,7 @@
       : '<img src="' + logo(m) + '" alt="" loading="lazy" width="400" height="400">';
     return '<a class="card rv' + (feat ? ' feat' : '') + '" href="#/' + m.slug + '" data-slug="' + m.slug + '" style="--ac:' + (g.accent || '#7ed957') + '">' +
       '<div class="art">' + art + '<span class="num">#' + String(i + 1).padStart(2, '0') + '</span>' +
-      '<span class="dlc" title="CurseForge downloads"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>' + m.dl + '</span></div>' +
+      '<span class="dlc" title="CurseForge downloads"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>' + bi(num(m.dl)) + '</span></div>' +
       '<div class="body"><span class="when" data-c="' + esc(m.created || m.released) + '" data-u="' + esc(m.updatedAt || m.created || m.released) + '"></span><h3>' + esc(g.name) + '</h3><p>' + bi(m.tag) + '</p><div class="chips">' +
       m.cats.map(function (c) { return '<span class="chip">' + bi(catName(c)) + '</span>'; }).join('') + '</div></div>' +
       '<span class="glare" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span></a>';
@@ -119,7 +121,7 @@
       var w = $('.when', el), iso = mode === 'updated' ? w.getAttribute('data-u') : w.getAttribute('data-c');
       w.innerHTML = mode === 'newest' || mode === 'updated'
         ? bi({ en: (mode === 'newest' ? 'Released ' : 'Updated ') + dateBi(iso).en, tr: (mode === 'newest' ? 'Yayın: ' : 'Güncelleme: ') + dateBi(iso).tr })
-        : mode === 'downloads' ? bi({ en: m2(el).dl + ' downloads', tr: m2(el).dl + ' indirme' }) : '';
+        : mode === 'downloads' ? bi({ en: num(m2(el).dl).en + ' downloads', tr: num(m2(el).dl).tr + ' indirme' }) : '';
       $('.num', el).textContent = '#' + String(i + 1).padStart(2, '0');
     });
     grid.setAttribute('data-sort', mode);
@@ -382,7 +384,7 @@
       [{ en: 'Version', tr: 'Sürüm' }, g.version || '1.0.0'], [{ en: 'Mod ID', tr: 'Mod kimliği' }, g.modid || '—'],
       [{ en: 'Side', tr: 'Taraf' }, { en: 'Client + server', tr: 'İstemci + sunucu' }], [{ en: 'Requires', tr: 'Gerektirir' }, deps],
       [{ en: 'Languages', tr: 'Diller' }, langs],
-      [{ en: 'Latest file', tr: 'Son dosya' }, file], [{ en: 'Downloads', tr: 'İndirme' }, { en: m.dl + ' (' + ASOF.en + ')', tr: m.dl + ' (' + ASOF.tr + ')' }]
+      [{ en: 'Latest file', tr: 'Son dosya' }, file], [{ en: 'Downloads', tr: 'İndirme' }, { en: num(m.dl).en + ' (' + ASOF.en + ')', tr: num(m.dl).tr + ' (' + ASOF.tr + ')' }]
     ];
     var i = m.i, prev = MODS[(i - 1 + MODS.length) % MODS.length], next = MODS[(i + 1) % MODS.length];
 
