@@ -9,6 +9,8 @@ export const MAX_PLAYERS = 12;
 const PLAYS = 3;
 const COUNTDOWN = 3000;
 const INTRO = 2500;
+// şarkı sorusunda yavaş bağlantılı oyuncu kesiti indirsin diye en çok bu kadar ek beklenir
+const LOAD_WAIT = 4000;
 const AUTO_NEXT = 5000; // solo ve lobi: sonuç ekranı bu kadar sonra kendiliğinden geçer (sıralama değişimi görülsün)
 const NEXT_QUIZ = 30000; // çok oyunculu: quiz arası sıralama ekranı bu kadar sonra kendiliğinden geçer
 const RANK_N = 5; // sıralama quizi: kaç şarkı sıralanır
@@ -521,7 +523,10 @@ export class Game {
         q.cover = pv.cover || q.track.cover;
         q.album = pv.album;
         q.offset = Math.round((4 + Math.random() * (24 - clip)) * 10) / 10;
-        q.start = Date.now() + this.lead();
+        // herkes "kesit bende" deyince (loaded) başlangıç normal geri sayıma çekilir; diyemeyen en çok LOAD_WAIT bekletir
+        q.minStart = Date.now() + this.lead();
+        q.start = q.minStart + LOAD_WAIT;
+        q.loaded = [];
         q.end = q.start + this.seconds * 1000;
         this.phase = "question";
         this.schedule();
@@ -673,7 +678,10 @@ export class Game {
         needHost();
         if (this.phase !== "lobby") throw Error("Oyun başladı.");
         this.addSet(a);
-        if (a.qid) this.sugg = (this.sugg || []).filter((s) => s.id !== String(a.qid)); // eklenen istek listeden düşer
+        if (a.qid) {
+          const done = [String(a.qid), String(a.qid).replace(/-r$/, "")]; // tersten karma listenin kimliğinde "-r" eki olur
+          this.sugg = (this.sugg || []).filter((s) => !done.includes(s.id)); // eklenen istek listeden düşer
+        }
         break;
       case "suggest": // ağdan gelen istek main.js'te doğrulanıp quizin kurucudaki bilgisiyle buraya gelir
         this.suggest(pid, a.s);
@@ -693,6 +701,18 @@ export class Game {
         const j = i + a.dir;
         if (i < 0 || j < 0 || j >= this.queue.length) return;
         [this.queue[i], this.queue[j]] = [this.queue[j], this.queue[i]];
+        break;
+      }
+      case "loaded": {
+        const q = this.question;
+        if (this.phase !== "question" || q?.id !== a.q || !q.loaded || Date.now() >= q.start) return;
+        if (!q.loaded.includes(pid)) q.loaded.push(pid);
+        if (!this.players.every((p) => !p.online || q.loaded.includes(p.pid))) return;
+        const start = Math.max(q.minStart, Date.now() + 500);
+        if (start >= q.start) return;
+        q.end -= q.start - start;
+        q.start = start;
+        this.schedule();
         break;
       }
       case "settings":

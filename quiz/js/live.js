@@ -1,18 +1,31 @@
 // Oyun sırasında canlı boyama (geri sayım, dinleme halkası, otomatik geçiş sayacı) ve oyundan yanlışlıkla çıkmayı önleme.
-import { listen, player, playsUsed, prime, reversedClip } from "./audio.js?v=19509ff3";
+import { listen, player, playsUsed, prime, reversedClip, warm } from "./audio.js?v=1f095b2b";
 import { cdn } from "./music.js?v=9d038163";
-import { nq } from "./numquiz.js?v=95ae4ebb";
-import { openPlayer, openProfilePage } from "./profile.js?v=6ea8de54";
+import { nq } from "./numquiz.js?v=3dd19311";
+import { openPlayer, openProfilePage } from "./profile.js?v=3be68e58";
 import { sfx } from "./sfx.js?v=6879311b";
-import { ytPaint } from "./stages.js?v=c802ecb2";
-import { $, $$, sheet, store } from "./ui.js?v=e99683d4";
-import { hostNow, mode, openList, render, screen, setHomeY, showHomeFromHistory, view } from "./main.js?v=2c166c28";
-import { startPersona } from "./persona.js?v=4d8861e5";
-import { openSheet, sheetCtx } from "./sheets.js?v=932ebefe";
-import { spinner } from "./cards.js?v=378c42de";
+import { ytPaint } from "./stages.js?v=f8b0d103";
+import { $, $$, sheet, store } from "./ui.js?v=a9e710cc";
+import { hostNow, mode, openList, render, screen, setHomeY, showHomeFromHistory, view } from "./main.js?v=fd8b4b5b";
+import { startPersona } from "./persona.js?v=73d9b181";
+import { openSheet, sheetCtx } from "./sheets.js?v=50341f76";
+import { spinner } from "./cards.js?v=037fddff";
 
 // ---------- canlı boyama (zamanlayıcılar, dinleme halkası) ----------
 export let autoPlayedFor = null;
+let loadingFor = null;
+// kesit indirilince (ya da indirilemeyince) kurucuya haber ver: herkes hazır olunca soru beklemeden başlar
+function fetchClip(q) {
+  loadingFor = q.id;
+  const got = q.reverse ? reversedClip(cdn(q.url), q.offset, q.clip) : warm(q.url);
+  got.then(() => { if (!q.reverse && view?.question?.id === q.id && !player.playing && !player.loading) prime(q.url); })
+    .catch(() => {})
+    .then(() => {
+      if (view?.question?.id !== q.id || !mode) return;
+      const a = { type: "loaded", q: q.id };
+      try { if (mode.role === "guest") mode.net?.act(a).catch(() => {}); else mode.game?.handle(view.me, a); } catch {}
+    });
+}
 export function paint() {
   // Quiz arası: sıradaki quize geri sayım (çok oyunculu)
   if (screen === "room" && view?.phase === "ranking" && view.rankAt) {
@@ -60,10 +73,7 @@ export function paint() {
       const arc = $("#cdArc");
       if (arc && pre) arc.style.strokeDashoffset = 100 - (((q.start - now) % 1000) / 1000) * 100;
     }
-    if (pre && q.url && !q.mine && !player.playing && !player.loading) {
-      if (q.reverse) { try { reversedClip(cdn(q.url), q.offset, q.clip).catch(() => {}); } catch {} }
-      else prime(q.url);
-    }
+    if (pre && q.url && loadingFor !== q.id) { try { fetchClip(q); } catch {} }
     const used = playsUsed(q.id);
     const disc = $("#disc");
     if (disc) {

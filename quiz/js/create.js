@@ -1,14 +1,14 @@
 // JinjaQuiz: quiz oluşturma sayfası (/quiz/create/). Sanatçı ve şarkı araması ayrı sekmelerde;
 // sanatçının popüler şarkıları ve tüm albümleri tek tek ya da topluca eklenebilir.
 import { searchArtists, searchTracks, artistInfo, artistTop, artistAlbums, albumTracks, ownTracks, isAlternate, customLists, saveCustom, removeCustom, cleanTracks, fold, cdn } from "./music.js?v=9d038163";
-import { fetchCommunity, loadFull, publishQuiz, removeQuiz, myPubkey, myPubs, MIN_TRACKS, MAX_TRACKS } from "./community.js?v=6a3b6e91";
+import { fetchCommunity, loadFull, publishQuiz, removeQuiz, myPubkey, myPubs, MIN_TRACKS, MAX_TRACKS } from "./community.js?v=965e5ab5";
 import { TCATS, TART, EMOJIS, T_MIN, T_MAX, cleanItems, cleanCat, cleanEmoji, isTF, IMG } from "./trivia.js?v=407248e6";
-import { cleanOps, RANK_PTS } from "./engine.js?v=98b84e63";
+import { cleanOps, RANK_PTS } from "./engine.js?v=d7d1c734";
 import { isBadName, isBadText } from "./badwords.js?v=6a18ca32";
 import { quizSlug, slugify } from "./slug.js?v=52460850";
-import { initI18n } from "./i18n.js?v=0e18053e";
+import { initI18n } from "./i18n.js?v=da9bf997";
 import { rankItems } from "./rank.js?v=21c8d514";
-import { OP_MIN } from "./community.js?v=6a3b6e91";
+import { OP_MIN } from "./community.js?v=965e5ab5";
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -121,6 +121,8 @@ function ask({ title, text = "", ok = "Evet", danger = true }) {
 // Lobinin içinde açıldıysa (?gomulu=1): sayfa lobinin üstündeki pencerededir; çıkış ve kayıt lobiye haber verilir.
 const EMBED = new URLSearchParams(location.search).has("gomulu") && window.parent !== window;
 if (EMBED) document.body.classList.add("embed");
+// Lobideki oyuncu (?misafir=1): quiz kurucuya istek olarak gider; kurucu görebilsin diye herkese açık yayınlanır.
+const GUEST = EMBED && new URLSearchParams(location.search).has("misafir");
 const toLobby = (m) => window.parent.postMessage(m, location.origin);
 async function embedClose() {
   if (hasContent() && !st.saving && !(await ask({ title: "Quiz oluşturmaktan çıkılsın mı?", text: "Kaydetmediğin değişiklikler kaybolur. Lobin açık kalır.", ok: "Çık" }))) return;
@@ -375,7 +377,10 @@ async function saveRank() {
   } catch (e) { st.saving = false; drawLists(); fail(e); }
 }
 function publishFields() {
-  return `<label class="setRow toggle"><span>Herkese açık yayınla<small>Topluluk sekmesinde herkes görür ve oynar.</small></span><input type="checkbox" id="qPublic" ${st.public ? "checked" : ""}><span class="sw"></span></label>
+  const toggle = GUEST
+    ? `<p class="muted small">Quiz herkese açık yayınlanır ve kurucuya istek olarak gider.</p>`
+    : `<label class="setRow toggle"><span>Herkese açık yayınla<small>Topluluk sekmesinde herkes görür ve oynar.</small></span><input type="checkbox" id="qPublic" ${st.public ? "checked" : ""}><span class="sw"></span></label>`;
+  return `${toggle}
     ${st.public ? `<label class="field"><span>Yazar adı</span><input id="qAuthor" maxlength="24" value="${esc(st.author)}" placeholder="Quizde görünecek adın" autocomplete="nickname"></label>` : ""}`;
 }
 // Yayınla düğmesi panelin altında hep görünür (uzun listede aşağı kaydırmaya gerek yok).

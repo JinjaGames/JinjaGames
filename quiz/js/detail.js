@@ -1,19 +1,20 @@
 // Lobide quiz ekleme penceresi, oyun kurulumu (soru sayısı, zorluk, mod) ve quiz detay sayfası.
 import { ERAS, animeItems } from "./anime.js?v=fbea8bda";
-import { LB_QUESTIONS } from "./board.js?v=2eec0163";
+import { LB_QUESTIONS } from "./board.js?v=338e3249";
 import { dailyResult } from "./daily.js?v=a404e1c6";
-import { NUM_BONUS, RANK_PTS } from "./engine.js?v=98b84e63";
-import { favCount, favKey, isFav } from "./favs.js?v=b3c9dccd";
+import { NUM_BONUS, RANK_PTS } from "./engine.js?v=d7d1c734";
+import { favCount, favKey, isFav } from "./favs.js?v=b5cd9696";
 import { customLists, fold, loadTracks } from "./music.js?v=9d038163";
 import { rankItems } from "./rank.js?v=21c8d514";
-import { TEN, boardHtml, lbOf } from "./results.js?v=45909f8b";
-import { $, $$, app, esc, ic, lvl, num, sheet, sheetBody, skRows, store, toast, ui } from "./ui.js?v=e99683d4";
-import { BASE, mode, openList, render, screen, setProfile, setScreen, slugOf, topbar, view } from "./main.js?v=2c166c28";
-import { dtPlaysHtml, playNum, playsTag } from "./tracking.js?v=58175a83";
-import { allLists, cover, renderHome } from "./home.js?v=b62ceff2";
-import { closeSheet, normPublished, sheetCtx } from "./sheets.js?v=932ebefe";
-import { TABS, cardSub, inTab, isHost, keepVisible, numBest, resultsHtml, spinner, subsFor } from "./cards.js?v=378c42de";
-import { inGame } from "./live.js?v=3b86f68a";
+import { TEN, boardHtml, lbOf } from "./results.js?v=49586ffb";
+import { $, $$, app, esc, ic, lvl, num, sheet, sheetBody, skRows, store, toast, ui } from "./ui.js?v=a9e710cc";
+import { BASE, mode, openList, render, screen, setProfile, setScreen, slugOf, topbar, view } from "./main.js?v=fd8b4b5b";
+import { dtPlaysHtml, playNum, playsTag } from "./tracking.js?v=dafbb038";
+import { allLists, cover, renderHome } from "./home.js?v=53836e84";
+import { closeSheet, normPublished, sheetCtx } from "./sheets.js?v=50341f76";
+import { TABS, cardSub, inTab, isHost, keepVisible, numBest, resultsHtml, spinner, subsFor } from "./cards.js?v=037fddff";
+import { act } from "./tracking.js?v=dafbb038";
+import { inGame } from "./live.js?v=e74aa25a";
 
 // ---------- lobide "Quiz ekle" penceresi: ana sayfadaki türlere ayrılmış (Sayı Quizi hariç; o tek kişilik) ----------
 export const pick = { tab: "Hepsi", cat: "", q: "" };
@@ -59,12 +60,12 @@ export function pickBodyHtml() {
       if (!ls.length) return "";
       return `<section class="pickSec"><div class="pickSecHead"><h3>${ic(icon)}<span>${esc(name)}</span><small>${ls.length}</small></h3>${ls.length > lim ? `<button class="btn ghost sm" data-ptab="${esc(name)}">Tümünü gör</button>` : ""}</div><div class="pickGrid">${ls.slice(0, lim).map(pickItem).join("")}</div></section>`;
     }).join("");
-    const make = guest ? "" : `<button class="pickMakeRow" data-do="pickCreate"><span class="pmIc">${ic("plus")}</span><span><b>Yeni quiz oluştur</b><small>Lobiden çıkmadan; kaydedince sıraya eklemeye hazır açılır</small></span></button>`;
+    const make = `<button class="pickMakeRow" data-do="pickCreate"><span class="pmIc">${ic("plus")}</span><span><b>Yeni quiz oluştur</b><small>${guest ? "Lobiden çıkmadan; yayınlayınca kurucuya istek olarak gider" : "Lobiden çıkmadan; kaydedince sıraya eklemeye hazır açılır"}</small></span></button>`;
     return `${make}${secs || `<p class="muted pickNote">${q ? "Aramana uyan quiz yok." : "Quizler yükleniyor…"}</p>`}`;
   }
   const lists = pickLists();
   const t = CREATE_TUR[pick.tab];
-  const make = guest ? "" : `<button class="pickItem pickMake" data-do="pickCreate"><span class="pImg">${ic("plus")}</span><b>Yeni ${t ? `${t[1]} quizi` : "quiz"} oluştur</b><small>Lobiden çıkmadan oluştur</small></button>`;
+  const make = `<button class="pickItem pickMake" data-do="pickCreate"><span class="pImg">${ic("plus")}</span><b>Yeni ${t ? `${t[1]} quizi` : "quiz"} oluştur</b><small>Lobiden çıkmadan oluştur</small></button>`;
   const wait = pick.tab === "Topluluk" && ui.community === null;
   const note = wait ? `<p class="muted pickNote">${spinner()} Topluluk quizleri yükleniyor…</p>`
     : lists.length ? ""
@@ -87,8 +88,9 @@ crDlg.setAttribute("aria-label", "Quiz oluştur");
 document.body.append(crDlg);
 export function pickCreate() {
   const t = CREATE_TUR[pick.tab];
-  if (mode?.role !== "host") { location.href = `create/${t ? `?tur=${t[0]}` : ""}`; return; }
-  crDlg.innerHTML = `<iframe src="create/?lobi=1&gomulu=1${t ? `&tur=${t[0]}` : ""}" title="Quiz oluştur"></iframe>`;
+  const guest = mode?.role === "guest";
+  if (!guest && mode?.role !== "host") { location.href = `create/${t ? `?tur=${t[0]}` : ""}`; return; }
+  crDlg.innerHTML = `<iframe src="create/?lobi=1&gomulu=1${guest ? "&misafir=1" : ""}${t ? `&tur=${t[0]}` : ""}" title="Quiz oluştur"></iframe>`;
   crDlg.showModal();
   document.body.classList.add("crOpen");
 }
@@ -120,6 +122,11 @@ export function lobbyNew(m) {
   if (q.genre !== "Senin") {
     const jp = normPublished(q);
     if (jp) ui.community = [jp, ...(ui.community || []).filter((x) => x.id !== jp.id)];
+  }
+  // lobideki oyuncu: yayınladığı quiz kurucuya istek olarak gider
+  if (mode?.role === "guest") {
+    drawPick();
+    return void act({ type: "suggest", id: q.id }).then((ok) => ok && toast(`"${q.name || "Quizin"}" kurucuya istek olarak gitti.`));
   }
   if (mode && mode.role !== "solo" && isHost() && !inGame()) {
     setScreen("room");
@@ -319,7 +326,7 @@ export function drawTracks() {
 }
 export function setupPayload() {
   const { list, tracks, ids, count, mode: m, clip, rev } = sheetCtx;
-  if (list.kind === "num") return { type: "add", kind: "num", numcat: list.numcat, list: { name: list.name, emoji: list.emoji } };
+  if (list.kind === "num") return { type: "add", kind: "num", numcat: list.numcat, list: { name: list.name, emoji: list.emoji }, qid: String(list.id || "") };
   if (list.kind === "rank" || list.kind === "op") {
     if (!list.items?.length) throw Error(list.items ? "Bu quiz için soru bulunamadı." : "Sorular hazırlanıyor, birazdan tekrar dene.");
     const ranked = list.kind === "op" && isRanked(list);

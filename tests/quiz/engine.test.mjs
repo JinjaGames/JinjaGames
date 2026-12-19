@@ -204,3 +204,19 @@ test("anime opening: ya anime ya şarkı sorulur, tek şık; diğerlerinin seçi
     assert.equal(q.answers.p2.points, 0);
   }
 });
+
+test("şarkı sorusu: herkes kesiti indirince geri sayım öne çekilir, indiremeyen varsa bekler", () => {
+  const g = host(false);
+  g.join("p2", prof("İki"), "anahtar2");
+  const now = Date.now();
+  g.phase = "question";
+  g.queue = [{ kind: "song" }];
+  g.set = 0;
+  g.question = { id: "q1", answers: {}, minStart: now + 3000, start: now + 7000, end: now + 22000, loaded: [] };
+  g.handle("h", { type: "loaded", q: "q1" });
+  assert.equal(g.question.start, now + 7000, "ikinci oyuncu henüz indirmedi");
+  g.handle("p2", { type: "loaded", q: "q1" });
+  assert.equal(g.question.start, now + 3000);
+  assert.equal(g.question.end, now + 18000, "cevap süresi aynı kalır");
+  clearTimeout(g.timer);
+});

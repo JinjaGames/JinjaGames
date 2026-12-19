@@ -285,6 +285,8 @@ const D = {
   "Aranıyor": "Searching", "Görsel alanı": "Image area", "Doğru cevap açılınca görünür.": "Shown when the answer is revealed.", "Soru sorulurken görünür (ör. “Bu kim?”).": "Shown with the question (e.g. “Who is this?”).",
   "Tek tek şarkı ara ve ekle. Farklı sanatçılardan karışık bir quiz yapabilirsin.": "Search and add songs one by one. You can mix songs from different artists.",
   // lobi: istekler, kuruculuk, emoji, oluşturma, tema
+  "Lobiden çıkmadan; yayınlayınca kurucuya istek olarak gider": "Without leaving the lobby; once published it goes to the host as a request",
+  "Quiz herkese açık yayınlanır ve kurucuya istek olarak gider.": "The quiz is published publicly and sent to the host as a request.",
   "Quiz öner": "Suggest a quiz", "İstekler": "Requests", "Ekle": "Add", "İsteği kaldır": "Remove request", "Ben de istiyorum": "I want this too", "Oyunu geri al": "Take back your vote",
   "Oynamak istediğin quize dokun; kurucuya ve herkese istek olarak gider. Başkasının isteğine dokunursan oy vermiş olursun.": "Tap a quiz you want to play; it goes to the host and everyone as a request. Tapping someone else's request counts as a vote.",
   "Oyuncuların görmek istediği quizler. “Ekle” ile ayarlarını seçip sıraya koyabilirsin.": "Quizzes players want to play. Use “Add” to pick settings and queue them.",
@@ -386,6 +388,7 @@ const RX = [
   [/^Senin cevabın: (.+)$/, "Your answer: $1"],
   [/^(\d+)\/(\d+) doğru · (\d+) puan$/, "$1/$2 correct · $3 points"],
   [/^“(.+)” kurucuya istek olarak gitti\.$/, "“$1” went to the host as a request."],
+  [/^"(.+)" kurucuya istek olarak gitti\.$/, "\"$1\" went to the host as a request."],
   [/^Kuruculuk (.+) devredildi\. Lobide oyuncu olarak devam ediyorsun\.$/, "Host handed over to $1. You continue in the lobby as a player."],
   [/^(.+) kurucu olsun$/, "Make $1 host"],
   [/^(\d+) oy$/, (_, n) => pl(n, "vote", "votes")],

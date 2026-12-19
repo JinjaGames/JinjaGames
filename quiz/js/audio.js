@@ -1,9 +1,9 @@
 // Ses: şarkı kesitlerini çalma (normal ve tersten), ses düzeyi, iOS ses kilidi ve dinleme hakkı.
 import { cdn } from "./music.js?v=9d038163";
-import { ytPaint } from "./stages.js?v=c802ecb2";
-import { fail, num, store } from "./ui.js?v=e99683d4";
-import { hostNow, screen, view } from "./main.js?v=2c166c28";
-import { paint } from "./live.js?v=3b86f68a";
+import { ytPaint } from "./stages.js?v=f8b0d103";
+import { fail, num, store } from "./ui.js?v=a9e710cc";
+import { hostNow, screen, view } from "./main.js?v=fd8b4b5b";
+import { paint } from "./live.js?v=e74aa25a";
 
 // ---------- ses ----------
 export const audio = new Audio();
@@ -74,11 +74,30 @@ async function startAt(offset) {
   await audio.play();
 }
 export const player = { url: null, qid: null, playing: false, stopT: null, startedAt: 0, clip: 0 };
+// Kesit dosyası çalmadan önce bütünüyle indirilir: yavaş bağlantıda ileri sarma ve takılma beklenmez.
+const blobs = new Map(); // adres -> blob: adresi
+const warming = new Map(); // adres -> süren indirme
+export function warm(url) {
+  url = cdn(url);
+  if (!url || blobs.has(url)) return Promise.resolve();
+  if (!warming.has(url)) {
+    warming.set(url, fetch(url)
+      .then((r) => (r.ok ? r.blob() : Promise.reject(Error("load"))))
+      .then((b) => {
+        blobs.set(url, URL.createObjectURL(b));
+        // yalnızca son birkaç kesit bellekte kalır
+        for (const [k, v] of blobs) { if (blobs.size <= 4) break; URL.revokeObjectURL(v); blobs.delete(k); }
+      })
+      .finally(() => warming.delete(url)));
+  }
+  return warming.get(url);
+}
+const srcOf = (url) => blobs.get(url) || url;
 export function prime(url) {
   url = cdn(url);
   if (url && url !== player.url) {
     player.url = url;
-    audio.src = url;
+    audio.src = srcOf(url);
     audio.load();
   }
 }
@@ -174,7 +193,7 @@ export async function listen(auto = false) {
     return false;
   };
   const reload = () => {
-    audio.src = player.url;
+    audio.src = srcOf(player.url);
     audio.load();
   };
   try {

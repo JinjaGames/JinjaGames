@@ -3,13 +3,13 @@
 // Görseller: Google Noto hareketli emojileri (fonts.gstatic.com, CC BY 4.0); yüklenemezse düz emoji kalır.
 // Soru ekranında hiçbir şey yer değiştirmez: görsel, soru ve şık kutularının ölçüleri sabittir.
 import { AXES, PERSONAS, personaResult, personaSlug } from "./persona-data.js?v=a4ca7e91";
-import { LANG } from "./i18n.js?v=0e18053e";
+import { LANG } from "./i18n.js?v=da9bf997";
 import { sfx } from "./sfx.js?v=6879311b";
-import { app, esc, ic, sheet, sheetBody, store, toast } from "./ui.js?v=e99683d4";
-import { BASE, copy, pushScreen, render, screen, setScreen } from "./main.js?v=2c166c28";
-import { allLists, cover } from "./home.js?v=b62ceff2";
-import { countPlay, onPlays, players, plays, playsLoaded } from "./plays.js?v=1cb9ce5a";
-import { confetti } from "./results.js?v=45909f8b";
+import { app, esc, ic, sheet, sheetBody, store, toast } from "./ui.js?v=a9e710cc";
+import { BASE, copy, pushScreen, render, screen, setScreen } from "./main.js?v=fd8b4b5b";
+import { allLists, cover } from "./home.js?v=53836e84";
+import { countPlay, onPlays, players, plays, playsLoaded } from "./plays.js?v=c0c7b80f";
+import { confetti } from "./results.js?v=49586ffb";
 import { openShare, setShareDeps, setShareLang } from "./persona-share.js?v=aff5d11f";
 
 export let pz = null; // { t, at, ans, phase: "intro" | "q" | "done", fresh }

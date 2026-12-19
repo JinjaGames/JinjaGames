@@ -1,22 +1,22 @@
 // Ana sayfa: açık lobiler, sıralama ölçütü, favoriler, günün quizi, kapaklar ve dönen plak.
 import { ANIME_QUIZZES } from "./anime.js?v=fbea8bda";
 import { maskName, maskText } from "./badwords.js?v=6a18ca32";
-import { TABS, acard, card, communityState, inTab, keepVisible, numRail, qcard, rail, resultsHtml, subsFor, tabCount, triviaRail } from "./cards.js?v=378c42de";
-import { mixPics } from "./community.js?v=6a3b6e91";
+import { TABS, acard, card, communityState, inTab, keepVisible, numRail, qcard, rail, resultsHtml, subsFor, tabCount, triviaRail } from "./cards.js?v=037fddff";
+import { mixPics } from "./community.js?v=965e5ab5";
 import { dailyDate, dailyLabel, dailyLeft, dailyQuiz, dailyResult, dailyStreak, saveDaily } from "./daily.js?v=a404e1c6";
-import { favCount, favKey, favList, isFav, loadFavs, onFavs } from "./favs.js?v=b3c9dccd";
-import { listLobbies } from "./lobbies.js?v=fb05e312";
+import { favCount, favKey, favList, isFav, loadFavs, onFavs } from "./favs.js?v=b5cd9696";
+import { listLobbies } from "./lobbies.js?v=e49f40da";
 import { MIXES, PRESETS, customLists, fold, realPic } from "./music.js?v=9d038163";
 import { NUMCATS } from "./numdata.js?v=3b722d65";
 import { PERSONAS } from "./persona-data.js?v=a4ca7e91";
-import { personaCard, personaGrid } from "./persona.js?v=4d8861e5";
-import { loadPlays, players, plays, playsLoaded } from "./plays.js?v=1cb9ce5a";
+import { personaCard, personaGrid } from "./persona.js?v=73d9b181";
+import { loadPlays, players, plays, playsLoaded } from "./plays.js?v=c0c7b80f";
 import { RANK_QUIZZES } from "./rank.js?v=21c8d514";
 import { lobbyElsewhere } from "./tabs.js?v=cf76c530";
 import { EMOJIS, TART, TRIVIA, flagUrl } from "./trivia.js?v=407248e6";
-import { $, $$, app, esc, ic, num, sheet, store, toast, ui } from "./ui.js?v=e99683d4";
-import { avatar, mode, screen } from "./main.js?v=2c166c28";
-import { playNum } from "./tracking.js?v=58175a83";
+import { $, $$, app, esc, ic, num, sheet, store, toast, ui } from "./ui.js?v=a9e710cc";
+import { avatar, mode, screen } from "./main.js?v=fd8b4b5b";
+import { playNum } from "./tracking.js?v=dafbb038";
 
 // ---------- ana sayfa: açık lobiler ----------
 ui.lobbies = null; // null: yükleniyor

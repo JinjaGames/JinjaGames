@@ -1,24 +1,24 @@
 // Ana sayfa sekmeleri, raflar ve quiz kartları (Sayı Quizi kartları dahil), arama sonuçları, lobi ekranı.
 import { ANIME_QUIZZES } from "./anime.js?v=fbea8bda";
-import { prime, stopClip } from "./audio.js?v=19509ff3";
+import { prime, stopClip } from "./audio.js?v=1f095b2b";
 import { maskName } from "./badwords.js?v=6a18ca32";
-import { drawTracks, kindName, pick } from "./detail.js?v=be00eea2";
-import { MAX_PLAYERS } from "./engine.js?v=98b84e63";
-import { isFav } from "./favs.js?v=b3c9dccd";
-import { paint } from "./live.js?v=3b86f68a";
+import { drawTracks, kindName, pick } from "./detail.js?v=909b2ddf";
+import { MAX_PLAYERS } from "./engine.js?v=d7d1c734";
+import { isFav } from "./favs.js?v=b5cd9696";
+import { paint } from "./live.js?v=e74aa25a";
 import { MIXES, customLists, realPic } from "./music.js?v=9d038163";
 import { NUMCATS } from "./numdata.js?v=3b722d65";
 import { PERSONAS } from "./persona-data.js?v=a4ca7e91";
 import { RANK_CATS, RANK_QUIZZES } from "./rank.js?v=21c8d514";
-import { animateCounts, rankingHtml, readyHtml } from "./results.js?v=45909f8b";
+import { animateCounts, rankingHtml, readyHtml } from "./results.js?v=49586ffb";
 import { TART, TCATS, TRIVIA } from "./trivia.js?v=407248e6";
-import { $, app, esc, ic, lvl, num, skCards, skRows, store, ui } from "./ui.js?v=e99683d4";
-import { avatar, lastCore, lastSig, mode, setLastCore, setLastSig, view } from "./main.js?v=2c166c28";
-import { suggHtml } from "./session.js?v=536d8e05";
-import { playsTag } from "./tracking.js?v=58175a83";
-import { NUM_LISTS, allLists, cover, favBtn, hue } from "./home.js?v=b62ceff2";
-import { boardFlip, boardPos, gameHtml, historyHtml, keepInputs, liveBoardHtml, lobPickHtml, lobSel } from "./game.js?v=edb2347c";
-import { sheetCtx } from "./sheets.js?v=932ebefe";
+import { $, app, esc, ic, lvl, num, skCards, skRows, store, ui } from "./ui.js?v=a9e710cc";
+import { avatar, lastCore, lastSig, mode, setLastCore, setLastSig, view } from "./main.js?v=fd8b4b5b";
+import { suggHtml } from "./session.js?v=2b2fbc19";
+import { playsTag } from "./tracking.js?v=dafbb038";
+import { NUM_LISTS, allLists, cover, favBtn, hue } from "./home.js?v=53836e84";
+import { boardFlip, boardPos, gameHtml, historyHtml, keepInputs, liveBoardHtml, lobPickHtml, lobSel } from "./game.js?v=55216a14";
+import { sheetCtx } from "./sheets.js?v=50341f76";
 
 // ---------- Sayı Quizi kartları ----------
 export const numBest = (id) => num(store.get("jqNumBest", {})[id]);

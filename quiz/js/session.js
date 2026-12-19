@@ -1,23 +1,24 @@
 // Oyun oturumu: lobi kurma ve katılma (kurucu / oyuncu), oturumun sayfa yenilenince sürmesi, sekmeler arası lobi
 // devri, quiz istekleri, kuruculuk devri ve açık lobi duyurusu.
-import { listen, player, playsUsed, stopClip } from "./audio.js?v=19509ff3";
+import { listen, player, playsUsed, stopClip } from "./audio.js?v=1f095b2b";
 import { maskName } from "./badwords.js?v=6a18ca32";
-import { playerMap } from "./cards.js?v=378c42de";
-import { CHAT_MAX, chat, chatAdd, chatClean, chatReset, emoShow, hostChat, hostEmo } from "./chat.js?v=62f3652e";
-import { kindName } from "./detail.js?v=be00eea2";
-import { Game, MAX_PLAYERS } from "./engine.js?v=98b84e63";
-import { allLists, cover } from "./home.js?v=b62ceff2";
-import { autoPlayedFor } from "./live.js?v=3b86f68a";
-import { announceLobby } from "./lobbies.js?v=fb05e312";
+import { playerMap } from "./cards.js?v=037fddff";
+import { CHAT_MAX, chat, chatAdd, chatClean, chatReset, emoShow, hostChat, hostEmo } from "./chat.js?v=11df0908";
+import { kindName } from "./detail.js?v=909b2ddf";
+import { Game, MAX_PLAYERS } from "./engine.js?v=d7d1c734";
+import { allLists, cover } from "./home.js?v=53836e84";
+import { autoPlayedFor } from "./live.js?v=e74aa25a";
+import { fetchCommunity } from "./community.js?v=965e5ab5";
+import { announceLobby } from "./lobbies.js?v=e49f40da";
 import { cdn, realPic } from "./music.js?v=9d038163";
 import { guestRoom, hostRoom, newCode, validCode } from "./net.js?v=89a4c749";
 import { sfx } from "./sfx.js?v=6879311b";
-import { openSheet } from "./sheets.js?v=932ebefe";
+import { openSheet } from "./sheets.js?v=50341f76";
 import { lobbyElsewhere, tabsUpdate } from "./tabs.js?v=cf76c530";
-import { hostAlone, leaveRoom, trackPlays } from "./tracking.js?v=58175a83";
+import { hostAlone, leaveRoom, trackPlays } from "./tracking.js?v=dafbb038";
 import { EMOJIS } from "./trivia.js?v=407248e6";
-import { cleanView, esc, fail, ic, store, toast } from "./ui.js?v=e99683d4";
-import { askPw, avatar, hostNow, mode, pid, profile, render, screen, setLastSig, setMode, setPid, setPwAsk, setScreen, setView, view } from "./main.js?v=2c166c28";
+import { cleanView, esc, fail, ic, store, toast, ui } from "./ui.js?v=a9e710cc";
+import { askPw, avatar, hostNow, mode, pid, profile, render, screen, setLastSig, setMode, setPid, setPwAsk, setScreen, setView, view } from "./main.js?v=fd8b4b5b";
 
 // ---------- oturum ----------
 // Kurucunun oyun durumu (cevaplar dahil) oturum deposunda düz metin durmasın: basit karıştırma.
@@ -259,7 +260,7 @@ export function startGuest(code, { fromList = false, pw = "", keepChat = false, 
 }
 // ---------- istekler: oyuncular quiz önerir, kurucu ve herkes görür, oy verir ----------
 // Oyuncu yalnızca quizin kimliğini yollar; ad ve görsel kurucunun kendi listesinden alınır (sahte istek olmaz).
-function hostSuggest(from, a) {
+function hostSuggest(from, a, fetched = false) {
   const g = mode?.game;
   if (mode?.role !== "host" || !g) return;
   const id = String(a?.id ?? "").slice(0, 80);
@@ -272,6 +273,8 @@ function hostSuggest(from, a) {
     s = { id, name, picture: pic, emoji: "", kind: "song", cat: "", dz: { id: Number(id.slice(2)), name, picture: pic } };
   } else if (!s) {
     const l = allLists().find((x) => String(x.id) === id);
+    // az önce yayınlanan topluluk quizi kurucuda henüz yok: rölelerden getirip isteği yeniden işle
+    if (!l && !fetched && /^nq-[0-9a-f]{16}-[a-z0-9]{6,24}$/.test(id)) return void fetchForSuggest(from, a, g);
     if (!l || l.genre === "Senin" || String(l.id).startsWith("my")) throw Error("Bu quiz kurucuda bulunamadı. Başka bir quiz seç.");
     s = { id: String(l.id), name: String(l.name || "Quiz").slice(0, 80), picture: realPic(l.picture) ? l.picture : "", emoji: EMOJIS.includes(l.emoji) ? l.emoji : "", kind: l.kind || "song", cat: String(l.cat || l.rcat || l.genre || "").slice(0, 30) };
   }
@@ -284,6 +287,14 @@ function hostSuggest(from, a) {
     sfx("pick");
     toast(`${maskName(p?.name || "Bir oyuncu")} istiyor: ${info.name}`);
   }
+}
+async function fetchForSuggest(from, a, g) {
+  try {
+    const found = (await fetchCommunity({ ms: 5000 })).find((x) => x.id === String(a.id));
+    if (!found || mode?.game !== g) return;
+    ui.community = [found, ...(ui.community || []).filter((x) => x.id !== found.id)];
+    hostSuggest(from, a, true);
+  } catch {}
 }
 export function suggHtml(v, host) {
   const list = [...(v.sugg || [])].sort((a, b) => b.by.length - a.by.length);
