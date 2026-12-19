@@ -15,7 +15,7 @@ const dec = new TextDecoder();
 
 /** Kullanıcının yazdığını kısa koda çevirir (boşluk, tire, küçük harf, O/0 ve I/L/1 karışıklığı). Değilse "". */
 export function normalizeShort(text) {
-  const s = String(text ?? '').toUpperCase().replace(/[\s\-_.]/g, '').replace(/O/g, '0').replace(/[IL]/g, '1');
+  const s = String(text ?? '').toUpperCase().replace(/[\s\-_.·•–—]/g, '').replace(/O/g, '0').replace(/[IL]/g, '1');
   return new RegExp(`^[${ALPHA}]{${LEN}}$`).test(s) ? s : '';
 }
 /** Metnin içinden (bağlantı dahil) kısa kodu bulur. */

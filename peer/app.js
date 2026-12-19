@@ -3,7 +3,7 @@ import * as C from './core.js';
 import { PeerSession, S, buildIceServers } from './session.js';
 import { TransferService, isFinal, makeZip } from './transfer.js';
 import { t, setLangCode, getLang, applyStatic } from './i18n.js?v=3';
-import { publishShort, fetchShort, findShort, prettyShort } from './short.js?v=1';
+import { publishShort, fetchShort, findShort, prettyShort } from './short.js?v=2';
 import { sfx, sfxOn, setSfxOn } from './sfx.js?v=1';
 
 const $ = (id) => document.getElementById(id);
@@ -387,6 +387,27 @@ async function connectWithAnswer(raw) {
   $('ans-go').disabled = false;
 }
 $('ans-go').addEventListener('click', () => connectWithAnswer($('ans-in').value));
+
+/* Kısa kod yazılırken her 4 karakterde bir tire kendiliğinden konur (XXXX-XXXX-XXXX).
+   Uzun kod (JP1…), bağlantı ve 12 karakterden uzun metin olduğu gibi bırakılır. */
+function dashShort(el, e) {
+  const raw = el.value.replace(/[ıİ]/g, 'I');
+  if (!/^[0-9A-Za-z\s\-·•–—]*$/.test(raw) || /^\s*(JP1[IA]|HTTP)/i.test(raw)) return;
+  const strip = (s) => s.replace(/[^0-9A-Za-z]/g, '').toUpperCase();
+  const chars = strip(raw);
+  if (chars.length > 12) return;
+  const deleting = !!(e.inputType && e.inputType.startsWith('delete'));
+  let out = chars.match(/.{1,4}/g)?.join('-') || '';
+  if (!deleting && (chars.length === 4 || chars.length === 8)) out += '-';
+  if (out === el.value) return;
+  // imleç, önündeki karakter sayısı korunarak yerine konur
+  const before = strip(el.value.slice(0, el.selectionStart)).length;
+  let pos = before ? before + Math.floor((before - 1) / 4) : 0;
+  if (!deleting && out[pos] === '-') pos++;
+  el.value = out;
+  el.setSelectionRange(pos, pos);
+}
+for (const id of ['join-code', 'ans-in']) $(id).addEventListener('input', (e) => dashShort($(id), e));
 $('ans-in').addEventListener('paste', (e) => {
   const txt = (e.clipboardData && e.clipboardData.getData('text')) || '';
   if (isCodeLike(txt)) { e.preventDefault(); $('ans-in').value = findShort(txt) ? prettyShort(findShort(txt)) : C.extractCode(txt); connectWithAnswer(txt); }
