@@ -27,7 +27,7 @@ if ((location.protocol === 'https:' || location.protocol === 'http:') && locatio
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/inter-latin-400.woff2" crossorigin />
 <link rel="stylesheet" href="../assets/fonts.css?v=20261012d" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"Cyber Academy","alternateName":"Cyber Academy by JinjaGames","url":"https://jinjagames.com/cyberacademy/","mainEntityOfPage":"https://jinjagames.com/cyberacademy/","image":"https://jinjagames.com/cyberacademy/img/darknet-cover.jpg","description":"A cybersecurity game set inside a living virtual operating system. Learn security by doing in hands on modules, then enter the Dark Net, an online layer where players attack, defend and trace each other with fictional targets only. Out now in Steam Early Access.","datePublished":"2026-09-11","author":{"@type":"Organization","name":"JinjaGames"},"publisher":{"@type":"Organization","name":"JinjaGames","url":"https://jinjagames.com/"},"sameAs":["https://store.steampowered.com/app/5067820/Cyber_Academy/"],"gamePlatform":["Windows","macOS","Linux"],"genre":["Educational","Strategy","Simulation"],"playMode":["SinglePlayer","MultiPlayer"],"inLanguage":["en","tr","zh-CN","zh-Hant","ru","de","es","ja","ko","it","pt-BR","fr","pl","et","hu","el","az","kk","fil","ro","sv","bg","uk","cs","vi"],"trailer":{"@type":"VideoObject","name":"Cyber Academy: The Dark Net trailer","contentUrl":"https://jinjagames.com/cyberacademy/media/darknet-trailer.mp4","thumbnailUrl":"https://jinjagames.com/cyberacademy/img/darknet-cover.jpg","uploadDate":"2026-10-11","description":"Trailer for the Dark Net, the online attack and defence layer of Cyber Academy."}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"JinjaGames","item":"https://jinjagames.com/"},{"@type":"ListItem","position":2,"name":"Games","item":"https://jinjagames.com/games/"},{"@type":"ListItem","position":3,"name":"Cyber Academy","item":"https://jinjagames.com/cyberacademy/"}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"Cyber Academy","alternateName":"Cyber Academy by JinjaGames","url":"https://jinjagames.com/cyberacademy/","mainEntityOfPage":"https://jinjagames.com/cyberacademy/","image":"https://jinjagames.com/cyberacademy/img/darknet-cover.jpg","description":"A cybersecurity game set inside a living virtual operating system. Learn security by doing in hands on modules, then enter the Dark Net, an online layer where players attack, defend and trace each other with fictional targets only. Out now in Steam Early Access.","datePublished":"2026-09-11","author":{"@type":"Organization","name":"JinjaGames"},"publisher":{"@type":"Organization","name":"JinjaGames","url":"https://jinjagames.com/"},"sameAs":["https://store.steampowered.com/app/5067820/Cyber_Academy/"],"gamePlatform":["Windows","macOS","Linux"],"genre":["Educational","Strategy","Simulation"],"playMode":["SinglePlayer","MultiPlayer"],"inLanguage":["en","tr","zh-CN","zh-Hant","ru","de","es","ja","ko","it","pt-BR","fr","pl","et","hu","el","az","kk","fil","ro","sv","bg","uk","cs","vi"],"trailer":[{"@type":"VideoObject","name":"Cyber Academy: Official Trailer","contentUrl":"https://jinjagames.com/cyberacademy/media/trailer-1.mp4","thumbnailUrl":"https://jinjagames.com/cyberacademy/img/trailer-1.webp","uploadDate":"2026-12-19","duration":"PT1M7S","description":"The official Cyber Academy trailer."},{"@type":"VideoObject","name":"Cyber Academy: Hacker Rush","contentUrl":"https://jinjagames.com/cyberacademy/media/trailer-2.mp4","thumbnailUrl":"https://jinjagames.com/cyberacademy/img/trailer-2.webp","uploadDate":"2026-12-19","duration":"PT44S","description":"A fast cut of attack and defence on the Dark Net."},{"@type":"VideoObject","name":"Cyber Academy: Someone Targeted You","contentUrl":"https://jinjagames.com/cyberacademy/media/trailer-3.mp4","thumbnailUrl":"https://jinjagames.com/cyberacademy/img/trailer-3.webp","uploadDate":"2026-12-19","duration":"PT54S","description":"A short story of an attack and the trace back to its source."}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"JinjaGames","item":"https://jinjagames.com/"},{"@type":"ListItem","position":2,"name":"Games","item":"https://jinjagames.com/games/"},{"@type":"ListItem","position":3,"name":"Cyber Academy","item":"https://jinjagames.com/cyberacademy/"}]}]}
 </script>
 
 <script>
@@ -166,6 +166,7 @@ h2{font-size:clamp(30px,4.8vw,48px);margin-bottom:15px}
 /* İLK BAKIŞ */
 .trailerbox{margin-top:30px;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#0b0a10;box-shadow:var(--shadow-2)}
 .trailerbox video{width:100%;aspect-ratio:16/9;object-fit:cover;background:#0b0a10}
+.trailer-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}.trailer-tabs button{display:flex;align-items:center;gap:12px;padding:9px;text-align:left;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:14px;cursor:pointer;transition:border-color .25s,transform .25s}.trailer-tabs button:hover{transform:translateY(-2px)}.trailer-tabs button[aria-pressed="true"]{border-color:var(--cy);box-shadow:inset 0 -3px 0 var(--cy)}.trailer-tabs img{width:104px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;flex:0 0 auto}.trailer-tabs b{font-size:14px;line-height:1.25}.trailer-tabs small{display:block;color:var(--ink-3);font-size:12px}@media(max-width:760px){.trailer-tabs{grid-template-columns:1fr}}
 .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:18px}
 .shot{aspect-ratio:16/10;border-radius:15px;border:1px solid var(--line);background:#12101a;overflow:hidden;position:relative;cursor:zoom-in;transition:transform .3s var(--ease),border-color .3s,box-shadow .3s}
 .shot:hover{transform:translateY(-4px);border-color:var(--brand);box-shadow:var(--shadow-2)}
@@ -244,7 +245,8 @@ section.blk:nth-of-type(even)::before{left:-250px;bottom:-190px}
 
 /* Hero'ya sabit grid yerine derinlik, sinyal ve tarama katmanı */
 .hero{background:linear-gradient(90deg,rgba(7,10,14,.9) 0%,rgba(7,10,14,.72) 43%,rgba(7,10,14,.22) 100%),radial-gradient(80% 90% at 88% 2%,rgba(197,50,58,.24),transparent 60%),radial-gradient(60% 90% at 3% 88%,rgba(56,199,180,.14),transparent 60%),url('../newss_And_trailer/library_hero_3840x1240_v2.png') center/cover no-repeat}.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 78px,rgba(255,255,255,.025) 79px 80px),linear-gradient(90deg,transparent 0 49.8%,rgba(56,199,180,.4) 50%,transparent 50.2%);mask-image:linear-gradient(90deg,transparent,#000 28%,#000 72%,transparent);opacity:.45;animation:signalSweep 9s ease-in-out infinite}.hero::after{background:linear-gradient(90deg,transparent 0 49.8%,rgba(56,199,180,.16) 50%,transparent 50.2%),linear-gradient(0deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:100% 100%,100% 5px;animation:scanLines 5s linear infinite}@keyframes signalSweep{50%{transform:translateX(3%);opacity:.8}}@keyframes scanLines{to{background-position:0 0,0 5px}}
-@media(max-width:900px){.shots{grid-template-columns:1fr 1fr;grid-auto-rows:180px}.shot:first-child{grid-column:span 2;grid-row:span 1}}@media(max-width:640px){.shots{grid-template-columns:1fr;grid-auto-rows:210px}.shot:first-child{grid-column:span 1}.trailerbox::after{display:none}.trailer-play{width:76px;height:76px}.trailer-play::before{border-left-width:19px;border-top-width:12px;border-bottom-width:12px}.fcard{min-height:0}}
+.shot:last-child{grid-column:span 2}
+@media(max-width:900px){.shots{grid-template-columns:1fr 1fr;grid-auto-rows:180px}.shot:first-child{grid-column:span 2;grid-row:span 1}}@media(max-width:640px){.shots{grid-template-columns:1fr;grid-auto-rows:210px}.shot:first-child,.shot:last-child{grid-column:span 1}.trailerbox::after{display:none}.trailer-play{width:76px;height:76px}.trailer-play::before{border-left-width:19px;border-top-width:12px;border-bottom-width:12px}.fcard{min-height:0}}
 .capsule-art{position:absolute!important;right:-14px;bottom:-62px;width:min(28%,245px);max-width:245px;opacity:.58;filter:drop-shadow(0 18px 28px rgba(0,0,0,.42));pointer-events:none;mask-image:linear-gradient(90deg,transparent 0%,#000 30%),linear-gradient(0deg,#000 70%,transparent)}@media(max-width:700px){.capsule-art{display:none}}
 
 /* Aydınlık tema: sıcak beyaz yerine oyunun turkuaz güvenlik paletiyle daha derin bir yüzey sistemi. */
@@ -498,7 +500,7 @@ html[data-theme="light"] .term{background:rgba(9,16,20,.88)}
     <p class="lead tr">Yaşayan bir sanal işletim sisteminin içinde geçen bir siber güvenlik oyunu. Zanaatı uygulamalı modüllerde yaparak öğren, sonra oyuncuların birbirine saldırdığı, savunduğu ve iz sürdüğü Karanlık Ağ'a geç.</p>
     <div class="cta">
       <a class="btn p" href="https://store.steampowered.com/app/5067820/Cyber_Academy/" target="_blank" rel="noopener"><span class="en i">Get it on Steam</span><span class="tr i">Steam'de al</span> <span class="arw">&rarr;</span></a>
-      <a class="btn d" href="#trailer"><span class="en i">Watch the Dark Net trailer</span><span class="tr i">Karanlık Ağ fragmanını izle</span></a>
+      <a class="btn d" href="#trailer"><span class="en i">Watch the trailers</span><span class="tr i">Fragmanları izle</span></a>
     </div>
   </div>
 </div>
@@ -581,7 +583,7 @@ html[data-theme="light"] .term{background:rgba(9,16,20,.88)}
         <span class="eyebrow"><span class="en i">A run on the Dark Net</span><span class="tr i">Karanlık Ağ'da bir operasyon</span></span>
         <h2 class="en">Eight moves, <span class="grad" data-decode>one night.</span></h2>
         <h2 class="tr">Sekiz hamle, <span class="grad" data-decode>tek gece.</span></h2>
-        <p class="sub en">Frames from the Dark Net trailer. Pick a step, or let it play.</p>
+        <p class="sub en">Frames from the Dark Net. Pick a step, or let it play.</p>
         <p class="sub tr">Kareler Karanlık Ağ fragmanından. Bir adım seç ya da kendi aksın.</p>
       </div>
       <div class="op rv" id="op">
@@ -676,23 +678,39 @@ html[data-theme="light"] .term{background:rgba(9,16,20,.88)}
         <span class="eyebrow"><span class="en i">Trailer</span><span class="tr i">Fragman</span></span>
         <h2 class="en">There is <span class="grad" data-decode>another network.</span></h2>
         <h2 class="tr">Başka bir <span class="grad" data-decode>ağ daha var.</span></h2>
-        <p class="sub en">The Dark Net trailer: find a target, choose your path, break in, and then watch them come for you.</p>
-        <p class="sub tr">Karanlık Ağ fragmanı: hedefi bul, yolunu seç, içeri gir; sonra onların sana gelişini izle.</p>
+        <p class="sub en">Three trailers: find a target, choose your path, break in, and then watch them come for you.</p>
+        <p class="sub tr">Üç fragman: hedefi bul, yolunu seç, içeri gir; sonra onların sana gelişini izle.</p>
       </div>
       <div class="trailerbox rv">
-        <video src="media/darknet-trailer.mp4" controls playsinline preload="none" poster="img/darknet-cover.webp"></video>
+        <video src="media/trailer-1.mp4" controls playsinline preload="none" poster="img/trailer-1.webp"></video>
         <button class="trailer-play" type="button" aria-label="Play trailer"><span class="en">Play trailer</span><span class="tr">Fragmanı oynat</span></button>
       </div>
+      <div class="trailer-tabs rv">
+        <button type="button" data-trailer="1" aria-pressed="true"><img src="img/trailer-1-t.webp" alt="" loading="lazy" width="480" height="270"><span><b class="en i">Official Trailer</b><b class="tr i">Resmi fragman</b><small>1:07</small></span></button>
+        <button type="button" data-trailer="2" aria-pressed="false"><img src="img/trailer-2-t.webp" alt="" loading="lazy" width="480" height="270"><span><b class="en i">Hacker Rush</b><b class="tr i">Hacker hücumu</b><small>0:44</small></span></button>
+        <button type="button" data-trailer="3" aria-pressed="false"><img src="img/trailer-3-t.webp" alt="" loading="lazy" width="480" height="270"><span><b class="en i">Someone Targeted You</b><b class="tr i">Biri seni hedef aldı</b><small>0:54</small></span></button>
+      </div>
       <div class="shots">
-        <div class="shot rv" data-shot="img/shot-attack.webp" role="button" tabindex="0"><img src="img/shot-attack-t.webp" alt="A full attack in progress: a breach puzzle open on the Dark Net desktop" loading="lazy" width="640" height="360"></div>
-        <div class="shot rv" data-shot="img/shot-modules.webp" role="button" tabindex="0"><img src="img/shot-modules-t.webp" alt="The module entry screen: a desk, a monitor and a module waiting to be opened" loading="lazy" width="640" height="360"></div>
-        <div class="shot rv" data-shot="img/shot-history.webp" role="button" tabindex="0"><img src="img/shot-history-t.webp" alt="Attack history window on the Dark Net" loading="lazy" width="640" height="360"></div>
-        <div class="shot rv" data-shot="img/shot-forums.webp" role="button" tabindex="0"><img src="img/shot-forums-t.webp" alt="The in game Dark Net forums" loading="lazy" width="640" height="360"></div>
-        <div class="shot rv" data-shot="img/shot-operator.webp" role="button" tabindex="0"><img src="img/shot-operator-t.webp" alt="Operator identity and equipped cosmetics" loading="lazy" width="640" height="360"></div>
-        <div class="shot rv" data-shot="img/shot-bank.webp" role="button" tabindex="0"><img src="img/shot-bank-t.webp" alt="ZeroBank account screen" loading="lazy" width="640" height="360"></div>
-        <div class="shot rv" data-shot="img/shot-trace.webp" role="button" tabindex="0"><img src="img/shot-trace-t.webp" alt="Tracing an intruder through network hops" loading="lazy" width="640" height="360"></div>
-        <div class="shot rv" data-shot="img/shot-skills.webp" role="button" tabindex="0"><img src="img/shot-skills-t.webp" alt="The branching skill tree" loading="lazy" width="640" height="360"></div>
-        <div class="shot rv" data-shot="img/shot-hub.webp" role="button" tabindex="0"><img src="img/shot-hub-t.webp" alt="The main hub with daily goals and recent activity" loading="lazy" width="640" height="360"></div>
+        <div class="shot rv" data-shot="img/shot-01.webp" role="button" tabindex="0"><img src="img/shot-01-t.webp" alt="Spotting the warning signs in a phishing email" loading="lazy" width="640" height="360"></div>
+        <div class="shot rv" data-shot="img/shot-02.webp" role="button" tabindex="0"><img src="img/shot-02-t.webp" alt="The attack map: choosing a route into the target" loading="lazy" width="640" height="360"></div>
+        <div class="shot rv" data-shot="img/shot-03.webp" role="button" tabindex="0"><img src="img/shot-03-t.webp" alt="Hardening a password vault after a breach" loading="lazy" width="640" height="360"></div>
+        <div class="shot rv" data-shot="img/shot-04.webp" role="button" tabindex="0"><img src="img/shot-04-t.webp" alt="A tunnel breach puzzle during an attack" loading="lazy" width="640" height="360"></div>
+        <div class="shot rv" data-shot="img/shot-05.webp" role="button" tabindex="0"><img src="img/shot-05-t.webp" alt="A fake bank support call on the in game phone" loading="lazy" width="640" height="360"></div>
+        <div class="shot rv" data-shot="img/shot-06.webp" role="button" tabindex="0"><img src="img/shot-06-t.webp" alt="A defence puzzle: filling the gaps to block an intruder" loading="lazy" width="640" height="360"></div>
+        <div class="shot rv" data-shot="img/shot-07.webp" role="button" tabindex="0"><img src="img/shot-07-t.webp" alt="A fake profile and a deepfake voice message" loading="lazy" width="640" height="360"></div>
+        <div class="shot rv" data-shot="img/shot-08.webp" role="button" tabindex="0"><img src="img/shot-08-t.webp" alt="Securing a route in the Defense Center" loading="lazy" width="640" height="360"></div>
+        <div class="shot rv" data-shot="img/shot-09.webp" role="button" tabindex="0"><img src="img/shot-09-t.webp" alt="Scanning the network for a target address" loading="lazy" width="640" height="360"></div>
+        <div class="shot rv" data-shot="img/shot-10.webp" role="button" tabindex="0"><img src="img/shot-10-t.webp" alt="Tracing an intruder back through the hops" loading="lazy" width="640" height="360"></div>
+        <div class="shot rv" data-shot="img/shot-11.webp" role="button" tabindex="0"><img src="img/shot-11-t.webp" alt="A module waiting to be opened: Safe Internet" loading="lazy" width="640" height="360"></div>
+        <div class="shot rv" data-shot="img/shot-12.webp" role="button" tabindex="0"><img src="img/shot-12-t.webp" alt="The main hub with daily quests and recent activity" loading="lazy" width="640" height="360"></div>
+        <div class="shot rv" data-shot="img/shot-13.webp" role="button" tabindex="0"><img src="img/shot-13-t.webp" alt="Judging a suspicious login page on a phone" loading="lazy" width="640" height="360"></div>
+        <div class="shot rv" data-shot="img/shot-14.webp" role="button" tabindex="0"><img src="img/shot-14-t.webp" alt="The proxy path puzzle of an anonymity tool" loading="lazy" width="640" height="360"></div>
+        <div class="shot rv" data-shot="img/shot-15.webp" role="button" tabindex="0"><img src="img/shot-15-t.webp" alt="The rank ladder, from ordinary user upwards" loading="lazy" width="640" height="360"></div>
+        <div class="shot rv" data-shot="img/shot-16.webp" role="button" tabindex="0"><img src="img/shot-16-t.webp" alt="The avatar store" loading="lazy" width="640" height="360"></div>
+        <div class="shot rv" data-shot="img/shot-17.webp" role="button" tabindex="0"><img src="img/shot-17-t.webp" alt="Darkwire, the news site of the Dark Net" loading="lazy" width="640" height="360"></div>
+        <div class="shot rv" data-shot="img/shot-18.webp" role="button" tabindex="0"><img src="img/shot-18-t.webp" alt="The Dark Net forum" loading="lazy" width="640" height="360"></div>
+        <div class="shot rv" data-shot="img/shot-19.webp" role="button" tabindex="0"><img src="img/shot-19-t.webp" alt="The hacker ranking" loading="lazy" width="640" height="360"></div>
+        <div class="shot rv" data-shot="img/shot-20.webp" role="button" tabindex="0"><img src="img/shot-20-t.webp" alt="NeonVault, the game hall of the Dark Net" loading="lazy" width="640" height="360"></div>
       </div>
     </div>
   </section>
@@ -825,6 +843,11 @@ html[data-theme="light"] .term{background:rgba(9,16,20,.88)}
     trailerPlay.addEventListener('click',function(){ if(trailer.paused) trailer.play(); else trailer.pause(); });
     trailer.addEventListener('play',function(){ trailerBox.classList.add('playing'); trailerPlay.setAttribute('aria-label','Pause trailer'); });
     trailer.addEventListener('pause',function(){ trailerBox.classList.remove('playing'); trailerPlay.setAttribute('aria-label','Play trailer'); });
+    $$('[data-trailer]').forEach(function(b){ b.addEventListener('click',function(){
+      var n=b.getAttribute('data-trailer');
+      $$('[data-trailer]').forEach(function(x){ x.setAttribute('aria-pressed',x===b?'true':'false'); });
+      trailer.poster='img/trailer-'+n+'.webp'; trailer.src='media/trailer-'+n+'.mp4'; trailer.play();
+    }); });
   }
 
   var yr=$('#yr'); if(yr) yr.textContent=new Date().getFullYear();
