@@ -1,49 +1,32 @@
-/* Web Apps menüsü (ana sayfa + oyunlar sayfası). Sitenin belirteçlerini kullanır: --surface, --ink, --line, --brand… */
+/* Üst menüdeki açılır listeler (Yazılım ve Araçlar, JinjaGames Hakkında) ve telefondaki "Menü" sayfası.
+   Belirteçler assets/site.css'ten gelir. Davranış: assets/webapps.js */
 .apps-menu{position:relative}
-.apps-trigger{display:flex;align-items:center;gap:7px;color:var(--ink-2);font:500 14.5px var(--f-body);padding:9px 13px 9px 15px;border:0;border-radius:9px;background:transparent;cursor:pointer;transition:color .2s,background .2s}
-.apps-trigger:hover,.apps-menu.open .apps-trigger,.apps-trigger.active{color:var(--ink);background:var(--bg-soft)}
-.apps-trigger .dot{width:6px;height:6px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 22%,transparent)}
-.apps-trigger svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;transition:transform .22s}
+.apps-trigger svg{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;transition:transform .2s}
 .apps-menu.open .apps-trigger svg{transform:rotate(180deg)}
-.apps-pop{position:absolute;left:50%;top:calc(100% + 12px);width:410px;padding:10px;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-2,0 24px 60px rgba(0,0,0,.28));opacity:0;visibility:hidden;transform:translate(-50%,-8px) scale(.98);transform-origin:50% 0;transition:opacity .2s var(--ease),transform .25s var(--ease),visibility .2s;z-index:230}
-.apps-pop::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
-.apps-menu.open .apps-pop{opacity:1;visibility:visible;transform:translate(-50%,0) scale(1)}
-.apps-pop-title{padding:6px 10px 10px;color:var(--ink-3);font-family:var(--f-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase}
-.app-item{--a:var(--brand);position:relative;display:grid!important;grid-template-columns:44px 1fr 18px;align-items:center;gap:14px;padding:12px 14px 12px 12px!important;margin-top:4px;border-radius:14px!important;color:var(--ink)!important;text-decoration:none;border:1px solid transparent;transition:background .2s,border-color .2s,transform .2s var(--ease)}
-.app-item:hover,.app-item:focus-visible{background:color-mix(in srgb,var(--a) 9%,var(--bg-soft));border-color:color-mix(in srgb,var(--a) 35%,transparent);outline:none}
-.app-item:active{transform:scale(.985)}
-.app-item img{width:44px;height:44px;border-radius:12px;display:block;transition:transform .3s var(--ease)}
-.app-item:hover img{transform:rotate(-6deg) scale(1.06)}
-.app-item b{display:flex;align-items:center;gap:8px;font-family:var(--f-display);font-size:15.5px;font-weight:700;letter-spacing:-.01em}
-.app-item small{display:block;color:var(--ink-3);font-size:12.5px;line-height:1.4;margin-top:2px}
-.app-item .go{font-style:normal;color:var(--ink-3);font-size:15px;transition:transform .2s var(--ease),color .2s}
-.app-item:hover .go{transform:translateX(3px);color:var(--a)}
-.app-item .tag{font-style:normal;font-family:var(--f-mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--a);background:color-mix(in srgb,var(--a) 14%,transparent);border-radius:999px;padding:3px 7px;font-weight:600}
-.app-item .tag.live::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:currentColor;margin-right:5px;vertical-align:1px;animation:appsPulse 1.6s ease-in-out infinite}
-@keyframes appsPulse{50%{opacity:.25}}
-.app-item.feat{grid-template-columns:52px 1fr 18px;padding:14px!important;margin-top:0;background:linear-gradient(135deg,color-mix(in srgb,var(--a) 16%,var(--bg-soft)),var(--bg-soft) 70%);border-color:color-mix(in srgb,var(--a) 25%,transparent)}
-.app-item.feat img{width:52px;height:52px}
-.app-item.feat b{font-size:17px}
-.apps-all{display:flex!important;align-items:center;justify-content:space-between;margin-top:8px;padding:12px 12px 6px!important;border-top:1px solid var(--line);border-radius:0!important;color:var(--ink-2)!important;font-size:13.5px;font-weight:600}
-.apps-all:hover{color:var(--brand)!important;background:transparent!important}
-@media (prefers-reduced-motion:reduce){.app-item .tag.live::before{animation:none}}
-/* JinjaGames Hakkında açılır menüsü + telefon alt çubuğundaki karşılığı */
-.dd-pop{width:340px;padding:8px}
-.dd-link{display:grid!important;grid-template-columns:1fr 18px;align-items:center;gap:12px;padding:11px 12px!important;border-radius:12px!important;color:var(--ink)!important;text-decoration:none;transition:background .2s}
-.dd-link+.dd-link{margin-top:2px}
-.dd-link:hover,.dd-link:focus-visible{background:var(--bg-soft)!important;outline:none}
+.apps-pop{position:absolute;left:50%;top:calc(100% + 8px);width:380px;padding:8px;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-2);opacity:0;visibility:hidden;transform:translate(-50%,0) scale(.96);transform-origin:50% 0;transition:opacity .15s,transform .22s var(--ease),visibility .15s;z-index:230}
+.apps-pop::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}
+.apps-menu.open .apps-pop{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.app-item{display:grid;grid-template-columns:44px 1fr;align-items:center;gap:14px;padding:10px;border-radius:12px}
+.app-item img{width:44px;height:44px;border-radius:10px}
+.app-item b,.dd-link b{display:block;font-size:15.5px;font-weight:600;line-height:1.3}
+.app-item small,.dd-link small{color:var(--ink-3);font-size:13.5px;line-height:1.35}
+.app-item:hover,.dd-link:hover,.apps-all:hover{background:var(--card)}
+.app-item:active,.dd-link:active{background:var(--line)}
+.apps-all{display:block;margin-top:4px;padding:12px 10px;border-radius:12px;color:var(--brand);font-size:15px;font-weight:500}
+.dd-pop{width:330px}
+.dd-link{display:block;padding:10px 12px;border-radius:12px}
 .dd-link[aria-current="page"] b{color:var(--brand)}
-.dd-link b{display:block;font-family:var(--f-display);font-size:15px;font-weight:700;letter-spacing:-.01em}
-.dd-link small{display:block;color:var(--ink-3);font-size:12.5px;line-height:1.4;margin-top:2px}
-.dd-link .go{font-style:normal;color:var(--ink-3);font-size:15px;transition:transform .2s var(--ease),color .2s}
-.dd-link:hover .go{transform:translateX(3px);color:var(--brand)}
-.dock-sheet{display:none}
-.dock a.dock-dd.open{color:var(--brand);background:var(--brand-soft)}
+.dock-sheet,.dock-scrim{display:none}
 @media(max-width:1060px){
   .apps-menu{display:none}
-  .dock-sheet:not([hidden]){display:block;position:fixed;z-index:111;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(440px,calc(100% - 24px));max-height:calc(100vh - 140px);overflow:auto;padding:8px;background:var(--nav-bg-solid,var(--surface));border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 40px rgba(0,0,0,.18);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);animation:ddUp .22s var(--ease)}
+  .dock-scrim{display:block;position:fixed;inset:0;z-index:110;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .25s}
+  .dock-scrim.on{opacity:1;pointer-events:auto}
+  .dock-sheet{display:block;position:fixed;z-index:111;left:0;right:0;bottom:calc(var(--tabh) + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;padding:22px 10px 12px;background:var(--surface);border-radius:20px 20px 0 0;transform:translateY(calc(100% + var(--tabh) + 40px));visibility:hidden;transition:transform .34s var(--ease),visibility .34s;touch-action:none;user-select:none;-webkit-user-select:none}
+  .dock-sheet.on{transform:none;visibility:visible}
+  .dock-sheet.drag{transition:none}
+  .dock-sheet::before{content:"";position:absolute;top:8px;left:50%;width:36px;height:5px;margin-left:-18px;border-radius:3px;background:var(--line-2)}
+  .dock-sheet .dd-link{min-height:48px;padding:13px 14px;position:relative}
+  .dock-sheet .dd-link small{display:none!important}
+  .dock-sheet .dd-link b{font-size:17px;font-weight:500}
+  .dock-sheet .dd-link+.dd-link::before{content:"";position:absolute;top:0;left:14px;right:14px;height:1px;background:var(--line)}
 }
-@keyframes ddUp{from{opacity:0;transform:translate(-50%,8px)}}
-@media (prefers-reduced-motion:reduce){.dock-sheet{animation:none!important}}
-/* telefon alt çubuğu: Apps */
-.dock a.apps-dock svg{stroke:currentColor}

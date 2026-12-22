@@ -384,6 +384,7 @@ a.ios[data-ios="soon"] .ios-live,a.ios[data-ios="live"] .ios-soon{display:none!i
 <script src="../assets/clean-scroll.js?v=20261012d" defer></script>
 <script src="../assets/local-links.js?v=20261012d"></script><script src="../assets/to-top.js?v=2" defer></script>
 <script src="/assets/analytics.js?v=2" defer></script>
+<link rel="stylesheet" href="../assets/gamepage.css?v=1" />
 </head>
 <body>
 <nav id="nav">
@@ -393,7 +394,7 @@ a.ios[data-ios="soon"] .ios-live,a.ios[data-ios="live"] .ios-soon{display:none!i
       <span>JinjaGames</span>
     </a>
     <div class="nav-end">
-      <a class="back" href="../games/">&larr; <span class="en i">All games</span><span class="tr i">Tüm oyunlar</span></a>
+      <a class="back" href="../games/"><span class="en i">All games</span><span class="tr i">Tüm oyunlar</span></a>
       <div class="lang-menu">
         <button class="lang-trigger" type="button" data-lang-toggle aria-expanded="false" aria-controls="language-menu"><svg class="lang-globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.6 2.5 3.9 5.5 3.9 9S14.6 18.5 12 21M12 3C9.4 5.5 8.1 8.5 8.1 12s1.3 6.5 3.9 9"></path></svg><span data-current-lang>EN</span><svg class="lang-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg></button>
         <div class="lang-popover" id="language-menu" role="menu">
@@ -426,8 +427,8 @@ a.ios[data-ios="soon"] .ios-live,a.ios[data-ios="live"] .ios-soon{display:none!i
         <p class="lead en">This is Slitherlink. Draw a single glossy loop of thread between the dots. The numbers tell how many threads touch each square, and the loop must close without crossing itself. Every puzzle has exactly one solution.</p>
         <p class="lead tr">Bu bir Slitherlink bulmacası. Noktalar arasında tek bir parlak ip halkası çiz. Sayılar her karenin kaç ipe değdiğini söyler; halka kendini kesmeden kapanmalı. Her bulmacanın tek bir çözümü var.</p>
         <div class="cta">
-          <a class="btn p" href="https://play.google.com/store/apps/details?id=com.jinjagames.jellyloops" target="_blank" rel="noopener"><span class="en i">Get it on Google Play</span><span class="tr i">Google Play'den indir</span> <span class="arw">&rarr;</span></a>
-          <a class="btn g ios" data-ios="live" href="https://apps.apple.com/app/id6845199854" target="_blank" rel="noopener" aria-label="App Store"><svg class="apl" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.83-.81-3-.79-1.55.02-2.97.9-3.77 2.28-1.6 2.79-.41 6.92 1.16 9.18.76 1.1 1.67 2.35 2.87 2.3 1.15-.05 1.59-.74 2.98-.74 1.39 0 1.78.74 3 .72 1.24-.02 2.02-1.12 2.78-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.43-3.71zM14.1 5.86c.64-.77 1.07-1.84.95-2.91-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.02.08 2.07-.52 2.71-1.29z"/></svg><span class="ios-soon"><span class="en i">Coming soon to the App Store</span><span class="tr i">Yakında App Store'da</span></span><span class="ios-live"><span class="en i">Download on the App Store</span><span class="tr i">App Store'dan indir</span> <span class="arw">&rarr;</span></span></a>
+          <a class="btn p" href="https://play.google.com/store/apps/details?id=com.jinjagames.jellyloops" target="_blank" rel="noopener"><span class="en i">Get it on Google Play</span><span class="tr i">Google Play'den indir</span></a>
+          <a class="btn g ios" data-ios="live" href="https://apps.apple.com/app/id6845199854" target="_blank" rel="noopener" aria-label="App Store"><svg class="apl" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.83-.81-3-.79-1.55.02-2.97.9-3.77 2.28-1.6 2.79-.41 6.92 1.16 9.18.76 1.1 1.67 2.35 2.87 2.3 1.15-.05 1.59-.74 2.98-.74 1.39 0 1.78.74 3 .72 1.24-.02 2.02-1.12 2.78-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.43-3.71zM14.1 5.86c.64-.77 1.07-1.84.95-2.91-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.02.08 2.07-.52 2.71-1.29z"/></svg><span class="ios-soon"><span class="en i">Coming soon to the App Store</span><span class="tr i">Yakında App Store'da</span></span><span class="ios-live"><span class="en i">Download on the App Store</span><span class="tr i">App Store'dan indir</span></span></a>
           <a class="btn g" href="#try"><span class="en i">Try a puzzle now</span><span class="tr i">Hemen bir bulmaca dene</span></a>
         </div>
       </div>
@@ -452,9 +453,8 @@ a.ios[data-ios="soon"] .ios-live,a.ios[data-ios="live"] .ios-soon{display:none!i
     <div class="wrap">
       <div class="try">
         <div class="rv">
-          <span class="eyebrow"><span class="en i">Play it right here</span><span class="tr i">Tam burada oyna</span></span>
-          <h2 class="en">Your turn. <span class="hl">Close the loop.</span></h2>
-          <h2 class="tr">Sıra sende. <span class="hl">Halkayı kapat.</span></h2>
+          <h2 class="en">Your turn. Close the loop.</h2>
+          <h2 class="tr">Sıra sende. Halkayı kapat.</h2>
           <p class="lead2 en">Tap a line between two dots to lay a thread; tap it again to lift it. Each number says how many threads touch its square, and everything must close into ONE loop.</p>
           <p class="lead2 tr">İki nokta arasındaki çizgiye dokun, ip döşensin; tekrar dokun, ip kalksın. Her sayı karesine kaç ip değdiğini söyler ve her şey TEK bir halkada kapanmalı.</p>
           <div class="picker" id="picker"></div>
@@ -474,7 +474,7 @@ a.ios[data-ios="soon"] .ios-live,a.ios[data-ios="live"] .ios-soon{display:none!i
               <div class="stars"><img src="img/s/ui_star_full.webp" alt=""><img src="img/s/ui_star_full.webp" alt=""><img src="img/s/ui_star_full.webp" alt=""></div>
               <h3 class="en">Loop closed!</h3><h3 class="tr">Halka kapandı!</h3>
               <p class="en">Every number is happy.</p><p class="tr">Her sayı yerini buldu.</p>
-              <button class="btn p" id="b-next" type="button"><span class="en i">Next puzzle</span><span class="tr i">Sonraki bulmaca</span> <span class="arw">&rarr;</span></button>
+              <button class="btn p" id="b-next" type="button"><span class="en i">Next puzzle</span><span class="tr i">Sonraki bulmaca</span></button>
             </div></div>
           </div>
         </div>
@@ -487,9 +487,8 @@ a.ios[data-ios="soon"] .ios-live,a.ios[data-ios="live"] .ios-soon{display:none!i
     <div class="wrap vid">
       <div>
         <div class="head rv">
-          <span class="eyebrow"><span class="en i">24 seconds of play</span><span class="tr i">24 saniyelik oynanış</span></span>
-          <h2 class="en">Watch the string <span class="hl">close its loop.</span></h2>
-          <h2 class="tr">İpin halkayı <span class="hl">kapatışını izle.</span></h2>
+          <h2 class="en">Watch the string close its loop.</h2>
+          <h2 class="tr">İpin halkayı kapatışını izle.</h2>
           <p class="en">Real gameplay, recorded from the game itself. New clips go up on TikTok and YouTube.</p>
           <p class="tr">Doğrudan oyunun içinden kaydedilmiş gerçek oynanış. Yeni videolar TikTok ve YouTube'da.</p>
         </div>
@@ -504,9 +503,8 @@ a.ios[data-ios="soon"] .ios-live,a.ios[data-ios="live"] .ios-soon{display:none!i
   <section class="blk">
     <div class="wrap">
       <div class="head rv">
-        <span class="eyebrow"><span class="en i">The twists</span><span class="tr i">Sürprizler</span></span>
-        <h2 class="en">New twists, <span class="hl">one at a time.</span></h2>
-        <h2 class="tr">Yeni sürprizler, <span class="hl">tek tek gelir.</span></h2>
+        <h2 class="en">New twists, one at a time.</h2>
+        <h2 class="tr">Yeni sürprizler, tek tek gelir.</h2>
         <p class="en">Every new twist arrives alone, in a gentle level with a little tutorial. Tap one to see what it does and when you will meet it.</p>
         <p class="tr">Her yeni sürpriz, küçük bir anlatımla ve kolay bir bölümde tek başına gelir. Birine dokun, ne yaptığını ve ne zaman karşına çıkacağını gör.</p>
       </div>
@@ -643,9 +641,8 @@ a.ios[data-ios="soon"] .ios-live,a.ios[data-ios="live"] .ios-soon{display:none!i
   <section class="blk" style="padding-top:20px">
     <div class="wrap">
       <div class="head rv">
-        <span class="eyebrow"><span class="en i">Take your time</span><span class="tr i">Acele yok</span></span>
-        <h2 class="en">Calm first. <span class="hl">Spicy when you ask for it.</span></h2>
-        <h2 class="tr">Önce sakin. <span class="hl">Acılı, sen isteyince.</span></h2>
+        <h2 class="en">Calm first. Spicy when you ask for it.</h2>
+        <h2 class="tr">Önce sakin. Acılı, sen isteyince.</h2>
       </div>
       <div class="stickers">
         <div class="sticker rv">
@@ -674,9 +671,8 @@ a.ios[data-ios="soon"] .ios-live,a.ios[data-ios="live"] .ios-soon{display:none!i
   <section class="blk gwrap" style="padding-top:30px">
     <div class="wrap">
       <div class="head rv">
-        <span class="eyebrow"><span class="en i">From the game</span><span class="tr i">Oyundan</span></span>
-        <h2 class="en">Soft, glossy and <span class="hl">a little bit squishy.</span></h2>
-        <h2 class="tr">Yumuşak, parlak ve <span class="hl">biraz da jöle gibi.</span></h2>
+        <h2 class="en">Soft, glossy and a little bit squishy.</h2>
+        <h2 class="tr">Yumuşak, parlak ve biraz da jöle gibi.</h2>
       </div>
     </div>
     <div class="wrap"><div class="gal rv">
@@ -692,14 +688,14 @@ a.ios[data-ios="soon"] .ios-live,a.ios[data-ios="live"] .ios-soon{display:none!i
   <section class="blk" style="padding-top:30px">
     <div class="wrap">
       <div class="head rv">
-        <span class="eyebrow"><span class="en i">Your data</span><span class="tr i">Verilerin</span></span>
-        <h2 class="en">Play without an account. <span class="hl">Sign in only if you want to.</span></h2>
-        <h2 class="tr">Hesapsız oyna. <span class="hl">Yalnızca istersen giriş yap.</span></h2>
+        <h2 class="en">Play without an account. Sign in only if you want to.</h2>
+        <h2 class="tr">Hesapsız oyna. Yalnızca istersen giriş yap.</h2>
         <p class="en">Jelly Loops keeps your progress on your own device. An account is optional and only used to back up your progress. Ads come from Google AdMob and purchases go through Google Play.</p>
         <p class="tr">Jelly Loops ilerlemeni kendi cihazında tutar. Hesap isteğe bağlıdır ve yalnızca ilerlemeni yedeklemek için kullanılır. Reklamlar Google AdMob'dan gelir, satın almalar Google Play üzerinden yapılır.</p>
       </div>
       <div class="privacy">
-        <div class="pbox rv">
+        <details class="pmore"><summary><span class="en i">What is stored and shared</span><span class="tr i">Ne saklanır, ne paylaşılır</span></summary>
+        <div class="pbox">
           <ul>
             <li><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg><span><span class="en i">No signup is needed to play. Levels, stars, gems and settings live on your device. An optional account (email or Google) backs them up so you can continue on another phone.</span><span class="tr i">Oynamak için kayıt gerekmez. Bölümler, yıldızlar, elmaslar ve ayarlar cihazında durur. İsteğe bağlı hesap (e-posta ya da Google) bunları yedekler, başka telefonda devam edebilirsin.</span></span></li>
             <li><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg><span><span class="en i">Ads come from Google AdMob. In the EEA and UK you get Google's consent form and can decline personalised ads. Pick "I'm under 13" and personalised ads are switched off.</span><span class="tr i">Reklamlar Google AdMob'dan gelir. AEA ve Birleşik Krallık'ta Google'ın onay formu çıkar ve kişiselleştirilmiş reklamları reddedebilirsin. "13 yaşından küçüğüm" dersen kişiselleştirilmiş reklamlar kapanır.</span></span></li>
@@ -707,13 +703,13 @@ a.ios[data-ios="soon"] .ios-live,a.ios[data-ios="live"] .ios-soon{display:none!i
             <li><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg><span><span class="en i">Gem packs and the monthly pass are bought through Google Play. Your card details never reach us.</span><span class="tr i">Elmas paketleri ve aylık geçiş Google Play üzerinden alınır. Kart bilgilerin bize hiç ulaşmaz.</span></span></li>
             <li><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg><span><span class="en i">Delete your account any time in Settings, or follow the data deletion page. We do not sell your data, and the game never touches your contacts, photos, camera or microphone.</span><span class="tr i">Hesabını istediğin an Ayarlar'dan ya da veri silme sayfasından silebilirsin. Verilerini satmayız; oyun rehberine, fotoğraflarına, kamerana ya da mikrofonuna dokunmaz.</span></span></li>
           </ul>
-        </div>
+        </div></details>
         <div class="pside rv">
           <h4><span class="en i">Read the full policy</span><span class="tr i">Politikanın tamamı</span></h4>
           <p class="en">The privacy policy spells out exactly what is stored, what leaves the device and who handles it, in English and Turkish.</p>
           <p class="tr">Gizlilik politikası neyin saklandığını, cihazdan neyin çıktığını ve kimin işlediğini tek tek yazar; İngilizce ve Türkçe.</p>
-          <a href="privacy/"><span class="en i">Privacy policy</span><span class="tr i">Gizlilik politikası</span> <span class="arw">&rarr;</span></a>
-          <a href="delete/" style="margin-top:10px"><span class="en i">Delete my data</span><span class="tr i">Verilerimi sil</span> <span class="arw">&rarr;</span></a>
+          <a href="privacy/"><span class="en i">Privacy policy</span><span class="tr i">Gizlilik politikası</span></a>
+          <a href="delete/" style="margin-top:10px"><span class="en i">Delete my data</span><span class="tr i">Verilerimi sil</span></a>
         </div>
       </div>
       <div class="fam-h rv"><span class="en i">More from the Jelly family</span><span class="tr i">Jelly ailesinden daha fazlası</span></div>
@@ -739,8 +735,8 @@ a.ios[data-ios="soon"] .ios-live,a.ios[data-ios="live"] .ios-soon{display:none!i
         <p class="en">Jelly Loops is out now on Google Play and the App Store, free to play. Have an idea for a new twist? Write to us.</p>
         <p class="tr">Jelly Loops artık Google Play ve App Store'da, ücretsiz. Yeni bir sürpriz için fikrin varsa bize yaz.</p>
         <div class="cta">
-          <a class="btn p" href="https://play.google.com/store/apps/details?id=com.jinjagames.jellyloops" target="_blank" rel="noopener"><span class="en i">Get it on Google Play</span><span class="tr i">Google Play'den indir</span> <span class="arw">&rarr;</span></a>
-          <a class="btn g ios" data-ios="live" href="https://apps.apple.com/app/id6845199854" target="_blank" rel="noopener" aria-label="App Store"><svg class="apl" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.83-.81-3-.79-1.55.02-2.97.9-3.77 2.28-1.6 2.79-.41 6.92 1.16 9.18.76 1.1 1.67 2.35 2.87 2.3 1.15-.05 1.59-.74 2.98-.74 1.39 0 1.78.74 3 .72 1.24-.02 2.02-1.12 2.78-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.43-3.71zM14.1 5.86c.64-.77 1.07-1.84.95-2.91-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.02.08 2.07-.52 2.71-1.29z"/></svg><span class="ios-soon"><span class="en i">Coming soon to the App Store</span><span class="tr i">Yakında App Store'da</span></span><span class="ios-live"><span class="en i">Download on the App Store</span><span class="tr i">App Store'dan indir</span> <span class="arw">&rarr;</span></span></a>
+          <a class="btn p" href="https://play.google.com/store/apps/details?id=com.jinjagames.jellyloops" target="_blank" rel="noopener"><span class="en i">Get it on Google Play</span><span class="tr i">Google Play'den indir</span></a>
+          <a class="btn g ios" data-ios="live" href="https://apps.apple.com/app/id6845199854" target="_blank" rel="noopener" aria-label="App Store"><svg class="apl" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.83-.81-3-.79-1.55.02-2.97.9-3.77 2.28-1.6 2.79-.41 6.92 1.16 9.18.76 1.1 1.67 2.35 2.87 2.3 1.15-.05 1.59-.74 2.98-.74 1.39 0 1.78.74 3 .72 1.24-.02 2.02-1.12 2.78-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.43-3.71zM14.1 5.86c.64-.77 1.07-1.84.95-2.91-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.02.08 2.07-.52 2.71-1.29z"/></svg><span class="ios-soon"><span class="en i">Coming soon to the App Store</span><span class="tr i">Yakında App Store'da</span></span><span class="ios-live"><span class="en i">Download on the App Store</span><span class="tr i">App Store'dan indir</span></span></a>
           <a class="btn g" href="mailto:jinjagamesofficial@gmail.com?subject=Jelly%20Loops"><span class="en i">Write to us</span><span class="tr i">Bize yaz</span></a>
           <a class="btn g" href="https://www.instagram.com/jinja.games/" target="_blank" rel="noopener">Instagram</a>
           <a class="btn g" href="https://www.tiktok.com/@jinjagames" target="_blank" rel="noopener"><svg class="soc" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 2h-3.3v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.2a6.3 6.3 0 1 0 5.3 6.2V8.6a7.5 7.5 0 0 0 4.4 1.4V6.7a4.4 4.4 0 0 1-4.4-4.4z"/></svg>TikTok</a><!--vs-->
@@ -755,7 +751,7 @@ a.ios[data-ios="soon"] .ios-live,a.ios[data-ios="live"] .ios-soon{display:none!i
 <footer>
   <div class="wrap">
     <div>&copy; <span id="yr"></span> JinjaGames, Ankara, Türkiye</div>
-    <div><a href="../">&larr; <span class="en i">Back to JinjaGames</span><span class="tr i">JinjaGames'e dön</span></a> · <a href="privacy/"><span class="en i">Jelly Loops privacy</span><span class="tr i">Jelly Loops gizlilik</span></a> · <a href="../privacy/"><span class="en i">Site privacy</span><span class="tr i">Site gizliliği</span></a></div>
+    <div><a href="../"><span class="en i">Back to JinjaGames</span><span class="tr i">JinjaGames'e dön</span></a> · <a href="privacy/"><span class="en i">Jelly Loops privacy</span><span class="tr i">Jelly Loops gizlilik</span></a> · <a href="../privacy/"><span class="en i">Site privacy</span><span class="tr i">Site gizliliği</span></a></div>
   </div>
 </footer>
 <div class="lb" id="lb" role="dialog" aria-modal="true"><button class="lb-x" type="button" aria-label="Close">&times;</button><button class="lb-n l" type="button" aria-label="Previous">&lsaquo;</button><img alt=""><button class="lb-n r" type="button" aria-label="Next">&rsaquo;</button></div>

@@ -1,0 +1,108 @@
+/* Ana sayfaya özel yerleşim. Belirteçler ve ortak parçalar assets/site.css içinde. */
+.hero{padding:calc(var(--navh) + 72px) 0 0}
+.hero h1{font-size:clamp(34px,5.6vw,64px);letter-spacing:-.03em;line-height:1.06;max-width:15em}
+.tagline{max-width:600px;margin-top:18px;color:var(--ink-2);font-size:20px;line-height:1.5}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.hero+section.blk{padding-top:64px}
+@font-face{font-family:'Spartan Locard';font-style:normal;font-weight:600;font-display:swap;src:url('fonts/spartan-semibold-locard.woff') format('woff')}
+
+/* PC oyunları: görsel temiz kalır, yazı altındadır */
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.pcg{display:flex;flex-direction:column}
+.pcg .shot{position:relative;display:block;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:#111;transition:transform .15s ease-out}
+.pcg .shot:active{transform:scale(.985)}
+.pcg .shot img,.pcg .shot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pcg .shot video{opacity:0;transition:opacity .4s}
+.pcg .shot video.on{opacity:1}
+.nmark{position:absolute;inset:0;display:grid;place-items:center;font-family:'Spartan Locard',var(--f-body);font-weight:600;font-size:clamp(28px,4vw,50px);letter-spacing:.17em;text-indent:.17em;color:#F3EFEA;text-shadow:0 2px 18px rgba(0,0,0,.7)}
+.pcg h3{font-size:27px;margin-top:18px}
+.pcg .what{margin-top:6px;color:var(--ink-2)}
+.pcg .meta{margin-top:8px;font-size:14px;color:var(--ink-3)}
+.pcg .links{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px}
+
+/* Jelly oyunları: masaüstünde görselli ızgara, telefonda simgeli liste */
+.jl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 20px}
+.jl a{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 12px;align-items:center;transition:transform .15s ease-out}
+.jl a:active{transform:scale(.98)}
+.jl .ban{grid-column:1/-1;width:100%;aspect-ratio:1024/500;object-fit:cover;border-radius:14px;margin-bottom:12px;background:var(--card)}
+.jl .ic{width:44px;height:44px;border-radius:10px}
+.jl b{display:block;font-weight:600;font-size:16.5px;line-height:1.3}
+.jl small{display:block;color:var(--ink-3);font-size:14px;line-height:1.35}
+.sub2{color:var(--ink-3)}
+main .more{margin-top:28px}
+
+/* Açık kaynak */
+.repos{border-top:1px solid var(--line)}
+.repos a{display:grid;grid-template-columns:200px minmax(0,1fr) 190px;gap:24px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.repos b{font-size:18px;font-weight:600}
+.repos a:hover b{color:var(--brand)}
+.repos .d{color:var(--ink-2);font-size:16px}
+.repos .tech{color:var(--ink-3);font-size:14px;text-align:right}
+
+/* Stüdyo */
+.studio-in{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:64px;align-items:start}
+.studio-in .lede{font-size:clamp(19px,2vw,23px);line-height:1.45;margin-bottom:18px;color:var(--ink)}
+.studio-in p{color:var(--ink-2)}
+.creed{margin-top:32px;display:grid;gap:22px}
+.creed h4{font-size:18px;margin-bottom:4px}
+.founder{background:var(--card);border-radius:var(--r);overflow:hidden}
+.founder .ph img{width:100%;aspect-ratio:1;object-fit:cover}
+.founder .fin{padding:20px 22px 22px}
+.founder .name{font-size:20px;font-weight:700}
+.founder .role{color:var(--ink-3);font-size:15px;margin-bottom:8px}
+.founder p{font-size:16px}
+.fmeta{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px;font-size:15px}
+
+/* SSS */
+.faq{border-top:1px solid var(--line);max-width:820px}
+.fitem{border-bottom:1px solid var(--line)}
+.fq{width:100%;min-height:60px;background:none;border:0;padding:14px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;cursor:pointer;text-align:left;font-weight:600;font-size:17px}
+.fi{width:10px;height:10px;flex-shrink:0;margin:-5px 4px 0 0;border:solid var(--ink-3);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .25s var(--ease)}
+.fitem.open .fi{transform:translateY(5px) rotate(225deg)}
+.fa{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .3s var(--ease),visibility .3s}
+.fitem.open .fa{grid-template-rows:1fr;visibility:visible}
+.fa>div{overflow:hidden;color:var(--ink-2)}
+.fa>div>span{padding:0 40px 20px 0}
+html[data-lang="en"] .fa>div>.en,html[data-lang="tr"] .fa>div>.tr{display:block!important}
+.fa a{color:var(--brand);text-decoration:underline;text-underline-offset:3px}
+
+/* İletişim */
+.contact h2{font-size:clamp(27px,3.4vw,40px)}
+.contact p{color:var(--ink-2);margin:10px 0 18px;max-width:520px}
+.mailbtn{font-size:clamp(19px,2.6vw,26px);font-weight:600;color:var(--brand);overflow-wrap:anywhere}
+.mailbtn:hover{text-decoration:underline;text-underline-offset:5px}
+.clinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+
+@media(max-width:900px){
+  .jl{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .studio-in{grid-template-columns:1fr;gap:32px}
+  .repos a{grid-template-columns:1fr;gap:4px}
+  .repos .tech{text-align:left}
+}
+@media(max-width:680px){
+  .hero{padding-top:calc(var(--navh) + 28px)}
+  .tagline{font-size:17px;margin-top:12px}
+  .hero .cta{margin-top:18px}
+  .hero+section.blk{padding-top:40px}
+  .pc{grid-template-columns:1fr;gap:30px}
+  .pcg h3{font-size:23px;margin-top:14px}
+  .pcg .what{font-size:16px;margin-top:4px}
+  .pcg .meta{margin-top:6px}
+  .pcg .links{margin-top:12px}
+  /* App Store listesi gibi: simge, ad, tür */
+  .jl{display:block;background:var(--card);border-radius:var(--r);overflow:hidden}
+  .jl a{grid-template-columns:52px minmax(0,1fr) 9px;gap:0 14px;padding:10px 18px 10px 14px;position:relative}
+  .jl a+a::before{content:"";position:absolute;top:0;left:80px;right:0;height:1px;background:var(--line)}
+  .jl a:active{transform:none;background:var(--line)}
+  .jl a::after{content:"";width:8px;height:8px;border:solid var(--ink-3);border-width:2px 2px 0 0;transform:rotate(45deg)}
+  .jl .ban{display:none}
+  .jl .ic{width:52px;height:52px;border-radius:12px}
+  main .more{margin-top:16px} main .more .btn{width:100%}
+  .repos a{padding:16px 0}
+  .repos .d{font-size:15.5px}
+  .founder{display:grid;grid-template-columns:104px minmax(0,1fr)}
+  .founder .ph img{height:100%;aspect-ratio:auto}
+  .founder .fin{padding:16px 16px 16px 18px}
+  .founder p{font-size:15px}
+  .fa>div>span{padding-right:0}
+}

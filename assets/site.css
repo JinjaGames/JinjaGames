@@ -1,0 +1,190 @@
+/* ============================================================
+   JinjaGames ortak tasarım dosyası
+   Ana sayfa, games/, apps/ ve kurumsal sayfalar (about, business, press, publishers, roadmap) bunu bağlar.
+   Kurallar:
+   - Yazı tipi cihazın kendi sistem yazı tipidir; oyun adları kendi yazı tipini korur.
+   - Vurgu rengi (kırmızı) yalnız birincil düğme, bağlantı ve seçili durum içindir; başlıklar tek renktir.
+   - Büyük harfli, harf arası açık küçük etiket, parlama lekesi ve üzerine gelince zıplayan kart kullanılmaz.
+   - Hareket yalnız dokunuşa cevap verir (:active) ve prefers-reduced-motion'a uyar.
+   Dosya değişince onu bağlayan sayfalardaki ?v= değerini artır.
+   ============================================================ */
+:root{
+  --brand:#C42B2B; --brand-2:#A82222; --brand-rgb:196,43,43; --btn:#C42B2B; --btn-hover:#AD2323;
+  --bg:#FFFFFF; --bg-soft:#F5F5F7; --surface:#FFFFFF; --surface-2:#F5F5F7; --card:#F5F5F7;
+  --ink:#1D1D1F; --ink-2:#515154; --ink-3:#6E6E73;
+  --line:#E3E3E7; --line-2:#D2D2D7; --brand-soft:#FBEDEC;
+  --invert:#1D1D1F; --invert-ink:#F5F5F7; --invert-ink-2:rgba(245,245,247,.72);
+  --nav-bg:rgba(255,255,255,.78); --nav-bg-solid:rgba(255,255,255,.9);
+  --shadow-1:0 1px 2px rgba(0,0,0,.05); --shadow-2:0 12px 40px rgba(0,0,0,.14);
+  --w-cyber:#0E7A8A; --w-noir:#B03B32; --w-warm:#2F6B48; --w-trails:#7A4FD6; --w-pipes:#1C7FB8; --w-jars:#B8470A; --w-logic:#5A47C9; --w-loops:#C2306F; --w-park:#D1342F; --w-seek:#1A7F4F; --w-slide:#3560D8;
+  --W:1120px; --ease:cubic-bezier(.22,1,.36,1); --navh:56px; --tabh:58px; --r:18px;
+  --f-body:-apple-system,BlinkMacSystemFont,"Segoe UI Variable Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-display:-apple-system,BlinkMacSystemFont,"Segoe UI Variable Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-mono:'JetBrains Mono',Consolas,ui-monospace,Menlo,monospace;
+  --f-noir:'Playfair Display',Georgia,'Times New Roman',serif;
+  --f-warm:'Fraunces',Georgia,serif;
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --brand:#FF6F61; --brand-2:#FF9184; --brand-rgb:255,111,97; --btn:#D03A32; --btn-hover:#BE322B;
+  --bg:#000000; --bg-soft:#161617; --surface:#1C1C1E; --surface-2:#242426; --card:#161617;
+  --ink:#F5F5F7; --ink-2:#B4B4B9; --ink-3:#929297;
+  --line:#2A2A2D; --line-2:#3A3A3E; --brand-soft:#2C1614;
+  --invert:#161617; --invert-ink:#F5F5F7;
+  --nav-bg:rgba(0,0,0,.72); --nav-bg-solid:rgba(18,18,19,.88);
+  --shadow-1:none; --shadow-2:0 16px 48px rgba(0,0,0,.6);
+  --w-cyber:#4FD0E4; --w-noir:#F16A5C; --w-warm:#6FBF87; --w-trails:#B79BFF; --w-pipes:#79C8F2; --w-jars:#FFB45E; --w-logic:#A9A2FF; --w-loops:#FF8FBF; --w-park:#FF8A7D; --w-seek:#6FE0A6; --w-slide:#9DB8FF;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--navh) + 16px);-webkit-text-size-adjust:100%;max-width:100%}
+/* clip, kaydırma kabı oluşturmadan kırpar; hidden eski tarayıcılar için yedek */
+html,body{overflow-x:hidden;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img,video{max-width:100%;display:block;height:auto}
+button{font:inherit;color:inherit}
+a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--brand);outline-offset:3px;border-radius:6px}
+.wrap{max-width:calc(var(--W) + 64px);margin:0 auto;padding:0 32px}
+h1,h2,h3,h4{font-family:var(--f-display);font-weight:700;line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
+p{text-wrap:pretty}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--bg);padding:12px 20px;z-index:9999}
+.skip:focus{left:0}
+
+/* dil değiştirme */
+.tr,.en{display:block}
+html[data-lang="en"] .tr{display:none!important}
+html[data-lang="tr"] .en{display:none!important}
+.tr.i,.en.i{display:inline}
+html[data-lang="en"] .tr.i{display:none!important}
+html[data-lang="tr"] .en.i{display:none!important}
+
+/* ---------------- ÜST ÇUBUK ---------------- */
+nav#nav{position:fixed;top:0;left:0;right:0;z-index:120;background:var(--nav-bg);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border-bottom:1px solid transparent;transition:border-color .2s}
+nav#nav.stuck{border-color:var(--line)}
+.nav-in{max-width:calc(var(--W) + 64px);margin:0 auto;padding:0 32px;height:var(--navh);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:9px;font-family:var(--f-display);font-weight:700;font-size:18px;letter-spacing:-.02em;flex-shrink:0}
+.brand img{height:26px;width:auto}
+.mark{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px;background:var(--btn)}
+.nav-links{display:flex;gap:2px;list-style:none;align-items:center}
+.nav-links>li>a,.apps-trigger{display:flex;align-items:center;gap:6px;white-space:nowrap;color:var(--ink-2);font:400 14.5px/1.3 var(--f-body);padding:8px 13px;border:0;border-radius:8px;background:transparent;cursor:pointer;transition:color .15s}
+.nav-links>li>a:hover,.apps-trigger:hover,.apps-menu.open .apps-trigger{color:var(--ink)}
+.nav-links>li>a.active,.apps-trigger.active{color:var(--ink);font-weight:600}
+.nav-links a.bb i{width:16px;height:16px;flex-shrink:0;background:url(img/grass-block-64.png) center/contain no-repeat}
+@media(max-width:1180px){.nav-links>li>a,.apps-trigger{padding:8px 9px;font-size:14px}}
+.nav-end{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.lang-menu{position:relative}
+.lang-trigger{height:40px;display:flex;align-items:center;gap:6px;padding:0 10px;background:transparent;border:0;border-radius:999px;cursor:pointer;color:var(--ink-2);font-size:14px;font-weight:500}
+.lang-trigger:hover,.lang-menu.open .lang-trigger{color:var(--ink);background:var(--card)}
+.lang-globe{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6}
+.lang-chev{display:none}
+.lang-popover{position:absolute;right:0;top:calc(100% + 6px);width:200px;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-2);opacity:0;visibility:hidden;transform:scale(.96);transform-origin:100% 0;transition:opacity .15s,transform .2s var(--ease),visibility .15s;z-index:220}
+.lang-menu.open .lang-popover{opacity:1;visibility:visible;transform:none}
+.lang-menu-title,.lang-code{display:none}
+.lang-option{width:100%;min-height:44px;display:flex;align-items:center;padding:0 12px;border:0;border-radius:9px;background:transparent;cursor:pointer;text-align:left;font-size:15px}
+.lang-option:hover{background:var(--card)}
+.lang-option.on{font-weight:600}
+.lang-option.on::after{content:"";width:6px;height:11px;border:solid var(--brand);border-width:0 2px 2px 0;transform:rotate(42deg);margin:-3px 4px 0 auto}
+.iconbtn{width:40px;height:40px;border-radius:999px;background:transparent;border:0;display:grid;place-items:center;cursor:pointer;color:var(--ink-2)}
+.iconbtn:hover{color:var(--ink);background:var(--card)}
+.iconbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ic-sun{display:none}.ic-moon{display:block}
+html[data-theme="dark"] .ic-sun{display:block}
+html[data-theme="dark"] .ic-moon{display:none}
+
+/* ---------------- TELEFON SEKME ÇUBUĞU ----------------
+   Ekranın altına yapışık beş sekme. "Menü" kalan bağlantıları alttan açılan sayfada gösterir (webapps.js). */
+.dock{display:none;position:fixed;z-index:112;left:0;right:0;bottom:0;padding:0 6px env(safe-area-inset-bottom);background:var(--nav-bg-solid);border-top:1px solid var(--line);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%)}
+.dock a{flex:1 1 0;min-width:0;height:var(--tabh);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--ink-3);font-size:11px;font-weight:500;line-height:1.1;letter-spacing:.005em;white-space:nowrap;transition:opacity .1s}
+.dock a svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.dock a.bb i{width:23px;height:23px;background:url(img/grass-block-64.png) center/contain no-repeat}
+.dock a.on,.dock a.open{color:var(--brand)}
+.dock a:active{opacity:.5}
+
+/* ---------------- DÜĞME ---------------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 22px;border-radius:999px;font-family:var(--f-body);font-weight:600;font-size:16px;line-height:1.2;border:1px solid transparent;cursor:pointer;transition:background .15s,transform .1s ease-out}
+.btn.p{background:var(--btn);color:#fff}
+.btn.p:hover{background:var(--btn-hover)}
+.btn.g{background:var(--card);color:var(--ink)}
+.btn.g:hover{background:var(--line)}
+.btn:active{transform:scale(.97)}
+.btn .apl{width:17px;height:17px;fill:currentColor;flex:none;margin-top:-2px}
+a.ios[data-ios="soon"] .ios-live,a.ios[data-ios="live"] .ios-soon{display:none!important}
+a.ios[data-ios="soon"]{pointer-events:none;cursor:default;opacity:.85}
+.tlink{color:var(--brand);font-weight:500}
+.tlink:hover{text-decoration:underline;text-underline-offset:3px}
+html[data-steam="soon"] .sx-live{display:none!important}
+html[data-steam="live"] .sx-soon{display:none!important}
+
+/* ---------------- BÖLÜM ---------------- */
+section.blk{padding:88px 0 0}
+.head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;margin-bottom:28px}
+.head h2{font-size:clamp(27px,3.4vw,40px)}
+.head p{color:var(--ink-2);max-width:620px;margin-top:8px}
+.label{display:block;font-size:15px;font-weight:600;color:var(--ink-3)}
+.crumb{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink-3);margin-bottom:20px}
+.crumb a:hover{color:var(--ink)}
+.rv{opacity:1}
+
+/* ---------------- BANEBENDER KAPISI ---------------- */
+.portal{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:32px;align-items:center;padding:48px 52px;border-radius:24px;overflow:hidden;color:#EAF7E4;background:#1C3413}
+.portal h2{font-size:clamp(26px,3.4vw,40px);color:#fff;margin-bottom:12px}
+.portal p{color:#C9DEC0;max-width:520px}
+.portal .btn{margin-top:22px;background:#7ED957;color:#0B1607}
+.portal:active .btn{transform:scale(.97)}
+.cubewrap{height:200px;display:grid;place-items:center;perspective:900px}
+.cube{position:relative;width:112px;height:112px;transform-style:preserve-3d;transform:rotateX(-24deg) rotateY(38deg);transition:transform .7s var(--ease)}
+.portal:hover .cube{transform:rotateX(-24deg) rotateY(128deg)}
+.cube i{position:absolute;inset:0;image-rendering:pixelated;background-size:100% 100%}
+.cube .f1{transform:translateZ(56px)}.cube .f2{transform:rotateY(180deg) translateZ(56px)}
+.cube .f3{transform:rotateY(90deg) translateZ(56px);filter:brightness(.82)}.cube .f4{transform:rotateY(-90deg) translateZ(56px);filter:brightness(.7)}
+.cube .f5{transform:rotateX(90deg) translateZ(56px)}.cube .f6{transform:rotateX(-90deg) translateZ(56px)}
+.cube .side{background-image:url(img/grass-side.png)}
+.cube .top{background-image:url(img/grass-top.png)}
+.cube .bot{background:url(img/grass-side.png) 0 100%/100% 600%;filter:brightness(.6)}
+
+/* ---------------- ALT BİLGİ ---------------- */
+footer{margin-top:96px;background:var(--bg-soft);padding:48px 0 32px;font-size:14px}
+.fgrid{max-width:calc(var(--W) + 64px);margin:0 auto 32px;padding:0 32px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:36px}
+.fbrand p{color:var(--ink-3);margin-top:12px;max-width:280px}
+.fsoc{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;color:var(--ink-2)}
+.fsoc a:hover,.fcol a:hover,.foot a:hover,.fpriv a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.fcol h5{font-size:14px;font-weight:600;margin-bottom:8px}
+.fcol a{display:block;color:var(--ink-2);padding:5px 0}
+.fpriv summary{cursor:pointer}
+.fpriv>div{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:10px;max-width:560px;color:var(--ink-2)}
+.fbot,.foot{max-width:var(--W);margin:0 auto;padding-top:20px;border-top:1px solid var(--line);display:flex;align-items:flex-start;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;color:var(--ink-3);font-size:13px}
+.foot{border-top:0;padding-top:0}
+
+/* ---------------- TELEFON ---------------- */
+@media(max-width:1184px){.fbot,.foot{margin:0 32px}}
+@media(max-width:1060px){
+  .nav-links{display:none}
+  .dock{display:flex}
+  body{padding-bottom:calc(var(--tabh) + env(safe-area-inset-bottom))}
+}
+@media(max-width:680px){
+  :root{--navh:52px;--r:16px}
+  .wrap,.nav-in,.fgrid{padding-left:20px;padding-right:20px}
+  .fbot,.foot{margin:0 20px}
+  .nav-in{padding-right:10px}
+  .brand{min-height:44px}
+  section.blk{padding-top:52px}
+  .head{margin-bottom:16px}
+  .portal{grid-template-columns:minmax(0,1fr) 92px;gap:12px;padding:26px 22px;border-radius:20px;align-items:start}
+  .portal p{font-size:15.5px}
+  .cubewrap{height:92px}
+  .cube{zoom:.56}
+  footer{margin-top:60px;padding:32px 0 24px}
+  .fgrid{grid-template-columns:1fr 1fr;gap:26px 20px;margin-bottom:24px}
+  .fbrand{grid-column:1/-1}
+  .fcol a{padding:9px 0}
+  .fbot{flex-direction:column}
+}
+@media(hover:none){.btn.p:hover{background:var(--btn)}.btn.g:hover{background:var(--card)}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
+@media(prefers-reduced-transparency:reduce){nav#nav,.dock{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media(prefers-contrast:more){:root{--ink-2:#333;--ink-3:#444;--line:#8a8a8f}html[data-theme="dark"]{--ink-2:#ddd;--ink-3:#ccc;--line:#77777c}}

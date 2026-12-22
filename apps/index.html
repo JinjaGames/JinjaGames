@@ -24,8 +24,6 @@ if ((location.protocol === 'https:' || location.protocol === 'http:') && locatio
 <meta property="og:url" content="https://jinjagames.com/apps/" />
 <meta property="og:image" content="https://jinjagames.com/JinjaGamesBanner.png" />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="preload" as="font" type="font/woff2" href="../assets/fonts/space-grotesk-latin-700.woff2" crossorigin />
-<link rel="preload" as="font" type="font/woff2" href="../assets/fonts/inter-latin-400.woff2" crossorigin />
 <link rel="stylesheet" href="../assets/fonts.css?v=20261012d" />
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"CollectionPage","name":"Web apps by JinjaGames","url":"https://jinjagames.com/apps/","isPartOf":{"@type":"WebSite","name":"JinjaGames","url":"https://jinjagames.com/"},"hasPart":[{"@type":"WebApplication","name":"Jinja Football","url":"https://jinjagames.com/football/","applicationCategory":"SportsApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"WebApplication","name":"JinjaPeer","url":"https://jinjagames.com/peer/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"WebApplication","name":"JinjaMiniGames","url":"https://jinjagames.com/minigames/","applicationCategory":"GameApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"WebApplication","name":"JinjaQuiz","url":"https://jinjagames.com/quiz/","applicationCategory":"GameApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]}
@@ -43,192 +41,44 @@ if ((location.protocol === 'https:' || location.protocol === 'http:') && locatio
   }catch(e){}
 })();
 </script>
+<link rel="stylesheet" href="../assets/site.css?v=1" />
 <style>
-/* ============================================================
-   JinjaGames — oyunlar merkezi
-   Ana sayfanın editöryel dili: kâğıt zemin, ince çizgi, az renk.
-   Her oyun satırı kendi dünyasının vurgusunu ve başlık yazı tipini taşır.
-   ============================================================ */
-:root{
-  --brand:#C42B2B; --brand-2:#E0604E; --brand-rgb:196,43,43;
-  --bg:#FCFAF8; --bg-soft:#F5F1ED; --surface:#FFFFFF; --surface-2:#F8F4F1;
-  --ink:#191517; --ink-2:#5E5457; --ink-3:#6E6467;
-  --line:#E8E1DB; --line-2:#D8CFC8; --brand-soft:#FAEDEA;
-  --nav-bg:rgba(252,250,248,.82); --nav-bg-solid:rgba(252,250,248,.97);
-  --shadow-1:0 1px 2px rgba(25,21,23,.04), 0 8px 22px rgba(25,21,23,.05);
-  --shadow-2:0 20px 54px rgba(25,21,23,.11);
-  --w-cyber:#0E7A8A; --w-noir:#B03B32; --w-warm:#2F6B48; --w-trails:#7A4FD6; --w-pipes:#1C7FB8; --w-jars:#B8470A; --w-logic:#5A47C9; --w-loops:#C2306F; --w-park:#D1342F; --w-seek:#1A7F4F; --w-slide:#3560D8;
-  --W:1240px; --ease:cubic-bezier(.22,1,.36,1); --navh:74px;
-  --f-body:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  --f-display:'Space Grotesk',var(--f-body);
-  --f-mono:'JetBrains Mono',Consolas,ui-monospace,Menlo,monospace;
-  --f-noir:'Playfair Display',Georgia,'Times New Roman',serif;
-  --f-warm:'Fraunces',Georgia,serif;
-}
-html[data-theme="dark"]{
-  color-scheme:dark;
-  --brand:#F16A5C; --brand-2:#FF9B82; --brand-rgb:241,106,92;
-  --bg:#0E0C0D; --bg-soft:#141112; --surface:#181415; --surface-2:#1F1A1B;
-  --ink:#F6F1EF; --ink-2:#BCAFB0; --ink-3:#968A8C;
-  --line:#272122; --line-2:#372F31; --brand-soft:#271817;
-  --nav-bg:rgba(14,12,13,.78); --nav-bg-solid:rgba(14,12,13,.96);
-  --shadow-1:0 1px 2px rgba(0,0,0,.36), 0 8px 22px rgba(0,0,0,.3);
-  --shadow-2:0 22px 56px rgba(0,0,0,.52);
-  --w-cyber:#4FD0E4; --w-noir:#F16A5C; --w-warm:#6FBF87; --w-trails:#B79BFF; --w-pipes:#79C8F2; --w-jars:#FFB45E; --w-logic:#A9A2FF; --w-loops:#FF8FBF; --w-park:#FF8A7D; --w-seek:#6FE0A6; --w-slide:#9DB8FF;
-}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-html,body{overflow-x:hidden;overflow-x:clip}
-body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased;transition:background .35s ease,color .35s ease}
-a{color:inherit;text-decoration:none}
-img,video{max-width:100%;display:block;height:auto}
-button{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--brand);outline-offset:4px;border-radius:4px}
-.wrap{max-width:var(--W);margin:0 auto;padding:0 32px}
-h1,h2,h3,h4{font-family:var(--f-display);font-weight:700;line-height:1.08;letter-spacing:-.03em}
-.tr,.en{display:block}
-html[data-lang="en"] .tr{display:none!important}
-html[data-lang="tr"] .en{display:none!important}
-.tr.i,.en.i{display:inline}
-html[data-lang="en"] .tr.i{display:none!important}
-html[data-lang="tr"] .en.i{display:none!important}
-html[data-steam="soon"] .sx-live{display:none!important}
-html[data-steam="live"] .sx-soon{display:none!important}
-@media (prefers-reduced-motion: reduce){
-  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
-}
-.label{display:inline-block;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
-.hl{color:var(--brand)}
-.rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
-.rv.in{opacity:1;transform:none}
-
-/* NAV (yalnız üst bar: nav#nav) */
-nav#nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--nav-bg);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid transparent;transition:border-color .3s,background .3s}
-nav#nav.stuck{background:var(--nav-bg-solid);border-color:var(--line)}
-.nav-in{max-width:var(--W);margin:0 auto;padding:0 32px;height:var(--navh);display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{display:flex;align-items:center;gap:11px;font-family:var(--f-display);font-weight:700;font-size:19px;letter-spacing:-.035em;flex-shrink:0}
-.brand img{height:30px;width:auto}
-.nav-links{display:flex;gap:2px;list-style:none;align-items:center}
-.nav-links a{display:block;color:var(--ink-2);font-size:14.5px;font-weight:500;padding:9px 15px;border-radius:9px;transition:color .2s,background .2s}
-.nav-links a:hover,.nav-links a.active{color:var(--ink);background:var(--bg-soft)}
-.nav-end{display:flex;align-items:center;gap:8px;flex-shrink:0}
-.lang-menu{position:relative}
-.lang-trigger{min-width:76px;height:36px;display:flex;align-items:center;justify-content:center;gap:7px;padding:0 11px;background:transparent;border:1px solid var(--line-2);border-radius:9px;cursor:pointer;color:var(--ink-2);font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;transition:.22s}
-.lang-trigger:hover,.lang-menu.open .lang-trigger{color:var(--ink);border-color:var(--ink-3)}
-.lang-globe{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6}
-.lang-chev{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;transition:transform .22s}
-.lang-menu.open .lang-chev{transform:rotate(180deg)}
-.lang-popover{position:absolute;right:0;top:calc(100% + 9px);width:224px;padding:7px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-2);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s var(--ease),transform .2s var(--ease),visibility .2s;z-index:220}
-.lang-menu.open .lang-popover{opacity:1;visibility:visible;transform:none}
-.lang-menu-title{padding:7px 10px 9px;color:var(--ink-3);font-family:var(--f-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase}
-.lang-option{width:100%;display:flex;align-items:center;gap:11px;padding:10px;border:0;border-radius:9px;background:transparent;cursor:pointer;text-align:left;color:var(--ink-2);font-size:14px;font-weight:500;transition:.2s}
-.lang-option:hover,.lang-option.on{background:var(--bg-soft);color:var(--ink)}
-.lang-code{min-width:22px;color:var(--ink-3);font-family:var(--f-mono);font-size:10px;letter-spacing:.06em}
-.lang-option.on::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--brand);margin-left:auto}
-.iconbtn{width:36px;height:36px;border-radius:9px;background:transparent;border:1px solid var(--line-2);display:grid;place-items:center;cursor:pointer;color:var(--ink-2);transition:.22s}
-.iconbtn:hover{color:var(--ink);border-color:var(--ink-3)}
-.iconbtn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-html[data-theme="dark"] .ic-sun{display:block}
-html[data-theme="dark"] .ic-moon{display:none}
-.ic-sun{display:none}.ic-moon{display:block}
-
-/* ALT GEZİNME (telefon) */
-.dock{display:none;position:fixed;z-index:110;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(440px,calc(100% - 24px));padding:6px;gap:4px;background:var(--nav-bg-solid);border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 40px rgba(0,0,0,.16),0 2px 6px rgba(0,0,0,.06);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-html[data-theme="dark"] .dock{box-shadow:0 18px 44px rgba(0,0,0,.55)}
-.dock a{flex:1;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:14px;color:var(--ink-3);font-size:12px;font-weight:600;transition:color .2s,background .25s}
-.dock a svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.dock a.on{color:var(--brand);background:var(--brand-soft)}
-
-/* BUTON */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 22px;border-radius:10px;font-weight:600;font-size:15px;border:1px solid transparent;cursor:pointer;transition:transform .25s var(--ease),background .2s,color .2s,border-color .2s}
-.btn.p{background:var(--accent,var(--brand));color:#fff}
-html[data-theme="dark"] .btn.p{color:#12100F}
-.btn.p:hover{transform:translateY(-2px);filter:brightness(1.08)}
-.btn.g{background:transparent;color:var(--ink);border-color:var(--line-2)}
-.btn.g:hover{transform:translateY(-2px);border-color:var(--ink)}
-.btn .arw{transition:transform .3s var(--ease)}
-.btn:hover .arw{transform:translateX(4px)}
-
-/* HERO */
-.hero{padding:calc(var(--navh) + 84px) 0 46px;position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;width:760px;height:760px;right:-260px;top:-320px;border-radius:50%;background:radial-gradient(circle,rgba(var(--brand-rgb),.08),transparent 66%);pointer-events:none}
-.crumb{display:flex;gap:9px;align-items:center;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;color:var(--ink-3);margin-bottom:26px}
-.crumb a:hover{color:var(--brand)}
-.hero h1{font-size:clamp(46px,8vw,104px);letter-spacing:-.055em;line-height:.95;max-width:980px}
-.hero .lede{max-width:620px;margin-top:26px;color:var(--ink-2);font-size:19px;line-height:1.6}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:10px;align-items:center}
-.hero-grid .hl{display:inline}
-.hero h1{font-size:clamp(44px,6.4vw,92px)}
-#x-games3d{width:100%;height:clamp(300px,42vw,500px);display:block;opacity:0;transition:opacity 1.2s ease;touch-action:pan-y}
-#x-games3d.ready{opacity:1}
-@media(max-width:900px){.hero-grid{grid-template-columns:1fr}#x-games3d{height:300px;margin-top:6px}}
-.counts{display:flex;flex-wrap:wrap;gap:0;margin-top:40px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.counts div{flex:1 1 160px;padding:18px 20px 18px 0;display:flex;align-items:baseline;gap:12px}
-.counts b{font-family:var(--f-display);font-size:34px;letter-spacing:-.04em;line-height:1}
-.counts span{font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
-.counts i{width:8px;height:8px;border-radius:50%;align-self:center;flex-shrink:0}
-
-/* FOOTER */
-footer{border-top:1px solid var(--line);padding:40px 0}
-.foot{max-width:var(--W);margin:0 auto;padding:0 32px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--ink-3);font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em}
-.foot a:hover{color:var(--brand)}
-
-/* RESPONSIVE */
-@media(max-width:1060px){
-  .nav-links{display:none}
-  .dock{display:flex}
-  body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
-  .game{grid-template-columns:1fr;gap:30px}
-  .game.flip .media{order:0}
-  .portal{grid-template-columns:1fr;padding:44px 32px}
-  .cubewrap{height:220px;order:-1}
-}
-@media(max-width:680px){
-  :root{--navh:64px}
-  body{font-size:16px}
-  .wrap,.nav-in,.foot{padding-left:22px;padding-right:22px}
-  .hero{padding:calc(var(--navh) + 46px) 0 34px}
-  .hero .lede{font-size:17px}
-  .counts div{flex:1 1 50%;padding-right:10px}
-  .counts b{font-size:28px}
-  .game{padding:40px 0}
-  .facts{grid-template-columns:1fr}
-  .acts .btn{flex:1 1 auto}
-  section.blk{padding:68px 0}
-  .portal{padding:36px 22px}
-  .label,.crumb,.counts span,.info .kind,.info .num,.facts dt,.media .status,thead th,tbody th,.foot,.filters .note,.chip em{font-size:12px}
-  .filters .note{display:none}
-}
-
-/* WEB APPS */
-.hero{padding-bottom:30px}
-.hero h1 .hl{color:var(--brand)}
-.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:34px}
-.qk{--a:var(--brand);display:grid;grid-template-columns:48px 1fr auto;align-items:center;gap:14px;padding:16px 18px;border-radius:18px;background:var(--surface);border:1px solid var(--line);color:var(--ink);text-decoration:none;transition:transform .25s var(--ease),border-color .2s,background .2s,box-shadow .25s}
-.qk:hover,.qk:focus-visible{transform:translateY(-3px);border-color:color-mix(in srgb,var(--a) 50%,transparent);background:color-mix(in srgb,var(--a) 8%,var(--surface));box-shadow:0 16px 36px -18px color-mix(in srgb,var(--a) 70%,transparent);outline:none}
-.qk img{width:48px;height:48px;border-radius:13px}
-.qk b{display:block;font-family:var(--f-display);font-size:17px;letter-spacing:-.01em}
-.qk small{display:block;color:var(--ink-3);font-size:13px;margin-top:2px}
-.qk i{font-style:normal;color:var(--ink-3);font-size:18px;transition:transform .2s,color .2s}
-.qk:hover i{transform:translateX(4px);color:var(--a)}
-.app{scroll-margin-top:90px}
-@media(max-width:1100px){.quick{grid-template-columns:1fr 1fr}}@media(max-width:620px){.quick{grid-template-columns:1fr}.qk{padding:14px 16px}}
-.as{background:radial-gradient(90% 90% at 50% 40%,#3b1f86,#120a2e 70%);display:grid;place-items:center}
-.as-ring{position:relative;width:62%;aspect-ratio:1;border-radius:50%;border:1px solid #ffffff2a;animation:asSpin 40s linear infinite}
-.as-ring i{position:absolute;left:50%;top:50%;font:600 clamp(14px,2vw,22px) 'Segoe UI Symbol',sans-serif;font-style:normal;color:#e6d9ff;transform:rotate(calc(var(--k)*30deg)) translateY(-118%) rotate(calc(var(--k)*-30deg));translate:-50% -50%}
-.as-core{position:absolute;display:grid;justify-items:center;gap:4px;color:#f5c66b;font-size:13px;letter-spacing:.06em}
-.as-core b{font:600 44px 'Segoe UI Symbol',sans-serif;color:#ffd98a;text-shadow:0 0 24px #f5c66b}
-.as-p{position:absolute;width:10px;height:10px;border-radius:50%;box-shadow:0 0 16px currentColor;background:currentColor}
+/* Yalnız uygulamalar sayfasının düzeni; ortak parçalar assets/site.css içinde */
+.hero{padding:calc(var(--navh) + 56px) 0 0}
+.hero h1{font-size:clamp(34px,5vw,56px);letter-spacing:-.028em;line-height:1.06}
+.hero .lede{max-width:640px;margin-top:14px;color:var(--ink-2);font-size:clamp(17px,1.8vw,20px);line-height:1.5}
+.quick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:36px}
+.qk{display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:var(--r);background:var(--card);transition:transform .1s ease-out}
+.qk:active{transform:scale(.98)}
+.qk img{width:48px;height:48px;border-radius:12px}
+.qk b{display:block;font-size:16.5px;font-weight:600}
+.qk small{display:block;color:var(--ink-3);font-size:14px;line-height:1.35;margin-top:2px}
+.apps{display:grid;gap:72px;padding-top:80px}
+.app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,52px);align-items:center;scroll-margin-top:90px}
+.app-media{position:relative;display:block;aspect-ratio:16/10;border-radius:22px;overflow:hidden;isolation:isolate}
+.app-head{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:center;margin-bottom:14px}
+.app-head img{width:52px;height:52px;border-radius:13px}
+.app-head .kind{color:var(--ink-3);font-size:15px}
+.app-head h2{font-size:26px}
+.app-body>p{color:var(--ink-2)}
+.feat{padding-left:18px;margin:14px 0 22px;display:grid;gap:6px;color:var(--ink-2);font-size:16px}
+.acts{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.acts .note{font-size:15px;color:var(--ink-3)}
+.soon{border-top:1px solid var(--line);padding-top:24px}
+.soon h2{font-size:22px;margin-bottom:6px}
+.soon p{color:var(--ink-2);max-width:70ch}
+.soon a{color:var(--brand);font-weight:500}
+.as{background:#1D1147;display:grid;place-items:center}
+.as{container-type:inline-size}
+.as-ring{position:relative;width:52%;aspect-ratio:1;border-radius:50%;border:1px solid #ffffff2a;animation:asSpin 40s linear infinite}
+.as-ring i{position:absolute;left:50%;top:50%;font:600 clamp(14px,2vw,22px) 'Segoe UI Symbol',sans-serif;font-style:normal;color:#e6d9ff;transform:rotate(calc(var(--k)*30deg)) translateY(-22.5cqw) rotate(calc(var(--k)*-30deg));translate:-50% -50%}
+.as-core{position:absolute;display:grid;justify-items:center;gap:4px;color:#f5c66b;font-size:13px;letter-spacing:0}
+.as-core b{font:600 44px 'Segoe UI Symbol',sans-serif;color:#ffd98a}
+.as-p{position:absolute;width:10px;height:10px;border-radius:50%;background:currentColor}
 .as-p.p1{color:#ff9ccf;left:24%;top:30%}.as-p.p2{color:#7ff0e3;right:22%;top:58%}.as-p.p3{color:#ffb873;left:40%;bottom:16%}
 @keyframes asSpin{to{rotate:360deg}}
 @media(prefers-reduced-motion:reduce){.as-ring{animation:none}}
-.apps{display:grid;gap:34px;padding-bottom:110px}
-.app{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center;padding:34px 0;border-top:1px solid var(--line)}
-.app.flip .app-media{order:2}
-.app-media{position:relative;display:block;aspect-ratio:16/10;border-radius:22px;overflow:hidden;isolation:isolate;box-shadow:var(--shadow-2);transition:transform .45s var(--ease),box-shadow .3s}
-.app-media:hover{transform:translateY(-4px)}
 .app-media.fcm{display:grid;place-items:center;background:radial-gradient(70% 70% at 50% 40%,#1f9d5c55,transparent 70%),repeating-linear-gradient(90deg,#0f3d26 0 10%,#0d3622 10% 20%)}
-.app-media::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);pointer-events:none}
 .fb{background:#0a1c12}
 .fb .pitch{position:absolute;inset:0;width:100%;height:100%}
 .fb .ball{animation:fb-shot 3.4s var(--ease) infinite;transform-origin:200px 214px}
@@ -239,18 +89,18 @@ footer{border-top:1px solid var(--line);padding:40px 0}
 .chip-k{font:600 12.5px var(--f-body);color:#e9f3ec;background:rgba(5,12,8,.72);border:1px solid rgba(255,255,255,.14);padding:7px 11px;border-radius:999px;backdrop-filter:blur(6px)}
 .chip-k.on{color:#0a1405;background:#c8ff5a;border-color:#c8ff5a}
 .chip-k em{font-style:normal;opacity:.75;margin-left:4px}
-.pr{background:var(--surface-2);border:1px solid var(--line);box-shadow:none;display:grid;align-content:center;justify-items:center;gap:clamp(18px,3vw,30px);padding:6%}
+.pr{background:var(--card);display:grid;align-content:center;justify-items:center;gap:clamp(18px,3vw,30px);padding:6%}
 .pr .pr-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(40px,.5fr) minmax(0,1fr);align-items:center;gap:10px;width:100%;max-width:520px}
 .pr .dev{padding:16px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line-2);color:var(--ink);display:grid;gap:3px;min-width:0}
 .pr .dev svg{height:26px;width:auto;justify-self:start;fill:none;stroke:var(--ink-2);stroke-width:1.6;stroke-linecap:round;margin-bottom:6px}
 .pr .dev b{font:700 15px var(--f-display);letter-spacing:-.01em}
-.pr .dev span{font:400 11px var(--f-mono);color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pr .dev span{font:400 13px var(--f-body);color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pr .beam{display:flex;justify-content:space-between;padding:0 4px}
 .pr .beam i{width:8px;height:8px;border-radius:50%;background:var(--brand);opacity:.2;animation:pr-dot 1.4s infinite}
 .pr .beam i:nth-child(2){animation-delay:.2s}.pr .beam i:nth-child(3){animation-delay:.4s}
 @keyframes pr-dot{0%,100%{opacity:.2;transform:scale(.8)}40%{opacity:1;transform:scale(1.15)}}
-.qz{background:var(--surface-2);border:1px solid var(--line);box-shadow:none;display:grid;align-content:center;justify-items:center;gap:clamp(12px,2.2vw,20px);padding:5% 6%}
-.qz .qz-top{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:520px;font:400 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.qz{background:var(--card);display:grid;align-content:center;justify-items:center;gap:clamp(12px,2.2vw,20px);padding:5% 6%}
+.qz .qz-top{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:520px;font:400 13px var(--f-body);color:var(--ink-3)}
 .qz .qz-time{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;border:2px solid var(--brand);color:var(--ink);font:700 13px var(--f-mono)}
 .qz .qz-disc{width:clamp(64px,11vw,92px);aspect-ratio:1;border-radius:50%;background:var(--surface);border:1px solid var(--line-2);display:flex;align-items:center;justify-content:center;gap:4px}
 .qz .qz-disc i{width:5px;height:30%;border-radius:3px;background:var(--brand);animation:qz-eq 1s ease-in-out infinite}
@@ -262,44 +112,36 @@ footer{border-top:1px solid var(--line);padding:40px 0}
 .qz .qz-pl{display:flex;gap:6px}
 .qz .qz-pl b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 11px var(--f-display);color:#fff;background:var(--brand)}
 .qz .qz-pl b:nth-child(2){background:#3d7bd9}.qz .qz-pl b:nth-child(3){background:#2f9b6a}.qz .qz-pl b:nth-child(4){background:#a35bd6}
-.pr .pr-verify{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;font:400 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
-.pr .pr-verify code{font:700 14px var(--f-mono);letter-spacing:.06em;color:var(--ink);background:var(--surface);border:1px solid var(--line-2);padding:7px 11px;border-radius:8px}
-.app-head{display:grid;grid-template-columns:52px 1fr auto;gap:14px;align-items:center;margin-bottom:18px}
-.app-head img{width:52px;height:52px;border-radius:13px}
-.app-head .kind{font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
-.app-head h2{font-size:clamp(30px,3.4vw,42px);letter-spacing:-.04em;line-height:1.05}
-.badge{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:999px;border:1px solid var(--line-2);color:var(--ink-2)}
-.badge.live{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
-.badge.new{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
-.app-body>p{color:var(--ink-2);font-size:17px;line-height:1.65;max-width:56ch}
-.feat{list-style:none;margin:20px 0 26px;padding:0;display:grid;gap:10px}
-.feat li{position:relative;padding-left:26px;color:var(--ink);font-size:15.5px;line-height:1.5}
-.feat li::before{content:"";position:absolute;left:0;top:.45em;width:14px;height:8px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg)}
-.acts{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.acts .note{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;color:var(--ink-3)}
-html[data-theme="dark"] .app .btn.p{color:#fff}
-.soon{border:1px dashed var(--line-2);border-radius:18px;padding:28px 30px;display:grid;gap:8px}
-.soon .label{font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
-.soon p{color:var(--ink-2);max-width:70ch}
-.soon a{color:var(--brand);text-decoration:underline;text-underline-offset:3px}
-.rv{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
-.rv.in{opacity:1;transform:none}
-@media(max-width:900px){.app{grid-template-columns:1fr}.app.flip .app-media{order:0}}
-@media(max-width:680px){.app-head{grid-template-columns:44px 1fr}.app-head img{width:44px;height:44px}.app-head .badge{grid-column:1/-1;justify-self:start}.pr .dev{padding:10px}.pr .dev span{display:none}.app-body>p{font-size:16px}.app-head .kind,.acts .note,.badge{font-size:12px}}
-@media(prefers-reduced-motion:reduce){.fb .ball,.fb .keeper,.pr .beam i,.qz .qz-disc i{animation:none}.rv{opacity:1;transform:none}}
-.nav-links>li>a,.apps-trigger{white-space:nowrap}
-@media(max-width:1340px){.nav-links>li>a,.apps-trigger{padding-left:10px!important;padding-right:10px!important;font-size:14px!important}}
-@media(max-width:1180px){.nav-links>li>a,.apps-trigger{padding-left:7px!important;padding-right:7px!important;font-size:13.5px!important}}
-/* JinjaMiniGames preview */
-.mgp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.6vw,14px);padding:clamp(16px,4%,30px);background:radial-gradient(80% 80% at 30% 20%,#ffc85733,transparent 70%),var(--surface-2);border:1px solid var(--line)}
+.pr .pr-verify{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;font:400 13px var(--f-body);color:var(--ink-3)}
+.pr .pr-verify code{font:700 14px var(--f-mono);letter-spacing:0;color:var(--ink);background:var(--surface);border:1px solid var(--line-2);padding:7px 11px;border-radius:8px}
+.mgp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.6vw,14px);padding:clamp(16px,4%,30px);background:var(--card)}
 .mgp .t{display:grid;place-items:center;border-radius:14px;background:var(--surface);border:1px solid var(--line-2);font:700 clamp(10px,1.2vw,12px) var(--f-display);color:var(--ink-2);gap:4px;padding:8px;text-align:center}
 .mgp .t svg{width:58%;max-width:64px;height:auto}
 .mgp .t.on{border-color:#f59e2e;box-shadow:0 0 0 3px #f59e2e33}
+
+@media(max-width:1000px){.quick{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.app{grid-template-columns:1fr;gap:20px}}
+@media(max-width:680px){
+  .hero{padding-top:calc(var(--navh) + 28px)}
+  /* telefonda kısayollar mağaza listesi gibi: simge, ad, açıklama */
+  .quick{display:block;margin-top:22px;border-radius:var(--r);background:var(--card);overflow:hidden}
+  .qk{position:relative;flex-direction:row;align-items:center;gap:14px;padding:12px 14px;border-radius:0;background:none}
+  .qk+.qk::before{content:"";position:absolute;top:0;left:76px;right:0;height:1px;background:var(--line)}
+  .qk::after{content:"";width:8px;height:8px;margin:0 6px 0 auto;border:solid var(--ink-3);border-width:1.8px 1.8px 0 0;transform:rotate(45deg);flex:none}
+  .qk:active{transform:none;background:var(--line)}
+  .apps{gap:48px;padding-top:44px}
+  .app-media{aspect-ratio:16/9;border-radius:var(--r)}
+  .qz{aspect-ratio:4/3}
+  .app-head h2{font-size:23px}
+  .pr .dev{padding:10px}.pr .dev span{display:none}
+  .acts .btn{flex:1 1 auto}
+}
+@media(prefers-reduced-motion:reduce){.as-ring,.fb .ball,.fb .keeper,.pr .beam i,.qz .qz-disc i{animation:none}}
 </style>
 <script src="../assets/clean-scroll.js?v=20261012d" defer></script>
 <script src="../assets/local-links.js?v=20261012d"></script><script src="../assets/to-top.js?v=2" defer></script>
-<link rel="stylesheet" href="/assets/webapps.css?v=20261201">
-<script src="/assets/webapps.js?v=20261201" defer></script>
+<link rel="stylesheet" href="/assets/webapps.css?v=20261222">
+<script src="/assets/webapps.js?v=20261222" defer></script>
 </head>
 <body>
 
@@ -312,25 +154,24 @@ html[data-theme="dark"] .app .btn.p{color:#fff}
     <ul class="nav-links">
       <li><a href="../games/"><span class="en i">Games &amp; Entertainment</span><span class="tr i">Oyunlar ve Eğlence</span></a></li>
         <li class="apps-menu">
-          <button class="apps-trigger active" type="button" aria-expanded="false" aria-controls="apps-pop" aria-haspopup="true"><span class="dot" aria-hidden="true"></span><span class="en i">Software &amp; Tools</span><span class="tr i">Yazılım ve Araçlar</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg></button>
+          <button class="apps-trigger active" type="button" aria-expanded="false" aria-controls="apps-pop" aria-haspopup="true"><span class="en i">Software &amp; Tools</span><span class="tr i">Yazılım ve Araçlar</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg></button>
           <div class="apps-pop" id="apps-pop">
-            <div class="apps-pop-title"><span class="en i">Open in your browser, nothing to install</span><span class="tr i">Tarayıcıda aç, kurulum yok</span></div>
-            <a class="app-item feat" href="/quiz/" style="--a:#ff5b3a"><img src="/assets/img/apps/jinjaquiz.svg" alt="" width="52" height="52"><span><b>JinjaQuiz <em class="tag"><span class="en i">New</span><span class="tr i">Yeni</span></em></b><small class="en i">Song and trivia quizzes, solo or in a lobby with friends</small><small class="tr i">Şarkı ve trivia quizleri; tek başına ya da arkadaşlarınla lobide</small></span><i class="go" aria-hidden="true">&rarr;</i></a>
-            <a class="app-item feat" href="/minigames/" style="--a:#f59e2e"><img src="/assets/img/apps/jinjaminigames.svg" alt="" width="52" height="52"><span><b>JinjaMiniGames <em class="tag"><span class="en i">New</span><span class="tr i">Yeni</span></em></b><small class="en i">12 mini games in lobbies for 2 to 4 players</small><small class="tr i">2-4 kişilik lobilerde 12 mini oyun</small></span><i class="go" aria-hidden="true">&rarr;</i></a>
-            <a class="app-item" href="/astro/" style="--a:#a77bff"><img src="/assets/img/apps/jinjaastro.svg" alt="" width="44" height="44"><span><b>JinjaAstro <em class="tag"><span class="en i">New</span><span class="tr i">Yeni</span></em></b><small class="en i">Your birth chart in 3D, rising sign and weekly horoscopes</small><small class="tr i">3D doğum haritası, yükselen burç ve haftalık yorumlar</small></span><i class="go" aria-hidden="true">&rarr;</i></a>
-            <a class="app-item" href="/football/" style="--a:#3ddc84"><img src="/assets/img/apps/football.svg" alt="" width="44" height="44"><span><b>Jinja Football <em class="tag live"><span class="en i">Live</span><span class="tr i">Canlı</span></em></b><small class="en i">Change a match, a transfer or a penalty in football history</small><small class="tr i">Futbol tarihinde bir maçı, transferi ya da penaltıyı değiştir</small></span><i class="go" aria-hidden="true">&rarr;</i></a>
-            <a class="app-item" href="/peer/" style="--a:#5aa0ff"><img src="/assets/img/apps/jinjapeer.svg" alt="" width="44" height="44"><span><b>JinjaPeer</b><small class="en i">Send files straight to another device, encrypted</small><small class="tr i">Dosyaları şifreli olarak doğrudan başka cihaza gönder</small></span><i class="go" aria-hidden="true">&rarr;</i></a>
-            <a class="apps-all" href="/apps/"><span class="en i">All web apps</span><span class="tr i">Tüm web uygulamaları</span><span aria-hidden="true">&rarr;</span></a>
+            <a class="app-item" href="/quiz/"><img src="/assets/img/apps/jinjaquiz.svg" alt="" width="44" height="44"><span><b>JinjaQuiz</b><small class="en i">Song and trivia quizzes, solo or in a lobby with friends</small><small class="tr i">Şarkı ve trivia quizleri; tek başına ya da arkadaşlarınla lobide</small></span></a>
+            <a class="app-item" href="/minigames/"><img src="/assets/img/apps/jinjaminigames.svg" alt="" width="44" height="44"><span><b>JinjaMiniGames</b><small class="en i">12 mini games in lobbies for 2 to 4 players</small><small class="tr i">2-4 kişilik lobilerde 12 mini oyun</small></span></a>
+            <a class="app-item" href="/astro/"><img src="/assets/img/apps/jinjaastro.svg" alt="" width="44" height="44"><span><b>JinjaAstro</b><small class="en i">Your birth chart in 3D, rising sign and weekly horoscopes</small><small class="tr i">3D doğum haritası, yükselen burç ve haftalık yorumlar</small></span></a>
+            <a class="app-item" href="/football/"><img src="/assets/img/apps/football.svg" alt="" width="44" height="44"><span><b>Jinja Football</b><small class="en i">Change a match, a transfer or a penalty in football history</small><small class="tr i">Futbol tarihinde bir maçı, transferi ya da penaltıyı değiştir</small></span></a>
+            <a class="app-item" href="/peer/"><img src="/assets/img/apps/jinjapeer.svg" alt="" width="44" height="44"><span><b>JinjaPeer</b><small class="en i">Send files straight to another device, encrypted</small><small class="tr i">Dosyaları şifreli olarak doğrudan başka cihaza gönder</small></span></a>
+            <a class="apps-all" href="/apps/"><span class="en i">All web apps</span><span class="tr i">Tüm web uygulamaları</span></a>
           </div>
         </li>
         <li class="apps-menu about-menu">
           <button class="apps-trigger" type="button" aria-expanded="false" aria-controls="about-pop" aria-haspopup="true"><span class="en i">About JinjaGames</span><span class="tr i">JinjaGames Hakkında</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg></button>
           <div class="apps-pop dd-pop" id="about-pop">
-            <a class="dd-link" href="/about/"><span><b><span class="en i">About JinjaGames</span><span class="tr i">JinjaGames Hakkında</span></b><small class="en i">Who we are, what we believe and our milestones</small><small class="tr i">Kim olduğumuz, neye inandığımız ve kilometre taşlarımız</small></span><i class="go" aria-hidden="true">&rarr;</i></a>
-            <a class="dd-link" href="/business/"><span><b><span class="en i">Business and support</span><span class="tr i">İş birliği ve destek</span></b><small class="en i">Partnerships, contact and player support</small><small class="tr i">Ortaklıklar, iletişim ve oyuncu desteği</small></span><i class="go" aria-hidden="true">&rarr;</i></a>
-            <a class="dd-link" href="/press/"><span><b><span class="en i">Press kit</span><span class="tr i">Basın kiti</span></b><small class="en i">Logos, screenshots and fact sheet</small><small class="tr i">Logolar, ekran görüntüleri ve bilgi notu</small></span><i class="go" aria-hidden="true">&rarr;</i></a>
-            <a class="dd-link" href="/publishers/"><span><b><span class="en i">For publishers</span><span class="tr i">Yayıncılar için</span></b><small class="en i">Projects open to publishing partnerships</small><small class="tr i">Yayın ortaklığına açık projeler</small></span><i class="go" aria-hidden="true">&rarr;</i></a>
-            <a class="dd-link" href="/roadmap/"><span><b><span class="en i">Roadmap</span><span class="tr i">Yol haritası</span></b><small class="en i">Where our games and apps are headed</small><small class="tr i">Oyunlarımız ve uygulamalarımız nereye gidiyor</small></span><i class="go" aria-hidden="true">&rarr;</i></a>
+            <a class="dd-link" href="/about/"><span><b><span class="en i">About JinjaGames</span><span class="tr i">JinjaGames Hakkında</span></b><small class="en i">Who we are, what we believe and our milestones</small><small class="tr i">Kim olduğumuz, neye inandığımız ve kilometre taşlarımız</small></span></a>
+            <a class="dd-link" href="/business/"><span><b><span class="en i">Business and support</span><span class="tr i">İş birliği ve destek</span></b><small class="en i">Partnerships, contact and player support</small><small class="tr i">Ortaklıklar, iletişim ve oyuncu desteği</small></span></a>
+            <a class="dd-link" href="/press/"><span><b><span class="en i">Press kit</span><span class="tr i">Basın kiti</span></b><small class="en i">Logos, screenshots and fact sheet</small><small class="tr i">Logolar, ekran görüntüleri ve bilgi notu</small></span></a>
+            <a class="dd-link" href="/publishers/"><span><b><span class="en i">For publishers</span><span class="tr i">Yayıncılar için</span></b><small class="en i">Projects open to publishing partnerships</small><small class="tr i">Yayın ortaklığına açık projeler</small></span></a>
+            <a class="dd-link" href="/roadmap/"><span><b><span class="en i">Roadmap</span><span class="tr i">Yol haritası</span></b><small class="en i">Where our games and apps are headed</small><small class="tr i">Oyunlarımız ve uygulamalarımız nereye gidiyor</small></span></a>
           </div>
         </li>
         <li><a class="bb" href="../banebender/"><i aria-hidden="true"></i>BaneBender</a></li>
@@ -356,17 +197,15 @@ html[data-theme="dark"] .app .btn.p{color:#fff}
 <main id="top">
   <section class="hero">
     <div class="wrap">
-      <nav class="crumb" aria-label="Breadcrumb"><a href="../"><span class="en i">Home</span><span class="tr i">Ana Sayfa</span></a><span aria-hidden="true">/</span><span><span class="en i">Web Apps</span><span class="tr i">Web Uygulamaları</span></span></nav>
-      <h1 class="en">Web apps. <span class="hl">Nothing to install.</span></h1>
-      <h1 class="tr">Web uygulamaları. <span class="hl">Kurulum yok.</span></h1>
+      <h1><span class="en i">Web apps</span><span class="tr i">Web uygulamaları</span></h1>
       <p class="lede en">Tools that run right in your browser, on any device. They are free, with no account, ads or tracking. Tap one and start.</p>
       <p class="lede tr">Tarayıcıda, her cihazda çalışan araçlar. Ücretsizler; hesap, reklam ya da izleme yok. Birine dokun, hemen başla.</p>
       <div class="quick">
-        <a class="qk" href="/quiz/" style="--a:#ff5b3a"><img src="/assets/img/apps/jinjaquiz.svg" alt="" width="48" height="48"><span><b>JinjaQuiz</b><small class="en i">Song &amp; trivia quizzes</small><small class="tr i">Şarkı ve trivia quizleri</small></span><i aria-hidden="true">&rarr;</i></a>
-        <a class="qk" href="/minigames/" style="--a:#f59e2e"><img src="/assets/img/apps/jinjaminigames.svg" alt="" width="48" height="48"><span><b>JinjaMiniGames</b><small class="en i">12 games, 2-4 players</small><small class="tr i">12 oyun, 2-4 kişi</small></span><i aria-hidden="true">&rarr;</i></a>
-        <a class="qk" href="/astro/" style="--a:#a77bff"><img src="/assets/img/apps/jinjaastro.svg" alt="" width="48" height="48"><span><b>JinjaAstro</b><small class="en i">3D birth chart &amp; horoscopes</small><small class="tr i">3D harita ve burç yorumları</small></span><i aria-hidden="true">&rarr;</i></a>
-        <a class="qk" href="/football/" style="--a:#3ddc84"><img src="/assets/img/apps/football.svg" alt="" width="48" height="48"><span><b>Jinja Football</b><small class="en i">Rewrite football history</small><small class="tr i">Futbol tarihini değiştir</small></span><i aria-hidden="true">&rarr;</i></a>
-        <a class="qk" href="/peer/" style="--a:#5aa0ff"><img src="/assets/img/apps/jinjapeer.svg" alt="" width="48" height="48"><span><b>JinjaPeer</b><small class="en i">Encrypted file transfer</small><small class="tr i">Şifreli dosya gönderimi</small></span><i aria-hidden="true">&rarr;</i></a>
+        <a class="qk" href="/quiz/"><img src="/assets/img/apps/jinjaquiz.svg" alt="" width="48" height="48"><span><b>JinjaQuiz</b><small class="en i">Song &amp; trivia quizzes</small><small class="tr i">Şarkı ve trivia quizleri</small></span></a>
+        <a class="qk" href="/minigames/"><img src="/assets/img/apps/jinjaminigames.svg" alt="" width="48" height="48"><span><b>JinjaMiniGames</b><small class="en i">12 games, 2-4 players</small><small class="tr i">12 oyun, 2-4 kişi</small></span></a>
+        <a class="qk" href="/astro/"><img src="/assets/img/apps/jinjaastro.svg" alt="" width="48" height="48"><span><b>JinjaAstro</b><small class="en i">3D birth chart &amp; horoscopes</small><small class="tr i">3D harita ve burç yorumları</small></span></a>
+        <a class="qk" href="/football/"><img src="/assets/img/apps/football.svg" alt="" width="48" height="48"><span><b>Jinja Football</b><small class="en i">Rewrite football history</small><small class="tr i">Futbol tarihini değiştir</small></span></a>
+        <a class="qk" href="/peer/"><img src="/assets/img/apps/jinjapeer.svg" alt="" width="48" height="48"><span><b>JinjaPeer</b><small class="en i">Encrypted file transfer</small><small class="tr i">Şifreli dosya gönderimi</small></span></a>
       </div>
     </div>
   </section>
@@ -380,7 +219,7 @@ html[data-theme="dark"] .app .btn.p{color:#fff}
         <div class="qz-pl"><b>E</b><b>M</b><b>A</b><b>D</b></div>
       </a>
       <div class="app-body">
-        <div class="app-head"><img src="/assets/img/apps/jinjaquiz.svg" alt="" width="52" height="52"><div><span class="kind"><span class="en i">Song &amp; trivia quiz · multiplayer</span><span class="tr i">Şarkı ve trivia quizi · çok oyunculu</span></span><h2>JinjaQuiz</h2></div><span class="badge new">New</span></div>
+        <div class="app-head"><img src="/assets/img/apps/jinjaquiz.svg" alt="" width="52" height="52"><div><h2>JinjaQuiz</h2><span class="kind"><span class="en i">Song &amp; trivia quiz · multiplayer</span><span class="tr i">Şarkı ve trivia quizi · çok oyunculu</span></span></div></div>
         <p class="en">Name the song from a one to five second clip, or take on trivia from geography to football. Open a lobby, send the link, and up to twelve people play together in the browser. The faster you answer right, the more you score.</p>
         <p class="tr">Bir ile beş saniyelik kesitten şarkıyı bil ya da coğrafyadan futbola trivia sorularını çöz. Lobi kur, bağlantıyı gönder; on iki kişiye kadar tarayıcıdan birlikte oynayın. Doğruyu ne kadar hızlı bulursan o kadar çok puan alırsın.</p>
         <ul class="feat">
@@ -388,22 +227,22 @@ html[data-theme="dark"] .app .btn.p{color:#fff}
           <li><span class="en i">Ready lists or any artist you search for, multiple choice or typed answers</span><span class="tr i">Hazır listeler ya da aradığın herhangi bir sanatçı; şıklı ya da yazarak cevap</span></li>
           <li><span class="en i">60+ trivia quizzes with 50+ questions each, and your own quizzes too</span><span class="tr i">Her birinde 50'den fazla soru olan 60'ı aşkın trivia; kendi quizini de yapabilirsin</span></li>
         </ul>
-        <div class="acts"><a class="btn p" href="/quiz/"><span class="en i">Open JinjaQuiz</span><span class="tr i">JinjaQuiz'i aç</span> <span class="arw">&rarr;</span></a><span class="note"><span class="en i">Interface in Turkish</span><span class="tr i">Türkçe arayüz</span></span></div>
+        <div class="acts"><a class="btn p" href="/quiz/"><span class="en i">Open JinjaQuiz</span><span class="tr i">JinjaQuiz'i aç</span></a><span class="note"><span class="en i">Interface in Turkish</span><span class="tr i">Türkçe arayüz</span></span></div>
       </div>
     </article>
 
-    <article class="app rv flip" id="minigames" style="--accent:#d9661f">
+    <article class="app rv" id="minigames" style="--accent:#d9661f">
       <a class="app-media mgp" href="/minigames/" tabindex="-1" aria-hidden="true"><span class="t"><svg viewBox="0 0 40 40"><path d="M10 10l20 20M30 10L10 30" stroke="#E5483C" stroke-width="5" stroke-linecap="round"/></svg><span class="en i">Tic-Tac-Toe</span><span class="tr i">XOX</span></span><span class="t on"><svg viewBox="0 0 40 40"><path d="M4 26h32l-5 8H9z" fill="#2F6FD8"/><path d="M12 26v-8h10v8M16 18v-6" stroke="currentColor" stroke-width="2.5" fill="none"/></svg><span class="en i">Sea Battle</span><span class="tr i">Amiral Battı</span></span><span class="t"><svg viewBox="0 0 40 40"><circle cx="12" cy="28" r="6" fill="#E5483C"/><circle cx="28" cy="28" r="6" fill="#2F6FD8"/><circle cx="28" cy="13" r="6" fill="#E5483C"/></svg><span class="en i">Four in a Row</span><span class="tr i">Dört Bir Arada</span></span><span class="t"><svg viewBox="0 0 40 40"><path d="M4 4h16v16H4zM20 20h16v16H20z" fill="currentColor" opacity=".2"/><circle cx="12" cy="12" r="6" fill="#E5483C"/><circle cx="28" cy="28" r="6" fill="#2F6FD8"/></svg><span class="en i">Checkers</span><span class="tr i">Dama</span></span><span class="t"><svg viewBox="0 0 40 40"><circle cx="13" cy="13" r="7" fill="#E5483C"/><circle cx="27" cy="13" r="7" fill="#2F6FD8"/><circle cx="13" cy="27" r="7" fill="#2F6FD8"/><circle cx="27" cy="27" r="7" fill="#E5483C"/></svg><span class="en i">Reversi</span><span class="tr i">Reversi</span></span><span class="t"><svg viewBox="0 0 40 40"><rect x="8" y="8" width="24" height="24" fill="#E5483C" opacity=".25"/><path d="M8 8h24v24H8z" fill="none" stroke="#E5483C" stroke-width="3"/><g fill="currentColor"><circle cx="8" cy="8" r="3"/><circle cx="32" cy="8" r="3"/><circle cx="8" cy="32" r="3"/><circle cx="32" cy="32" r="3"/></g></svg><span class="en i">Dots and Boxes</span><span class="tr i">Kutu Kapmaca</span></span></a>
       <div class="app-body">
-        <div class="app-head"><img src="/assets/img/apps/jinjaminigames.svg" alt="" width="52" height="52"><div><span class="kind"><span class="en i">Games · 2 to 4 players</span><span class="tr i">Oyunlar · 2-4 kişi</span></span><h2>JinjaMiniGames</h2></div><span class="badge new">New</span></div>
-        <p class="en">Ten turn based mini games for you and your friends: Sea Battle with ships you place yourself, Four in a Row, Tic-Tac-Toe, Turkish Draughts, Dots and Boxes, Reversi, Mancala, Five in a Row, Isolation and Last Stone. Open a lobby for 2 to 4 players, send the 5 letter code or make it public, and play straight from browser to browser. Or take turns on one device.</p>
-        <p class="tr">Arkadaşlarınla oynayacağın sıra tabanlı 12 mini oyun: gemilerini kendin yerleştirdiğin Amiral Battı, Dört Bir Arada, Kaybolan XOX, Dama, Kutu Kapmaca, Çevirmece, Mangala, Beş Taş, Çöken Kareler ve Son Taş. 2 ile 4 kişilik bir lobi kur, 5 harflik kodu gönder ya da lobiyi herkese aç; tarayıcıdan tarayıcıya doğrudan oyna. İstersen aynı cihazda sırayla oynayın.</p>
+        <div class="app-head"><img src="/assets/img/apps/jinjaminigames.svg" alt="" width="52" height="52"><div><h2>JinjaMiniGames</h2><span class="kind"><span class="en i">Games · 2 to 4 players</span><span class="tr i">Oyunlar · 2-4 kişi</span></span></div></div>
+        <p class="en">Twelve turn based mini games for you and your friends: Sea Battle with ships you place yourself, Four in a Row, Tic-Tac-Toe, Turkish Draughts, Dots and Boxes, Reversi, Mancala, Five in a Row, Isolation, Last Stone, Nine Men's Morris and Greedy Dice. Open a lobby for 2 to 4 players, send the 5 letter code or make it public, and play straight from browser to browser. Or take turns on one device.</p>
+        <p class="tr">Arkadaşlarınla oynayacağın sıra tabanlı 12 mini oyun: gemilerini kendin yerleştirdiğin Amiral Battı, Dört Bir Arada, Kaybolan XOX, Dama, Kutu Kapmaca, Çevirmece, Mangala, Beş Taş, Çöken Kareler, Son Taş, Dokuz Taş ve Açgözlü Zar. 2 ile 4 kişilik bir lobi kur, 5 harflik kodu gönder ya da lobiyi herkese aç; tarayıcıdan tarayıcıya doğrudan oyna. İstersen aynı cihazda sırayla oynayın.</p>
         <ul class="feat">
           <li><span class="en i">Public or private lobbies with an optional password; a full lobby says so</span><span class="tr i">Herkese açık ya da özel lobiler, isteğe bağlı şifre; dolan lobi dolu der</span></li>
           <li><span class="en i">Optional Google sign in keeps your name and stats on every device</span><span class="tr i">İsteğe bağlı Google girişiyle adın ve istatistiklerin her cihazında</span></li>
           <li><span class="en i">Hidden fleets stay on your device and are checked at the end</span><span class="tr i">Gizli filon cihazında kalır, oyun sonunda doğrulanır</span></li>
         </ul>
-        <div class="acts"><a class="btn p" href="/minigames/"><span class="en i">Open JinjaMiniGames</span><span class="tr i">JinjaMiniGames'i aç</span> <span class="arw">&rarr;</span></a><span class="note">EN · TR</span></div>
+        <div class="acts"><a class="btn p" href="/minigames/"><span class="en i">Open JinjaMiniGames</span><span class="tr i">JinjaMiniGames'i aç</span></a><span class="note">EN · TR</span></div>
       </div>
     </article>
 
@@ -414,7 +253,7 @@ html[data-theme="dark"] .app .btn.p{color:#fff}
         <span class="as-p p1"></span><span class="as-p p2"></span><span class="as-p p3"></span>
       </a>
       <div class="app-body">
-        <div class="app-head"><img src="/assets/img/apps/jinjaastro.svg" alt="" width="52" height="52"><div><span class="kind"><span class="en i">Astrology · 3D sky</span><span class="tr i">Astroloji · 3D gökyüzü</span></span><h2>JinjaAstro</h2></div><span class="badge new">New</span></div>
+        <div class="app-head"><img src="/assets/img/apps/jinjaastro.svg" alt="" width="52" height="52"><div><h2>JinjaAstro</h2><span class="kind"><span class="en i">Astrology · 3D sky</span><span class="tr i">Astroloji · 3D gökyüzü</span></span></div></div>
         <p class="en">Enter your birth date, time and place and see the sky you were born under, in 3D. Your sun, moon and rising sign, all twelve houses, the planets and their aspects, plus horoscopes for every sign that rewrite themselves each week and each month from the real movement of the sky.</p>
         <p class="tr">Doğum tarihini, saatini ve yerini gir; doğduğun anın gökyüzünü üç boyutlu olarak gör. Güneş, ay ve yükselen burcun, on iki ev, gezegenler ve aralarındaki açılar. Üstüne her burç için gökyüzünün gerçek hareketlerine göre her hafta ve her ay yeniden yazılan yorumlar.</p>
         <ul class="feat">
@@ -422,11 +261,11 @@ html[data-theme="dark"] .app .btn.p{color:#fff}
           <li><span class="en i">Save your chart as a post or story sized image</span><span class="tr i">Haritanı gönderi ya da hikâye boyutunda görsel olarak kaydet</span></li>
           <li><span class="en i">Everything is calculated on your device; nothing is uploaded</span><span class="tr i">Her şey cihazında hesaplanır, hiçbir bilgin bir yere gönderilmez</span></li>
         </ul>
-        <div class="acts"><a class="btn p" href="/astro/"><span class="en i">Open JinjaAstro</span><span class="tr i">JinjaAstro'yu aç</span> <span class="arw">&rarr;</span></a><span class="note"><span class="en i">Interface in Turkish</span><span class="tr i">Türkçe arayüz</span></span></div>
+        <div class="acts"><a class="btn p" href="/astro/"><span class="en i">Open JinjaAstro</span><span class="tr i">JinjaAstro'yu aç</span></a><span class="note"><span class="en i">Interface in Turkish</span><span class="tr i">Türkçe arayüz</span></span></div>
       </div>
     </article>
 
-    <article class="app rv flip" id="football" style="--accent:#0b8a4a;--glow:200,255,90">
+    <article class="app rv" id="football" style="--accent:#0b8a4a;--glow:200,255,90">
       <a class="app-media fb" href="/football/" tabindex="-1" aria-hidden="true">
         <svg class="pitch" viewBox="0 0 400 250" aria-hidden="true">
           <defs><linearGradient id="fbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2a1b"/><stop offset="1" stop-color="#174f31"/></linearGradient></defs>
@@ -444,7 +283,7 @@ html[data-theme="dark"] .app .btn.p{color:#fff}
         </svg>
       </a>
       <div class="app-body">
-        <div class="app-head"><img src="/assets/img/apps/football.svg" alt="" width="52" height="52"><div><span class="kind"><span class="en i">Football · live data</span><span class="tr i">Futbol · güncel veri</span></span><h2>Jinja Football</h2></div><span class="badge live">Live</span></div>
+        <div class="app-head"><img src="/assets/img/apps/football.svg" alt="" width="52" height="52"><div><h2>Jinja Football</h2><span class="kind"><span class="en i">Football · live data</span><span class="tr i">Futbol · güncel veri</span></span></div></div>
         <p class="en">Change a single match, transfer or penalty in real football history and watch the knock-on effect: final tables, titles, European places, relegation and the seasons after. Updated every night.</p>
         <p class="tr">Gerçek futbol tarihinde tek bir maçı, transferi ya da penaltıyı değiştir; etkisini gör: puan tablosu, şampiyonluk, Avrupa kupaları, küme düşme ve sonraki sezonlar. Her gece güncellenir.</p>
         <ul class="feat">
@@ -452,7 +291,7 @@ html[data-theme="dark"] .app .btn.p{color:#fff}
           <li><span class="en i">Simulate any match with your own starting XI</span><span class="tr i">İlk 11'ini seçip istediğin maçı simüle et</span></li>
           <li><span class="en i">Daily match news with scores, cards and penalties from dozens of leagues</span><span class="tr i">Onlarca ligden skorlar, kartlar ve penaltılarla günlük maç haberleri</span></li>
         </ul>
-        <div class="acts"><a class="btn p" href="/football/"><span class="en i">Open Jinja Football</span><span class="tr i">Jinja Football'u aç</span> <span class="arw">&rarr;</span></a><span class="note"><span class="en i">Interface in Turkish</span><span class="tr i">Türkçe arayüz</span></span></div>
+        <div class="acts"><a class="btn p" href="/football/"><span class="en i">Open Jinja Football</span><span class="tr i">Jinja Football'u aç</span></a><span class="note"><span class="en i">Interface in Turkish</span><span class="tr i">Türkçe arayüz</span></span></div>
       </div>
     </article>
 
@@ -466,7 +305,7 @@ html[data-theme="dark"] .app .btn.p{color:#fff}
         <div class="pr-verify"><span class="en i">Verification code</span><span class="tr i">Doğrulama kodu</span><code>K7QM-2XRP-9FHT</code></div>
       </a>
       <div class="app-body">
-        <div class="app-head"><img src="/assets/img/apps/jinjapeer.svg" alt="" width="52" height="52"><div><span class="kind"><span class="en i">File transfer · peer to peer</span><span class="tr i">Dosya aktarımı · eşler arası</span></span><h2>JinjaPeer</h2></div><span class="badge new">New</span></div>
+        <div class="app-head"><img src="/assets/img/apps/jinjapeer.svg" alt="" width="52" height="52"><div><h2>JinjaPeer</h2><span class="kind"><span class="en i">File transfer · peer to peer</span><span class="tr i">Dosya aktarımı · eşler arası</span></span></div></div>
         <p class="en">Send files and whole folders straight from one device to another. Exchange two codes, check that both screens show the same verification code, and the files travel end-to-end encrypted. No server ever stores them.</p>
         <p class="tr">Dosyaları ve klasörleri bir cihazdan diğerine doğrudan gönder. İki kodu takas et, iki ekranda aynı doğrulama kodunu gör; dosyalar uçtan uca şifreli gider. Hiçbir sunucu dosyalarını saklamaz.</p>
         <ul class="feat">
@@ -474,12 +313,12 @@ html[data-theme="dark"] .app .btn.p{color:#fff}
           <li><span class="en i">Original quality: photos and videos are never recompressed</span><span class="tr i">Orijinal kalite: fotoğraf ve videolar yeniden sıkıştırılmaz</span></li>
           <li><span class="en i">Nothing is saved without your approval; every file is hash-checked</span><span class="tr i">Onayın olmadan hiçbir şey kaydedilmez; her dosya özetle doğrulanır</span></li>
         </ul>
-        <div class="acts"><a class="btn p" href="/peer/"><span class="en i">Open JinjaPeer</span><span class="tr i">JinjaPeer'i aç</span> <span class="arw">&rarr;</span></a><span class="note">EN · TR</span></div>
+        <div class="acts"><a class="btn p" href="/peer/"><span class="en i">Open JinjaPeer</span><span class="tr i">JinjaPeer'i aç</span></a><span class="note">EN · TR</span></div>
       </div>
     </article>
 
     <div class="soon rv">
-      <span class="label"><span class="en i">More on the way</span><span class="tr i">Yenileri yolda</span></span>
+      <h2><span class="en i">More on the way</span><span class="tr i">Yenileri yolda</span></h2>
       <p class="en">We add new tools here as they are ready. Have an idea for something that should run in the browser? <a href="/#contact">Tell us</a>.</p>
       <p class="tr">Yeni araçlar hazır oldukça buraya eklenecek. Tarayıcıda çalışması gereken bir fikrin mi var? <a href="/#contact">Bize yaz</a>.</p>
     </div>
@@ -490,24 +329,25 @@ html[data-theme="dark"] .app .btn.p{color:#fff}
 <footer>
   <div class="foot">
     <div>&copy; <span id="yr"></span> JinjaGames · Ankara, Türkiye</div>
-    <div><a href="../">&larr; JinjaGames</a> · <a href="../games/"><span class="en i">Games</span><span class="tr i">Oyunlar</span></a> · <a href="../banebender/">BaneBender</a> · <a href="../privacy/"><span class="en i">Privacy</span><span class="tr i">Gizlilik</span></a></div>
+    <div><a href="../">JinjaGames</a> · <a href="../games/"><span class="en i">Games</span><span class="tr i">Oyunlar</span></a> · <a href="../banebender/">BaneBender</a> · <a href="../privacy/"><span class="en i">Privacy</span><span class="tr i">Gizlilik</span></a></div>
   </div>
 </footer>
 
-<div class="dock" id="dock" role="navigation" aria-label="Sections">
-  <a href="../games/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><span class="en i">Games</span><span class="tr i">Oyunlar</span></a>
-  <a class="apps-dock on" href="/apps/" aria-current="page" data-dock="apps"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="13" rx="2.2"/><path d="M8 20.5h8M12 17.5v3"/><path d="m9.5 9.5 2 1.5-2 1.5M13 13h2"/></svg><span class="en i">Apps</span><span class="tr i">Uygulamalar</span></a>
-  <a class="dock-dd" href="../about/" data-sheet="about-sheet" aria-haspopup="true" aria-expanded="false" aria-controls="about-sheet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9.5L12 4l8 5.5V20"/><path d="M9.5 20v-5.5h5V20"/></svg><span class="en i">About</span><span class="tr i">Hakkında</span></a>
-  <a href="../#faq"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.7"/><path d="M12 16.9v.2"/></svg><span class="en i">FAQ</span><span class="tr i">SSS</span></a>
-  <a class="jc-dock" href="/jinjacut/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.2"/><path d="m10.5 9.5 4 2.5-4 2.5z"/></svg><span>JinjaCut</span></a>
-  <a class="bb" href="../banebender/"><i aria-hidden="true"></i><span>BaneBender</span></a>
-</div>
-<div class="dock-sheet" id="about-sheet" hidden>
-  <a class="dd-link" href="/about/"><span><b><span class="en i">About JinjaGames</span><span class="tr i">JinjaGames Hakkında</span></b><small class="en i">Who we are, what we believe and our milestones</small><small class="tr i">Kim olduğumuz, neye inandığımız ve kilometre taşlarımız</small></span><i class="go" aria-hidden="true">&rarr;</i></a>
-  <a class="dd-link" href="/business/"><span><b><span class="en i">Business and support</span><span class="tr i">İş birliği ve destek</span></b><small class="en i">Partnerships, contact and player support</small><small class="tr i">Ortaklıklar, iletişim ve oyuncu desteği</small></span><i class="go" aria-hidden="true">&rarr;</i></a>
-  <a class="dd-link" href="/press/"><span><b><span class="en i">Press kit</span><span class="tr i">Basın kiti</span></b><small class="en i">Logos, screenshots and fact sheet</small><small class="tr i">Logolar, ekran görüntüleri ve bilgi notu</small></span><i class="go" aria-hidden="true">&rarr;</i></a>
-  <a class="dd-link" href="/publishers/"><span><b><span class="en i">For publishers</span><span class="tr i">Yayıncılar için</span></b><small class="en i">Projects open to publishing partnerships</small><small class="tr i">Yayın ortaklığına açık projeler</small></span><i class="go" aria-hidden="true">&rarr;</i></a>
-  <a class="dd-link" href="/roadmap/"><span><b><span class="en i">Roadmap</span><span class="tr i">Yol haritası</span></b><small class="en i">Where our games and apps are headed</small><small class="tr i">Oyunlarımız ve uygulamalarımız nereye gidiyor</small></span><i class="go" aria-hidden="true">&rarr;</i></a>
+<nav class="dock" id="dock" aria-label="Menu">
+  <a href="/games/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 7h9a5 5 0 0 1 4.9 4l.9 4.6a2.6 2.6 0 0 1-4.5 2.2L15.5 15h-7l-2.3 2.8a2.6 2.6 0 0 1-4.500-2.200L2.6 11a5 5 0 0 1 4.900-4z"/><path d="M8 9.700v3M6.5 11.200h3M15.8 11.200h.01"/></svg><span class="en i">Games</span><span class="tr i">Oyunlar</span></a>
+  <a class="on" href="/apps/" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg><span class="en i">Apps</span><span class="tr i">Uygulamalar</span></a>
+  <a href="/jinjacut/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6.500" r="2.500"/><circle cx="6" cy="17.500" r="2.500"/><path d="M8.200 7.800 20 16M8.200 16.200 20 8"/></svg><span>JinjaCut</span></a>
+  <a class="bb" href="/banebender/"><i aria-hidden="true"></i><span>BaneBender</span></a>
+  <a href="/about/" data-sheet="more-sheet" aria-expanded="false" aria-controls="more-sheet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.500h16M4 12h16M4 16.500h16"/></svg><span class="en i">Menu</span><span class="tr i">Menü</span></a>
+</nav>
+<div class="dock-sheet" id="more-sheet" hidden>
+  <a class="dd-link" href="/about/"><b><span class="en i">About JinjaGames</span><span class="tr i">JinjaGames Hakkında</span></b></a>
+  <a class="dd-link" href="/business/"><b><span class="en i">Business and support</span><span class="tr i">İş birliği ve destek</span></b></a>
+  <a class="dd-link" href="/press/"><b><span class="en i">Press kit</span><span class="tr i">Basın kiti</span></b></a>
+  <a class="dd-link" href="/publishers/"><b><span class="en i">For publishers</span><span class="tr i">Yayıncılar için</span></b></a>
+  <a class="dd-link" href="/roadmap/"><b><span class="en i">Roadmap</span><span class="tr i">Yol haritası</span></b></a>
+  <a class="dd-link" href="/#faq"><b><span class="en i">FAQ</span><span class="tr i">Sık sorulan sorular</span></b></a>
+  <a class="dd-link" href="/#contact"><b><span class="en i">Contact</span><span class="tr i">İletişim</span></b></a>
 </div>
 
 <script>
@@ -533,45 +373,6 @@ html[data-theme="dark"] .app .btn.p{color:#fff}
   /* nav gölgesi */
   var nav=$('#nav');
   window.addEventListener('scroll',function(){ nav.classList.toggle('stuck',(window.scrollY||window.pageYOffset)>10); },{passive:true});
-
-  /* belirme */
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); },{threshold:.06,rootMargin:'0px 0px -50px 0px'});
-    $$('.rv').forEach(function(el){ io.observe(el); });
-  } else { $$('.rv').forEach(function(el){ el.classList.add('in'); }); }
-
-  /* videolar yalnız görünürken yüklenip oynar */
-  $$('.lazyvid[data-src]').forEach(function(v){
-    function load(){ if(!v.src){ v.src=v.getAttribute('data-src'); } var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
-    if('IntersectionObserver' in window){
-      new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) load(); else if(v.src) v.pause(); }); },{rootMargin:'200px 0px'}).observe(v);
-    } else load();
-  });
-
-  /* fare ile hafif eğim + ışık */
-  var fine=window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches;
-  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(fine&&!reduce){
-    $$('.media').forEach(function(m){
-      m.addEventListener('mousemove',function(e){
-        var r=m.getBoundingClientRect(), x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
-        m.style.transform='perspective(1000px) rotateY('+((x-.5)*6)+'deg) rotateX('+((.5-y)*5)+'deg)';
-        m.style.setProperty('--mx',(x*100)+'%'); m.style.setProperty('--my',(y*100)+'%');
-      });
-      m.addEventListener('mouseleave',function(){ m.style.transform=''; });
-    });
-  }
-
-  /* filtre */
-  var chips=$$('[data-filter]'), games=$$('.game'), empty=$('#empty');
-  chips.forEach(function(c){
-    c.addEventListener('click',function(){
-      var f=c.getAttribute('data-filter'), shown=0;
-      chips.forEach(function(x){ x.setAttribute('aria-pressed', x===c?'true':'false'); });
-      games.forEach(function(g){ var on=(' '+g.getAttribute('data-tags')+' ').indexOf(' '+f+' ')>-1; g.hidden=!on; if(on){ shown++; g.classList.add('in'); } });
-      empty.hidden=shown>0;
-    });
-  });
 
   var yr=$('#yr'); if(yr) yr.textContent=new Date().getFullYear();
 })();

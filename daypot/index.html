@@ -292,6 +292,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
 <script src="../assets/clean-scroll.js?v=20261012d" defer></script>
 <script src="../assets/local-links.js?v=20261012d"></script><script src="../assets/to-top.js?v=2" defer></script>
 <script src="/assets/analytics.js?v=2" defer></script>
+<link rel="stylesheet" href="../assets/gamepage.css?v=1" />
 </head>
 <body>
 
@@ -302,7 +303,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
       <span>JinjaGames</span>
     </a>
     <div class="nav-end">
-      <a class="back" href="../games/">&larr; <span class="en i">All games</span><span class="tr i">Tüm oyunlar</span></a>
+      <a class="back" href="../games/"><span class="en i">All games</span><span class="tr i">Tüm oyunlar</span></a>
       <div class="lang-menu">
         <button class="lang-trigger" type="button" data-lang-toggle aria-expanded="false" aria-controls="language-menu"><svg class="lang-globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.6 2.5 3.9 5.5 3.9 9S14.6 18.5 12 21M12 3C9.4 5.5 8.1 8.5 8.1 12s1.3 6.5 3.9 9"></path></svg><span data-current-lang>EN</span><svg class="lang-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg></button>
         <div class="lang-popover" id="language-menu" role="menu">
@@ -331,7 +332,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
         <p class="lead en">It is six in the evening, the fridge is half full and nobody has an answer. DayPot looks at what is actually in your kitchen, what you are in the mood for and how much time you have, then tells you what you can make right now.</p>
         <p class="lead tr">Saat akşam altı, dolap yarı dolu ve kimsenin bir cevabı yok. DayPot mutfağında gerçekten ne olduğuna, canının ne çektiğine ve elindeki zamana bakar, sonra şu anda ne yapabileceğini söyler.</p>
         <div class="cta">
-          <a class="btn p" href="#features"><span class="en i">See what it does</span><span class="tr i">Neler yapıyor?</span> <span class="arw">&rarr;</span></a>
+          <a class="btn p" href="#features"><span class="en i">See what it does</span><span class="tr i">Neler yapıyor?</span></a>
           <a class="btn g" href="privacy/"><span class="en i">Privacy policy</span><span class="tr i">Gizlilik politikası</span></a>
         </div>
       </div>
@@ -348,9 +349,8 @@ html,body{overflow-x:hidden;overflow-x:clip}
   <section class="blk">
     <div class="wrap">
       <div class="head rv">
-        <span class="eyebrow"><span class="en i">How it works</span><span class="tr i">Nasıl çalışıyor</span></span>
-        <h2 class="en">Three taps between <span class="hl">hungry and cooking.</span></h2>
-        <h2 class="tr">Açlıkla ocak arasında <span class="hl">üç dokunuş.</span></h2>
+        <h2 class="en">Three taps between hungry and cooking.</h2>
+        <h2 class="tr">Açlıkla ocak arasında üç dokunuş.</h2>
       </div>
       <div class="steps">
         <div class="stepc rv">
@@ -379,9 +379,8 @@ html,body{overflow-x:hidden;overflow-x:clip}
   <section id="features" class="blk band">
     <div class="wrap">
       <div class="head rv">
-        <span class="eyebrow"><span class="en i">Features</span><span class="tr i">Özellikler</span></span>
-        <h2 class="en">Built for the middle of <span class="hl">an ordinary weekday.</span></h2>
-        <h2 class="tr">Sıradan bir hafta içi akşamı için <span class="hl">tasarlandı.</span></h2>
+        <h2 class="en">Built for the middle of an ordinary weekday.</h2>
+        <h2 class="tr">Sıradan bir hafta içi akşamı için tasarlandı.</h2>
         <p class="en">Not a feed to scroll through. A quiet tool that answers one question fast and then gets out of your way.</p>
         <p class="tr">Kaydırılacak bir akış değil. Tek bir soruyu hızlıca cevaplayıp yolundan çekilen sessiz bir araç.</p>
       </div>
@@ -449,9 +448,8 @@ html,body{overflow-x:hidden;overflow-x:clip}
   <section class="blk">
     <div class="wrap">
       <div class="head center rv" style="text-align:center">
-        <span class="eyebrow"><span class="en i">The catalogue</span><span class="tr i">Katalog</span></span>
-        <h2 class="en">More than 250 recipes, <span class="hl">none of them copied.</span></h2>
-        <h2 class="tr">250'den fazla tarif, <span class="hl">hiçbiri kopya değil.</span></h2>
+        <h2 class="en">More than 250 recipes, none of them copied.</h2>
+        <h2 class="tr">250'den fazla tarif, hiçbiri kopya değil.</h2>
         <p class="en">Every measured ingredient list, every step, every serving note and tip was written from scratch. Measures and technique are checked against several sources, then put into our own words: soups, mains, pastries and desserts of everyday Turkish cooking, plus the practical weeknight things. New recipes are added with every update, so the catalogue keeps growing.</p>
         <p class="tr">Ölçülü malzeme listesi, adımlar, porsiyon bilgisi ve ipucu, hepsi sıfırdan yazıldı. Ölçü ve teknik birden çok kaynağa bakılarak doğrulanıyor, sonra kendi cümlelerimizle yazılıyor: çorbadan ana yemeğe, hamur işinden tatlıya Türk mutfağının bildikleri ve gündelik pratikler. Her güncellemede yeni tarifler ekleniyor, yani katalog günden güne büyüyor.</p>
       </div>
@@ -472,14 +470,14 @@ html,body{overflow-x:hidden;overflow-x:clip}
   <section class="blk band">
     <div class="wrap">
       <div class="head rv">
-        <span class="eyebrow"><span class="en i">Your data</span><span class="tr i">Verilerin</span></span>
-        <h2 class="en">We collect <span class="hl">nothing.</span></h2>
-        <h2 class="tr">Hiçbir şey <span class="hl">toplamıyoruz.</span></h2>
+        <h2 class="en">We collect nothing.</h2>
+        <h2 class="tr">Hiçbir şey toplamıyoruz.</h2>
         <p class="en">This is not a slogan, it is the architecture: DayPot has no accounts, no servers and no database, so there is nowhere for your data to go.</p>
         <p class="tr">Bu bir slogan değil, mimarinin kendisi: DayPot'un hesabı, sunucusu ve veritabanı yok; verinin gidebileceği bir yer yok.</p>
       </div>
       <div class="privacy">
-        <div class="pbox rv">
+        <details class="pmore"><summary><span class="en i">What is stored and shared</span><span class="tr i">Ne saklanır, ne paylaşılır</span></summary>
+        <div class="pbox">
           <ul>
             <li><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg><span><span class="en i">Favourites, calendar, shopping list, diary and pantry stay in the app's own storage on your device.</span><span class="tr i">Favoriler, takvim, alışveriş listesi, günlük ve dolap yalnızca cihazındaki uygulama alanında durur.</span></span></li>
             <li><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg><span><span class="en i">No signup, no email, no phone number. The app never asks who you are.</span><span class="tr i">Kayıt yok, mail adresi yok, telefon numarası yok. Uygulama kim olduğunu hiç sormaz.</span></span></li>
@@ -488,12 +486,12 @@ html,body{overflow-x:hidden;overflow-x:clip}
             <li><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg><span><span class="en i">Every permission is optional. Refuse the microphone or notifications and the rest of the app works normally.</span><span class="tr i">Bütün izinler isteğe bağlı. Mikrofonu veya bildirimleri reddedersen uygulamanın geri kalanı normal çalışır.</span></span></li>
             <li><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg><span><span class="en i">Changing phones is handled by Android's own backup, into your own Google account. We have no access to it.</span><span class="tr i">Telefon değişimini Android'in kendi yedeklemesi, senin Google hesabına yapar. Bizim erişimimiz yok.</span></span></li>
           </ul>
-        </div>
+        </div></details>
         <div class="pside rv">
           <h4><span class="en i">Read the full policy</span><span class="tr i">Politikanın tamamı</span></h4>
           <p class="en">The privacy policy spells out exactly what is stored, what leaves the device and what never happens, in Turkish and English.</p>
           <p class="tr">Gizlilik politikası neyin saklandığını, cihazdan neyin çıktığını ve neyin hiç olmadığını tek tek yazar; Türkçe ve İngilizce.</p>
-          <a href="privacy/"><span class="en i">Privacy policy</span><span class="tr i">Gizlilik politikası</span> <span class="arw">&rarr;</span></a>
+          <a href="privacy/"><span class="en i">Privacy policy</span><span class="tr i">Gizlilik politikası</span></a>
         </div>
       </div>
     </div>
@@ -509,7 +507,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
         <p class="en">DayPot is in release preparation for Android; an iOS version is planned to follow. Want to know the day it lands, or have a recipe you think belongs in it? Write to us.</p>
         <p class="tr">DayPot'un Android yayın hazırlığı sürüyor; ardından bir iOS sürümü planlanıyor. Çıktığı günü öğrenmek ya da içinde olması gerektiğini düşündüğün bir tarifi söylemek istersen bize yaz.</p>
         <div class="cta">
-          <a class="btn p" href="mailto:jinjagamesofficial@gmail.com?subject=DayPot"><span class="en i">Write to us</span><span class="tr i">Bize yaz</span> <span class="arw">&rarr;</span></a>
+          <a class="btn p" href="mailto:jinjagamesofficial@gmail.com?subject=DayPot"><span class="en i">Write to us</span><span class="tr i">Bize yaz</span></a>
           <a class="btn g" href="https://www.instagram.com/jinja.games/" target="_blank" rel="noopener">Instagram</a>
           <a class="btn g" href="../games/"><span class="en i">All games</span><span class="tr i">Tüm oyunlar</span></a>
         </div>
@@ -521,7 +519,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
 <footer>
   <div class="wrap">
     <div>&copy; <span id="yr"></span> JinjaGames, Ankara, Türkiye</div>
-    <div><a href="../">&larr; <span class="en i">Back to JinjaGames</span><span class="tr i">JinjaGames'e dön</span></a> · <a href="privacy/"><span class="en i">DayPot privacy</span><span class="tr i">DayPot gizlilik</span></a> · <a href="../privacy/"><span class="en i">Site privacy</span><span class="tr i">Site gizliliği</span></a></div>
+    <div><a href="../"><span class="en i">Back to JinjaGames</span><span class="tr i">JinjaGames'e dön</span></a> · <a href="privacy/"><span class="en i">DayPot privacy</span><span class="tr i">DayPot gizlilik</span></a> · <a href="../privacy/"><span class="en i">Site privacy</span><span class="tr i">Site gizliliği</span></a></div>
   </div>
 </footer>
 

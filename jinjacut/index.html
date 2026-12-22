@@ -9,8 +9,8 @@
 <meta name="description" content="JinjaCut: a Windows video editor coming soon. Edit with a sentence, compile game moments, cut to the beat. AI runs on your PC. Cümleyle düzenleyen, yapay zekâsı bilgisayarında çalışan video düzenleyici; çok yakında." />
 <meta name="robots" content="index,follow" />
 <link rel="canonical" href="https://jinjagames.com/jinjacut/" />
-<meta name="theme-color" content="#FCFAF8" media="(prefers-color-scheme: light)" />
-<meta name="theme-color" content="#0E0C0D" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
 <link rel="icon" type="image/svg+xml" href="/assets/img/apps/jinjacut.svg" />
 <link rel="apple-touch-icon" href="/favicon-j-shuriken-180.png?v=2" />
 <meta property="og:title" content="JinjaCut | Video editor with on device AI" />
@@ -18,13 +18,11 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://jinjagames.com/jinjacut/" />
 <meta property="og:image" content="https://jinjagames.com/JinjaGamesBanner.png" />
-<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/space-grotesk-latin-700.woff2" crossorigin />
-<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin-400.woff2" crossorigin />
 <link rel="stylesheet" href="/assets/fonts.css?v=20261012d" />
 <script src="/jinjacut/boot.js?v=1"></script>
 <link rel="stylesheet" href="/assets/jg-shell.css?v=1" />
 <script src="/assets/jg-shell.js?v=1" defer></script>
-<link rel="stylesheet" href="/jinjacut/jc.css?v=6" />
+<link rel="stylesheet" href="/jinjacut/jc.css?v=7" />
 </head>
 <body>
 <a class="skip" href="#main"><span class="en">Skip to content</span><span class="tr">İçeriğe geç</span></a>
@@ -51,31 +49,24 @@
 <main id="main">
   <!-- HERO -->
   <section class="hero">
-    <div class="glow" aria-hidden="true"></div>
     <div class="wrap hero-in">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="en">Video editor for Windows 10 and 11</span><span class="tr">Windows 10 ve 11 için video düzenleyici</span></p>
         <h1>
-          <span class="en">Type a sentence.<br /><span class="hl">Get the edit.</span></span>
-          <span class="tr">Bir cümle yaz.<br /><span class="hl">Kurgu hazır.</span></span>
+          <span class="en">Type a sentence.<br />Get the edit.</span>
+          <span class="tr">Bir cümle yaz.<br />Kurgu hazır.</span>
         </h1>
-        <p class="lead en">A full multi layer editor with AI that runs on your own PC. It finds the best moments in your gameplay, cuts to the beat of a song and writes the subtitles. Your videos never leave your computer.</p>
-        <p class="lead tr">Çok katmanlı, tam bir kurgu programı; üstüne kendi bilgisayarında çalışan yapay zekâ. Oyun kaydındaki en iyi anları bulur, şarkının vuruşuna göre keser, altyazıyı yazar. Videoların bilgisayarından çıkmaz.</p>
+        <p class="lead en">A multi layer video editor for Windows 10 and 11, with AI that runs on your own PC. It finds the best moments in your gameplay, cuts to the beat of a song and writes the subtitles. Your videos never leave your computer.</p>
+        <p class="lead tr">Windows 10 ve 11 için çok katmanlı bir video düzenleyici; yapay zekâsı kendi bilgisayarında çalışır. Oyun kaydındaki en iyi anları bulur, şarkının vuruşuna göre keser, altyazıyı yazar. Videoların bilgisayarından çıkmaz.</p>
         <div class="actions">
           <a class="btn p" id="dl" href="#" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span class="en">Download for Windows</span><span class="tr">Windows için indir</span></a>
           <span class="btn p is-soon" id="dl-soon" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span class="en">Coming soon</span><span class="tr">Çok yakında</span></span>
-          <a class="btn" href="#neler"><span class="en">See what it does</span><span class="tr">Neler yaptığını gör</span> <span aria-hidden="true">&darr;</span></a>
+          <a class="btn" href="#neler"><span class="en">See what it does</span><span class="tr">Neler yaptığını gör</span></a>
         </div>
-        <ul class="facts">
-          <li><b>100%</b><span class="en">on device AI</span><span class="tr">yerel yapay zekâ</span></li>
-          <li><b>0</b><span class="en">uploads, no cloud</span><span class="tr">yükleme yok, bulut yok</span></li>
-          <li><b>4K</b><span class="en">hardware export</span><span class="tr">donanımla dışa aktarma</span></li>
-        </ul>
       </div>
 
       <!-- Editor mock (decorative) -->
       <div class="mock" aria-hidden="true">
-        <div class="mock-bar"><i></i><i></i><i></i><span>JinjaCut · <span class="en">Studio</span><span class="tr">Stüdyo</span></span></div>
+        <div class="mock-bar"><span>JinjaCut · <span class="en">Studio</span><span class="tr">Stüdyo</span></span></div>
         <div class="mock-prev">
           <div class="scene">
             <span class="sun"></span><span class="hill h1"></span><span class="hill h2"></span>
@@ -104,7 +95,6 @@
   <section class="section" id="neler">
     <div class="wrap split">
       <div>
-        <p class="kicker"><span class="en">Edit by sentence</span><span class="tr">Cümleyle kurgu</span></p>
         <h2><span class="en">Say what you want. It knows the steps.</span><span class="tr">Ne istediğini söyle. Adımları o bilir.</span></h2>
         <p class="sub en">Type a plain sentence, or say it out loud, and JinjaCut turns it into cuts, effects and text on the timeline. Everything it does stays editable by hand.</p>
         <p class="sub tr">Düz bir cümle yaz ya da sesli söyle; JinjaCut bunu zaman çizelgesinde kesime, efekte ve yazıya çevirsin. Yaptığı her şeyi elle de düzenleyebilirsin.</p>
@@ -125,7 +115,6 @@
   <!-- AI BENTO -->
   <section class="section">
     <div class="wrap">
-      <p class="kicker"><span class="en">JinjaAI</span><span class="tr">JinjaAI</span></p>
       <h2><span class="en">The boring parts, done for you</span><span class="tr">Sıkıcı kısımları o yapsın</span></h2>
       <p class="sub en">Small models we trained ourselves and selected open source models, all running on your PC.</p>
       <p class="sub tr">Kendi eğittiğimiz küçük modeller ve seçilmiş açık kaynak modeller; hepsi senin bilgisayarında çalışır.</p>
@@ -183,28 +172,21 @@
   <!-- STUDIO -->
   <section class="section">
     <div class="wrap">
-      <p class="kicker"><span class="en">Studio</span><span class="tr">Stüdyo</span></p>
       <h2><span class="en">A real editing desk underneath</span><span class="tr">Altında gerçek bir kurgu masası</span></h2>
       <p class="sub en">AI helps, but you stay in control. Everything is on a timeline you can edit frame by frame.</p>
       <p class="sub tr">Yapay zekâ yardım eder, kontrol sende kalır. Her şey kare kare düzenleyebildiğin bir zaman çizelgesinde.</p>
       <ul class="studio">
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><rect x="3" y="10" width="12" height="4" rx="1.5"/><rect x="3" y="16" width="15" height="4" rx="1.5"/></svg>
-          <b><span class="en">Multi layer timeline</span><span class="tr">Çok katmanlı zaman çizelgesi</span></b>
+        <li><b><span class="en">Multi layer timeline</span><span class="tr">Çok katmanlı zaman çizelgesi</span></b>
           <span class="en">Video, audio, text, sticker and effect layers with snapping, ripple delete and undo.</span><span class="tr">Video, ses, metin, çıkartma ve efekt katmanları; yapışma, ripple silme, geri al.</span></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18c4 0 5-12 9-12s5 12 9 12"/><path d="m12 3 2 3-2 3-2-3z"/></svg>
-          <b><span class="en">Keyframes and curves</span><span class="tr">Anahtar kare ve eğriler</span></b>
+        <li><b><span class="en">Keyframes and curves</span><span class="tr">Anahtar kare ve eğriler</span></b>
           <span class="en">Animate position, scale, rotation and opacity with a bezier curve editor.</span><span class="tr">Konum, ölçek, döndürme ve opaklığı bezier eğri düzenleyiciyle canlandır.</span></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 13 17 8"/><path d="M3.5 17a9 9 0 1 1 17 0"/></svg>
-          <b><span class="en">Speed from 0.25× to 4×</span><span class="tr">0,25× ile 4× arası hız</span></b>
+        <li><b><span class="en">Speed from 0.25× to 4×</span><span class="tr">0,25× ile 4× arası hız</span></b>
           <span class="en">Plus freeze frame, reverse, stabilization and audio fades.</span><span class="tr">Ayrıca dondurma, ters çevirme, stabilizasyon ve ses geçişleri.</span></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="10" r="5.5"/><circle cx="15" cy="10" r="5.5"/><circle cx="12" cy="15" r="5.5"/></svg>
-          <b><span class="en">Transitions, colour, text styles</span><span class="tr">Geçiş, renk, yazı stilleri</span></b>
+        <li><b><span class="en">Transitions, colour, text styles</span><span class="tr">Geçiş, renk, yazı stilleri</span></b>
           <span class="en">Colour settings and ready filters, text effects, stickers and templates.</span><span class="tr">Renk ayarları ve hazır filtreler, metin efektleri, çıkartmalar ve şablonlar.</span></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 4v16M4 9h5M4 15h5M15 9l3 3-3 3"/></svg>
-          <b><span class="en">Fast, hardware export</span><span class="tr">Hızlı, donanımla dışa aktarma</span></b>
+        <li><b><span class="en">Fast, hardware export</span><span class="tr">Hızlı, donanımla dışa aktarma</span></b>
           <span class="en">Uses NVENC, Quick Sync or AMF when your graphics card has them, and keeps going in the background.</span><span class="tr">Ekran kartında varsa NVENC, Quick Sync ya da AMF kullanır; arka planda sürmeye devam eder.</span></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          <b><span class="en">Smooth with long videos</span><span class="tr">Uzun videoda akıcı</span></b>
+        <li><b><span class="en">Smooth with long videos</span><span class="tr">Uzun videoda akıcı</span></b>
           <span class="en">Long footage gets a light preview copy; the export always uses your original file.</span><span class="tr">Uzun kayıtlar için hafif bir önizleme kopyası hazırlanır; dışa aktarma her zaman orijinal dosyayı kullanır.</span></li>
       </ul>
     </div>
@@ -230,7 +212,6 @@
   <!-- PRICING -->
   <section class="section" id="paketler">
     <div class="wrap">
-      <p class="kicker"><span class="en">Plans</span><span class="tr">Paketler</span></p>
       <h2><span class="en">Start free. Upgrade when you need more.</span><span class="tr">Ücretsiz başla. Daha fazlası gerekince yükselt.</span></h2>
       <p class="sub en">The free plan has every editing tool. Pro removes the watermark, opens 4K and gives you more AI each month. Pro+ has no monthly limits. Paid plans renew automatically at the end of each period until you cancel; the lifetime plan is a single payment.</p>
       <p class="sub tr">Ücretsiz pakette tüm kurgu araçları var. Pro filigranı kaldırır, 4K'yı açar ve her ay daha fazla yapay zekâ hakkı verir. Pro+'da aylık sınır yok. Ücretli paketler, iptal edene kadar her dönemin sonunda otomatik yenilenir; ömür boyu paket tek seferlik ödemedir.</p>
@@ -255,7 +236,6 @@
   <!-- FAQ -->
   <section class="section">
     <div class="wrap faq">
-      <p class="kicker"><span class="en">Questions</span><span class="tr">Sorular</span></p>
       <h2><span class="en">Before you buy</span><span class="tr">Satın almadan önce</span></h2>
       <details><summary><span class="en">Who sells JinjaCut and who charges my card?</span><span class="tr">JinjaCut'ı kim satıyor, kartımdan kim çekiyor?</span></summary>
         <p class="en">JinjaCut is made by JinjaGames. Orders are processed by Paddle.com, our reseller and Merchant of Record: Paddle takes the payment, issues the invoice and handles taxes. Your card statement shows PADDLE.NET* JINJAGAMES or similar. Your card details never reach us.</p>
@@ -279,7 +259,7 @@
         <p class="tr">Windows 10 ve 11 için. Hazır olduğunda indirme bağlantısı tam burada, bu sayfada olacak.</p>
         <p class="note en">The app's interface is in Turkish.</p>
         <div class="actions center">
-          <a class="btn" href="/apps/"><span class="en">Try our web apps meanwhile</span><span class="tr">Bu arada web uygulamalarımızı dene</span> <span aria-hidden="true">&rarr;</span></a>
+          <a class="btn" href="/apps/"><span class="en">Try our web apps meanwhile</span><span class="tr">Bu arada web uygulamalarımızı dene</span></a>
         </div>
       </div>
     </div>

@@ -13,7 +13,7 @@ if ((location.protocol === 'https:' || location.protocol === 'http:') && locatio
 <meta name="description" content="Cyber Academy is a cybersecurity game by JinjaGames, out now in Steam Early Access on Windows, macOS and Linux. Learn security by doing inside a virtual OS, then attack, defend and trace in the online Dark Net. 25 interface languages." />
 <meta name="robots" content="index,follow" />
 <link rel="canonical" href="https://jinjagames.com/cyberacademy/" />
-<meta name="theme-color" content="#FFFCFB" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#0F0C0D" media="(prefers-color-scheme: dark)" />
 <link rel="icon" type="image/png" href="../app_icon.png?v=20260825" />
 <link rel="apple-touch-icon" href="../app_icon.png?v=20260825" />
@@ -24,7 +24,6 @@ if ((location.protocol === 'https:' || location.protocol === 'http:') && locatio
 <meta property="og:image" content="https://jinjagames.com/cyberacademy/img/darknet-cover.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/jetbrains-mono-latin-700.woff2" crossorigin />
-<link rel="preload" as="font" type="font/woff2" href="../assets/fonts/inter-latin-400.woff2" crossorigin />
 <link rel="stylesheet" href="../assets/fonts.css?v=20261012d" />
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"Cyber Academy","alternateName":"Cyber Academy by JinjaGames","url":"https://jinjagames.com/cyberacademy/","mainEntityOfPage":"https://jinjagames.com/cyberacademy/","image":"https://jinjagames.com/cyberacademy/img/darknet-cover.jpg","description":"A cybersecurity game set inside a living virtual operating system. Learn security by doing in hands on modules, then enter the Dark Net, an online layer where players attack, defend and trace each other with fictional targets only. Out now in Steam Early Access.","datePublished":"2026-09-11","author":{"@type":"Organization","name":"JinjaGames"},"publisher":{"@type":"Organization","name":"JinjaGames","url":"https://jinjagames.com/"},"sameAs":["https://store.steampowered.com/app/5067820/Cyber_Academy/"],"gamePlatform":["Windows","macOS","Linux"],"genre":["Educational","Strategy","Simulation"],"playMode":["SinglePlayer","MultiPlayer"],"inLanguage":["en","tr","zh-CN","zh-Hant","ru","de","es","ja","ko","it","pt-BR","fr","pl","et","hu","el","az","kk","fil","ro","sv","bg","uk","cs","vi"],"trailer":[{"@type":"VideoObject","name":"Cyber Academy: Official Trailer","contentUrl":"https://jinjagames.com/cyberacademy/media/trailer-1.mp4","thumbnailUrl":"https://jinjagames.com/cyberacademy/img/trailer-1.webp","uploadDate":"2026-12-19","duration":"PT1M7S","description":"The official Cyber Academy trailer."},{"@type":"VideoObject","name":"Cyber Academy: Hacker Rush","contentUrl":"https://jinjagames.com/cyberacademy/media/trailer-2.mp4","thumbnailUrl":"https://jinjagames.com/cyberacademy/img/trailer-2.webp","uploadDate":"2026-12-19","duration":"PT44S","description":"A fast cut of attack and defence on the Dark Net."},{"@type":"VideoObject","name":"Cyber Academy: Someone Targeted You","contentUrl":"https://jinjagames.com/cyberacademy/media/trailer-3.mp4","thumbnailUrl":"https://jinjagames.com/cyberacademy/img/trailer-3.webp","uploadDate":"2026-12-19","duration":"PT54S","description":"A short story of an attack and the trace back to its source."}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"JinjaGames","item":"https://jinjagames.com/"},{"@type":"ListItem","position":2,"name":"Games","item":"https://jinjagames.com/games/"},{"@type":"ListItem","position":3,"name":"Cyber Academy","item":"https://jinjagames.com/cyberacademy/"}]}]}
@@ -45,405 +44,108 @@ if ((location.protocol === 'https:' || location.protocol === 'http:') && locatio
 })();
 </script>
 
+<link rel="stylesheet" href="../assets/site.css?v=1" />
 <style>
-:root{
-  --brand:#CE2B2B; --brand-2:#E85C4E; --brand-rgb:206,43,43;
-  --cy:#38C7B4;
-  --bg:#FFFCFB; --bg-soft:#FBF3F2; --surface:#FFFFFF; --surface-2:#FDF7F6;
-  --ink:#1C1517; --ink-2:#5B4C4E; --ink-3:#94817F;
-  --line:#EFE2E0; --line-2:#E4D4D2; --brand-soft:#FCEBE9;
-  --invert:#191314; --invert-ink:#FFFFFF;
-  --nav-bg:rgba(255,252,251,.78); --nav-bg-solid:rgba(255,252,251,.96);
-  --shadow-1:0 1px 2px rgba(28,21,23,.04), 0 6px 18px rgba(28,21,23,.05);
-  --shadow-2:0 16px 44px rgba(28,21,23,.10);
-  --shadow-brand:0 14px 34px rgba(var(--brand-rgb),.24);
-  --W:1180px; --ease:cubic-bezier(.22,1,.36,1); --navh:66px;
-}
-html[data-theme="dark"]{
-  color-scheme:dark;
-  --brand:#FF6055; --brand-2:#FF9279; --brand-rgb:255,96,85;
-  --bg:#0F0C0D; --bg-soft:#151112; --surface:#191415; --surface-2:#201819;
-  --ink:#F7F1F0; --ink-2:#C2B2B1; --ink-3:#8B7A79;
-  --line:#2B2223; --line-2:#3A2D2E; --brand-soft:#2A1817;
-  --invert:#221A1B; --invert-ink:#F7F1F0;
-  --nav-bg:rgba(15,12,13,.74); --nav-bg-solid:rgba(15,12,13,.95);
-  --shadow-1:0 1px 2px rgba(0,0,0,.34), 0 6px 18px rgba(0,0,0,.28);
-  --shadow-2:0 18px 46px rgba(0,0,0,.5);
-}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Inter,Roboto,Helvetica,Arial,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .35s ease,color .35s ease}
-a{color:inherit;text-decoration:none}
-img,video{max-width:100%;display:block;height:auto}
-button{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--brand);outline-offset:3px;border-radius:8px}
-.wrap{max-width:var(--W);margin:0 auto;padding:0 24px}
-h1,h2,h3,h4{line-height:1.12;letter-spacing:-.025em;font-weight:900}
-section{scroll-margin-top:calc(var(--navh) + 20px)}
-.grad{background:linear-gradient(100deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.tr,.en{display:block}
-html[data-lang="en"] .tr{display:none!important}
-html[data-lang="tr"] .en{display:none!important}
-.tr.i,.en.i{display:inline}
-html[data-lang="en"] .tr.i{display:none!important}
-html[data-lang="tr"] .en.i{display:none!important}
-@media (prefers-reduced-motion: reduce){
-  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
-}
+/* Cyber Academy sayfası. Menü, düğme ve renkler assets/site.css'ten gelir.
+   Oyunun kendi izi: adı JetBrains Mono, vurgusu camgöbeği. Süs yok; görüntü oyunun kendisinden. */
+:root{--cy:#0E7A8A}
+html[data-theme="dark"]{--cy:#4FD0E4}
+@media(max-width:1060px){body{padding-bottom:0}}
+.back{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;font-size:15px;color:var(--ink-2);white-space:nowrap}
+.back:hover{color:var(--ink)}
+.hero{padding:calc(var(--navh) + 40px) 0 0}
+.hero-in{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:48px;align-items:end}
+.herologo{width:76px;height:76px;border-radius:18px;margin-bottom:18px}
+.hero h1{font-family:var(--f-mono);font-size:clamp(32px,5.4vw,60px);letter-spacing:-.055em;line-height:1.05}
+.hero .tag{font-size:clamp(20px,2.4vw,28px);font-weight:600;line-height:1.25;letter-spacing:-.015em;margin-top:12px}
+.hero p.lead{max-width:640px;color:var(--ink-2);font-size:clamp(17px,1.8vw,19px);margin-top:12px}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.capsule-art{width:100%;border-radius:var(--r)}
+.metarow{display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;gap:16px 28px;margin-top:44px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:15.5px}
+.metarow b{display:block;font-weight:400;font-size:14px;color:var(--ink-3)}
+section.blk{scroll-margin-top:0}
+h2{font-size:clamp(27px,3.4vw,40px)}
+.sub{color:var(--ink-2);max-width:660px;margin-top:10px}
 
-/* NAV */
-/* DİKKAT: yalnız üst bar. Çıplak "nav" seçicisi sayfadaki
-   <nav class="crumb"> breadcrumb'ını da sabitleyip bara gizliyordu. */
-nav#nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--nav-bg);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid transparent;transition:background .3s,border-color .3s,box-shadow .3s}
-nav#nav.stuck{background:var(--nav-bg-solid);border-color:var(--line);box-shadow:0 6px 26px rgba(0,0,0,.05)}
-.nav-in{max-width:var(--W);margin:0 auto;padding:0 24px;height:var(--navh);display:flex;align-items:center;justify-content:space-between;gap:14px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px;letter-spacing:-.02em}
-.brand img{height:30px;width:auto}
-.nav-end{display:flex;align-items:center;gap:9px}
-.back{font-size:14px;font-weight:700;color:var(--ink-2);padding:8px 13px;border-radius:10px;transition:.2s;white-space:nowrap}
-.back:hover{color:var(--brand);background:var(--brand-soft)}
-.lang-menu{position:relative}.lang-trigger{min-width:82px;height:38px;display:flex;align-items:center;justify-content:center;gap:7px;padding:0 10px;background:var(--surface-2);border:1px solid var(--line);border-radius:11px;cursor:pointer;color:var(--ink);font-size:11.5px;font-weight:900;letter-spacing:.05em;transition:.22s}.lang-trigger:hover,.lang-menu.open .lang-trigger{color:var(--brand);border-color:var(--brand);transform:translateY(-2px);box-shadow:0 8px 20px rgba(var(--brand-rgb),.13)}.lang-globe{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8}.lang-chev{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;transition:transform .22s}.lang-menu.open .lang-chev{transform:rotate(180deg)}.lang-popover{position:absolute;right:0;top:calc(100% + 10px);width:230px;padding:8px;background:color-mix(in srgb,var(--surface) 94%,transparent);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-2);backdrop-filter:blur(18px);opacity:0;visibility:hidden;transform:translateY(-6px) scale(.98);transform-origin:top right;transition:opacity .2s var(--ease),transform .2s var(--ease),visibility .2s;z-index:220}.lang-menu.open .lang-popover{opacity:1;visibility:visible;transform:none}.lang-menu-title{padding:6px 9px 8px;color:var(--ink-3);font-size:10px;font-weight:900;letter-spacing:.13em;text-transform:uppercase}.lang-option{width:100%;display:flex;align-items:center;gap:10px;padding:10px 9px;border:0;border-radius:10px;background:transparent;cursor:pointer;text-align:left;color:var(--ink-2);font-size:13px;font-weight:800;transition:.2s}.lang-option:hover,.lang-option.on{background:var(--brand-soft);color:var(--ink)}.lang-code{min-width:24px;color:var(--brand);font-size:10px;font-weight:900;letter-spacing:.08em}.lang-option.on::after{content:"✓";margin-left:auto;color:var(--brand);font-weight:900}
-.iconbtn{width:38px;height:38px;border-radius:11px;background:var(--surface-2);border:1px solid var(--line);display:grid;place-items:center;cursor:pointer;color:var(--ink-2);transition:.22s}
-.iconbtn:hover{color:var(--brand);border-color:var(--brand);transform:translateY(-2px)}
-.iconbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-html[data-theme="dark"] .ic-sun{display:block}
-html[data-theme="dark"] .ic-moon{display:none}
-.ic-sun{display:none}.ic-moon{display:block}
+.trailerbox{position:relative;margin-top:26px;border-radius:22px;overflow:hidden;background:#0B0A10}
+.trailerbox video{width:100%;aspect-ratio:16/9;object-fit:cover}
+.trailer-play{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border:0;border-radius:50%;background:rgba(255,255,255,.92);cursor:pointer;font-size:0;transition:transform .1s ease-out}
+.trailer-play::before{content:"";position:absolute;left:31px;top:25px;border-left:20px solid #111;border-top:13px solid transparent;border-bottom:13px solid transparent}
+.trailer-play span{position:absolute;width:1px;height:1px;overflow:hidden}
+.trailer-play:active{transform:scale(.94)}
+.trailerbox.playing .trailer-play{display:none}
+.trailer-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.trailer-tabs button{display:flex;align-items:center;gap:12px;padding:8px;text-align:left;background:none;border:0;border-radius:14px;cursor:pointer;font-size:15px}
+.trailer-tabs button[aria-pressed="true"]{background:var(--card)}
+.trailer-tabs img{width:112px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;flex:none}
+.trailer-tabs b{font-weight:600}
+.trailer-tabs small{display:block;color:var(--ink-3);font-size:14px}
+/* ekran görüntüleri yana kayar */
+.shots{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-auto-columns:min(330px,74vw);gap:12px;margin-top:22px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;padding-bottom:10px}
+.shot{scroll-snap-align:start;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#12101A;cursor:zoom-in}
+.shot img{width:100%;height:100%;object-fit:cover}
 
-/* BUTONLAR */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 26px;border-radius:14px;font-weight:800;font-size:15.5px;border:1.5px solid transparent;cursor:pointer;transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .2s,color .2s,border-color .2s}
-.btn.p{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;box-shadow:var(--shadow-brand)}
-.btn.p:hover{transform:translateY(-3px);box-shadow:0 18px 42px rgba(var(--brand-rgb),.32)}
-.btn.d{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.3)}
-.btn.d:hover{transform:translateY(-3px);border-color:#fff;background:rgba(255,255,255,.18)}
-.btn.dis{opacity:.55;pointer-events:none}
-.btn .arw{transition:transform .3s var(--ease)}.btn:hover .arw{transform:translateX(5px)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:26px}
+.story h3{font-size:22px;margin-bottom:8px}
+.story p{color:var(--ink-2)}
+.modules{margin-top:14px;color:var(--ink);font-weight:500}
+.modules span:not(:last-of-type)::after{content:","}
+.story-note,.platform-note{margin-top:14px;color:var(--ink-3)!important;font-size:15px}
 
-/* HERO (her iki temada da koyu — oyunun kimliği) */
-.hero{position:relative;background:radial-gradient(120% 120% at 75% 8%,#241d20,#100D14);color:#fff;overflow:hidden;padding:calc(var(--navh) + 78px) 0 86px}
-.hero .orb{position:absolute;border-radius:50%;filter:blur(84px);opacity:.5}
-.o1{width:420px;height:420px;background:rgba(206,43,43,.5);top:-130px;right:-80px;animation:bob 13s ease-in-out infinite}
-.o2{width:360px;height:360px;background:rgba(56,199,180,.3);bottom:-150px;left:-90px;animation:bob 17s ease-in-out infinite reverse}
-@keyframes bob{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,26px)}}
-.hero .grid{position:absolute;inset:0;opacity:.16;background-image:linear-gradient(rgba(56,199,180,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(56,199,180,.5) 1px,transparent 1px);background-size:54px 54px;mask-image:radial-gradient(80% 70% at 60% 30%,#000,transparent)}
-.hero .wrap{position:relative;z-index:2}
-.herologo{width:82px;height:82px;border-radius:21px;object-fit:contain;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);padding:10px;margin-bottom:22px;box-shadow:0 14px 34px rgba(0,0,0,.4)}
-@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(255,142,124,0)}100%{box-shadow:0 0 0 0 rgba(255,142,124,0)}}
-.hero h1{font-size:clamp(42px,7.6vw,82px);margin-bottom:20px;letter-spacing:-.04em}
-.hero h1 .game-name{display:block;margin:0 0 13px;color:var(--cy);font-size:clamp(13px,1.25vw,16px);font-weight:900;letter-spacing:.16em;text-transform:uppercase}
-.hero h1 .cy{background:linear-gradient(100deg,#E85C4E,#FF9279);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p.lead{max-width:640px;color:rgba(255,255,255,.8);font-size:clamp(16.5px,2.2vw,20px);margin:0 0 32px}
-.hero .cta{display:flex;gap:13px;flex-wrap:wrap}
-.crumb{display:flex;align-items:center;gap:9px;margin:0 0 24px;color:rgba(255,255,255,.66);font-size:12px;font-weight:800;letter-spacing:.04em}.crumb a{color:inherit}.crumb a:hover{color:var(--cy)}.crumb .sep{color:currentColor;opacity:.55}html[data-theme="light"] .crumb{color:#58707B}
+.op{display:grid;grid-template-columns:270px minmax(0,1fr);gap:28px;margin-top:26px;align-items:start}
+.op-tabs{display:grid}
+.op-tab{display:flex;gap:12px;align-items:baseline;min-height:46px;padding:11px 12px;border:0;border-radius:12px;background:none;text-align:left;cursor:pointer;color:var(--ink-2)}
+.op-tab[aria-selected="true"]{background:var(--card);color:var(--ink);font-weight:600}
+.op-n{display:none}
+.op-bar{display:none}
+.op-screen{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:#0B0A10}
+.op-screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+.op-screen img.on{opacity:1}
+.op-caps{margin-top:12px;color:var(--ink-2);min-height:3.1em}
+.op-cap{display:none}.op-cap.on{display:block}
 
-section.blk{padding:92px 0;position:relative}
-.band{background:var(--bg-soft)}
-.eyebrow{display:inline-flex;align-items:center;font-size:14px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--brand);margin-bottom:17px}
-h2{font-size:clamp(30px,4.8vw,48px);margin-bottom:15px}
-.sub{color:var(--ink-2);font-size:17.5px;max-width:660px}
-.rv{opacity:0;transform:translateY(32px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
-.rv.in{opacity:1;transform:none}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 36px;margin-top:28px}
+.fcard h4{font-size:18px;letter-spacing:-.01em;margin-bottom:5px}
+.fcard p{color:var(--ink-2);font-size:16px}
+.ea,.support-cards{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:26px}
+.ea h3,.support-card h3{font-size:20px;margin-bottom:10px}
+.ea ul{padding-left:18px;display:grid;gap:9px;color:var(--ink-2)}
+.platform-list,.language-list{color:var(--ink-2)}
+.platform-list span:not(:last-child)::after,.language-list span:not(:last-child)::after{content:", "}
 
-/* İKİ TARAF */
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:34px}
-.story{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:34px;transition:transform .35s var(--ease),border-color .3s,box-shadow .3s;box-shadow:var(--shadow-1)}
-.story:hover{transform:translateY(-5px);border-color:var(--line-2);box-shadow:var(--shadow-2)}
-.story .ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:var(--brand-soft);margin-bottom:17px;transition:transform .4s var(--ease)}
-.story .ic svg{width:27px;height:27px;stroke:var(--brand);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.story:hover .ic{transform:rotate(-7deg) scale(1.06)}
-.story h3{font-size:22px;margin-bottom:9px}
-.story p{margin:0;color:var(--ink-2);font-size:15.5px}
-
-/* ÖZELLİKLER */
-.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:32px}
-.fcard{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;transition:transform .3s var(--ease),border-color .3s,box-shadow .3s;box-shadow:var(--shadow-1)}
-.fcard:hover{transform:translateY(-5px);border-color:var(--line-2);box-shadow:var(--shadow-2)}
-.fcard .fi{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:var(--brand-soft);margin-bottom:14px}
-.fcard .fi svg{width:23px;height:23px;stroke:var(--brand);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.fcard h4{font-size:17px;margin-bottom:7px}
-.fcard p{margin:0;color:var(--ink-2);font-size:14.5px}
-
-/* İLK BAKIŞ */
-.trailerbox{margin-top:30px;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#0b0a10;box-shadow:var(--shadow-2)}
-.trailerbox video{width:100%;aspect-ratio:16/9;object-fit:cover;background:#0b0a10}
-.trailer-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}.trailer-tabs button{display:flex;align-items:center;gap:12px;padding:9px;text-align:left;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:14px;cursor:pointer;transition:border-color .25s,transform .25s}.trailer-tabs button:hover{transform:translateY(-2px)}.trailer-tabs button[aria-pressed="true"]{border-color:var(--cy);box-shadow:inset 0 -3px 0 var(--cy)}.trailer-tabs img{width:104px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;flex:0 0 auto}.trailer-tabs b{font-size:14px;line-height:1.25}.trailer-tabs small{display:block;color:var(--ink-3);font-size:12px}@media(max-width:760px){.trailer-tabs{grid-template-columns:1fr}}
-.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:18px}
-.shot{aspect-ratio:16/10;border-radius:15px;border:1px solid var(--line);background:#12101a;overflow:hidden;position:relative;cursor:zoom-in;transition:transform .3s var(--ease),border-color .3s,box-shadow .3s}
-.shot:hover{transform:translateY(-4px);border-color:var(--brand);box-shadow:var(--shadow-2)}
-.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.35));opacity:0;transition:opacity .3s}
-.shot:hover::after{opacity:1}
-
-/* IŞIK KUTUSU */
-.lb{position:fixed;inset:0;z-index:200;background:rgba(8,6,8,.92);display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;backdrop-filter:blur(6px)}
+.lb{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
 .lb.open{opacity:1;visibility:visible}
-.lb img{max-width:100%;max-height:88vh;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.6);transition:opacity .2s ease,transform .2s var(--ease)}.lb img.changing{opacity:.28;transform:scale(.975)}
-.lbx{position:absolute;top:18px;right:18px;width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:22px;cursor:pointer;line-height:1}
-.lbx:hover{background:rgba(255,255,255,.24)}
-.lbnav{position:absolute;top:50%;z-index:1;width:52px;height:52px;border:1px solid rgba(255,255,255,.25);border-radius:50%;background:rgba(6,10,14,.68);color:#fff;font-size:31px;line-height:1;cursor:pointer;transform:translateY(-50%);transition:background .2s,transform .2s}.lbnav:hover{background:var(--brand);transform:translateY(-50%) scale(1.08)}.lbprev{left:22px}.lbnext{right:22px}.lbcount{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);padding:6px 11px;border-radius:999px;background:rgba(6,10,14,.68);border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.85);font-size:11px;font-weight:900;letter-spacing:.12em}@media(max-width:640px){.lbnav{width:44px;height:44px;font-size:26px}.lbprev{left:12px}.lbnext{right:12px}.lbcount{bottom:14px}}
-
-/* CTA */
-.cta-big{background:var(--invert);border:1px solid var(--line);border-radius:30px;padding:62px 44px;text-align:center;color:var(--invert-ink);position:relative;overflow:hidden}
-.cta-big::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 90% at 50% 0%,rgba(var(--brand-rgb),.32),transparent 66%)}
-.cta-big>*{position:relative}
-.cta-big h2{color:var(--invert-ink);margin-bottom:12px}
-.cta-big p{color:rgba(255,255,255,.68);font-size:17px;margin:0 0 28px}
-html[data-theme="dark"] .cta-big p{color:var(--ink-2)}
-
-footer{border-top:1px solid var(--line);padding:38px 0;background:var(--bg-soft)}
-.foot2{max-width:var(--W);margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;color:var(--ink-3);font-size:14px}
-.foot2 a{color:var(--ink-3);font-weight:600}
-.foot2 a:hover{color:var(--brand)}
-
-/* ---------------- CANLI SİBER KATMAN ---------------- */
-.hero{min-height:min(760px,92vh);display:flex;align-items:center}
-.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 0 49.8%,rgba(56,199,180,.16) 50%,transparent 50.2%),linear-gradient(0deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:100% 100%,100% 5px;opacity:.6}
-.hero .wrap{width:100%}
-.herologo{animation:floatIcon 5s ease-in-out infinite}
-@keyframes floatIcon{50%{transform:translateY(-8px) rotate(-2deg)}}
-.hero h1{max-width:760px;text-wrap:balance}
-.hero p.lead{position:relative;padding-left:18px;border-left:2px solid var(--cy)}
-@keyframes ping{70%{box-shadow:0 0 0 9px rgba(56,199,180,0)}100%{box-shadow:0 0 0 0 rgba(56,199,180,0)}}
-.cyber-ribbon{position:relative;z-index:3;background:#090a0f;color:#e9ffff;overflow:hidden;border-top:1px solid rgba(56,199,180,.24);border-bottom:1px solid rgba(56,199,180,.24);transform:rotate(-.7deg);width:104%;margin:-18px -2% 0}
-.cyber-track{display:flex;width:max-content;animation:cyberScroll 32s linear infinite}
-.cyber-unit{display:flex;flex:0 0 auto;align-items:center;gap:18px;padding:13px 22px;font-size:12px;font-weight:900;letter-spacing:.14em;white-space:nowrap}
-.cyber-unit::after{content:"◆";color:var(--cy);font-size:9px}
-@keyframes cyberScroll{to{transform:translateX(-50%)}}
-section.blk{isolation:isolate}
-section.blk::before{content:"";position:absolute;z-index:-1;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(56,199,180,.10),transparent 68%);pointer-events:none}
-section.blk:nth-of-type(odd)::before{right:-250px;top:-170px}
-section.blk:nth-of-type(even)::before{left:-250px;bottom:-190px}
-.band{background:linear-gradient(135deg,var(--bg-soft),var(--bg) 48%,var(--bg-soft))}
-.story,.fcard{box-shadow:none;background:linear-gradient(145deg,var(--surface),var(--surface-2));position:relative;overflow:hidden}
-.story::after,.fcard::after{content:"";position:absolute;inset:auto 0 0;height:2px;background:linear-gradient(90deg,var(--cy),var(--brand),transparent);transform:scaleX(.18);transform-origin:left;transition:transform .35s var(--ease)}
-.story:hover::after,.fcard:hover::after{transform:scaleX(1)}
-.story:hover,.fcard:hover{border-color:rgba(56,199,180,.55);box-shadow:0 20px 46px rgba(20,64,60,.12)}
-.trailerbox{border-radius:26px;position:relative}
-.shot{border-radius:18px}
-.cta-big{background:radial-gradient(70% 100% at 12% 0%,rgba(56,199,180,.20),transparent 55%),var(--invert);border-radius:34px}
-
-/* Fragman kapağı ve oynatma odağı */
-.trailerbox{isolation:isolate}.trailerbox::after{content:"OFFICIAL TRAILER · PLAY VIDEO";pointer-events:none}.trailerbox video{background:#0c1116}.trailer-play{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);width:104px;height:104px;border-radius:50%;border:1px solid rgba(255,255,255,.42);background:linear-gradient(135deg,var(--brand),var(--brand-2));box-shadow:0 0 0 12px rgba(var(--brand-rgb),.13),0 22px 54px rgba(0,0,0,.38);color:#fff;cursor:pointer;display:grid;place-items:center;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}.trailer-play span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.trailer-play::before{content:"";margin-left:6px;border-left:24px solid currentColor;border-top:15px solid transparent;border-bottom:15px solid transparent}.trailer-play:hover{transform:translate(-50%,-50%) scale(1.1);box-shadow:0 0 0 18px rgba(var(--brand-rgb),.11),0 26px 60px rgba(0,0,0,.46)}.trailer-play:focus-visible{outline-color:#fff}.trailerbox.playing .trailer-play{opacity:0;transform:translate(-50%,-50%) scale(.85);pointer-events:none}.trailerbox.playing:hover .trailer-play{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
-
-/* İkon yerine oyun arayüzünü çağrıştıran iki güçlü sinyal bloğu */
-.duo{gap:28px;perspective:1100px}.story{min-height:292px;padding:38px 40px;background:linear-gradient(145deg,rgba(56,199,180,.055),var(--surface) 45%,var(--surface-2));border-radius:26px;box-shadow:none;transform-style:preserve-3d}
-.story .ic{display:none}.story h3{font-size:clamp(28px,3vw,34px);margin-bottom:14px;color:var(--brand)}.story p{max-width:470px;line-height:1.78}.story:hover{transform:translateY(-8px) rotateX(2deg);border-color:var(--cy);box-shadow:0 25px 55px rgba(20,64,60,.16)}
-/* Çıkış desteği: içerik kartı değil, ayrı ve görünür sistem bandı */
-.support-zone{position:relative;z-index:4;margin:-26px 0 0;padding:0 0 28px;background:linear-gradient(180deg,#100d14 0%,var(--bg) 100%)}
-.support-panel{position:relative;display:grid;grid-template-columns:.9fr 1.1fr 1.4fr;align-items:stretch;overflow:hidden;border-top:1px solid rgba(56,199,180,.38);border-bottom:1px solid rgba(var(--brand-rgb),.34);background:linear-gradient(105deg,rgba(56,199,180,.08),rgba(var(--brand-rgb),.08) 60%,transparent);box-shadow:0 20px 45px rgba(0,0,0,.22)}
-.support-panel::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,255,255,.1),transparent);transform:translateX(-100%);animation:supportSweep 6s ease-in-out infinite}.support-panel::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,var(--cy),var(--brand),transparent);background-size:200% 100%;animation:supportLine 4s linear infinite}@keyframes supportSweep{50%,100%{transform:translateX(100%)}}@keyframes supportLine{to{background-position:200% 0}}
-.support-panel::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,255,255,.1),transparent);transform:translateX(-100%);animation:supportSweep 6s ease-in-out infinite}.support-panel::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,var(--cy),var(--brand),transparent);background-size:200% 100%;animation:supportLine 4s linear infinite}@keyframes supportSweep{50%,100%{transform:translateX(100%)}}@keyframes supportLine{to{background-position:200% 0}}@keyframes steamSignal{70%{box-shadow:0 0 0 8px rgba(var(--brand-rgb),0)}100%{box-shadow:0 0 0 0 rgba(var(--brand-rgb),0)}}
-.support-intro,.platform-set,.language-set{position:relative;padding:24px 26px}.platform-set,.language-set{border-left:1px solid rgba(255,255,255,.1)}.support-kicker{display:block;color:var(--cy);font-size:10px;font-weight:900;letter-spacing:.15em;text-transform:uppercase;margin-bottom:7px}.support-title{font-size:clamp(20px,2.3vw,29px);line-height:1.04;letter-spacing:-.035em;color:#fff}.support-title b{color:var(--brand-2)}.support-label{display:flex;align-items:center;gap:8px;color:var(--ink-3);font-size:10px;font-weight:900;letter-spacing:.13em;text-transform:uppercase;margin-bottom:14px}.support-label::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 0 rgba(var(--brand-rgb),.5);animation:steamSignal 2.2s infinite}.platform-list{display:flex;flex-wrap:wrap;gap:8px}.platform-list span{color:#fff;font-size:15px;font-weight:900;letter-spacing:-.02em}.platform-list span+span::before{content:"/";margin-right:8px;color:var(--cy)}.language-list{display:flex;flex-wrap:wrap;gap:7px}.language-list span{color:var(--ink-2);font-size:12px;font-weight:750}.language-list span:not(:last-child)::after{content:"·";color:var(--brand);margin-left:7px}
-@media(max-width:640px){.story{min-height:0;padding:30px 26px}.story .ic{margin-bottom:22px}.story h3{font-size:27px}}
-
-/* Özellik kartları: çizim ikonları yerine modül terminali dili */
-.feat{gap:16px}.fcard{min-height:188px;padding:30px 26px 24px;background:linear-gradient(145deg,rgba(56,199,180,.05),var(--surface) 42%,var(--surface-2));box-shadow:none}.fcard .fi{display:none}.fcard h4{font-size:20px;margin-bottom:10px;color:var(--brand)}.fcard p{line-height:1.65}.fcard:hover{transform:translateY(-7px);background:linear-gradient(145deg,rgba(56,199,180,.13),var(--surface) 48%,var(--surface-2))}
-
-/* İlk bakış: fragman merkezi, ekran görüntüleri keşif yüzeyi */
-.trailerbox{margin-top:38px;border-color:rgba(56,199,180,.32);box-shadow:0 30px 70px rgba(0,0,0,.32)}.trailerbox::after{content:"CLICK TO EXPLORE";position:absolute;z-index:2;right:16px;bottom:16px;color:rgba(255,255,255,.76);background:rgba(5,8,11,.72);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 10px;font-size:10px;font-weight:900;letter-spacing:.12em}.trailerbox video{transition:transform .8s var(--ease)}.trailerbox:hover video{transform:scale(1.025)}
-.shots{grid-template-columns:1.25fr 1fr 1fr;grid-auto-rows:150px;gap:16px;margin-top:22px}.shot{aspect-ratio:auto;border-radius:20px}.shot:first-child{grid-column:span 2;grid-row:span 2}.shot::before{content:"OPEN SCREEN ↗";position:absolute;z-index:2;left:14px;bottom:12px;color:#fff;font-size:10px;font-weight:900;letter-spacing:.11em;opacity:0;transform:translateY(8px);transition:.3s}.shot:hover::before{opacity:1;transform:none}.shot:hover img{transform:scale(1.08)}.shot img{transition:transform .55s var(--ease)}
-
-/* Hero'ya sabit grid yerine derinlik, sinyal ve tarama katmanı */
-.hero{background:linear-gradient(90deg,rgba(7,10,14,.9) 0%,rgba(7,10,14,.72) 43%,rgba(7,10,14,.22) 100%),radial-gradient(80% 90% at 88% 2%,rgba(197,50,58,.24),transparent 60%),radial-gradient(60% 90% at 3% 88%,rgba(56,199,180,.14),transparent 60%),url('../newss_And_trailer/library_hero_3840x1240_v2.png') center/cover no-repeat}.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 78px,rgba(255,255,255,.025) 79px 80px),linear-gradient(90deg,transparent 0 49.8%,rgba(56,199,180,.4) 50%,transparent 50.2%);mask-image:linear-gradient(90deg,transparent,#000 28%,#000 72%,transparent);opacity:.45;animation:signalSweep 9s ease-in-out infinite}.hero::after{background:linear-gradient(90deg,transparent 0 49.8%,rgba(56,199,180,.16) 50%,transparent 50.2%),linear-gradient(0deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:100% 100%,100% 5px;animation:scanLines 5s linear infinite}@keyframes signalSweep{50%{transform:translateX(3%);opacity:.8}}@keyframes scanLines{to{background-position:0 0,0 5px}}
-.shot:last-child{grid-column:span 2}
-@media(max-width:900px){.shots{grid-template-columns:1fr 1fr;grid-auto-rows:180px}.shot:first-child{grid-column:span 2;grid-row:span 1}}@media(max-width:640px){.shots{grid-template-columns:1fr;grid-auto-rows:210px}.shot:first-child,.shot:last-child{grid-column:span 1}.trailerbox::after{display:none}.trailer-play{width:76px;height:76px}.trailer-play::before{border-left-width:19px;border-top-width:12px;border-bottom-width:12px}.fcard{min-height:0}}
-.capsule-art{position:absolute!important;right:-14px;bottom:-62px;width:min(28%,245px);max-width:245px;opacity:.58;filter:drop-shadow(0 18px 28px rgba(0,0,0,.42));pointer-events:none;mask-image:linear-gradient(90deg,transparent 0%,#000 30%),linear-gradient(0deg,#000 70%,transparent)}@media(max-width:700px){.capsule-art{display:none}}
-
-/* Aydınlık tema: sıcak beyaz yerine oyunun turkuaz güvenlik paletiyle daha derin bir yüzey sistemi. */
-html[data-theme="light"]{--bg:#F1F7F8;--bg-soft:#E3EFF2;--surface:#FFFFFF;--surface-2:#F6FBFC;--ink:#10222D;--ink-2:#536873;--ink-3:#54686F;--line:#CEE0E5;--line-2:#B7D3D9;--brand-soft:#EAF6F5;--nav-bg:rgba(246,252,253,.82);--nav-bg-solid:rgba(246,252,253,.97);--shadow-1:0 1px 2px rgba(13,42,52,.05),0 9px 24px rgba(13,42,52,.07);--shadow-2:0 22px 52px rgba(13,42,52,.14)}html[data-theme="light"] nav{box-shadow:0 9px 24px rgba(13,42,52,.08)}html[data-theme="light"] .hero{color:#10222D;background:linear-gradient(90deg,rgba(244,251,252,.98) 0%,rgba(240,249,250,.94) 46%,rgba(235,247,248,.50) 72%,rgba(235,247,248,.22) 100%),radial-gradient(70% 90% at 12% 100%,rgba(56,199,180,.20),transparent 63%),url('../newss_And_trailer/library_hero_3840x1240_v2.png') center/cover no-repeat}html[data-theme="light"] .hero::before{opacity:.22}html[data-theme="light"] .hero::after{opacity:.18}html[data-theme="light"] .hero h1{color:#10222D}html[data-theme="light"] .hero h1 .game-name{color:#087D75}html[data-theme="light"] .hero p.lead{color:#425863;max-width:610px;border-left:2px solid var(--cy);padding-left:18px}html[data-theme="light"] .hero .btn.d{color:#18313B;background:rgba(255,255,255,.7);border-color:#A9CBD2}html[data-theme="light"] .hero .btn.d:hover{background:#fff;border-color:var(--cy)}html[data-theme="light"] .support-zone{background:linear-gradient(180deg,#DDEFF1 0%,var(--bg) 100%)}html[data-theme="light"] .support-card{background:linear-gradient(145deg,#fff,rgba(231,245,246,.85) 48%,#fff)}html[data-theme="light"] .story:hover,.fcard:hover{box-shadow:0 24px 52px rgba(13,72,77,.16)}
-
+.lb img{max-width:100%;max-height:86vh;border-radius:10px}
+.lbx,.lbnav{position:absolute;width:48px;height:48px;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:26px;line-height:1;cursor:pointer}
+.lbx{top:16px;right:16px}
+.lbnav{top:50%;margin-top:-24px}.lbprev{left:16px}.lbnext{right:16px}
+.lbcount{position:absolute;left:0;right:0;bottom:18px;text-align:center;color:#fff;font-size:15px}
+.foot2{max-width:var(--W);margin:0 auto;display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;color:var(--ink-3)}
+@media(max-width:1184px){.foot2{margin:0 32px}}
 @media(max-width:900px){
-  .duo{grid-template-columns:1fr}
+  .hero-in{grid-template-columns:1fr}.hero-in .capsule-art{display:none}
+  .metarow{grid-template-columns:1fr 1fr;justify-content:stretch}
+  .duo,.ea,.support-cards{grid-template-columns:1fr;gap:30px}
   .feat{grid-template-columns:1fr 1fr}
-  .shots{grid-template-columns:1fr 1fr}
-  .support-panel{grid-template-columns:1fr 1fr}.language-set{grid-column:1/-1;border-left:0;border-top:1px solid rgba(255,255,255,.1)}
+  .op{grid-template-columns:1fr;gap:14px}
+  .op-stage{order:-1}
+  /* adımlar telefonda yana kayan düğmeler olur */
+  .op-tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px}
+  .op-tab{flex:none;background:var(--card);padding:11px 16px;border-radius:999px}
+  .op-tab[aria-selected="true"]{background:var(--ink);color:var(--bg)}
 }
-@media(max-width:640px){
-  :root{--navh:60px}
-  section.blk{padding:62px 0}
-  .hero{padding:calc(var(--navh) + 48px) 0 58px}
-  .hero .cta{flex-direction:column}
-  .hero .cta .btn{width:100%}
-  .feat{grid-template-columns:1fr}
-  .shots{grid-template-columns:1fr}
-  .cta-big{padding:44px 22px;border-radius:24px}
-  .story{padding:26px}
-  .back{display:none}
-  .support-zone{margin-top:-14px;padding-bottom:18px}.support-panel{grid-template-columns:1fr}.support-intro,.platform-set,.language-set{padding:20px}.platform-set,.language-set{border-left:0;border-top:1px solid rgba(255,255,255,.1)}.language-set{grid-column:auto}.support-title{font-size:25px}
-}
-/* Çıkış desteği: iki taraf kartlarıyla aynı görsel dil */
-.support-zone{z-index:1;margin:0;padding:72px 0 40px;background:linear-gradient(180deg,#100d14 0%,var(--bg) 100%)}
-.support-panel{display:none}.support-heading{margin-bottom:28px}.support-heading h2{margin-bottom:10px}.support-heading p{max-width:630px;color:var(--ink-2);font-size:17px}.support-cards{display:grid;grid-template-columns:1fr 1fr;gap:28px}.support-card{position:relative;min-height:206px;padding:36px 40px;overflow:hidden;border:1px solid var(--line);border-radius:26px;background:linear-gradient(145deg,rgba(56,199,180,.055),var(--surface) 45%,var(--surface-2));transition:transform .35s var(--ease),border-color .3s,box-shadow .3s}.support-card::after{content:"";position:absolute;inset:auto 0 0;height:2px;background:linear-gradient(90deg,var(--cy),var(--brand),transparent);transform:scaleX(.18);transform-origin:left;transition:transform .35s var(--ease)}.support-card:hover{transform:translateY(-8px);border-color:var(--cy);box-shadow:0 25px 55px rgba(20,64,60,.16)}.support-card:hover::after{transform:scaleX(1)}.support-card h3{margin:0 0 20px;color:var(--brand);font-size:clamp(25px,3vw,32px)}.support-card .platform-list,.support-card .language-list{display:flex;flex-wrap:wrap;align-items:center;gap:0}.support-card .platform-list span{color:var(--ink);font-size:18px;font-weight:900;letter-spacing:-.025em}.support-card .platform-list span+span::before{content:"/";display:inline;margin:0 11px;color:var(--brand)}.platform-note{margin:14px 0 0;color:var(--ink-2);font-size:14px;font-weight:650;line-height:1.55}.support-card .language-list span{color:var(--ink);font-size:14px;font-weight:750;line-height:1.9}.support-card .language-list span:not(:last-child)::after{content:"·";display:inline;color:var(--brand);margin:0 8px}.support-card .language-list span:first-child{color:var(--ink)}
-@media(max-width:900px){.support-cards{gap:22px}}@media(max-width:640px){.support-zone{margin:0;padding:54px 0 22px}.support-cards{grid-template-columns:1fr}.support-card{min-height:0;padding:30px 26px}}
-
-/* ---------------- TİPOGRAFİ ----------------
-   Gövde Inter, başlıklar ve etiketler JetBrains Mono.
-   Terminal hissi bu sayfanın kendi dili; iskelet siteyle ortak kalıyor.
-   Yazı tipleri depodan geliyor, dışarıya istek gitmiyor. */
-:root{
-  --f-body:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  --f-mono:'JetBrains Mono',Consolas,ui-monospace,Menlo,monospace;
-}
-/* Siber şerit bilerek sayfadan taşıyor. Yatay kaymayı engellemek için
-   hem html hem body'de gizlenmeli; yalnız body yetmiyor. */
-html{overflow-x:hidden;max-width:100%}
-body{font-family:var(--f-body);font-size:16.5px;line-height:1.7}
-h1,h2,h3,h4{font-family:var(--f-mono);font-weight:700;letter-spacing:-.05em}
-h1{letter-spacing:-.055em}
-.game-name,.eyebrow,.crumb,.btn,.back,.lang-trigger,.lang-code,.lang-menu-title,
-.platform-list span,.language-list span,.platform-note,.cyber-unit,.lbcount,.fcard .fi::before,.fcard .fi::after,
-.foot2{font-family:var(--f-mono)}
-.eyebrow{font-weight:400;font-size:12.5px;letter-spacing:.18em}
-.btn{font-weight:700;font-size:14px;letter-spacing:.02em}
-.lead,.p,p{font-family:var(--f-body)}
-.language-list span,.platform-list span{letter-spacing:-.01em}
-
-/* İKİ KAYDIRMA ÇUBUĞU DÜZELTMESİ
-   overflow-x:hidden hem html hem body'ye verilince ikisi de ayrı bir
-   kaydırma kabı oluyor; içerik gövdeden taşarsa ikinci bir dikey çubuk
-   beliriyordu. clip, kap oluşturmadan kırpar ve overflow-y görünür kalır.
-   Önce hidden yazılı: clip desteklemeyen eski tarayıcılar için yedek. */
-html,body{overflow-x:hidden;overflow-x:clip}
-
-/* Son bölümün süs lekesi alt bilginin altına sarkıp sayfaya boş alan
-   ekliyordu; o lekeyi bölümün üstüne alıyoruz. */
-main>section.blk:last-of-type::before{top:-170px;bottom:auto;left:-250px;right:auto}
-
-/* Siber şeridin margin-top:-18px'i gövdeden dışarı sızıyor ve sayfanın
-   sonunda alt bilginin altında 18px boş şerit bırakıyordu. flow-root gövdeyi
-   kendi blok bağlamına alıyor: hiçbir şey yerinden oynamıyor, yalnız sayfa
-   yüksekliği içeriğe birebir oturuyor. */
-body{display:flow-root}
-
-/* ---------------- KÜNYE ŞERİDİ ----------------
-   Locard ve DayPot sayfalarıyla aynı omurga: hero'nun hemen altında,
-   okumadan önce oyunun ne olduğunu söyleyen tek satır. */
-.metarow{display:flex;flex-wrap:wrap;background:var(--surface);border-bottom:1px solid var(--line);position:relative;z-index:2}
-.metarow div{flex:1 1 180px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:22px 18px;border-right:1px solid var(--line)}
-.metarow div:last-child{border-right:0}
-.metarow b{font-family:var(--f-mono);font-weight:400;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);margin-bottom:7px}
-.metarow span{font-size:15.5px;font-weight:600;color:var(--ink)}
-
-/* ---------------- MODÜL ETİKETLERİ ---------------- */
-.modules{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
-.modules span{font-family:var(--f-mono);font-size:12px;color:var(--ink-2);border:1px solid var(--line-2);border-radius:999px;padding:7px 14px;transition:color .22s,border-color .22s,transform .22s}
-.modules span::before{content:"› ";color:var(--cy)}
-.modules span:hover{color:var(--cy);border-color:var(--cy);transform:translateY(-2px)}
-
-/* ---------------- RAKAM ŞERİDİ ---------------- */
-.castats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--surface);margin-top:42px}
-.castats div{padding:28px 24px;border-right:1px solid var(--line);text-align:center}
-.castats div:last-child{border-right:0}
-.castats b{display:block;font-family:var(--f-mono);font-weight:700;font-size:34px;line-height:1;letter-spacing:-.05em;color:var(--cy);margin-bottom:9px}
-.castats span{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
-/* Camgöbeği açık zeminde okunmuyor, koyu zeminde etiket eşiğin altında kalıyordu. */
-html[data-theme="light"] .castats b{color:#13737F}
-html[data-theme="dark"] .castats span{color:#968A8C}
-
-
-/* ---------------- CTA: kapsül görseli artık kırpılmıyor ---------------- */
-.cta-big{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:48px;align-items:center;text-align:left;padding:56px 52px}
-.cta-big .cta-txt{min-width:0}
-.capsule-art{position:static!important;width:100%;max-width:250px;opacity:1;border-radius:18px;mask-image:none;-webkit-mask-image:none;filter:drop-shadow(0 22px 40px rgba(0,0,0,.45));box-shadow:0 0 0 1px rgba(255,255,255,.08)}
-@media(max-width:860px){
-  .cta-big{grid-template-columns:1fr;gap:30px;text-align:center;padding:44px 24px}
-  .cta-big .capsule-art{display:block!important;max-width:190px;margin:0 auto;order:-1}
-  .metarow div{flex:1 1 100%;border-right:0;border-bottom:1px solid var(--line);padding:16px}
-  .metarow div:last-child{border-bottom:0}
-  .castats{grid-template-columns:1fr 1fr}
-  .castats div:nth-child(2n){border-right:0}
-  .castats div:nth-child(-n+2){border-bottom:1px solid var(--line)}
-}
-
-/* ---------------- TELEFON RÖTUŞU ----------------
-   Dokunma hedefleri: küçük bağlantıların tıklama alanı, düzeni hiç
-   bozmadan görünmez bir katmanla 44 piksele çıkarılıyor.
-   Mikro tipografi: 10-11 piksellik etiketler telefonda 12 pikselin
-   altına inmiyor. */
 @media(max-width:680px){
-  .brand{min-height:44px}
-  .crumb a,.foot2 a,.back{position:relative}
-  .crumb a::after,.foot2 a::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
-  .crumb,.metarow b,.castats span,.modules span,.platform-note{font-size:12px}
-  .brand{min-width:44px}
-  .crumb a::after{left:-10px;right:-10px}
-  /* Dar ekranda metin, hero görselinin aydınlık yarısına da taşıyor.
-     İç gölge, arka planın üstüne ama içeriğin altına bir perde seriyor. */
-  .hero{box-shadow:inset 0 0 0 100vmax rgba(244,251,252,.58)}
-  html[data-theme="dark"] .hero{box-shadow:inset 0 0 0 100vmax rgba(7,10,14,.6)}
+  .hero{padding-top:calc(var(--navh) + 20px)}
+  .herologo{width:64px;height:64px;border-radius:15px;margin-bottom:14px}
+  .cta .btn{flex:1 1 auto}
+  .metarow{margin-top:28px;gap:12px 20px}
+  .trailerbox{border-radius:16px}
+  .trailer-play{width:64px;height:64px;margin:-32px 0 0 -32px}.trailer-play::before{left:25px;top:19px}
+  .trailer-tabs{grid-template-columns:1fr;gap:4px}
+  .shots{grid-template-rows:auto;margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px;scroll-padding-left:20px;scrollbar-width:none}
+  .feat{grid-template-columns:1fr;gap:20px;margin-top:20px}
+  .foot2{margin:0 20px}
 }
-
-/* ---------------- ERKEN ERİŞİM GÜNCELLEMESİ ---------------- */
-.livebadge{display:inline-flex;align-items:center;gap:9px;margin:0 0 18px;padding:7px 13px 7px 11px;border-radius:999px;background:rgba(56,199,180,.12);border:1px solid rgba(56,199,180,.45);color:#9FF0E4;font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
-.livebadge i{width:8px;height:8px;border-radius:50%;background:var(--cy);box-shadow:0 0 0 0 rgba(56,199,180,.6);animation:ping 1.8s infinite}
-html[data-theme="light"] .livebadge{color:#0B5E57;background:rgba(56,199,180,.14);border-color:rgba(8,125,117,.4)}
-html[data-theme="light"] .livebadge i{background:#0B8B80}
-.hero .herologo+.livebadge{display:flex;width:max-content}
-.story-k,.fk{display:block;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.16em;color:var(--cy);margin-bottom:12px}
-html[data-theme="light"] .story-k,html[data-theme="light"] .fk{color:#0B6F68}
-.story-note{margin-top:18px!important;padding-top:14px;border-top:1px dashed var(--line-2);font-size:14px!important;color:var(--ink-3)!important}
-.feat{grid-template-columns:repeat(3,1fr)}
-.ea{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:30px}
-.ea-col{background:linear-gradient(145deg,rgba(56,199,180,.05),var(--surface) 45%,var(--surface-2));border:1px solid var(--line);border-radius:26px;padding:34px 36px}
-.ea-col h3{font-size:clamp(22px,2.4vw,27px);margin-bottom:16px;color:var(--brand)}
-.ea-col ul{list-style:none;display:grid;gap:12px}
-.ea-col li{position:relative;padding-left:24px;color:var(--ink-2);font-size:15.5px;line-height:1.6}
-.ea-col li::before{content:"›";position:absolute;left:4px;top:-1px;color:var(--cy);font-family:var(--f-mono);font-weight:700}
-.shots{grid-template-columns:1.25fr 1fr 1fr}
-.shot img{aspect-ratio:auto}
-@media(max-width:900px){.feat{grid-template-columns:1fr 1fr}.ea{grid-template-columns:1fr}}
-@media(max-width:640px){.feat{grid-template-columns:1fr}.ea-col{padding:26px 22px}.livebadge{font-size:12px}}
-
-/* ---------------- CANLI KATMAN ---------------- */
-.net{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:.85}
-.hero .grid{z-index:0}
-.term{position:absolute;z-index:2;right:max(28px,calc((100vw - var(--W)) / 2 + 24px));top:50%;width:min(430px,34vw);transform:translateY(-38%) perspective(900px) rotateY(-8deg) rotateX(3deg);background:rgba(6,9,13,.82);border:1px solid rgba(56,199,180,.35);border-radius:14px;box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.04),0 0 60px rgba(56,199,180,.12);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);overflow:hidden;transition:transform .6s var(--ease)}
-.term:hover{transform:translateY(-38%) perspective(900px) rotateY(-2deg)}
-.term-bar{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid rgba(56,199,180,.18);font-family:var(--f-mono);font-size:11px;color:#7fa7a5}
-.term-bar i{width:9px;height:9px;border-radius:50%;background:#3a4650}.term-bar i:first-child{background:#ff5f57}.term-bar i:nth-child(2){background:#febc2e}.term-bar i:nth-child(3){background:#28c840}
-.term-bar span{margin-left:8px}
-.term-body{margin:0;padding:14px 16px 16px;height:250px;overflow:hidden;font-family:var(--f-mono);font-size:12.5px;line-height:1.7;color:#bdeee6;white-space:pre-wrap}
-.term-body .ok{color:#45d49a}.term-body .warn{color:#ff8a7a}.term-body .dim{color:#5d7b80}
-.term-body .cur{display:inline-block;width:8px;height:15px;background:#38c7b4;vertical-align:-3px;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-html[data-theme="light"] .term{background:rgba(9,16,20,.88)}
-@media(max-width:1100px){.term{display:none}}
-
-/* operasyon */
-.op{display:grid;grid-template-columns:280px minmax(0,1fr);gap:22px;margin-top:34px;align-items:start}
-.op-tabs{display:grid;gap:6px}
-.op-tab{position:relative;display:flex;align-items:center;gap:14px;padding:13px 16px;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:12px;cursor:pointer;overflow:hidden;transition:border-color .25s,background .25s,transform .25s var(--ease)}
-.op-tab:hover{transform:translateX(4px);border-color:var(--line-2)}
-.op-tab[aria-selected="true"]{border-color:rgba(56,199,180,.6);background:linear-gradient(90deg,rgba(56,199,180,.12),var(--surface))}
-.op-n{font-family:var(--f-mono);font-size:12px;color:var(--ink-3)}
-.op-tab[aria-selected="true"] .op-n{color:var(--cy)}
-.op-t{font-family:var(--f-mono);font-weight:700;font-size:14.5px;letter-spacing:-.02em;color:var(--ink)}
-.op-bar{position:absolute;left:0;bottom:0;height:2px;width:100%;background:linear-gradient(90deg,var(--cy),var(--brand));transform:scaleX(0);transform-origin:left}
-.op-tab[aria-selected="true"] .op-bar{animation:opbar var(--opdur,4.2s) linear forwards}
-.op.paused .op-tab[aria-selected="true"] .op-bar{animation:none;transform:scaleX(1)}
-@keyframes opbar{to{transform:scaleX(1)}}
-.op-screen{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:1px solid rgba(56,199,180,.3);background:#05080c;box-shadow:0 30px 70px rgba(0,0,0,.35)}
-.op-screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .6s ease,transform 4.5s linear;clip-path:inset(0 0 0 0)}
-.op-screen img.on{opacity:1;transform:scale(1)}
-.op-screen img.glitch{animation:glitch .45s steps(2) 1}
-@keyframes glitch{0%{clip-path:inset(10% 0 60% 0);transform:translateX(-6px)}25%{clip-path:inset(50% 0 20% 0);transform:translateX(6px)}50%{clip-path:inset(30% 0 40% 0);transform:translateX(-3px)}100%{clip-path:inset(0 0 0 0);transform:none}}
-.op-scan{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px),linear-gradient(180deg,transparent 0,rgba(56,199,180,.12) 50%,transparent 100%);background-size:100% 100%,100% 30%;background-repeat:repeat,no-repeat;animation:scan 3.5s linear infinite}
-@keyframes scan{from{background-position:0 0,0 -40%}to{background-position:0 0,0 140%}}
-.op-corner{position:absolute;right:14px;top:12px;font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;color:#ff6b5e;background:rgba(0,0,0,.5);padding:4px 8px;border-radius:6px}
-.op-caps{position:relative;min-height:56px;margin-top:16px}
-.op-cap{position:absolute;inset:0;opacity:0;transform:translateY(8px);transition:opacity .4s ease,transform .5s var(--ease);font-size:17px;color:var(--ink-2)}
-.op-cap.on{opacity:1;transform:none;position:relative}
-@media(max-width:900px){.op{grid-template-columns:1fr}.op-tabs{grid-template-columns:repeat(2,1fr)}.op-tab:hover{transform:none}}
-@media(max-width:640px){.op-t{font-size:13px}.op-tab{padding:11px 12px;gap:10px}}
-
-/* imleci izleyen ışık + eğim */
-.story,.fcard,.support-card,.ea-col{--mx:50%;--my:50%}
-.story::before,.fcard::before,.support-card::before,.ea-col::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(360px circle at var(--mx) var(--my),rgba(56,199,180,.16),transparent 45%);opacity:0;transition:opacity .3s;z-index:0}
-.story:hover::before,.fcard:hover::before,.support-card:hover::before,.ea-col:hover::before{opacity:1}
-.story>*,.fcard>*,.support-card>*,.ea-col>*{position:relative;z-index:1}
-.ea-col{position:relative;overflow:hidden}
-.shot{transform-style:preserve-3d}
-[data-decode]{display:inline-block}
 </style>
 <script src="../assets/clean-scroll.js?v=20261012d" defer></script>
 <script src="../assets/local-links.js?v=20261012d"></script><script src="../assets/to-top.js?v=2" defer></script>
@@ -458,7 +160,7 @@ html[data-theme="light"] .term{background:rgba(9,16,20,.88)}
       JinjaGames
     </a>
     <div class="nav-end">
-      <a class="back" href="../games/">&larr; <span class="en i">All games</span><span class="tr i">Tüm oyunlar</span></a>
+      <a class="back" href="../games/"><span class="en i">All games</span><span class="tr i">Tüm oyunlar</span></a>
       <div class="lang-menu">
         <button class="lang-trigger" type="button" data-lang-toggle aria-expanded="false" aria-controls="language-menu"><svg class="lang-globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.6 2.5 3.9 5.5 3.9 9S14.6 18.5 12 21M12 3C9.4 5.5 8.1 8.5 8.1 12s1.3 6.5 3.9 9"></path></svg><span data-current-lang>EN</span><svg class="lang-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg></button>
         <div class="lang-popover" id="language-menu" role="menu">
@@ -475,209 +177,38 @@ html[data-theme="light"] .term{background:rgba(9,16,20,.88)}
   </div>
 </nav>
 
-<div class="cyber-ribbon" aria-hidden="true">
-  <div class="cyber-track">
-    <div class="cyber-unit">OUT NOW · EARLY ACCESS</div><div class="cyber-unit">LEARN BY DOING</div><div class="cyber-unit">ATTACK / DEFEND / TRACE</div><div class="cyber-unit">THE DARK NET IS LIVE</div><div class="cyber-unit">OUT NOW · EARLY ACCESS</div><div class="cyber-unit">LEARN BY DOING</div><div class="cyber-unit">ATTACK / DEFEND / TRACE</div><div class="cyber-unit">THE DARK NET IS LIVE</div>
-    <div class="cyber-unit">OUT NOW · EARLY ACCESS</div><div class="cyber-unit">LEARN BY DOING</div><div class="cyber-unit">ATTACK / DEFEND / TRACE</div><div class="cyber-unit">THE DARK NET IS LIVE</div><div class="cyber-unit">OUT NOW · EARLY ACCESS</div><div class="cyber-unit">LEARN BY DOING</div><div class="cyber-unit">ATTACK / DEFEND / TRACE</div><div class="cyber-unit">THE DARK NET IS LIVE</div>
-  </div>
-</div>
-
-<!-- HERO -->
-<div class="hero">
-  <canvas class="net" id="net" aria-hidden="true"></canvas>
-  <div class="grid"></div>
-  <div class="orb o1"></div><div class="orb o2"></div>
-  <div class="term" id="term" aria-hidden="true">
-    <div class="term-bar"><i></i><i></i><i></i><span>operator@darknet: ~</span></div>
-    <pre class="term-body" id="termbody"></pre>
-  </div>
+<main>
+<header class="hero">
   <div class="wrap">
-    <nav class="crumb" aria-label="Breadcrumb"><a href="../"><span class="en i">Home</span><span class="tr i">Ana Sayfa</span></a><span class="sep" aria-hidden="true">/</span><a href="../games/"><span class="en i">Games</span><span class="tr i">Oyunlar</span></a><span class="sep" aria-hidden="true">/</span><span>Cyber Academy</span></nav>
-    <img class="herologo" src="../app_icon.png?v=20260825" alt="Cyber Academy" onerror="this.style.display='none'">
-    <h1 class="en"><span class="game-name">Cyber Academy</span>Learn to hack.<br><span class="cy">Learn to defend.</span></h1>
-    <h1 class="tr"><span class="game-name">Cyber Academy</span>Saldırmayı öğren.<br><span class="cy">Savunmayı öğren.</span></h1>
-    <p class="lead en">A cybersecurity game set inside a living virtual operating system. Learn the craft by doing it in hands on modules, then cross into the Dark Net, where other players attack, defend and trace each other.</p>
+    <div class="hero-in">
+      <div>
+        <img class="herologo" src="img/icon.webp" alt="" width="76" height="76">
+        <h1>Cyber Academy</h1>
+        <p class="tag"><span class="en i">Learn to hack. Learn to defend.</span><span class="tr i">Saldırmayı öğren. Savunmayı öğren.</span></p>
+        <p class="lead en">A cybersecurity game set inside a living virtual operating system. Learn the craft by doing it in hands on modules, then cross into the Dark Net, where other players attack, defend and trace each other.</p>
     <p class="lead tr">Yaşayan bir sanal işletim sisteminin içinde geçen bir siber güvenlik oyunu. Zanaatı uygulamalı modüllerde yaparak öğren, sonra oyuncuların birbirine saldırdığı, savunduğu ve iz sürdüğü Karanlık Ağ'a geç.</p>
-    <div class="cta">
-      <a class="btn p" href="https://store.steampowered.com/app/5067820/Cyber_Academy/" target="_blank" rel="noopener"><span class="en i">Get it on Steam</span><span class="tr i">Steam'de al</span> <span class="arw">&rarr;</span></a>
-      <a class="btn d" href="#trailer"><span class="en i">Watch the trailers</span><span class="tr i">Fragmanları izle</span></a>
+        <div class="cta">
+      <a class="btn p" href="https://store.steampowered.com/app/5067820/Cyber_Academy/" target="_blank" rel="noopener"><span class="en i">Get it on Steam</span><span class="tr i">Steam'de al</span></a>
+      <a class="btn g" href="#trailer"><span class="en i">Watch the trailers</span><span class="tr i">Fragmanları izle</span></a>
     </div>
-  </div>
-</div>
-
-<div class="metarow">
+      </div>
+      <img class="capsule-art" src="img/capsule.webp" alt="" width="560" height="671" loading="lazy">
+    </div>
+    <div class="metarow">
   <div><b><span class="en i">Status</span><span class="tr i">Durum</span></b><span class="en i">Early Access since 11 Sep 2026</span><span class="tr i">11 Eylül 2026'dan beri Erken Erişimde</span></div>
   <div><b><span class="en i">Players</span><span class="tr i">Oyuncu</span></b><span class="en i">Single player and online PvP</span><span class="tr i">Tek oyunculu ve çevrimiçi PvP</span></div>
   <div><b><span class="en i">Platform</span><span class="tr i">Platform</span></b><span>Windows, macOS, SteamOS + Linux</span></div>
   <div><b><span class="en i">Languages</span><span class="tr i">Diller</span></b><span class="en i">25 interface languages</span><span class="tr i">25 arayüz dili</span></div>
   <div><b><span class="en i">Studio</span><span class="tr i">Stüdyo</span></b><span>JinjaGames</span></div>
 </div>
-
-<section class="support-zone" aria-label="Platforms and languages">
-  <div class="wrap">
-    <div class="support-heading rv">
-      <span class="eyebrow"><span class="en i">Where it runs</span><span class="tr i">Nerede çalışır</span></span>
-      <h2 class="en">Ready for your <span class="grad">world.</span></h2>
-      <h2 class="tr">Senin <span class="grad">dünyan için hazır.</span></h2>
-      <p class="en">Cyber Academy runs on Windows, macOS and SteamOS + Linux, with the interface in twenty five languages. Your progress lives in Steam Cloud, so it follows you from one machine to the next.</p>
-      <p class="tr">Cyber Academy; Windows, macOS ve SteamOS + Linux üzerinde çalışıyor, arayüzü yirmi beş dilde. İlerlemen Steam Cloud'da durur, bir makineden ötekine seninle gelir.</p>
-    </div>
-    <div class="support-cards">
-      <div class="support-card rv">
-        <h3><span class="en i">Three platforms</span><span class="tr i">Üç platform</span></h3>
-        <div class="platform-list"><span>Windows</span><span>macOS</span><span>SteamOS + Linux</span></div>
-        <p class="platform-note"><span class="en i">An internet connection is required on every platform: the Dark Net is server side. On Linux, in game lesson videos are replaced with still artwork.</span><span class="tr i">Her platformda internet bağlantısı gerekir: Karanlık Ağ sunucu tarafında çalışır. Linux'ta oyun içi ders videolarının yerini sabit görseller alır.</span></p>
-      </div>
-      <div class="support-card rv">
-        <h3><span class="en i">25 languages</span><span class="tr i">25 dil</span></h3>
-        <div class="language-list"><span>English</span><span>Türkçe</span><span>简体中文</span><span>繁體中文</span><span>Русский</span><span>Deutsch</span><span>Español</span><span>日本語</span><span>한국어</span><span>Italiano</span><span>Português</span><span>Français</span><span>Polski</span><span>Eesti</span><span>Magyar</span><span>Ελληνικά</span><span>Azərbaycan dili</span><span>Қазақша</span><span>Filipino</span><span>Română</span><span>Svenska</span><span>Български</span><span>Українська</span><span>Čeština</span><span>Tiếng Việt</span></div>
-      </div>
-    </div>
   </div>
-</section>
-
-<main>
-  <!-- İKİ TARAF -->
-  <section class="blk">
-    <div class="wrap">
-      <div class="rv">
-        <span class="eyebrow"><span class="en i">What it is</span><span class="tr i">Nedir</span></span>
-        <h2 class="en">Two sides, <span class="grad" data-decode>one game.</span></h2>
-        <h2 class="tr">İki taraf, <span class="grad" data-decode>tek oyun.</span></h2>
-      </div>
-      <div class="duo">
-        <div class="story rv">
-          <span class="story-k">01 · ACADEMY</span>
-          <h3 class="en">The academy</h3>
-          <h3 class="tr">Akademi</h3>
-          <p class="en">You do not read about security, you perform it. Each module drops you into its own virtual desktop with real looking tools: open the mail, inspect the log, follow the clue, make the call and see what changes. Guided teaching cards sit beside every task, so the concept is there the moment you need it.</p>
-          <p class="tr">Güvenliği okumuyorsun, yapıyorsun. Her modül seni gerçekçi araçlarla dolu kendi sanal masaüstüne bırakır: postayı aç, kaydı incele, ipucunu izle, kararı ver ve neyin değiştiğini gör. Her görevin yanında yol gösteren ders kartları durur; kavram tam ihtiyaç duyduğun anda orada.</p>
-          <div class="modules">
-            <span class="en i">Phishing</span><span class="tr i">Kimlik avı</span>
-            <span class="en i">Passwords</span><span class="tr i">Parolalar</span>
-            <span class="en i">Malware</span><span class="tr i">Zararlı yazılım</span>
-            <span class="en i">Networks</span><span class="tr i">Ağlar</span>
-            <span class="en i">Cryptography</span><span class="tr i">Kriptografi</span>
-            <span class="en i">Forensics</span><span class="tr i">Adli bilişim</span>
-            <span class="en i">Web and API security</span><span class="tr i">Web ve API güvenliği</span>
-            <span class="en i">Social engineering</span><span class="tr i">Sosyal mühendislik</span>
-          </div>
-          <p class="story-note"><span class="en i">All 25 modules of the curriculum are playable now. During Early Access each one is being reworked into hands-on mechanics, shaped by player feedback.</span><span class="tr i">Müfredatın 25 modülünün hepsi şimdi oynanabiliyor. Erken Erişim boyunca her biri, oyuncu geri bildirimiyle uygulamalı mekaniklere dönüştürülüyor.</span></p>
-        </div>
-        <div class="story rv">
-          <span class="story-k">02 · DARK NET</span>
-          <h3 class="en">The Dark Net</h3>
-          <h3 class="tr">Karanlık Ağ</h3>
-          <p class="en">A separate online layer with its own desktop, browser and file system. Create an operator, take contracts, scan fictional targets and break in by chaining puzzle tools, one step feeding the next. Then the other side: rivals come for your machine, and you build the walls, answer the alarm and follow the trail they leave behind.</p>
-          <p class="tr">Kendi masaüstü, tarayıcısı ve dosya sistemi olan ayrı bir çevrimiçi katman. Bir operatör yarat, sözleşme al, kurgusal hedefleri tara ve bulmaca araçlarını birbirine zincirleyerek içeri sız; her adım bir sonrakini besler. Sonra öbür taraf: rakipler senin makinene gelir, sen de duvarları örer, alarma yetişir ve bıraktıkları izi sürersin.</p>
-          <p class="story-note"><span class="en i">Every IP, account and target in the Dark Net is fictional and exists only inside the game.</span><span class="tr i">Karanlık Ağ'daki her IP, hesap ve hedef kurgudur; yalnızca oyunun içinde var.</span></p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- OPERASYON -->
-  <section class="blk op-sec" id="run">
-    <div class="wrap">
-      <div class="rv">
-        <span class="eyebrow"><span class="en i">A run on the Dark Net</span><span class="tr i">Karanlık Ağ'da bir operasyon</span></span>
-        <h2 class="en">Eight moves, <span class="grad" data-decode>one night.</span></h2>
-        <h2 class="tr">Sekiz hamle, <span class="grad" data-decode>tek gece.</span></h2>
-        <p class="sub en">Frames from the Dark Net. Pick a step, or let it play.</p>
-        <p class="sub tr">Kareler Karanlık Ağ fragmanından. Bir adım seç ya da kendi aksın.</p>
-      </div>
-      <div class="op rv" id="op">
-        <div class="op-tabs" role="tablist" aria-label="Operation steps"><button class="op-tab" type="button" role="tab" data-op="0" aria-selected="true"><span class="op-n">01</span><span class="op-t"><span class="en i">Find a target</span><span class="tr i">Hedefi bul</span></span><i class="op-bar"></i></button><button class="op-tab" type="button" role="tab" data-op="1" aria-selected="false"><span class="op-n">02</span><span class="op-t"><span class="en i">Choose your path</span><span class="tr i">Yolunu seç</span></span><i class="op-bar"></i></button><button class="op-tab" type="button" role="tab" data-op="2" aria-selected="false"><span class="op-n">03</span><span class="op-t"><span class="en i">Break in</span><span class="tr i">İçeri sız</span></span><i class="op-bar"></i></button><button class="op-tab" type="button" role="tab" data-op="3" aria-selected="false"><span class="op-n">04</span><span class="op-t"><span class="en i">Plant a keylogger</span><span class="tr i">Keylogger yerleştir</span></span><i class="op-bar"></i></button><button class="op-tab" type="button" role="tab" data-op="4" aria-selected="false"><span class="op-n">05</span><span class="op-t"><span class="en i">Drain their vault</span><span class="tr i">Kasayı boşalt</span></span><i class="op-bar"></i></button><button class="op-tab" type="button" role="tab" data-op="5" aria-selected="false"><span class="op-n">06</span><span class="op-t"><span class="en i">They’re coming</span><span class="tr i">Sıra sende</span></span><i class="op-bar"></i></button><button class="op-tab" type="button" role="tab" data-op="6" aria-selected="false"><span class="op-n">07</span><span class="op-t"><span class="en i">Trace</span><span class="tr i">İz sür</span></span><i class="op-bar"></i></button><button class="op-tab" type="button" role="tab" data-op="7" aria-selected="false"><span class="op-n">08</span><span class="op-t"><span class="en i">Defend</span><span class="tr i">Savun</span></span><i class="op-bar"></i></button></div>
-        <div class="op-stage">
-          <div class="op-screen"><img src="img/run/step1.webp" width="1280" height="720" alt="" loading="lazy" class="on" data-opimg="0"><img src="img/run/step2.webp" width="1280" height="720" alt="" loading="lazy" class="" data-opimg="1"><img src="img/run/step3.webp" width="1280" height="720" alt="" loading="lazy" class="" data-opimg="2"><img src="img/run/step4.webp" width="1280" height="720" alt="" loading="lazy" class="" data-opimg="3"><img src="img/run/step5.webp" width="1280" height="720" alt="" loading="lazy" class="" data-opimg="4"><img src="img/run/step6.webp" width="1280" height="720" alt="" loading="lazy" class="" data-opimg="5"><img src="img/run/step7.webp" width="1280" height="720" alt="" loading="lazy" class="" data-opimg="6"><img src="img/run/step8.webp" width="1280" height="720" alt="" loading="lazy" class="" data-opimg="7"><span class="op-scan" aria-hidden="true"></span><span class="op-corner" aria-hidden="true">REC ●</span></div>
-          <div class="op-caps" aria-live="polite"><p class="op-cap on" data-opcap="0"><span class="en i">Scan the network and pick a fictional operator’s machine to go after.</span><span class="tr i">Ağı tara ve peşine düşeceğin kurgusal bir operatörün makinesini seç.</span></p><p class="op-cap" data-opcap="1"><span class="en i">Every target opens a branching route. Decide which tools you will chain, and in what order.</span><span class="tr i">Her hedef dallanan bir yol açar. Hangi araçları hangi sırayla zincirleyeceğine sen karar verirsin.</span></p><p class="op-cap" data-opcap="2"><span class="en i">Each tool is a puzzle of its own: crack the checksum in CRYPTLINE, drill under the firewall in TUNNELBORE.</span><span class="tr i">Her araç kendi başına bir bulmaca: CRYPTLINE’da sağlamayı çöz, TUNNELBORE’la güvenlik duvarının altından geç.</span></p><p class="op-cap" data-opcap="3"><span class="en i">KEYTRACE watches what the target types, for as long as the slot stays open.</span><span class="tr i">KEYTRACE, yuva açık kaldığı sürece hedefin ne yazdığını izler.</span></p><p class="op-cap" data-opcap="4"><span class="en i">Take their ZeroBit. The attack history keeps a record of every hit.</span><span class="tr i">ZeroBit’lerini al. Saldırı geçmişi her vuruşun kaydını tutar.</span></p><p class="op-cap" data-opcap="5"><span class="en i">Intrusion detected. Someone is inside your machine now.</span><span class="tr i">İzinsiz giriş tespit edildi. Şimdi biri senin makinende.</span></p><p class="op-cap" data-opcap="6"><span class="en i">Follow the trail back through logs and hops while the evidence is still fresh.</span><span class="tr i">Delil tazeyken kayıtlar ve atlamalar üzerinden izi geriye doğru sür.</span></p><p class="op-cap" data-opcap="7"><span class="en i">Answer with defence puzzles of your own, and make the next attempt cost more.</span><span class="tr i">Kendi savunma bulmacalarınla cevap ver ve bir sonraki denemeyi daha pahalı hâle getir.</span></p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ÖZELLİKLER -->
-  <section class="blk band">
-    <div class="wrap">
-      <div class="rv">
-        <span class="eyebrow"><span class="en i">Inside the Dark Net</span><span class="tr i">Karanlık Ağ'ın içi</span></span>
-        <h2 class="en">Deep systems, <span class="grad" data-decode>real depth.</span></h2>
-        <h2 class="tr">Derin sistemler, <span class="grad" data-decode>gerçek derinlik.</span></h2>
-        <p class="sub en">No fake terminals and no hand holding. Every tool is a puzzle, and every move has a cost.</p>
-        <p class="sub tr">Sahte terminal yok, el tutma yok. Her araç bir bulmaca, her hamlenin bir bedeli var.</p>
-      </div>
-      <div class="feat">
-        <div class="fcard rv">
-          <span class="fk">// attack</span>
-          <h4 class="en">Attack chains</h4><h4 class="tr">Saldırı zincirleri</h4>
-          <p class="en">Find a target, choose your path and break in tool by tool. Copy what one tool gives you into the next. Give up, run out of time or fail too often and your reputation pays.</p>
-          <p class="tr">Hedefi bul, yolunu seç ve araç araç içeri gir. Bir aracın verdiğini bir sonrakine taşı. Vazgeçersen, süre dolarsa ya da çok hata yaparsan bedelini itibarın öder.</p>
-        </div>
-        <div class="fcard rv">
-          <span class="fk">// defend</span>
-          <h4 class="en">Defence apps</h4><h4 class="tr">Savunma uygulamaları</h4>
-          <p class="en">Firewall, SENTINEL SIEM, process guard and honeypot challenges. When an intruder lands, you answer with puzzles of your own.</p>
-          <p class="tr">Güvenlik duvarı, SENTINEL SIEM, süreç koruması ve bal küpü görevleri. İçeri biri girdiğinde sen de kendi bulmacalarınla cevap verirsin.</p>
-        </div>
-        <div class="fcard rv">
-          <span class="fk">// trace</span>
-          <h4 class="en">Keyloggers and traces</h4><h4 class="tr">Keylogger ve iz sürme</h4>
-          <p class="en">Plant a keylogger and watch what a target types. Hit back by following the attacker through logs and network hops while the evidence is still fresh.</p>
-          <p class="tr">Keylogger yerleştir, hedefin ne yazdığını izle. Delil tazeyken kayıtlar ve ağ atlamaları üzerinden saldırganın izini sürerek karşılık ver.</p>
-        </div>
-        <div class="fcard rv">
-          <span class="fk">// economy</span>
-          <h4 class="en">ZeroBit economy</h4><h4 class="tr">ZeroBit ekonomisi</h4>
-          <p class="en">A contract market, ZeroBank with savings and escrow, a shop and vaults worth draining. Grow your credits and guard your own.</p>
-          <p class="tr">Sözleşme pazarı, birikim ve emanet hesaplarıyla ZeroBank, mağaza ve boşaltmaya değer kasalar. Kredini büyüt, kendi kasanı koru.</p>
-        </div>
-        <div class="fcard rv">
-          <span class="fk">// crew</span>
-          <h4 class="en">Clans and forums</h4><h4 class="tr">Klanlar ve forumlar</h4>
-          <p class="en">Create or join a clan, see who is online, talk in the in game forums and climb daily and weekly leaderboards. Invite friends straight from Steam.</p>
-          <p class="tr">Klan kur ya da birine katıl, kimin çevrimiçi olduğunu gör, oyun içi forumlarda konuş, günlük ve haftalık sıralamalarda yüksel. Arkadaşlarını doğrudan Steam'den davet et.</p>
-        </div>
-        <div class="fcard rv">
-          <span class="fk">// grow</span>
-          <h4 class="en">Skill tree and ranks</h4><h4 class="tr">Yetenek ağacı ve rütbeler</h4>
-          <p class="en">Earn XP and reputation, unlock ranks, badges, avatars and cosmetics, and shape your operator across a branching skill tree.</p>
-          <p class="tr">XP ve itibar kazan; rütbe, rozet, avatar ve kozmetik aç, operatörünü dallanan bir yetenek ağacında şekillendir.</p>
-        </div>
-        <div class="fcard rv">
-          <span class="fk">// downtime</span>
-          <h4 class="en">NEONVAULT and ZEROPLAY</h4><h4 class="tr">NEONVAULT ve ZEROPLAY</h4>
-          <p class="en">Blackjack, Texas Hold'em and roulette at shared online tables, plus an arcade of small games. In game currency only: no real money, nothing to buy.</p>
-          <p class="tr">Ortak çevrimiçi masalarda blackjack, Texas Hold'em ve rulet, yanında küçük oyunlarla dolu bir arcade. Yalnız oyun içi para: gerçek para yok, satın alınacak bir şey yok.</p>
-        </div>
-        <div class="fcard rv">
-          <span class="fk">// steam</span>
-          <h4 class="en">Built for Steam</h4><h4 class="tr">Steam için yapıldı</h4>
-          <p class="en">Steam Achievements, Steam Cloud saves and Family Sharing. Your Steam language opens the game in that language when it is supported.</p>
-          <p class="tr">Steam Başarımları, Steam Cloud kayıtları ve Aile Paylaşımı. Steam dilin destekleniyorsa oyun o dilde açılır.</p>
-        </div>
-        <div class="fcard rv">
-          <span class="fk">// safe</span>
-          <h4 class="en">Safe by design</h4><h4 class="tr">Tasarımdan güvenli</h4>
-          <p class="en">Nothing here points at the real world. Targets, IPs and operators are fictional, and the skills are taught for defence and understanding.</p>
-          <p class="tr">Buradaki hiçbir şey gerçek dünyayı hedef almaz. Hedefler, IP'ler ve operatörler kurgudur; beceriler savunma ve anlamak için öğretilir.</p>
-        </div>
-      </div>
-      <div class="castats rv">
-        <div><b>25</b><span class="en i">Modules</span><span class="tr i">Modül</span></div>
-        <div><b>25</b><span class="en i">Languages</span><span class="tr i">Dil</span></div>
-        <div><b>3</b><span class="en i">Platforms</span><span class="tr i">Platform</span></div>
-        <div><b>PvP</b><span class="en i">Online</span><span class="tr i">Çevrimiçi</span></div>
-      </div>
-    </div>
-  </section>
+</header>
 
   <!-- FRAGMAN -->
   <section id="trailer" class="blk">
     <div class="wrap">
       <div class="rv">
-        <span class="eyebrow"><span class="en i">Trailer</span><span class="tr i">Fragman</span></span>
-        <h2 class="en">There is <span class="grad" data-decode>another network.</span></h2>
-        <h2 class="tr">Başka bir <span class="grad" data-decode>ağ daha var.</span></h2>
+        <h2><span class="en i">Trailers and screenshots</span><span class="tr i">Fragmanlar ve ekran görüntüleri</span></h2>
         <p class="sub en">Three trailers: find a target, choose your path, break in, and then watch them come for you.</p>
         <p class="sub tr">Üç fragman: hedefi bul, yolunu seç, içeri gir; sonra onların sana gelişini izle.</p>
       </div>
@@ -715,13 +246,123 @@ html[data-theme="light"] .term{background:rgba(9,16,20,.88)}
     </div>
   </section>
 
-  <!-- ERKEN ERİŞİM -->
-  <section class="blk band" id="early-access">
+  <!-- İKİ TARAF -->
+  <section class="blk">
     <div class="wrap">
       <div class="rv">
-        <span class="eyebrow"><span class="en i">Early Access, said plainly</span><span class="tr i">Erken Erişim, açıkça</span></span>
-        <h2 class="en">What is in, <span class="grad" data-decode>what is coming.</span></h2>
-        <h2 class="tr">Neler var, <span class="grad" data-decode>neler geliyor.</span></h2>
+        <h2><span class="en i">Academy and Dark Net</span><span class="tr i">Akademi ve Karanlık Ağ</span></h2>
+      </div>
+      <div class="duo">
+        <div class="story rv">
+          <h3 class="en">The academy</h3>
+          <h3 class="tr">Akademi</h3>
+          <p class="en">You do not read about security, you perform it. Each module drops you into its own virtual desktop with real looking tools: open the mail, inspect the log, follow the clue, make the call and see what changes. Guided teaching cards sit beside every task, so the concept is there the moment you need it.</p>
+          <p class="tr">Güvenliği okumuyorsun, yapıyorsun. Her modül seni gerçekçi araçlarla dolu kendi sanal masaüstüne bırakır: postayı aç, kaydı incele, ipucunu izle, kararı ver ve neyin değiştiğini gör. Her görevin yanında yol gösteren ders kartları durur; kavram tam ihtiyaç duyduğun anda orada.</p>
+          <div class="modules">
+            <span class="en i">Phishing</span><span class="tr i">Kimlik avı</span>
+            <span class="en i">Passwords</span><span class="tr i">Parolalar</span>
+            <span class="en i">Malware</span><span class="tr i">Zararlı yazılım</span>
+            <span class="en i">Networks</span><span class="tr i">Ağlar</span>
+            <span class="en i">Cryptography</span><span class="tr i">Kriptografi</span>
+            <span class="en i">Forensics</span><span class="tr i">Adli bilişim</span>
+            <span class="en i">Web and API security</span><span class="tr i">Web ve API güvenliği</span>
+            <span class="en i">Social engineering</span><span class="tr i">Sosyal mühendislik</span>
+          </div>
+          <p class="story-note"><span class="en i">All 25 modules of the curriculum are playable now. During Early Access each one is being reworked into hands-on mechanics, shaped by player feedback.</span><span class="tr i">Müfredatın 25 modülünün hepsi şimdi oynanabiliyor. Erken Erişim boyunca her biri, oyuncu geri bildirimiyle uygulamalı mekaniklere dönüştürülüyor.</span></p>
+        </div>
+        <div class="story rv">
+          <h3 class="en">The Dark Net</h3>
+          <h3 class="tr">Karanlık Ağ</h3>
+          <p class="en">A separate online layer with its own desktop, browser and file system. Create an operator, take contracts, scan fictional targets and break in by chaining puzzle tools, one step feeding the next. Then the other side: rivals come for your machine, and you build the walls, answer the alarm and follow the trail they leave behind.</p>
+          <p class="tr">Kendi masaüstü, tarayıcısı ve dosya sistemi olan ayrı bir çevrimiçi katman. Bir operatör yarat, sözleşme al, kurgusal hedefleri tara ve bulmaca araçlarını birbirine zincirleyerek içeri sız; her adım bir sonrakini besler. Sonra öbür taraf: rakipler senin makinene gelir, sen de duvarları örer, alarma yetişir ve bıraktıkları izi sürersin.</p>
+          <p class="story-note"><span class="en i">Every IP, account and target in the Dark Net is fictional and exists only inside the game.</span><span class="tr i">Karanlık Ağ'daki her IP, hesap ve hedef kurgudur; yalnızca oyunun içinde var.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OPERASYON -->
+  <section class="blk op-sec" id="run">
+    <div class="wrap">
+      <div class="rv">
+        <h2><span class="en i">A run on the Dark Net</span><span class="tr i">Karanlık Ağ'da bir operasyon</span></h2>
+        <p class="sub en">Frames from the Dark Net. Pick a step, or let it play.</p>
+        <p class="sub tr">Kareler Karanlık Ağ fragmanından. Bir adım seç ya da kendi aksın.</p>
+      </div>
+      <div class="op rv" id="op">
+        <div class="op-tabs" role="tablist" aria-label="Operation steps"><button class="op-tab" type="button" role="tab" data-op="0" aria-selected="true"><span class="op-n">01</span><span class="op-t"><span class="en i">Find a target</span><span class="tr i">Hedefi bul</span></span><i class="op-bar"></i></button><button class="op-tab" type="button" role="tab" data-op="1" aria-selected="false"><span class="op-n">02</span><span class="op-t"><span class="en i">Choose your path</span><span class="tr i">Yolunu seç</span></span><i class="op-bar"></i></button><button class="op-tab" type="button" role="tab" data-op="2" aria-selected="false"><span class="op-n">03</span><span class="op-t"><span class="en i">Break in</span><span class="tr i">İçeri sız</span></span><i class="op-bar"></i></button><button class="op-tab" type="button" role="tab" data-op="3" aria-selected="false"><span class="op-n">04</span><span class="op-t"><span class="en i">Plant a keylogger</span><span class="tr i">Keylogger yerleştir</span></span><i class="op-bar"></i></button><button class="op-tab" type="button" role="tab" data-op="4" aria-selected="false"><span class="op-n">05</span><span class="op-t"><span class="en i">Drain their vault</span><span class="tr i">Kasayı boşalt</span></span><i class="op-bar"></i></button><button class="op-tab" type="button" role="tab" data-op="5" aria-selected="false"><span class="op-n">06</span><span class="op-t"><span class="en i">They’re coming</span><span class="tr i">Sıra sende</span></span><i class="op-bar"></i></button><button class="op-tab" type="button" role="tab" data-op="6" aria-selected="false"><span class="op-n">07</span><span class="op-t"><span class="en i">Trace</span><span class="tr i">İz sür</span></span><i class="op-bar"></i></button><button class="op-tab" type="button" role="tab" data-op="7" aria-selected="false"><span class="op-n">08</span><span class="op-t"><span class="en i">Defend</span><span class="tr i">Savun</span></span><i class="op-bar"></i></button></div>
+        <div class="op-stage">
+          <div class="op-screen"><img src="img/run/step1.webp" width="1280" height="720" alt="" loading="lazy" class="on" data-opimg="0"><img src="img/run/step2.webp" width="1280" height="720" alt="" loading="lazy" class="" data-opimg="1"><img src="img/run/step3.webp" width="1280" height="720" alt="" loading="lazy" class="" data-opimg="2"><img src="img/run/step4.webp" width="1280" height="720" alt="" loading="lazy" class="" data-opimg="3"><img src="img/run/step5.webp" width="1280" height="720" alt="" loading="lazy" class="" data-opimg="4"><img src="img/run/step6.webp" width="1280" height="720" alt="" loading="lazy" class="" data-opimg="5"><img src="img/run/step7.webp" width="1280" height="720" alt="" loading="lazy" class="" data-opimg="6"><img src="img/run/step8.webp" width="1280" height="720" alt="" loading="lazy" class="" data-opimg="7"><span class="op-scan" aria-hidden="true"></span><span class="op-corner" aria-hidden="true">REC ●</span></div>
+          <div class="op-caps" aria-live="polite"><p class="op-cap on" data-opcap="0"><span class="en i">Scan the network and pick a fictional operator’s machine to go after.</span><span class="tr i">Ağı tara ve peşine düşeceğin kurgusal bir operatörün makinesini seç.</span></p><p class="op-cap" data-opcap="1"><span class="en i">Every target opens a branching route. Decide which tools you will chain, and in what order.</span><span class="tr i">Her hedef dallanan bir yol açar. Hangi araçları hangi sırayla zincirleyeceğine sen karar verirsin.</span></p><p class="op-cap" data-opcap="2"><span class="en i">Each tool is a puzzle of its own: crack the checksum in CRYPTLINE, drill under the firewall in TUNNELBORE.</span><span class="tr i">Her araç kendi başına bir bulmaca: CRYPTLINE’da sağlamayı çöz, TUNNELBORE’la güvenlik duvarının altından geç.</span></p><p class="op-cap" data-opcap="3"><span class="en i">KEYTRACE watches what the target types, for as long as the slot stays open.</span><span class="tr i">KEYTRACE, yuva açık kaldığı sürece hedefin ne yazdığını izler.</span></p><p class="op-cap" data-opcap="4"><span class="en i">Take their ZeroBit. The attack history keeps a record of every hit.</span><span class="tr i">ZeroBit’lerini al. Saldırı geçmişi her vuruşun kaydını tutar.</span></p><p class="op-cap" data-opcap="5"><span class="en i">Intrusion detected. Someone is inside your machine now.</span><span class="tr i">İzinsiz giriş tespit edildi. Şimdi biri senin makinende.</span></p><p class="op-cap" data-opcap="6"><span class="en i">Follow the trail back through logs and hops while the evidence is still fresh.</span><span class="tr i">Delil tazeyken kayıtlar ve atlamalar üzerinden izi geriye doğru sür.</span></p><p class="op-cap" data-opcap="7"><span class="en i">Answer with defence puzzles of your own, and make the next attempt cost more.</span><span class="tr i">Kendi savunma bulmacalarınla cevap ver ve bir sonraki denemeyi daha pahalı hâle getir.</span></p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÖZELLİKLER -->
+  <section class="blk">
+    <div class="wrap">
+      <div class="rv">
+        <h2><span class="en i">Inside the Dark Net</span><span class="tr i">Karanlık Ağ'ın içi</span></h2>
+        <p class="sub en">Every tool is a puzzle, and every move has a cost.</p>
+        <p class="sub tr">Her araç bir bulmaca, her hamlenin bir bedeli var.</p>
+      </div>
+      <div class="feat">
+        <div class="fcard rv">
+          <h4 class="en">Attack chains</h4><h4 class="tr">Saldırı zincirleri</h4>
+          <p class="en">Find a target, choose your path and break in tool by tool. Copy what one tool gives you into the next. Give up, run out of time or fail too often and your reputation pays.</p>
+          <p class="tr">Hedefi bul, yolunu seç ve araç araç içeri gir. Bir aracın verdiğini bir sonrakine taşı. Vazgeçersen, süre dolarsa ya da çok hata yaparsan bedelini itibarın öder.</p>
+        </div>
+        <div class="fcard rv">
+          <h4 class="en">Defence apps</h4><h4 class="tr">Savunma uygulamaları</h4>
+          <p class="en">Firewall, SENTINEL SIEM, process guard and honeypot challenges. When an intruder lands, you answer with puzzles of your own.</p>
+          <p class="tr">Güvenlik duvarı, SENTINEL SIEM, süreç koruması ve bal küpü görevleri. İçeri biri girdiğinde sen de kendi bulmacalarınla cevap verirsin.</p>
+        </div>
+        <div class="fcard rv">
+          <h4 class="en">Keyloggers and traces</h4><h4 class="tr">Keylogger ve iz sürme</h4>
+          <p class="en">Plant a keylogger and watch what a target types. Hit back by following the attacker through logs and network hops while the evidence is still fresh.</p>
+          <p class="tr">Keylogger yerleştir, hedefin ne yazdığını izle. Delil tazeyken kayıtlar ve ağ atlamaları üzerinden saldırganın izini sürerek karşılık ver.</p>
+        </div>
+        <div class="fcard rv">
+          <h4 class="en">ZeroBit economy</h4><h4 class="tr">ZeroBit ekonomisi</h4>
+          <p class="en">A contract market, ZeroBank with savings and escrow, a shop and vaults worth draining. Grow your credits and guard your own.</p>
+          <p class="tr">Sözleşme pazarı, birikim ve emanet hesaplarıyla ZeroBank, mağaza ve boşaltmaya değer kasalar. Kredini büyüt, kendi kasanı koru.</p>
+        </div>
+        <div class="fcard rv">
+          <h4 class="en">Clans and forums</h4><h4 class="tr">Klanlar ve forumlar</h4>
+          <p class="en">Create or join a clan, see who is online, talk in the in game forums and climb daily and weekly leaderboards. Invite friends straight from Steam.</p>
+          <p class="tr">Klan kur ya da birine katıl, kimin çevrimiçi olduğunu gör, oyun içi forumlarda konuş, günlük ve haftalık sıralamalarda yüksel. Arkadaşlarını doğrudan Steam'den davet et.</p>
+        </div>
+        <div class="fcard rv">
+          <h4 class="en">Skill tree and ranks</h4><h4 class="tr">Yetenek ağacı ve rütbeler</h4>
+          <p class="en">Earn XP and reputation, unlock ranks, badges, avatars and cosmetics, and shape your operator across a branching skill tree.</p>
+          <p class="tr">XP ve itibar kazan; rütbe, rozet, avatar ve kozmetik aç, operatörünü dallanan bir yetenek ağacında şekillendir.</p>
+        </div>
+        <div class="fcard rv">
+          <h4 class="en">NEONVAULT and ZEROPLAY</h4><h4 class="tr">NEONVAULT ve ZEROPLAY</h4>
+          <p class="en">Blackjack, Texas Hold'em and roulette at shared online tables, plus an arcade of small games. In game currency only: no real money, nothing to buy.</p>
+          <p class="tr">Ortak çevrimiçi masalarda blackjack, Texas Hold'em ve rulet, yanında küçük oyunlarla dolu bir arcade. Yalnız oyun içi para: gerçek para yok, satın alınacak bir şey yok.</p>
+        </div>
+        <div class="fcard rv">
+          <h4 class="en">Built for Steam</h4><h4 class="tr">Steam için yapıldı</h4>
+          <p class="en">Steam Achievements, Steam Cloud saves and Family Sharing. Your Steam language opens the game in that language when it is supported.</p>
+          <p class="tr">Steam Başarımları, Steam Cloud kayıtları ve Aile Paylaşımı. Steam dilin destekleniyorsa oyun o dilde açılır.</p>
+        </div>
+        <div class="fcard rv">
+          <h4 class="en">Safe by design</h4><h4 class="tr">Tasarımdan güvenli</h4>
+          <p class="en">Nothing here points at the real world. Targets, IPs and operators are fictional, and the skills are taught for defence and understanding.</p>
+          <p class="tr">Buradaki hiçbir şey gerçek dünyayı hedef almaz. Hedefler, IP'ler ve operatörler kurgudur; beceriler savunma ve anlamak için öğretilir.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ERKEN ERİŞİM -->
+  <section class="blk" id="early-access">
+    <div class="wrap">
+      <div class="rv">
+        <h2><span class="en i">Early Access</span><span class="tr i">Erken Erişim</span></h2>
       </div>
       <div class="ea rv">
         <div class="ea-col">
@@ -746,20 +387,21 @@ html[data-theme="light"] .term{background:rgba(9,16,20,.88)}
     </div>
   </section>
 
-  <!-- CTA -->
+  <!-- PLATFORM VE DİL -->
   <section class="blk">
     <div class="wrap">
-      <div class="cta-big rv">
-        <div class="cta-txt">
-          <span class="eyebrow" style="color:var(--brand-2)"><span class="en i">Out now</span><span class="tr i">Çıktı</span></span>
-          <h2 class="en">Enter the academy today.</h2>
-          <h2 class="tr">Akademiye bugün gir.</h2>
-          <p class="en">Cyber Academy is playable now in Steam Early Access. Your feedback in the Steam discussions shapes what comes next.</p>
-          <p class="tr">Cyber Academy şu anda Steam Erken Erişimde oynanabiliyor. Steam tartışmalarına yazdıkların, sırada ne geleceğini belirliyor.</p>
-          <a class="btn p" href="https://store.steampowered.com/app/5067820/Cyber_Academy/" target="_blank" rel="noopener"><span class="en i">Get it on Steam</span><span class="tr i">Steam'de al</span> <span class="arw">&rarr;</span></a>
-        </div>
-        <img class="capsule-art" src="../newss_And_trailer/vertical_capsule_748x896_v1.png" alt="Cyber Academy" loading="lazy">
+      <h2><span class="en i">Platforms and languages</span><span class="tr i">Platformlar ve diller</span></h2>
+      <div class="support-cards">
+      <div class="support-card rv">
+        <h3><span class="en i">Three platforms</span><span class="tr i">Üç platform</span></h3>
+        <div class="platform-list"><span>Windows</span><span>macOS</span><span>SteamOS + Linux</span></div>
+        <p class="platform-note"><span class="en i">An internet connection is required on every platform: the Dark Net is server side. On Linux, in game lesson videos are replaced with still artwork.</span><span class="tr i">Her platformda internet bağlantısı gerekir: Karanlık Ağ sunucu tarafında çalışır. Linux'ta oyun içi ders videolarının yerini sabit görseller alır.</span></p>
       </div>
+      <div class="support-card rv">
+        <h3><span class="en i">25 languages</span><span class="tr i">25 dil</span></h3>
+        <div class="language-list"><span>English</span><span>Türkçe</span><span>简体中文</span><span>繁體中文</span><span>Русский</span><span>Deutsch</span><span>Español</span><span>日本語</span><span>한국어</span><span>Italiano</span><span>Português</span><span>Français</span><span>Polski</span><span>Eesti</span><span>Magyar</span><span>Ελληνικά</span><span>Azərbaycan dili</span><span>Қазақша</span><span>Filipino</span><span>Română</span><span>Svenska</span><span>Български</span><span>Українська</span><span>Čeština</span><span>Tiếng Việt</span></div>
+      </div>
+    </div>
     </div>
   </section>
 </main>
@@ -767,7 +409,7 @@ html[data-theme="light"] .term{background:rgba(9,16,20,.88)}
 <footer>
   <div class="foot2">
     <div>&copy; <span id="yr"></span> JinjaGames, Ankara, Türkiye</div>
-    <div><a href="../games/">&larr; <span class="en i">All games</span><span class="tr i">Tüm oyunlar</span></a> · <a href="../">JinjaGames</a> · <a href="../privacy/"><span class="en i">Privacy</span><span class="tr i">Gizlilik</span></a></div>
+    <div><a href="../games/"><span class="en i">All games</span><span class="tr i">Tüm oyunlar</span></a> · <a href="../">JinjaGames</a> · <a href="../privacy/"><span class="en i">Privacy</span><span class="tr i">Gizlilik</span></a></div>
   </div>
 </footer>
 
@@ -782,7 +424,7 @@ html[data-theme="light"] .term{background:rgba(9,16,20,.88)}
   function store(k,v){try{localStorage.setItem(k,v);}catch(e){}}
 
   /* dil */
-  function closeLangMenus(){ $$('.lang-menu.open').forEach(function(menu){ menu.classList.remove('open'); var trigger=$('[data-lang-toggle]',menu); if(trigger) trigger.setAttribute('aria-expanded','false'); }); }
+  function closeLangMenus(){ $$('.lang-menu.open').forEach(function(menu){ menu.classList.remove('open'); var trigger=menu.querySelector('[data-lang-toggle]'); if(trigger) trigger.setAttribute('aria-expanded','false'); }); }
   function paintLang(l){ $$('[data-lang-set]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-lang-set')===l); }); $$('[data-current-lang]').forEach(function(el){ el.textContent=l.toUpperCase(); }); }
   $$('[data-lang-set]').forEach(function(b){
     b.addEventListener('click',function(){
@@ -800,7 +442,7 @@ html[data-theme="light"] .term{background:rgba(9,16,20,.88)}
       var t=root.getAttribute('data-theme')==='dark'?'light':'dark';
       root.setAttribute('data-theme',t); store('jg_theme',t);
       var m=d.querySelector('meta[name="theme-color"]');
-      if(m) m.setAttribute('content', t==='dark' ? '#0F0C0D' : '#FFFCFB');
+      if(m) m.setAttribute('content', t==='dark' ? '#000000' : '#FFFFFF');
     });
   });
 
@@ -810,19 +452,11 @@ html[data-theme="light"] .term{background:rgba(9,16,20,.88)}
     nav.classList.toggle('stuck',(window.scrollY||window.pageYOffset)>10);
   },{passive:true});
 
-  /* belirme */
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){
-      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-    },{threshold:.1, rootMargin:'0px 0px -40px 0px'});
-    $$('.rv').forEach(function(el,i){ el.style.transitionDelay=(i%3)*80+'ms'; io.observe(el); });
-  } else { $$('.rv').forEach(function(el){ el.classList.add('in'); }); }
-
   /* ışık kutusu */
   var lb=$('#lb'), lbimg=$('#lbimg'), shots=$$('[data-shot]'), activeShot=0, lbcount=$('#lbcount');
   function renderShot(index){
     activeShot=(index+shots.length)%shots.length;
-    var shot=shots[activeShot], image=$('img',shot);
+    var shot=shots[activeShot], image=shot.querySelector('img');
     lbimg.classList.add('changing'); lbimg.src=shot.getAttribute('data-shot'); lbimg.alt=image?image.alt:'';
     if(lbcount) lbcount.textContent=(activeShot+1)+' / '+shots.length;
     setTimeout(function(){ lbimg.classList.remove('changing'); },130);
@@ -853,63 +487,6 @@ html[data-theme="light"] .term{background:rgba(9,16,20,.88)}
   var yr=$('#yr'); if(yr) yr.textContent=new Date().getFullYear();
 
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var fine=window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches;
-
-  /* ---------- hero: canlı ağ ---------- */
-  (function(){
-    var c=$('#net'); if(!c||reduce) return;
-    var x=c.getContext('2d'), W, H, dpr=Math.min(window.devicePixelRatio||1,2), nodes=[], packets=[], mouse={x:-999,y:-999};
-    function size(){ W=c.offsetWidth; H=c.offsetHeight; c.width=W*dpr; c.height=H*dpr; x.setTransform(dpr,0,0,dpr,0,0);
-      var n=Math.round(Math.min(70,W*H/18000)); nodes=[];
-      for(var i=0;i<n;i++) nodes.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,r:Math.random()<.12?2.6:1.4,red:Math.random()<.14}); }
-    size(); window.addEventListener('resize',size);
-    c.parentNode.addEventListener('pointermove',function(e){ var r=c.getBoundingClientRect(); mouse.x=e.clientX-r.left; mouse.y=e.clientY-r.top; });
-    c.parentNode.addEventListener('pointerleave',function(){ mouse.x=mouse.y=-999; });
-    var vis=true; if('IntersectionObserver' in window) new IntersectionObserver(function(es){ vis=es[0].isIntersecting; if(vis) requestAnimationFrame(tick); }).observe(c);
-    var LINK=150;
-    function tick(){
-      if(!vis||document.hidden) return;
-      x.clearRect(0,0,W,H);
-      for(var i=0;i<nodes.length;i++){ var a=nodes[i]; a.x+=a.vx; a.y+=a.vy; if(a.x<0||a.x>W) a.vx*=-1; if(a.y<0||a.y>H) a.vy*=-1;
-        var dxm=a.x-mouse.x, dym=a.y-mouse.y, dm=Math.sqrt(dxm*dxm+dym*dym); if(dm<120){ a.x+=dxm/dm*.8; a.y+=dym/dm*.8; } }
-      for(i=0;i<nodes.length;i++){ for(var j=i+1;j<nodes.length;j++){ var p=nodes[i], q=nodes[j], dx=p.x-q.x, dy=p.y-q.y, dd=Math.sqrt(dx*dx+dy*dy);
-        if(dd<LINK){ var near=Math.min(1,Math.max(0,1-Math.hypot((p.x+q.x)/2-mouse.x,(p.y+q.y)/2-mouse.y)/220));
-          x.strokeStyle='rgba(56,199,180,'+((1-dd/LINK)*.22+near*.35)+')'; x.lineWidth=1; x.beginPath(); x.moveTo(p.x,p.y); x.lineTo(q.x,q.y); x.stroke();
-          if(packets.length<26&&Math.random()<.0009) packets.push({a:p,b:q,t:0,red:Math.random()<.3}); } } }
-      for(i=packets.length-1;i>=0;i--){ var k=packets[i]; k.t+=.012; if(k.t>=1){ packets.splice(i,1); continue; }
-        var px=k.a.x+(k.b.x-k.a.x)*k.t, py=k.a.y+(k.b.y-k.a.y)*k.t; x.fillStyle=k.red?'#ff6b5e':'#9ff0e4'; x.shadowColor=x.fillStyle; x.shadowBlur=10; x.fillRect(px-1.5,py-1.5,3,3); x.shadowBlur=0; }
-      for(i=0;i<nodes.length;i++){ var n=nodes[i]; x.fillStyle=n.red?'rgba(255,107,94,.9)':'rgba(159,240,228,.75)'; x.beginPath(); x.arc(n.x,n.y,n.r,0,6.283); x.fill(); }
-      requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
-  })();
-
-  /* ---------- hero: terminal ---------- */
-  (function(){
-    var body=$('#termbody'); if(!body) return;
-    var L=[
-      ['> route --hops 7 --mask',''],['  handshake ........ ','OK','ok'],['  connecting to the dark net',''],['  tunnel up · 203.0.113.7','', 'dim'],
-      ['> scan --target 198.51.100.24',''],['  firewall ........ ','ACTIVE','warn'],['> chain spectr2 > cryptline > tunnelbore',''],
-      ['  checksum cracked · ','OK','ok'],['  breach ........... ','DONE','ok'],['> keytrace --watch 3',''],['  !! intrusion detected: someone is inside your machine','', 'warn'],
-      ['> trace --from last','']
-    ];
-    var out='', li=0, ci=0;
-    function render(cur){ body.innerHTML=out+(cur||'')+'<span class="cur"></span>'; }
-    function line(){
-      if(li>=L.length){ setTimeout(function(){ out=''; li=0; ci=0; line(); },2600); return; }
-      var l=L[li], txt=l[0];
-      (function type(){
-        if(ci<=txt.length){ render(esc(txt.slice(0,ci))); ci++; setTimeout(type, txt.charAt(0)==='>'?34:12); return; }
-        var tail=l[1]?'<span class="'+(l[2]||'')+'">'+esc(l[1])+'</span>':'';
-        var cls=!l[1]&&l[2]?l[2]:'';
-        out+=(cls?'<span class="'+cls+'">'+esc(txt)+'</span>':esc(txt))+tail+'\n';
-        var lines=out.split('\n'); if(lines.length>13){ out=lines.slice(lines.length-13).join('\n'); }
-        li++; ci=0; render(''); setTimeout(line, txt.charAt(0)==='>'?420:220);
-      })();
-    }
-    function esc(s){ return s.replace(/[&<>]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]; }); }
-    if(reduce){ out=L.map(function(l){ return l[0]+(l[1]||''); }).join('\n')+'\n'; render(''); } else line();
-  })();
 
   /* ---------- operasyon adımları ---------- */
   (function(){
@@ -919,7 +496,7 @@ html[data-theme="light"] .term{background:rgba(9,16,20,.88)}
     function show(i,user){
       cur=(i+tabs.length)%tabs.length;
       tabs.forEach(function(t,k){ t.setAttribute('aria-selected',k===cur?'true':'false'); var b=t.querySelector('.op-bar'); if(b&&k===cur){ b.style.animation='none'; void b.offsetWidth; b.style.animation=''; } });
-      imgs.forEach(function(m,k){ m.classList.toggle('on',k===cur); if(k===cur&&!reduce){ m.classList.remove('glitch'); void m.offsetWidth; m.classList.add('glitch'); } });
+      imgs.forEach(function(m,k){ m.classList.toggle('on',k===cur);  });
       caps.forEach(function(c,k){ c.classList.toggle('on',k===cur); });
       if(user){ op.classList.add('paused'); clearTimeout(timer); timer=setTimeout(function(){ op.classList.remove('paused'); schedule(); },9000); }
     }
@@ -929,41 +506,6 @@ html[data-theme="light"] .term{background:rgba(9,16,20,.88)}
     else { inView=true; schedule(); }
   })();
 
-  /* ---------- başlıklar: şifre çözülür gibi ---------- */
-  (function(){
-    if(reduce) return;
-    var CH='!<>-_\\/[]{}=+*^?#01';
-    function decode(el){
-      if(el.dataset.done) return; el.dataset.done='1';
-      var final=el.textContent, n=0, len=final.length;
-      (function step(){
-        var s=''; for(var i=0;i<len;i++){ s+= (i<n||final[i]===' ')?final[i]:CH[Math.floor(Math.random()*CH.length)]; }
-        el.textContent=s; n+=.6; if(n<=len) requestAnimationFrame(step); else el.textContent=final;
-      })();
-    }
-    var els=$$('[data-decode]');
-    if('IntersectionObserver' in window){ var o=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting&&e.target.offsetParent!==null){ decode(e.target); o.unobserve(e.target); } }); },{threshold:.6}); els.forEach(function(e){ o.observe(e); }); }
-  })();
-
-  /* ---------- kartlar: ışık ve eğim ---------- */
-  if(fine&&!reduce){
-    $$('.story,.fcard,.support-card,.ea-col,.shot').forEach(function(c){
-      c.addEventListener('mousemove',function(e){ var r=c.getBoundingClientRect(), px=(e.clientX-r.left)/r.width, py=(e.clientY-r.top)/r.height;
-        c.style.setProperty('--mx',(px*100)+'%'); c.style.setProperty('--my',(py*100)+'%');
-        c.style.transform='perspective(900px) rotateY('+((px-.5)*6)+'deg) rotateX('+((.5-py)*5)+'deg) translateY(-4px)'; });
-      c.addEventListener('mouseleave',function(){ c.style.transform=''; });
-    });
-  }
-
-  /* ---------- rakamlar: sayarak gelsin ---------- */
-  (function(){
-    var bs=$$('.castats b'); if(!bs.length||reduce||!('IntersectionObserver' in window)) return;
-    var o=new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting) return; o.unobserve(e.target);
-      var b=e.target, end=parseInt(b.textContent,10); if(isNaN(end)) return; var t0=performance.now();
-      (function f(now){ var k=Math.min(1,(now-t0)/1100); b.textContent=Math.round(end*(1-Math.pow(1-k,3))); if(k<1) requestAnimationFrame(f); })(t0);
-    }); },{threshold:.6});
-    bs.forEach(function(b){ o.observe(b); });
-  })();
 })();
 </script>
 </body>

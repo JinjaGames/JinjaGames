@@ -13,7 +13,7 @@ if ((location.protocol === 'https:' || location.protocol === 'http:') && locatio
 <meta name="description" content="Locard is a first person detective game by JinjaGames. Work a branching murder case in the city of Meridian on foot and by car, alone or with up to three friends. Coming to Steam Early Access." />
 <meta name="robots" content="index,follow" />
 <link rel="canonical" href="https://jinjagames.com/locard/" />
-<meta name="theme-color" content="#EDE7DA" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#F6F3EC" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#0C0D10" media="(prefers-color-scheme: dark)" />
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-j-shuriken-32.png?v=2" />
 <link rel="apple-touch-icon" href="../favicon-j-shuriken-180.png?v=2" />
@@ -537,6 +537,80 @@ html,body{overflow-x:hidden;overflow-x:clip}
 .gal-thumbs{flex-wrap:wrap;justify-content:flex-end;max-width:560px}
 .gal-thumbs .thumb{width:96px}
 @media(max-width:680px){.reel-play{padding:10px 16px 10px 10px;font-size:13px}.reel-play i{width:38px;height:38px}.reel-play em{display:none}.gal-thumbs{flex-wrap:nowrap;max-width:none}.reel-tag{font-size:12px}}
+/* ---------------- SADELEŞTİRME ----------------
+   Sahne görüntüsü ve Playfair başlıklar Locard'ın kendi sesi, onlar kalıyor.
+   Etiketler normal yazı, düğmeler sitenin düğmesi, açılış animasyonu yok. */
+:root{--navh:60px;--f-type:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;--f-body:var(--f-type);
+  --bg:#F6F3EC;--bg-soft:#EEE9DE;--surface:#FFFFFF;--surface-2:#FAF8F3;--paper:#FFFFFF;--line:#E2DBCD;--line-2:#D3CAB8}
+body::before{display:none}
+.brand{letter-spacing:0;font-size:16px;font-weight:600;color:var(--ink)}
+.back{font-size:15px}
+.nav-wl,.btn,.demobtn{letter-spacing:0;text-transform:none;border-radius:999px;font-weight:600;font-size:16px}
+.nav-wl{font-size:15px}
+.btn,.btn.big{padding:13px 22px;font-size:16px}
+.btn:hover,.btn.p:hover,.btn.g:hover,.nav-wl:hover{transform:none}
+.btn:active,.demobtn:active{transform:scale(.97)}
+.lang-trigger,.iconbtn{border-color:transparent;min-height:44px;letter-spacing:0;font-size:14px}
+.iconbtn{width:44px;height:44px}
+.lang-popover{border-radius:14px}.lang-menu-title{letter-spacing:0;text-transform:none;font-size:13px}
+.lang-option{border-radius:8px}
+.tag,.pin .tag,.board-top .tag,.roomcode .tag,.ledger b,.kv b,.msg b,.end-hint,.note-small{font-size:14px;letter-spacing:0;text-transform:none}
+.msg b{font-size:15px}
+.hero{--hh:min(760px,92svh)}
+/* eksi z-index ve will-change bazı tarayıcılarda sahneyi hiç çizdirmiyordu */
+.stage{z-index:0;will-change:auto}
+.shade{z-index:1;background:linear-gradient(90deg,rgba(8,7,6,.9),rgba(8,7,6,.72) 34%,rgba(8,7,6,0) 66%)}.hero-in,.ledger{position:relative;z-index:2}
+.stage-in,.wordmark span,.fx{animation:none}
+.stage img{animation:none;opacity:1}
+.wordmark span,.fx{opacity:1;transform:none;filter:none}
+.wordmark{font-size:clamp(46px,8vw,104px)}
+.slogan{height:auto;letter-spacing:0;text-transform:none;font-family:var(--f-display);font-style:italic;font-size:clamp(20px,2.4vw,28px);margin-top:12px}
+.hero .lead{margin-top:14px}.hero .cta{margin-top:24px}
+.ledger{backdrop-filter:none;-webkit-backdrop-filter:none}
+.rv,.rv.clip,.rv.from-l{opacity:1;transform:none;clip-path:none;transition:none}
+section.blk{padding:72px 0!important}
+.head{margin-bottom:28px}
+.head h2,.endcta h2{font-size:clamp(28px,3.6vw,42px);margin-bottom:10px}
+.case,.kit,.table,.endcta,.branch,.board,.plain-cols,.gal-main,.reel{box-shadow:none;border-radius:18px;overflow:hidden}
+.polaroid{transform:none;box-shadow:none;border:0;padding:0;background:none}
+.polaroid:hover{transform:none}.polaroid::before{display:none}
+.polaroid img{border-radius:12px;filter:none}
+.polaroid figcaption b{color:var(--ink-3);font-weight:400}
+.night b{color:var(--ink)}
+.case-main .deck{color:var(--ink);font-size:17px}
+.gal-nav button,.thumb{border-radius:10px}
+.thumb:hover{transform:none}.thumb::after{display:none}
+.gal-count{letter-spacing:0;font-size:14px}
+.plain li{grid-template-columns:14px minmax(0,1fr)}
+.endcta{padding:52px 32px}.endcta::before{display:none}
+.reel::before{display:none}
+.reel-play{letter-spacing:0;text-transform:none;border-radius:999px}
+.reel-play i{box-shadow:none}
+footer{font-size:14px}
+nav#nav{background:var(--nav-bg-solid);backdrop-filter:none;-webkit-backdrop-filter:none}
+:root{--nav-bg-solid:rgba(246,243,236,.98)}html[data-theme="dark"]{--nav-bg-solid:rgba(12,13,16,.98)}
+html[data-theme="dark"]{--bg:#0C0D10;--bg-soft:#121419;--surface:#17191F;--surface-2:#1C1F26;--paper:#17191F;--line:#282B33;--line-2:#363A44}
+@media(max-width:680px){
+  .nav-wl{display:none}
+  .hero{--hh:auto;--sh:400px}
+  .hero-in{padding-top:calc(var(--navh) + 176px)}
+  .hero-copy{padding-bottom:24px}
+  .shade{background:linear-gradient(180deg,rgba(8,7,6,.45) 0,rgba(8,7,6,0) 90px,rgba(8,7,6,.1) 200px,rgba(8,7,6,.86) 330px,#0A0807 400px)}
+  .hero .cta{gap:8px}.ledger-in>div{padding:10px 14px}.ledger span{font-size:15px}
+  section.blk{padding:46px 0!important}
+  .head{margin-bottom:20px}
+  .case-main{padding:22px 20px}.polaroid{margin:20px 20px 4px}.kvs{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;padding:8px 20px 14px}
+  .kv,.kv:last-child{border:0;padding:8px 0}
+  .branch{margin-top:28px;padding:22px 16px}.end-read{min-height:0;margin-top:16px}
+  .board{padding:46px 12px 18px;gap:18px 12px}
+  .msg{min-height:0;flex-basis:100%}.board-foot{margin-top:18px}
+  .kpanel{padding:16px 18px 20px}.kpanel.on{gap:14px}
+  .ktab{padding:14px 16px;font-size:16px}
+  .coop{gap:22px}.table{padding:18px}.table svg{max-width:240px;margin:0 auto}
+  .coop-list li{padding:13px 0}
+  .plain-col{padding:20px}.plain li{padding:11px 0}
+  .endcta{padding:32px 20px}
+}
 </style>
 <script src="../assets/clean-scroll.js?v=20261012d" defer></script>
 <script src="../assets/local-links.js?v=20261012d"></script><script src="../assets/to-top.js?v=2" defer></script>
@@ -552,7 +626,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
     </a>
     <div class="nav-end">
       <a class="nav-wl sx-live" data-steam-link href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/><path d="M12 7.5v5M9.5 10h5"/></svg><span class="en i">Wishlist</span><span class="tr i">İstek listesi</span></a>
-      <a class="back" href="../games/">&larr; <span class="en i">All games</span><span class="tr i">Tüm oyunlar</span></a>
+      <a class="back" href="../games/"><span class="en i">All games</span><span class="tr i">Tüm oyunlar</span></a>
       <div class="lang-menu">
         <button class="lang-trigger" type="button" data-lang-toggle aria-expanded="false" aria-controls="language-menu"><svg class="lang-globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.6 2.5 3.9 5.5 3.9 9S14.6 18.5 12 21M12 3C9.4 5.5 8.1 8.5 8.1 12s1.3 6.5 3.9 9"></path></svg><span data-current-lang>EN</span><svg class="lang-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg></button>
         <div class="lang-popover" id="language-menu" role="menu">
@@ -572,28 +646,21 @@ html,body{overflow-x:hidden;overflow-x:clip}
 <header class="hero" id="top">
   <div class="stage" id="stage">
     <div class="stage-in">
-      <img src="img/hero.webp" srcset="img/hero-sm.webp 960w, img/hero.webp 1657w" sizes="100vw" width="1657" height="949" alt="" fetchpriority="high" decoding="async" />
-      <div class="glow" aria-hidden="true"></div>
+      <img src="img/hero.webp" srcset="img/hero-sm.webp 960w, img/hero.webp 1657w" sizes="100vw" width="1657" height="949" alt="" fetchpriority="high" />
     </div>
   </div>
   <div class="shade" aria-hidden="true"></div>
-  <div class="grain" aria-hidden="true"></div>
 
   <div class="wrap hero-in">
     <div class="hero-copy">
       <nav class="crumb fx" style="--d:50" aria-label="Breadcrumb"><a href="../"><span class="en i">Home</span><span class="tr i">Ana Sayfa</span></a><span aria-hidden="true">/</span><a href="../games/"><span class="en i">Games</span><span class="tr i">Oyunlar</span></a><span aria-hidden="true">/</span><span>Locard</span></nav>
-      <div class="fileline fx" style="--d:120">
-        <span class="tag"><span class="en i">Regional Investigation Bureau · File 01</span><span class="tr i">Bölgesel Soruşturma Bürosu · Dosya 01</span></span>
-        <span class="stamp"><span class="en i">Open investigation</span><span class="tr i">Açık soruşturma</span></span>
-      </div>
       <h1 class="wordmark" aria-label="Locard"><span style="--i:0" aria-hidden="true">L</span><span style="--i:1" aria-hidden="true">O</span><span style="--i:2" aria-hidden="true">C</span><span style="--i:3" aria-hidden="true">A</span><span style="--i:4" aria-hidden="true">R</span><span style="--i:5" aria-hidden="true">D</span></h1>
-      <i class="wm-bar" aria-hidden="true"></i>
-      <p class="slogan" aria-label="Every contact leaves a trace."><span aria-hidden="true">Every contact leaves a trace.</span></p>
+      <p class="slogan">Every contact leaves a trace.</p>
       <p class="lead en fx" style="--d:450">A first person detective game set in the city of Meridian. Work a branching murder case on foot and by car, alone or with up to three friends. Everybody is hiding something, but not every secret is a murder.</p>
       <p class="lead tr fx" style="--d:450">Meridian kentinde geçen birinci şahıs bir dedektif oyunu. Dallanan bir cinayet dosyasını yürüyerek ve araçla, tek başına ya da üç arkadaşınla birlikte çöz. Herkesin sakladığı bir şey vardır; fakat her sır cinayet değildir.</p>
       <div class="cta fx" style="--d:600">
         <span class="sx-live" style="display:contents"><a class="btn p big" data-steam-link href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/><path d="M12 7.5v5M9.5 10h5"/></svg><span class="en i">Wishlist on Steam</span><span class="tr i">Steam'de istek listesine ekle</span></a></span>
-        <span class="sx-soon" style="display:contents"><a class="btn soon big" href="#wishlist"><i class="pulse" aria-hidden="true"></i><span class="en i">Steam page opens soon</span><span class="tr i">Steam sayfası yakında</span></a></span>
+        <span class="sx-soon" style="display:contents"><a class="btn soon big" href="#wishlist"><span class="en i">Steam page opens soon</span><span class="tr i">Steam sayfası yakında</span></a></span>
         <a class="btn g big" href="#trailer"><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><span class="en i">Watch the trailer</span><span class="tr i">Fragmanı izle</span></a>
       </div>
     </div>
@@ -614,8 +681,8 @@ html,body{overflow-x:hidden;overflow-x:clip}
   <section id="case" class="blk">
     <div class="wrap">
       <div class="head rv">
-        <h2 class="en">The first file on <span class="hl">your desk.</span></h2>
-        <h2 class="tr">Masandaki <span class="hl">ilk dosya.</span></h2>
+        <h2 class="en">The first file on your desk.</h2>
+        <h2 class="tr">Masandaki ilk dosya.</h2>
         <p class="en">Locard is built as a series. Each entry is one complete case; the name never changes and the series grows underneath it.</p>
         <p class="tr">Locard bir seri olarak kurgulanıyor. Her bölüm eksiksiz bir vaka; ad hiç değişmiyor, seri onun altında büyüyor.</p>
       </div>
@@ -655,15 +722,14 @@ html,body{overflow-x:hidden;overflow-x:clip}
   <section id="trailer" class="blk">
     <div class="wrap">
       <div class="head rv">
-        <h2 class="en">The city, <span class="hl">in motion.</span></h2>
-        <h2 class="tr">Şehir, <span class="hl">hareket hâlinde.</span></h2>
+        <h2 class="en">The city, in motion.</h2>
+        <h2 class="tr">Şehir, hareket hâlinde.</h2>
         <p class="en">The gameplay trailer, cut from the current build. No spoilers: nothing in it gives the case away.</p>
         <p class="tr">Mevcut sürümden kesilmiş oynanış fragmanı. Spoiler yok: içindeki hiçbir şey vakayı ele vermiyor.</p>
       </div>
       <div class="reel rv" id="reel">
         <video id="reelvid" src="media/locard-trailer.mp4" poster="img/keyart.webp" preload="none" playsinline controls></video>
         <button class="reel-play" type="button" id="reelplay"><i aria-hidden="true"></i><span class="en i">Play the trailer</span><span class="tr i">Fragmanı oynat</span><em>0:33</em></button>
-        <span class="reel-tag" aria-hidden="true">EXHIBIT · TRAILER</span>
       </div>
     </div>
   </section>
@@ -672,8 +738,8 @@ html,body{overflow-x:hidden;overflow-x:clip}
   <section id="gallery" class="blk">
     <div class="wrap">
       <div class="head rv">
-        <h2 class="en">Seen from <span class="hl">the inside.</span></h2>
-        <h2 class="tr">İçeriden <span class="hl">görünüş.</span></h2>
+        <h2 class="en">Seen from the inside.</h2>
+        <h2 class="tr">İçeriden görünüş.</h2>
         <p class="en">Frames from the current build, taken in the game itself.</p>
         <p class="tr">Mevcut sürümden, oyunun kendisinde alınmış kareler.</p>
       </div>
@@ -721,8 +787,8 @@ html,body{overflow-x:hidden;overflow-x:clip}
   <section id="method" class="blk">
     <div class="wrap">
       <div class="head rv">
-        <h2 class="en">A statement is not <span class="hl">a fact.</span></h2>
-        <h2 class="tr">İfade, <span class="hl">gerçek değildir.</span></h2>
+        <h2 class="en">A statement is not a fact.</h2>
+        <h2 class="tr">İfade, gerçek değildir.</h2>
         <p class="en">Locard gives you findings. The reasoning stays yours. There is no golden trail to the objective, no evidence glowing across the room, and no colour code that quietly names the killer.</p>
         <p class="tr">Locard sana bulguyu verir; çıkarım sende kalır. Hedefe giden altın çizgi yok, odanın öbür ucunda parlayan delil yok, katili sessizce ele veren renk kodu yok.</p>
       </div>
@@ -803,8 +869,8 @@ html,body{overflow-x:hidden;overflow-x:clip}
   <section id="kit" class="blk" style="padding-top:104px">
     <div class="wrap">
       <div class="head rv">
-        <h2 class="en">What is in <span class="hl">the kit.</span></h2>
-        <h2 class="tr">Çantanda <span class="hl">ne var.</span></h2>
+        <h2 class="en">What is in the kit.</h2>
+        <h2 class="tr">Çantanda ne var.</h2>
       </div>
       <div class="kit rv" id="kit">
         <div class="kit-tabs" role="tablist" aria-orientation="vertical" aria-label="Systems">
@@ -914,8 +980,8 @@ html,body{overflow-x:hidden;overflow-x:clip}
   <section id="coop" class="blk">
     <div class="wrap">
       <div class="head rv">
-        <h2 class="en">Bring someone <span class="hl">to the table.</span></h2>
-        <h2 class="tr">Masaya birini <span class="hl">davet et.</span></h2>
+        <h2 class="en">Bring someone to the table.</h2>
+        <h2 class="tr">Masaya birini davet et.</h2>
         <p class="en">The case is the same whether you walk in alone or with three friends. What changes is who is arguing with you.</p>
         <p class="tr">Vaka, yalnız girsen de üç arkadaşınla girsen de aynı. Değişen, seninle kimin tartıştığı.</p>
       </div>
@@ -952,8 +1018,8 @@ html,body{overflow-x:hidden;overflow-x:clip}
   <section id="straight" class="blk">
     <div class="wrap">
       <div class="head rv">
-        <h2 class="en">What you are <span class="hl">actually buying.</span></h2>
-        <h2 class="tr">Eline <span class="hl">tam olarak ne geçiyor.</span></h2>
+        <h2 class="en">What you are actually buying.</h2>
+        <h2 class="tr">Eline tam olarak ne geçiyor.</h2>
         <p class="en">We would rather tell you this now than let you find it out afterwards.</p>
         <p class="tr">Bunu sonradan öğrenmen yerine şimdi söylemeyi tercih ediyoruz.</p>
       </div>
@@ -986,9 +1052,6 @@ html,body{overflow-x:hidden;overflow-x:clip}
   <section id="wishlist" class="blk" style="padding-top:20px">
     <div class="wrap">
       <div class="endcta rv">
-        <i class="lampbg" aria-hidden="true"></i>
-        <span class="stamp sx-soon"><span class="en i">Pending</span><span class="tr i">Beklemede</span></span>
-        <span class="stamp sx-live"><span class="en i">Open on Steam</span><span class="tr i">Steam'de açık</span></span>
 
         <div class="sx-soon">
           <h2 class="en">The Steam page opens in a few days.</h2>
@@ -996,7 +1059,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
           <p class="en">Locard is registered on Steam and the store page is going live shortly. Until then, the fastest way to hear about it is us.</p>
           <p class="tr">Locard Steam'de kayıtlı ve mağaza sayfası çok yakında yayına giriyor. O âna kadar duyuruyu en hızlı bizden alırsın.</p>
           <div class="cta">
-            <a class="btn p big" href="mailto:jinjagamesofficial@gmail.com?subject=Locard"><span class="en i">Write to us</span><span class="tr i">Bize yaz</span> <span class="arw">&rarr;</span></a>
+            <a class="btn p big" href="mailto:jinjagamesofficial@gmail.com?subject=Locard"><span class="en i">Write to us</span><span class="tr i">Bize yaz</span></a>
             <a class="btn g big" href="https://www.instagram.com/jinja.games/" target="_blank" rel="noopener">Instagram</a>
           </div>
         </div>
@@ -1022,7 +1085,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
 <footer>
   <div class="wrap">
     <div>&copy; <span id="yr"></span> JINJAGAMES · ANKARA</div>
-    <div><a href="../">&larr; <span class="en i">Back to JinjaGames</span><span class="tr i">JinjaGames'e dön</span></a> · <a href="../privacy/"><span class="en i">Privacy</span><span class="tr i">Gizlilik</span></a></div>
+    <div><a href="../"><span class="en i">Back to JinjaGames</span><span class="tr i">JinjaGames'e dön</span></a> · <a href="../privacy/"><span class="en i">Privacy</span><span class="tr i">Gizlilik</span></a></div>
   </div>
 </footer>
 
@@ -1064,7 +1127,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
     b.addEventListener('click',function(){
       var t=root.getAttribute('data-theme')==='dark'?'light':'dark';
       root.setAttribute('data-theme',t); store('jg_theme',t);
-      var m=d.querySelector('meta[name="theme-color"]'); if(m) m.setAttribute('content', t==='dark'?'#0C0D10':'#EDE7DA');
+      var m=d.querySelector('meta[name="theme-color"]'); if(m) m.setAttribute('content', t==='dark'?'#0C0D10':'#F6F3EC');
     });
   });
 

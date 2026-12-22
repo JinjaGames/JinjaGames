@@ -24,8 +24,6 @@ if ((location.protocol === 'https:' || location.protocol === 'http:') && locatio
 <meta property="og:url" content="https://jinjagames.com/games/" />
 <meta property="og:image" content="https://jinjagames.com/JinjaGamesBanner.png" />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="preload" as="font" type="font/woff2" href="../assets/fonts/space-grotesk-latin-700.woff2" crossorigin />
-<link rel="preload" as="font" type="font/woff2" href="../assets/fonts/inter-latin-400.woff2" crossorigin />
 <link rel="stylesheet" href="../assets/fonts.css?v=20261012d" />
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"Games by JinjaGames","url":"https://jinjagames.com/games/","isPartOf":{"@type":"WebSite","name":"JinjaGames","url":"https://jinjagames.com/"},"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"url":"https://jinjagames.com/cyberacademy/","name":"Cyber Academy"},{"@type":"ListItem","position":2,"url":"https://jinjagames.com/locard/","name":"Locard"},{"@type":"ListItem","position":3,"url":"https://jinjagames.com/daypot/","name":"DayPot"},{"@type":"ListItem","position":4,"url":"https://jinjagames.com/jellytrails/","name":"Jelly Trails"},{"@type":"ListItem","position":5,"url":"https://jinjagames.com/jellypipes/","name":"Jelly Pipes"},{"@type":"ListItem","position":6,"url":"https://jinjagames.com/jellyjars/","name":"Jelly Jars"},{"@type":"ListItem","position":7,"url":"https://jinjagames.com/jellylogic/","name":"Jelly Logic"},{"@type":"ListItem","position":8,"url":"https://jinjagames.com/jellyloops/","name":"Jelly Loops"},{"@type":"ListItem","position":9,"url":"https://jinjagames.com/jellypark/","name":"Jelly Park"},{"@type":"ListItem","position":10,"url":"https://jinjagames.com/jellyseek/","name":"Jelly Seek"},{"@type":"ListItem","position":11,"url":"https://jinjagames.com/jellyslide/","name":"Jelly Slide"}]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"JinjaGames","item":"https://jinjagames.com/"},{"@type":"ListItem","position":2,"name":"Games","item":"https://jinjagames.com/games/"}]}]}
@@ -44,293 +42,70 @@ if ((location.protocol === 'https:' || location.protocol === 'http:') && locatio
   }catch(e){}
 })();
 </script>
+<link rel="stylesheet" href="../assets/site.css?v=1" />
 <style>
-/* ============================================================
-   JinjaGames — oyunlar merkezi
-   Ana sayfanın editöryel dili: kâğıt zemin, ince çizgi, az renk.
-   Her oyun satırı kendi dünyasının vurgusunu ve başlık yazı tipini taşır.
-   ============================================================ */
-:root{
-  --brand:#C42B2B; --brand-2:#E0604E; --brand-rgb:196,43,43;
-  --bg:#FCFAF8; --bg-soft:#F5F1ED; --surface:#FFFFFF; --surface-2:#F8F4F1;
-  --ink:#191517; --ink-2:#5E5457; --ink-3:#6E6467;
-  --line:#E8E1DB; --line-2:#D8CFC8; --brand-soft:#FAEDEA;
-  --nav-bg:rgba(252,250,248,.82); --nav-bg-solid:rgba(252,250,248,.97);
-  --shadow-1:0 1px 2px rgba(25,21,23,.04), 0 8px 22px rgba(25,21,23,.05);
-  --shadow-2:0 20px 54px rgba(25,21,23,.11);
-  --w-cyber:#0E7A8A; --w-noir:#B03B32; --w-warm:#2F6B48; --w-trails:#7A4FD6; --w-pipes:#1C7FB8; --w-jars:#B8470A; --w-logic:#5A47C9; --w-loops:#C2306F; --w-park:#D1342F; --w-seek:#1A7F4F; --w-slide:#3560D8;
-  --W:1240px; --ease:cubic-bezier(.22,1,.36,1); --navh:74px;
-  --f-body:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  --f-display:'Space Grotesk',var(--f-body);
-  --f-mono:'JetBrains Mono',Consolas,ui-monospace,Menlo,monospace;
-  --f-noir:'Playfair Display',Georgia,'Times New Roman',serif;
-  --f-warm:'Fraunces',Georgia,serif;
-}
-html[data-theme="dark"]{
-  color-scheme:dark;
-  --brand:#F16A5C; --brand-2:#FF9B82; --brand-rgb:241,106,92;
-  --bg:#0E0C0D; --bg-soft:#141112; --surface:#181415; --surface-2:#1F1A1B;
-  --ink:#F6F1EF; --ink-2:#BCAFB0; --ink-3:#968A8C;
-  --line:#272122; --line-2:#372F31; --brand-soft:#271817;
-  --nav-bg:rgba(14,12,13,.78); --nav-bg-solid:rgba(14,12,13,.96);
-  --shadow-1:0 1px 2px rgba(0,0,0,.36), 0 8px 22px rgba(0,0,0,.3);
-  --shadow-2:0 22px 56px rgba(0,0,0,.52);
-  --w-cyber:#4FD0E4; --w-noir:#F16A5C; --w-warm:#6FBF87; --w-trails:#B79BFF; --w-pipes:#79C8F2; --w-jars:#FFB45E; --w-logic:#A9A2FF; --w-loops:#FF8FBF; --w-park:#FF8A7D; --w-seek:#6FE0A6; --w-slide:#9DB8FF;
-}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-html,body{overflow-x:hidden;overflow-x:clip}
-body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased;transition:background .35s ease,color .35s ease}
-a{color:inherit;text-decoration:none}
-img,video{max-width:100%;display:block;height:auto}
-button{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--brand);outline-offset:4px;border-radius:4px}
-.wrap{max-width:var(--W);margin:0 auto;padding:0 32px}
-h1,h2,h3,h4{font-family:var(--f-display);font-weight:700;line-height:1.08;letter-spacing:-.03em}
-.tr,.en{display:block}
-html[data-lang="en"] .tr{display:none!important}
-html[data-lang="tr"] .en{display:none!important}
-.tr.i,.en.i{display:inline}
-html[data-lang="en"] .tr.i{display:none!important}
-html[data-lang="tr"] .en.i{display:none!important}
-html[data-steam="soon"] .sx-live{display:none!important}
-html[data-steam="live"] .sx-soon{display:none!important}
-@media (prefers-reduced-motion: reduce){
-  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
-}
-.label{display:inline-block;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
-.hl{color:var(--brand)}
-.rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
-.rv.in{opacity:1;transform:none}
+/* Yalnız oyunlar sayfasının düzeni; ortak parçalar assets/site.css içinde */
+.hero{padding:calc(var(--navh) + 56px) 0 28px}
+.hero h1{font-size:clamp(34px,5vw,56px);letter-spacing:-.028em;line-height:1.06}
+.hero .lede{max-width:640px;margin-top:14px;color:var(--ink-2);font-size:clamp(17px,1.8vw,20px);line-height:1.5}
 
-/* NAV (yalnız üst bar: nav#nav) */
-nav#nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--nav-bg);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid transparent;transition:border-color .3s,background .3s}
-nav#nav.stuck{background:var(--nav-bg-solid);border-color:var(--line)}
-.nav-in{max-width:var(--W);margin:0 auto;padding:0 32px;height:var(--navh);display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{display:flex;align-items:center;gap:11px;font-family:var(--f-display);font-weight:700;font-size:19px;letter-spacing:-.035em;flex-shrink:0}
-.brand img{height:30px;width:auto}
-.nav-links{display:flex;gap:2px;list-style:none;align-items:center}
-.nav-links a{display:block;color:var(--ink-2);font-size:14.5px;font-weight:500;padding:9px 15px;border-radius:9px;transition:color .2s,background .2s}
-.nav-links a:hover,.nav-links a.active{color:var(--ink);background:var(--bg-soft)}
-.nav-end{display:flex;align-items:center;gap:8px;flex-shrink:0}
-.lang-menu{position:relative}
-.lang-trigger{min-width:76px;height:36px;display:flex;align-items:center;justify-content:center;gap:7px;padding:0 11px;background:transparent;border:1px solid var(--line-2);border-radius:9px;cursor:pointer;color:var(--ink-2);font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;transition:.22s}
-.lang-trigger:hover,.lang-menu.open .lang-trigger{color:var(--ink);border-color:var(--ink-3)}
-.lang-globe{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6}
-.lang-chev{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;transition:transform .22s}
-.lang-menu.open .lang-chev{transform:rotate(180deg)}
-.lang-popover{position:absolute;right:0;top:calc(100% + 9px);width:224px;padding:7px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-2);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s var(--ease),transform .2s var(--ease),visibility .2s;z-index:220}
-.lang-menu.open .lang-popover{opacity:1;visibility:visible;transform:none}
-.lang-menu-title{padding:7px 10px 9px;color:var(--ink-3);font-family:var(--f-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase}
-.lang-option{width:100%;display:flex;align-items:center;gap:11px;padding:10px;border:0;border-radius:9px;background:transparent;cursor:pointer;text-align:left;color:var(--ink-2);font-size:14px;font-weight:500;transition:.2s}
-.lang-option:hover,.lang-option.on{background:var(--bg-soft);color:var(--ink)}
-.lang-code{min-width:22px;color:var(--ink-3);font-family:var(--f-mono);font-size:10px;letter-spacing:.06em}
-.lang-option.on::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--brand);margin-left:auto}
-.iconbtn{width:36px;height:36px;border-radius:9px;background:transparent;border:1px solid var(--line-2);display:grid;place-items:center;cursor:pointer;color:var(--ink-2);transition:.22s}
-.iconbtn:hover{color:var(--ink);border-color:var(--ink-3)}
-.iconbtn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-html[data-theme="dark"] .ic-sun{display:block}
-html[data-theme="dark"] .ic-moon{display:none}
-.ic-sun{display:none}.ic-moon{display:block}
-
-/* ALT GEZİNME (telefon) */
-.dock{display:none;position:fixed;z-index:110;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(440px,calc(100% - 24px));padding:6px;gap:4px;background:var(--nav-bg-solid);border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 40px rgba(0,0,0,.16),0 2px 6px rgba(0,0,0,.06);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-html[data-theme="dark"] .dock{box-shadow:0 18px 44px rgba(0,0,0,.55)}
-.dock a{flex:1;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:14px;color:var(--ink-3);font-size:12px;font-weight:600;transition:color .2s,background .25s}
-.dock a svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.dock a.on{color:var(--brand);background:var(--brand-soft)}
-
-/* BUTON */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 22px;border-radius:10px;font-weight:600;font-size:15px;border:1px solid transparent;cursor:pointer;transition:transform .25s var(--ease),background .2s,color .2s,border-color .2s}
-.btn.p{background:var(--accent,var(--brand));color:#fff}
-html[data-theme="dark"] .btn.p{color:#12100F}
-.btn.p:hover{transform:translateY(-2px);filter:brightness(1.08)}
-.btn.g{background:transparent;color:var(--ink);border-color:var(--line-2)}
-.btn.g:hover{transform:translateY(-2px);border-color:var(--ink)}
-.btn .arw{transition:transform .3s var(--ease)}
-.btn:hover .arw{transform:translateX(4px)}
-
-/* HERO */
-.hero{padding:calc(var(--navh) + 84px) 0 46px;position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;width:760px;height:760px;right:-260px;top:-320px;border-radius:50%;background:radial-gradient(circle,rgba(var(--brand-rgb),.08),transparent 66%);pointer-events:none}
-.crumb{display:flex;gap:9px;align-items:center;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;color:var(--ink-3);margin-bottom:26px}
-.crumb a:hover{color:var(--brand)}
-.hero h1{font-size:clamp(46px,8vw,104px);letter-spacing:-.055em;line-height:.95;max-width:980px}
-.hero .lede{max-width:620px;margin-top:26px;color:var(--ink-2);font-size:19px;line-height:1.6}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:10px;align-items:center}
-.hero-grid .hl{display:inline}
-.hero h1{font-size:clamp(44px,6.4vw,92px)}
-#games3d{width:100%;height:clamp(300px,42vw,500px);display:block;opacity:0;transition:opacity 1.2s ease;touch-action:pan-y}
-#games3d.ready{opacity:1}
-@media(max-width:900px){.hero-grid{grid-template-columns:1fr}#games3d{height:300px;margin-top:6px}}
-.counts{display:flex;flex-wrap:wrap;gap:0;margin-top:40px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.counts div{flex:1 1 160px;padding:18px 20px 18px 0;display:flex;align-items:baseline;gap:12px}
-.counts b{font-family:var(--f-display);font-size:34px;letter-spacing:-.04em;line-height:1}
-.counts span{font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
-.counts i{width:8px;height:8px;border-radius:50%;align-self:center;flex-shrink:0}
-
-/* FİLTRE */
-.filters{position:sticky;top:calc(var(--navh) - 1px);z-index:50;background:var(--nav-bg-solid);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.filters .wrap{display:flex;align-items:center;gap:8px;padding-top:12px;padding-bottom:12px;overflow-x:auto;scrollbar-width:none}
-.filters .wrap::-webkit-scrollbar{display:none}
-.chip{flex-shrink:0;display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 15px;border-radius:999px;border:1px solid var(--line-2);background:transparent;cursor:pointer;color:var(--ink-2);font-size:14px;font-weight:500;transition:.2s}
-.chip:hover{color:var(--ink);border-color:var(--ink-3)}
-.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.chip em{font-style:normal;font-family:var(--f-mono);font-size:11px;opacity:.65}
-.filters .note{margin-left:auto;flex-shrink:0;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;color:var(--ink-3)}
-
-/* OYUN SATIRLARI */
-.list{padding:44px 0 30px}
-.game{--accent:var(--brand);display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:56px;align-items:center;padding:56px 0;border-bottom:1px solid var(--line);transition:opacity .4s var(--ease)}
-.game:first-child{padding-top:24px}
-.game.flip .media{order:2}
-.game[hidden]{display:none}
-.media{position:relative;aspect-ratio:16/10;border-radius:6px;overflow:hidden;background:#0B0A0B;box-shadow:var(--shadow-2);transform-style:preserve-3d;transition:transform .5s var(--ease)}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 40px;padding-top:40px;align-items:start}
+.game{scroll-margin-top:calc(var(--navh) + 20px);min-width:0}
+.media{position:relative;display:block;aspect-ratio:1024/500;border-radius:var(--r);overflow:hidden;background:var(--card)}
 .media img,.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.media .status{position:absolute;z-index:3;left:16px;top:16px;display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:rgba(12,10,11,.74);color:#F6F1EF;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.status i{width:7px;height:7px;border-radius:50%;background:var(--dot,#999)}
-.status.live i{--dot:#45D49A;animation:ping 2s infinite}
-@keyframes ping{0%{box-shadow:0 0 0 0 rgba(69,212,154,.6)}70%{box-shadow:0 0 0 8px rgba(69,212,154,0)}100%{box-shadow:0 0 0 0 rgba(69,212,154,0)}}
-.media .sheen{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(60% 60% at var(--mx,50%) var(--my,50%),rgba(255,255,255,.14),transparent 60%);opacity:0;transition:opacity .35s}
-.media:hover .sheen{opacity:1}
-.info .num{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;color:var(--accent)}
-.info .kind{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-left:12px}
-.info h2{font-size:clamp(36px,4.6vw,56px);margin:14px 0 14px}
-.info .pitch{color:var(--ink-2);font-size:17.5px;line-height:1.62}
+.media .lazyvid{opacity:0;transition:opacity .4s}.media .lazyvid.on{opacity:1}
+.g-warm .media{background:#E9EFE2;display:grid;place-items:center}
+html[data-theme="dark"] .g-warm .media{background:#1B2419}
+.g-warm .media img.pot{position:static;width:auto;height:62%;object-fit:contain}
+.info{padding-top:18px}
+.info .kind{color:var(--ink-3);font-size:15px}
+.info h2{font-size:26px;margin-bottom:2px}
+.info .pitch{color:var(--ink-2);font-size:16.5px;margin-top:10px}
 .info .pitch b{color:var(--ink);font-weight:600}
-.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:26px 0 22px;border-top:1px solid var(--line)}
-.facts div{padding:13px 14px 13px 0;border-bottom:1px solid var(--line)}
-.facts dt{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-bottom:3px}
-.facts dd{font-size:15px;font-weight:500;color:var(--ink)}
-.hi{list-style:none;display:grid;gap:9px;margin-bottom:28px}
-.hi li{position:relative;padding-left:22px;color:var(--ink-2);font-size:15.5px;line-height:1.55}
-.hi li::before{content:"";position:absolute;left:2px;top:.62em;width:9px;height:2px;background:var(--accent)}
-.acts{display:flex;flex-wrap:wrap;gap:10px}
-.g-cyber{--accent:var(--w-cyber)}
-.g-cyber h2{font-family:var(--f-mono);letter-spacing:-.055em;font-size:clamp(32px,4vw,50px)}
-.g-cyber .media::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(rgba(47,179,201,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(47,179,201,.07) 1px,transparent 1px);background-size:34px 34px}
-.g-noir{--accent:var(--w-noir)}
-.g-noir h2{font-family:var(--f-noir);font-weight:900;letter-spacing:-.005em}
-.g-noir .media img{object-position:60% 50%}
-.g-noir .media::after{content:"";position:absolute;inset:14px;z-index:1;border:1px solid rgba(255,255,255,.14);pointer-events:none}
-.g-warm{--accent:var(--w-warm)}
-/* Jelly serisi: kartın görseli oyunun kendi özellik grafiği, başlık DayPot ile aynı yumuşak serif */
-.g-trails{--accent:var(--w-trails)}.g-pipes{--accent:var(--w-pipes)}
-.g-trails .media,.g-pipes .media{aspect-ratio:1024/500}
-.g-trails h2,.g-pipes h2{font-family:var(--f-warm);font-weight:700;letter-spacing:-.022em}
-.g-jars{--accent:var(--w-jars)}.g-logic{--accent:var(--w-logic)}.g-loops{--accent:var(--w-loops)}.g-park{--accent:var(--w-park)}.g-seek{--accent:var(--w-seek)}.g-slide{--accent:var(--w-slide)}
-.g-jars .media,.g-logic .media,.g-loops .media,.g-park .media,.g-seek .media,.g-slide .media{aspect-ratio:1024/500}
-.g-jars h2,.g-logic h2,.g-loops h2,.g-park h2,.g-seek h2,.g-slide h2{font-family:var(--f-warm);font-weight:700;letter-spacing:-.022em}
-.g-warm h2{font-family:var(--f-warm);font-weight:700;letter-spacing:-.022em}
-.g-warm .media{background:linear-gradient(150deg,#EFEADC,#DCE7D6);display:grid;place-items:center}
-html[data-theme="dark"] .g-warm .media{background:linear-gradient(150deg,#1B2419,#1F2A22)}
-.g-warm .media::before{content:"";position:absolute;width:52%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.35)}
-html[data-theme="dark"] .g-warm .media::before{background:rgba(255,255,255,.05)}
-.g-warm .media img.pot{position:relative;inset:auto;width:34%;height:auto;object-fit:contain;filter:drop-shadow(0 22px 34px rgba(0,0,0,.24));animation:bob 6s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-8px) rotate(-2deg)}}
-@font-face{font-family:'Spartan Locard';font-style:normal;font-weight:600;font-display:swap;src:url('../assets/fonts/spartan-semibold-locard.woff') format('woff')}
-.g-noir .media .nmark{position:absolute;z-index:2;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-family:'Spartan Locard',var(--f-body);font-weight:600;font-size:clamp(36px,5vw,64px);letter-spacing:.17em;margin-right:-.17em;color:#F3EFEA;text-shadow:0 2px 22px rgba(0,0,0,.6)}
-.empty{padding:60px 0;text-align:center;color:var(--ink-3);font-family:var(--f-mono);font-size:13px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;margin:18px 0}
+.facts dt{font-size:14px;color:var(--ink-3)}
+.facts dd{font-size:15.5px}
+.hi{padding-left:18px;display:grid;gap:7px;color:var(--ink-2);font-size:15.5px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.acts .btn{min-height:42px;padding:8px 18px;font-size:15px}
+.spec{margin-top:14px;border-top:1px solid var(--line)}
+.spec summary{display:flex;align-items:center;justify-content:space-between;min-height:46px;cursor:pointer;list-style:none;color:var(--ink-2);font-size:15.5px}
+.spec summary::-webkit-details-marker{display:none}
+.spec summary::after{content:"";width:8px;height:8px;margin-right:4px;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:rotate(45deg)}
+.spec[open] summary::after{transform:rotate(225deg) translate(-3px,-3px)}
+.spec .facts{margin-top:6px}
+.spec .tlink{display:inline-block;margin:12px 0 6px;font-size:15.5px}
+/* bilgisayar oyunları bütün satırı kaplar */
+.g-cyber,.g-noir{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:start}
+.g-cyber .media,.g-noir .media{aspect-ratio:16/10}
+.g-cyber .info,.g-noir .info{padding-top:0}
+.g-cyber h2,.g-noir h2{font-size:34px}
 
-/* KARŞILAŞTIRMA */
-section.blk{padding:96px 0}
-.head{margin-bottom:36px}
-.head h2{font-size:clamp(32px,4.4vw,50px);margin-top:14px}
-.head p{color:var(--ink-2);font-size:17px;max-width:640px;margin-top:14px}
-.tablewrap{scrollbar-width:thin;scrollbar-color:var(--accent-line,var(--line-2)) transparent;overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
-table{width:100%;border-collapse:collapse;min-width:720px}
-th,td{text-align:left;padding:16px 20px;border-bottom:1px solid var(--line);font-size:15px;vertical-align:top}
-thead th{font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-weight:400;background:var(--bg-soft)}
-tbody th{font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);font-weight:400;width:170px}
-tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
-td .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:8px;vertical-align:middle}
-.c-cy{color:var(--w-cyber)}.c-no{color:var(--w-noir)}.c-wa{color:var(--w-warm)}.c-jt{color:var(--w-trails)}.c-jp{color:var(--w-pipes)}.c-jjars{color:var(--w-jars)}.c-jlogic{color:var(--w-logic)}.c-jloops{color:var(--w-loops)}.c-jpark{color:var(--w-park)}.c-jseek{color:var(--w-seek)}.c-jslide{color:var(--w-slide)}
-thead th.c-cy,thead th.c-no,thead th.c-wa,thead th.c-jt,thead th.c-jp,thead th.c-jjars,thead th.c-jlogic,thead th.c-jloops,thead th.c-jpark,thead th.c-jseek,thead th.c-jslide{font-family:var(--f-display);font-size:16px;letter-spacing:-.02em;text-transform:none;font-weight:700}
-
-
-/* BaneBender menü bağlantısı: küçük çimen bloğuyla ayrışır */
-.nav-links a.bb{display:flex;align-items:center;gap:8px}
-.nav-links a.bb i{width:18px;height:18px;flex-shrink:0;background:url(../assets/img/grass-block-64.png) center/contain no-repeat;transition:transform .35s var(--ease)}
-.nav-links a.bb:hover i{transform:rotate(-12deg) scale(1.15)}
-.dock a.bb svg{display:none}
-.dock a.bb i{width:24px;height:24px;background:url(../assets/img/grass-block-64.png) center/contain no-repeat}
-/* BAŞKA BİR DÜNYAYA KAPI: BaneBender */
-.portal{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:40px;align-items:center;padding:56px 56px;border-radius:8px;overflow:hidden;color:#EAF7E4;background:radial-gradient(90% 120% at 85% 20%,#2c4a1f 0,#13230e 45%,#090f07 100%);isolation:isolate}
-.portal::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.22;background-image:linear-gradient(rgba(255,255,255,.08) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.08) 2px,transparent 2px);background-size:32px 32px;mask-image:radial-gradient(80% 80% at 80% 40%,#000,transparent)}
-.portal .pk{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.18em;color:#9BE07A}
-.portal h2{font-size:clamp(30px,4vw,48px);margin:14px 0 14px;color:#F3FFEE}
-.portal h2 b{color:#7ED957}
-.portal p{color:rgba(234,247,228,.78);font-size:17px;max-width:560px}
-.portal .btn{margin-top:26px;background:#7ED957;color:#0B1607;font-weight:700}
-.portal .btn:hover{transform:translateY(-2px);background:#9BE97A}
-.cubewrap{height:260px;display:grid;place-items:center;perspective:900px}
-.cube{position:relative;width:130px;height:130px;transform-style:preserve-3d;animation:spin 14s linear infinite}
-.cube i{position:absolute;inset:0;image-rendering:pixelated;background-size:100% 100%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
-.cube .f1{transform:translateZ(65px)}.cube .f2{transform:rotateY(180deg) translateZ(65px)}
-.cube .f3{transform:rotateY(90deg) translateZ(65px);filter:brightness(.82)}.cube .f4{transform:rotateY(-90deg) translateZ(65px);filter:brightness(.7)}
-.cube .f5{transform:rotateX(90deg) translateZ(65px)}.cube .f6{transform:rotateX(-90deg) translateZ(65px)}
-.cube .side{background-image:url(../assets/img/grass-side.png)}
-.cube .top{background-image:url(../assets/img/grass-top.png)}
-.cube .bot{background:url(../assets/img/grass-side.png) 0 100%/100% 600%;filter:brightness(.6)}
-@keyframes spin{from{transform:rotateX(-24deg) rotateY(0)}to{transform:rotateX(-24deg) rotateY(360deg)}}
-.cubeshadow{width:120px;height:18px;margin-top:34px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);animation:shadow 3.5s ease-in-out infinite}
-.cubefloat{display:flex;flex-direction:column;align-items:center;animation:float 3.5s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-12px)}}
-@keyframes shadow{50%{transform:scale(.8);opacity:.6}}
-
-
-/* kapı daha görünür: parlayan kenar, kayan ışık, uçuşan pikseller */
-.portal{box-shadow:0 0 0 1px rgba(126,217,87,.35),0 30px 80px rgba(70,160,50,.22);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
-.portal:hover{transform:translateY(-6px);box-shadow:0 0 0 1px rgba(126,217,87,.7),0 40px 100px rgba(70,160,50,.35)}
-.portal::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(160,255,120,.10) 50%,transparent 65%);background-size:250% 100%;animation:portalsweep 5s ease-in-out infinite}
-@keyframes portalsweep{0%{background-position:120% 0}60%,100%{background-position:-120% 0}}
-.portal .px{position:absolute;z-index:-1;width:8px;height:8px;background:#7ED957;opacity:0;animation:pxup 6s linear infinite;pointer-events:none}
-.portal .px:nth-of-type(1){left:52%;animation-delay:0s}.portal .px:nth-of-type(2){left:62%;animation-delay:1.5s;background:#ffd166}.portal .px:nth-of-type(3){left:74%;animation-delay:3s}.portal .px:nth-of-type(4){left:86%;animation-delay:4.5s;background:#9be97a}
-@keyframes pxup{0%{bottom:-10px;opacity:0;transform:rotate(0)}15%{opacity:.8}100%{bottom:100%;opacity:0;transform:rotate(180deg)}}
-.portal h2{font-size:clamp(34px,4.6vw,58px)!important}
-
-/* FOOTER */
-footer{border-top:1px solid var(--line);padding:40px 0}
-.foot{max-width:var(--W);margin:0 auto;padding:0 32px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--ink-3);font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em}
-.foot a:hover{color:var(--brand)}
-
-/* RESPONSIVE */
-@media(max-width:1060px){
-  .nav-links{display:none}
-  .dock{display:flex}
-  body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
-  .game{grid-template-columns:1fr;gap:30px}
-  .game.flip .media{order:0}
-  .portal{grid-template-columns:1fr;padding:44px 32px}
-  .cubewrap{height:220px;order:-1}
+.tablewrap{overflow-x:auto;scrollbar-width:thin}
+table{width:100%;border-collapse:collapse;min-width:1500px}
+th,td{text-align:left;padding:13px 20px 13px 0;border-bottom:1px solid var(--line);font-size:15px;vertical-align:top}
+thead th{font-weight:600}
+tbody th{font-weight:400;color:var(--ink-3)}
+tr>:first-child{position:sticky;left:0;background:var(--bg);min-width:104px;z-index:1}
+td a{color:var(--brand)}
+td .dot{display:none}
+@media(max-width:900px){
+  .g-cyber,.g-noir{grid-template-columns:1fr;gap:16px}
 }
 @media(max-width:680px){
-  :root{--navh:64px}
-  body{font-size:16px}
-  .wrap,.nav-in,.foot{padding-left:22px;padding-right:22px}
-  .hero{padding:calc(var(--navh) + 46px) 0 34px}
-  .hero .lede{font-size:17px}
-  .counts div{flex:1 1 50%;padding-right:10px}
-  .counts b{font-size:28px}
-  .game{padding:40px 0}
-  .facts{grid-template-columns:1fr}
+  .hero{padding:calc(var(--navh) + 28px) 0 18px}
+  .list{grid-template-columns:1fr;gap:40px;padding-top:24px}
+  .info{padding-top:14px}
+  .g-cyber h2,.g-noir h2{font-size:26px}
+  .g-cyber .media,.g-noir .media{aspect-ratio:16/9}
+  .g-cyber .hi,.g-noir .hi{display:none}
   .acts .btn{flex:1 1 auto}
-  section.blk{padding:68px 0}
-  .portal{padding:36px 22px}
-  .label,.crumb,.counts span,.info .kind,.info .num,.facts dt,.media .status,thead th,tbody th,.foot,.filters .note,.chip em{font-size:12px}
-  .filters .note{display:none}
 }
-.nav-links>li>a,.apps-trigger{white-space:nowrap}
-@media(max-width:1340px){.nav-links>li>a,.apps-trigger{padding-left:10px!important;padding-right:10px!important;font-size:14px!important}}
-@media(max-width:1180px){.nav-links>li>a,.apps-trigger{padding-left:7px!important;padding-right:7px!important;font-size:13.5px!important}}
-a.ios[data-ios="soon"] .ios-live,a.ios[data-ios="live"] .ios-soon{display:none!important}a.ios[data-ios="soon"]{pointer-events:none;cursor:default;opacity:.85}.btn .apl{width:17px;height:17px;fill:currentColor;flex:none;margin-top:-2px}
 </style>
 <script src="../assets/clean-scroll.js?v=20261012d" defer></script>
 <script src="../assets/local-links.js?v=20261012d"></script><script src="../assets/to-top.js?v=2" defer></script>
-<script src="../assets/vendor/three.min.js?v=20261012d" defer></script>
-<script src="../assets/games3d.js?v=20261123" defer></script>
-<link rel="stylesheet" href="/assets/webapps.css?v=20261201">
-<script src="/assets/webapps.js?v=20261201" defer></script>
+<link rel="stylesheet" href="/assets/webapps.css?v=20261222">
+<script src="/assets/webapps.js?v=20261222" defer></script>
 <script src="/assets/analytics.js?v=2" defer></script>
 </head>
 <body>
@@ -344,25 +119,24 @@ a.ios[data-ios="soon"] .ios-live,a.ios[data-ios="live"] .ios-soon{display:none!i
     <ul class="nav-links">
       <li><a class="active" href="./"><span class="en i">Games &amp; Entertainment</span><span class="tr i">Oyunlar ve Eğlence</span></a></li>
         <li class="apps-menu">
-          <button class="apps-trigger" type="button" aria-expanded="false" aria-controls="apps-pop" aria-haspopup="true"><span class="dot" aria-hidden="true"></span><span class="en i">Software &amp; Tools</span><span class="tr i">Yazılım ve Araçlar</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg></button>
+          <button class="apps-trigger" type="button" aria-expanded="false" aria-controls="apps-pop" aria-haspopup="true"><span class="en i">Software &amp; Tools</span><span class="tr i">Yazılım ve Araçlar</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg></button>
           <div class="apps-pop" id="apps-pop">
-            <div class="apps-pop-title"><span class="en i">Open in your browser, nothing to install</span><span class="tr i">Tarayıcıda aç, kurulum yok</span></div>
-            <a class="app-item feat" href="/quiz/" style="--a:#ff5b3a"><img src="/assets/img/apps/jinjaquiz.svg" alt="" width="52" height="52"><span><b>JinjaQuiz <em class="tag"><span class="en i">New</span><span class="tr i">Yeni</span></em></b><small class="en i">Song and trivia quizzes, solo or in a lobby with friends</small><small class="tr i">Şarkı ve trivia quizleri; tek başına ya da arkadaşlarınla lobide</small></span><i class="go" aria-hidden="true">&rarr;</i></a>
-            <a class="app-item feat" href="/minigames/" style="--a:#f59e2e"><img src="/assets/img/apps/jinjaminigames.svg" alt="" width="52" height="52"><span><b>JinjaMiniGames <em class="tag"><span class="en i">New</span><span class="tr i">Yeni</span></em></b><small class="en i">12 mini games in lobbies for 2 to 4 players</small><small class="tr i">2-4 kişilik lobilerde 12 mini oyun</small></span><i class="go" aria-hidden="true">&rarr;</i></a>
-            <a class="app-item" href="/astro/" style="--a:#a77bff"><img src="/assets/img/apps/jinjaastro.svg" alt="" width="44" height="44"><span><b>JinjaAstro <em class="tag"><span class="en i">New</span><span class="tr i">Yeni</span></em></b><small class="en i">Your birth chart in 3D, rising sign and weekly horoscopes</small><small class="tr i">3D doğum haritası, yükselen burç ve haftalık yorumlar</small></span><i class="go" aria-hidden="true">&rarr;</i></a>
-            <a class="app-item" href="/football/" style="--a:#3ddc84"><img src="/assets/img/apps/football.svg" alt="" width="44" height="44"><span><b>Jinja Football <em class="tag live"><span class="en i">Live</span><span class="tr i">Canlı</span></em></b><small class="en i">Change a match, a transfer or a penalty in football history</small><small class="tr i">Futbol tarihinde bir maçı, transferi ya da penaltıyı değiştir</small></span><i class="go" aria-hidden="true">&rarr;</i></a>
-            <a class="app-item" href="/peer/" style="--a:#5aa0ff"><img src="/assets/img/apps/jinjapeer.svg" alt="" width="44" height="44"><span><b>JinjaPeer</b><small class="en i">Send files straight to another device, encrypted</small><small class="tr i">Dosyaları şifreli olarak doğrudan başka cihaza gönder</small></span><i class="go" aria-hidden="true">&rarr;</i></a>
-            <a class="apps-all" href="/apps/"><span class="en i">All web apps</span><span class="tr i">Tüm web uygulamaları</span><span aria-hidden="true">&rarr;</span></a>
+            <a class="app-item" href="/quiz/"><img src="/assets/img/apps/jinjaquiz.svg" alt="" width="44" height="44"><span><b>JinjaQuiz</b><small class="en i">Song and trivia quizzes, solo or in a lobby with friends</small><small class="tr i">Şarkı ve trivia quizleri; tek başına ya da arkadaşlarınla lobide</small></span></a>
+            <a class="app-item" href="/minigames/"><img src="/assets/img/apps/jinjaminigames.svg" alt="" width="44" height="44"><span><b>JinjaMiniGames</b><small class="en i">12 mini games in lobbies for 2 to 4 players</small><small class="tr i">2-4 kişilik lobilerde 12 mini oyun</small></span></a>
+            <a class="app-item" href="/astro/"><img src="/assets/img/apps/jinjaastro.svg" alt="" width="44" height="44"><span><b>JinjaAstro</b><small class="en i">Your birth chart in 3D, rising sign and weekly horoscopes</small><small class="tr i">3D doğum haritası, yükselen burç ve haftalık yorumlar</small></span></a>
+            <a class="app-item" href="/football/"><img src="/assets/img/apps/football.svg" alt="" width="44" height="44"><span><b>Jinja Football</b><small class="en i">Change a match, a transfer or a penalty in football history</small><small class="tr i">Futbol tarihinde bir maçı, transferi ya da penaltıyı değiştir</small></span></a>
+            <a class="app-item" href="/peer/"><img src="/assets/img/apps/jinjapeer.svg" alt="" width="44" height="44"><span><b>JinjaPeer</b><small class="en i">Send files straight to another device, encrypted</small><small class="tr i">Dosyaları şifreli olarak doğrudan başka cihaza gönder</small></span></a>
+            <a class="apps-all" href="/apps/"><span class="en i">All web apps</span><span class="tr i">Tüm web uygulamaları</span></a>
           </div>
         </li>
         <li class="apps-menu about-menu">
           <button class="apps-trigger" type="button" aria-expanded="false" aria-controls="about-pop" aria-haspopup="true"><span class="en i">About JinjaGames</span><span class="tr i">JinjaGames Hakkında</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg></button>
           <div class="apps-pop dd-pop" id="about-pop">
-            <a class="dd-link" href="/about/"><span><b><span class="en i">About JinjaGames</span><span class="tr i">JinjaGames Hakkında</span></b><small class="en i">Who we are, what we believe and our milestones</small><small class="tr i">Kim olduğumuz, neye inandığımız ve kilometre taşlarımız</small></span><i class="go" aria-hidden="true">&rarr;</i></a>
-            <a class="dd-link" href="/business/"><span><b><span class="en i">Business and support</span><span class="tr i">İş birliği ve destek</span></b><small class="en i">Partnerships, contact and player support</small><small class="tr i">Ortaklıklar, iletişim ve oyuncu desteği</small></span><i class="go" aria-hidden="true">&rarr;</i></a>
-            <a class="dd-link" href="/press/"><span><b><span class="en i">Press kit</span><span class="tr i">Basın kiti</span></b><small class="en i">Logos, screenshots and fact sheet</small><small class="tr i">Logolar, ekran görüntüleri ve bilgi notu</small></span><i class="go" aria-hidden="true">&rarr;</i></a>
-            <a class="dd-link" href="/publishers/"><span><b><span class="en i">For publishers</span><span class="tr i">Yayıncılar için</span></b><small class="en i">Projects open to publishing partnerships</small><small class="tr i">Yayın ortaklığına açık projeler</small></span><i class="go" aria-hidden="true">&rarr;</i></a>
-            <a class="dd-link" href="/roadmap/"><span><b><span class="en i">Roadmap</span><span class="tr i">Yol haritası</span></b><small class="en i">Where our games and apps are headed</small><small class="tr i">Oyunlarımız ve uygulamalarımız nereye gidiyor</small></span><i class="go" aria-hidden="true">&rarr;</i></a>
+            <a class="dd-link" href="/about/"><span><b><span class="en i">About JinjaGames</span><span class="tr i">JinjaGames Hakkında</span></b><small class="en i">Who we are, what we believe and our milestones</small><small class="tr i">Kim olduğumuz, neye inandığımız ve kilometre taşlarımız</small></span></a>
+            <a class="dd-link" href="/business/"><span><b><span class="en i">Business and support</span><span class="tr i">İş birliği ve destek</span></b><small class="en i">Partnerships, contact and player support</small><small class="tr i">Ortaklıklar, iletişim ve oyuncu desteği</small></span></a>
+            <a class="dd-link" href="/press/"><span><b><span class="en i">Press kit</span><span class="tr i">Basın kiti</span></b><small class="en i">Logos, screenshots and fact sheet</small><small class="tr i">Logolar, ekran görüntüleri ve bilgi notu</small></span></a>
+            <a class="dd-link" href="/publishers/"><span><b><span class="en i">For publishers</span><span class="tr i">Yayıncılar için</span></b><small class="en i">Projects open to publishing partnerships</small><small class="tr i">Yayın ortaklığına açık projeler</small></span></a>
+            <a class="dd-link" href="/roadmap/"><span><b><span class="en i">Roadmap</span><span class="tr i">Yol haritası</span></b><small class="en i">Where our games and apps are headed</small><small class="tr i">Oyunlarımız ve uygulamalarımız nereye gidiyor</small></span></a>
           </div>
         </li>
         <li><a class="bb" href="../banebender/"><i aria-hidden="true"></i>BaneBender</a></li>
@@ -388,17 +162,9 @@ a.ios[data-ios="soon"] .ios-live,a.ios[data-ios="live"] .ios-soon{display:none!i
 <main id="top">
   <header class="hero">
     <div class="wrap">
-      <nav class="crumb" aria-label="Breadcrumb"><a href="../"><span class="en i">Home</span><span class="tr i">Ana Sayfa</span></a><span aria-hidden="true">/</span><span><span class="en i">Games</span><span class="tr i">Oyunlar</span></span></nav>
-      <div class="hero-grid">
-        <div>
-          <span class="label"><span class="en i">Games and apps · JinjaGames</span><span class="tr i">Oyunlar ve uygulamalar · JinjaGames</span></span>
-          <h1 class="en" style="margin-top:18px">Every world, <span class="hl">in one place.</span></h1>
-          <h1 class="tr" style="margin-top:18px">Bütün dünyalar, <span class="hl">tek yerde.</span></h1>
+      <h1><span class="en i">Games</span><span class="tr i">Oyunlar</span></h1>
           <p class="lede en">PC games and a growing line of mobile games and apps. What each one is, which platform it runs on and where you can get it.</p>
           <p class="lede tr">PC oyunları ve büyüyen bir mobil oyun ve uygulama hattı. Her birinin ne olduğu, hangi platformda çalıştığı ve nereden alınabileceği.</p>
-        </div>
-        <canvas id="games3d" aria-hidden="true"></canvas>
-      </div>
     </div>
   </header>
 
@@ -406,14 +172,13 @@ a.ios[data-ios="soon"] .ios-live,a.ios[data-ios="live"] .ios-soon{display:none!i
   <div class="wrap list" id="list">
 
     <!-- CYBER ACADEMY -->
-    <article class="game g-cyber rv" id="cyber" data-tags="all steam out">
+    <article class="game g-cyber rv" id="cyber">
       <a class="media" href="../cyberacademy/" aria-label="Cyber Academy">
-        <video class="lazyvid" data-src="../cyberacademy/media/darknet-loop.mp4" muted loop playsinline preload="none" poster="../cyberacademy/img/shot-attack-t.webp" aria-hidden="true"></video>
-        <span class="sheen" aria-hidden="true"></span>
+        <img src="../cyberacademy/img/shot-11-t.webp" alt=""><video class="lazyvid" data-src="../cyberacademy/media/darknet-loop.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
       </a>
       <div class="info">
-        <span class="num">01</span><span class="kind en i">Cybersecurity game</span><span class="kind tr i">Siber güvenlik oyunu</span>
         <h2>Cyber Academy</h2>
+        <span class="kind en i">Cybersecurity game</span><span class="kind tr i">Siber güvenlik oyunu</span>
         <p class="pitch en"><b>Learn security by doing it, then put it to work.</b> Hands on modules teach inside a living virtual OS. The Dark Net is the online side: take contracts, break into fictional targets, defend your own machine and trace whoever came for it.</p>
         <p class="pitch tr"><b>Güvenliği yaparak öğren, sonra sahada kullan.</b> Uygulamalı modüller yaşayan bir sanal işletim sisteminin içinde öğretir. Karanlık Ağ ise çevrimiçi taraf: sözleşme al, kurgusal hedeflere sız, kendi makineni savun ve sana geleni iz sürerek bul.</p>
         <dl class="facts">
@@ -428,21 +193,20 @@ a.ios[data-ios="soon"] .ios-live,a.ios[data-ios="live"] .ios-soon{display:none!i
           <li><span class="en i">Steam Achievements and Steam Cloud saves.</span><span class="tr i">Steam Başarımları ve Steam Cloud kayıtları.</span></li>
         </ul>
         <div class="acts">
-          <a class="btn p" href="https://store.steampowered.com/app/5067820/Cyber_Academy/" target="_blank" rel="noopener"><span class="en i">Get it on Steam</span><span class="tr i">Steam'de al</span> <span class="arw">&rarr;</span></a>
+          <a class="btn p" href="https://store.steampowered.com/app/5067820/Cyber_Academy/" target="_blank" rel="noopener"><span class="en i">Get it on Steam</span><span class="tr i">Steam'de al</span></a>
           <a class="btn g" href="../cyberacademy/"><span class="en i">Game page</span><span class="tr i">Oyun sayfası</span></a>
         </div>
       </div>
     </article>
 
     <!-- LOCARD -->
-    <article class="game g-noir flip rv" id="locard" data-tags="all steam soon">
+    <article class="game g-noir rv" id="locard">
       <a class="media" href="../locard/" aria-label="Locard">
-        <video class="lazyvid" data-src="../locard/media/locard-loop.mp4" muted loop playsinline preload="none" poster="../locard/img/hero-sm.webp" aria-hidden="true"></video>
-        <span class="sheen" aria-hidden="true"></span>
+        <img src="../locard/img/hero-sm.webp" alt=""><video class="lazyvid" data-src="../locard/media/locard-loop.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
       </a>
       <div class="info">
-        <span class="num">02</span><span class="kind en i">Detective game, solo or together</span><span class="kind tr i">Tek ya da birlikte dedektif oyunu</span>
         <h2>Locard</h2>
+        <span class="kind en i">Detective game, solo or together</span><span class="kind tr i">Tek ya da birlikte dedektif oyunu</span>
         <p class="pitch en"><b>Everybody is hiding something, but not every secret is a murder.</b> A first person case in the coastal city of Meridian: read the scene, catch the contradiction, build the chain on your board, and drive the city yourself.</p>
         <p class="pitch tr"><b>Herkesin sakladığı bir şey vardır; fakat her sır cinayet değildir.</b> Kıyı kenti Meridian'da birinci şahıs bir dosya: olay yerini oku, çelişkiyi yakala, zinciri panonda kur ve şehirde aracı kendin sür.</p>
         <dl class="facts">
@@ -457,7 +221,7 @@ a.ios[data-ios="soon"] .ios-live,a.ios[data-ios="live"] .ios-soon{display:none!i
           <li><span class="en i">Shared evidence board and built in voice chat; big decisions are a vote.</span><span class="tr i">Ortak delil panosu ve yerleşik sesli sohbet; büyük kararlar oylamayla.</span></li>
         </ul>
         <div class="acts">
-          <a class="btn p sx-live" data-steam-link href="#"><span class="en i">Wishlist on Steam</span><span class="tr i">Steam'de istek listesine ekle</span> <span class="arw">&rarr;</span></a>
+          <a class="btn p sx-live" data-steam-link href="#"><span class="en i">Wishlist on Steam</span><span class="tr i">Steam'de istek listesine ekle</span></a>
           <a class="btn g" href="../locard/"><span class="en i">Game page</span><span class="tr i">Oyun sayfası</span></a>
           <a class="btn g" href="../locard/#trailer"><span class="en i">Trailer</span><span class="tr i">Fragman</span></a>
         </div>
@@ -465,16 +229,21 @@ a.ios[data-ios="soon"] .ios-live,a.ios[data-ios="live"] .ios-soon{display:none!i
     </article>
 
     <!-- JELLY TRAILS -->
-    <article class="game g-trails rv" id="jellytrails" data-tags="all out mobile">
+    <article class="game g-trails rv" id="jellytrails">
       <a class="media" href="../jellytrails/" aria-label="Jelly Trails">
         <img src="../jellytrails/img/banner.webp" alt="" width="1024" height="500" loading="lazy">
-        <span class="sheen" aria-hidden="true"></span>
       </a>
       <div class="info">
-        <span class="num">03</span><span class="kind en i">Flow puzzle</span><span class="kind tr i">Flow bulmacası (renk yolu)</span>
         <h2>Jelly Trails</h2>
+        <span class="kind en i">Flow puzzle</span><span class="kind tr i">Flow bulmacası (renk yolu)</span>
         <p class="pitch en"><b>Link the jellies. Fill the board.</b> Drag a glossy trail between two matching jellies, connect every pair and fill every square across 50 sweet worlds.</p>
         <p class="pitch tr"><b>Jöleleri bağla. Tahtayı doldur.</b> Aynı renkli iki jöle arasında parlak bir yol çiz, tüm çiftleri bağla ve 50 tatlı dünyada her kareyi doldur.</p>
+        <div class="acts">
+          <a class="btn p" href="https://play.google.com/store/apps/details?id=com.jinjagames.jellytrails" target="_blank" rel="noopener"><span class="en i">Get it on Google Play</span><span class="tr i">Google Play'den indir</span></a>
+          <a class="btn g ios" data-ios="live" href="https://apps.apple.com/app/id6845198418" target="_blank" rel="noopener" aria-label="App Store"><svg class="apl" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.83-.81-3-.79-1.55.02-2.97.9-3.77 2.28-1.6 2.79-.41 6.92 1.16 9.18.76 1.1 1.67 2.35 2.87 2.3 1.15-.05 1.59-.74 2.98-.74 1.39 0 1.78.74 3 .72 1.24-.02 2.02-1.12 2.78-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.43-3.71zM14.1 5.86c.64-.77 1.07-1.84.95-2.91-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.02.08 2.07-.52 2.71-1.29z"/></svg><span class="ios-soon"><span class="en i">Coming soon to the App Store</span><span class="tr i">Yakında App Store'da</span></span><span class="ios-live"><span class="en i">Download on the App Store</span><span class="tr i">App Store'dan indir</span></span></a>
+          <a class="btn g" href="../jellytrails/"><span class="en i">Game page</span><span class="tr i">Oyun sayfası</span></a>
+        </div>
+        <details class="spec"><summary><span class="en i">Details</span><span class="tr i">Ayrıntılar</span></summary>
         <dl class="facts">
           <div><dt><span class="en i">Status</span><span class="tr i">Durum</span></dt><dd><span class="en i">Out now on Google Play and the App Store</span><span class="tr i">Google Play ve App Store'da yayında</span></dd></div>
           <div><dt>Platform</dt><dd>Android · iOS</dd></div>
@@ -486,26 +255,27 @@ a.ios[data-ios="soon"] .ios-live,a.ios[data-ios="live"] .ios-soon{display:none!i
           <li><span class="en i">A boss every ten levels, with either a time limit or a move limit from level 30 on.</span><span class="tr i">Her on bölümde bir patron; 30. bölümden itibaren ya süre ya hamle sınırıyla.</span></li>
           <li><span class="en i">Free to play, with ads and optional purchases. An account is optional, only for cloud save.</span><span class="tr i">Ücretsiz; reklam içerir, satın almalar isteğe bağlı. Hesap isteğe bağlı, yalnızca bulut kaydı için.</span></li>
         </ul>
-        <div class="acts">
-          <a class="btn p" href="https://play.google.com/store/apps/details?id=com.jinjagames.jellytrails" target="_blank" rel="noopener"><span class="en i">Get it on Google Play</span><span class="tr i">Google Play'den indir</span> <span class="arw">&rarr;</span></a>
-          <a class="btn g ios" data-ios="live" href="https://apps.apple.com/app/id6845198418" target="_blank" rel="noopener" aria-label="App Store"><svg class="apl" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.83-.81-3-.79-1.55.02-2.97.9-3.77 2.28-1.6 2.79-.41 6.92 1.16 9.18.76 1.1 1.67 2.35 2.87 2.3 1.15-.05 1.59-.74 2.98-.74 1.39 0 1.78.74 3 .72 1.24-.02 2.02-1.12 2.78-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.43-3.71zM14.1 5.86c.64-.77 1.07-1.84.95-2.91-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.02.08 2.07-.52 2.71-1.29z"/></svg><span class="ios-soon"><span class="en i">Coming soon to the App Store</span><span class="tr i">Yakında App Store'da</span></span><span class="ios-live"><span class="en i">Download on the App Store</span><span class="tr i">App Store'dan indir</span> <span class="arw">&rarr;</span></span></a>
-          <a class="btn g" href="../jellytrails/"><span class="en i">Meet the jellies</span><span class="tr i">Jölelerle tanış</span></a>
-          <a class="btn g" href="../jellytrails/privacy/"><span class="en i">Privacy</span><span class="tr i">Gizlilik</span></a>
-        </div>
+        <a class="tlink" href="../jellytrails/privacy/"><span class="en i">Privacy policy</span><span class="tr i">Gizlilik politikası</span></a>
+        </details>
       </div>
     </article>
 
     <!-- JELLY PIPES -->
-    <article class="game g-pipes flip rv" id="jellypipes" data-tags="all out mobile">
+    <article class="game g-pipes rv" id="jellypipes">
       <a class="media" href="../jellypipes/" aria-label="Jelly Pipes">
         <img src="../jellypipes/img/banner.webp" alt="" width="1024" height="500" loading="lazy">
-        <span class="sheen" aria-hidden="true"></span>
       </a>
       <div class="info">
-        <span class="num">04</span><span class="kind en i">Water pipe puzzle</span><span class="kind tr i">Su borusu bulmacası</span>
         <h2>Jelly Pipes</h2>
+        <span class="kind en i">Water pipe puzzle</span><span class="kind tr i">Su borusu bulmacası</span>
         <p class="pitch en"><b>Tap, twist and let the water flow.</b> Rotate sparkling glass pipes so real flowing water reaches every flower, then watch each one bloom.</p>
         <p class="pitch tr"><b>Dokun, çevir, suyu akıt.</b> Işıltılı cam boruları çevir, gerçek akan su her çiçeğe ulaşsın ve her birinin açışını izle.</p>
+        <div class="acts">
+          <a class="btn p" href="https://play.google.com/store/apps/details?id=com.jinjagames.jellypipes" target="_blank" rel="noopener"><span class="en i">Get it on Google Play</span><span class="tr i">Google Play'den indir</span></a>
+          <a class="btn g ios" data-ios="live" href="https://apps.apple.com/app/id6845198584" target="_blank" rel="noopener" aria-label="App Store"><svg class="apl" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.83-.81-3-.79-1.55.02-2.97.9-3.77 2.28-1.6 2.79-.41 6.92 1.16 9.18.76 1.1 1.67 2.35 2.87 2.3 1.15-.05 1.59-.74 2.98-.74 1.39 0 1.78.74 3 .72 1.24-.02 2.02-1.12 2.78-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.43-3.71zM14.1 5.86c.64-.77 1.07-1.84.95-2.91-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.02.08 2.07-.52 2.71-1.29z"/></svg><span class="ios-soon"><span class="en i">Coming soon to the App Store</span><span class="tr i">Yakında App Store'da</span></span><span class="ios-live"><span class="en i">Download on the App Store</span><span class="tr i">App Store'dan indir</span></span></a>
+          <a class="btn g" href="../jellypipes/"><span class="en i">Game page</span><span class="tr i">Oyun sayfası</span></a>
+        </div>
+        <details class="spec"><summary><span class="en i">Details</span><span class="tr i">Ayrıntılar</span></summary>
         <dl class="facts">
           <div><dt><span class="en i">Status</span><span class="tr i">Durum</span></dt><dd><span class="en i">Out now on Google Play and the App Store</span><span class="tr i">Google Play ve App Store'da yayında</span></dd></div>
           <div><dt>Platform</dt><dd>Android · iOS</dd></div>
@@ -517,26 +287,27 @@ a.ios[data-ios="soon"] .ios-live,a.ios[data-ios="live"] .ios-soon{display:none!i
           <li><span class="en i">A boss every ten levels, with either a time limit or a move limit from level 30 on.</span><span class="tr i">Her on bölümde bir patron; 30. bölümden itibaren ya süre ya hamle sınırıyla.</span></li>
           <li><span class="en i">Free to play, with ads and optional purchases. An account is optional, only for cloud save.</span><span class="tr i">Ücretsiz; reklam içerir, satın almalar isteğe bağlı. Hesap isteğe bağlı, yalnızca bulut kaydı için.</span></li>
         </ul>
-        <div class="acts">
-          <a class="btn p" href="https://play.google.com/store/apps/details?id=com.jinjagames.jellypipes" target="_blank" rel="noopener"><span class="en i">Get it on Google Play</span><span class="tr i">Google Play'den indir</span> <span class="arw">&rarr;</span></a>
-          <a class="btn g ios" data-ios="live" href="https://apps.apple.com/app/id6845198584" target="_blank" rel="noopener" aria-label="App Store"><svg class="apl" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.83-.81-3-.79-1.55.02-2.97.9-3.77 2.28-1.6 2.79-.41 6.92 1.16 9.18.76 1.1 1.67 2.35 2.87 2.3 1.15-.05 1.59-.74 2.98-.74 1.39 0 1.78.74 3 .72 1.24-.02 2.02-1.12 2.78-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.43-3.71zM14.1 5.86c.64-.77 1.07-1.84.95-2.91-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.02.08 2.07-.52 2.71-1.29z"/></svg><span class="ios-soon"><span class="en i">Coming soon to the App Store</span><span class="tr i">Yakında App Store'da</span></span><span class="ios-live"><span class="en i">Download on the App Store</span><span class="tr i">App Store'dan indir</span> <span class="arw">&rarr;</span></span></a>
-          <a class="btn g" href="../jellypipes/"><span class="en i">Let the water flow</span><span class="tr i">Suyu akıt</span></a>
-          <a class="btn g" href="../jellypipes/privacy/"><span class="en i">Privacy</span><span class="tr i">Gizlilik</span></a>
-        </div>
+        <a class="tlink" href="../jellypipes/privacy/"><span class="en i">Privacy policy</span><span class="tr i">Gizlilik politikası</span></a>
+        </details>
       </div>
     </article>
 
     <!-- JELLY JARS -->
-    <article class="game g-jars rv" id="jellyjars" data-tags="all out mobile">
+    <article class="game g-jars rv" id="jellyjars">
       <a class="media" href="../jellyjars/" aria-label="Jelly Jars">
         <img src="../jellyjars/img/banner.webp" alt="" width="1024" height="500" loading="lazy">
-        <span class="sheen" aria-hidden="true"></span>
       </a>
       <div class="info">
-        <span class="num">05</span><span class="kind en i">Jelly sort puzzle</span><span class="kind tr i">Jöle sıralama bulmacası</span>
         <h2>Jelly Jars</h2>
+        <span class="kind en i">Jelly sort puzzle</span><span class="kind tr i">Jöle sıralama bulmacası</span>
         <p class="pitch en"><b>Pour. Sort. Smile!</b> Pour glossy jelly layers between cozy glass jars until every jar holds a single colour, across 50 sweet worlds.</p>
         <p class="pitch tr"><b>Dök. Ayır. Gülümse!</b> Parlak jöle katmanlarını şirin cam kavanozlar arasında dök, 50 tatlı dünyada her kavanoz tek renk olsun.</p>
+        <div class="acts">
+          <a class="btn p" href="https://play.google.com/store/apps/details?id=com.jinjagames.jellyjars" target="_blank" rel="noopener"><span class="en i">Get it on Google Play</span><span class="tr i">Google Play'den indir</span></a>
+          <a class="btn g ios" data-ios="live" href="https://apps.apple.com/app/id6845199175" target="_blank" rel="noopener" aria-label="App Store"><svg class="apl" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.83-.81-3-.79-1.55.02-2.97.9-3.77 2.28-1.6 2.79-.41 6.92 1.16 9.18.76 1.1 1.67 2.35 2.87 2.3 1.15-.05 1.59-.74 2.98-.74 1.39 0 1.78.74 3 .72 1.24-.02 2.02-1.12 2.78-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.43-3.71zM14.1 5.86c.64-.77 1.07-1.84.95-2.91-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.02.08 2.07-.52 2.71-1.29z"/></svg><span class="ios-soon"><span class="en i">Coming soon to the App Store</span><span class="tr i">Yakında App Store'da</span></span><span class="ios-live"><span class="en i">Download on the App Store</span><span class="tr i">App Store'dan indir</span></span></a>
+          <a class="btn g" href="../jellyjars/"><span class="en i">Game page</span><span class="tr i">Oyun sayfası</span></a>
+        </div>
+        <details class="spec"><summary><span class="en i">Details</span><span class="tr i">Ayrıntılar</span></summary>
         <dl class="facts">
           <div><dt><span class="en i">Status</span><span class="tr i">Durum</span></dt><dd><span class="en i">Out now on Google Play and the App Store</span><span class="tr i">Google Play ve App Store'da yayında</span></dd></div>
           <div><dt>Platform</dt><dd>Android · iOS</dd></div>
@@ -548,26 +319,27 @@ a.ios[data-ios="soon"] .ios-live,a.ios[data-ios="live"] .ios-soon{display:none!i
           <li><span class="en i">A boss every ten levels, with either a time limit or a move limit from level 30 on.</span><span class="tr i">Her on bölümde bir patron; 30. bölümden itibaren ya süre ya hamle sınırıyla.</span></li>
           <li><span class="en i">Free to play, with ads and optional purchases. An account is optional, only for cloud save.</span><span class="tr i">Ücretsiz; reklam içerir, satın almalar isteğe bağlı. Hesap isteğe bağlı, yalnızca bulut kaydı için.</span></li>
         </ul>
-        <div class="acts">
-          <a class="btn p" href="https://play.google.com/store/apps/details?id=com.jinjagames.jellyjars" target="_blank" rel="noopener"><span class="en i">Get it on Google Play</span><span class="tr i">Google Play'den indir</span> <span class="arw">&rarr;</span></a>
-          <a class="btn g ios" data-ios="live" href="https://apps.apple.com/app/id6845199175" target="_blank" rel="noopener" aria-label="App Store"><svg class="apl" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.83-.81-3-.79-1.55.02-2.97.9-3.77 2.28-1.6 2.79-.41 6.92 1.16 9.18.76 1.1 1.67 2.35 2.87 2.3 1.15-.05 1.59-.74 2.98-.74 1.39 0 1.78.74 3 .72 1.24-.02 2.02-1.12 2.78-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.43-3.71zM14.1 5.86c.64-.77 1.07-1.84.95-2.91-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.02.08 2.07-.52 2.71-1.29z"/></svg><span class="ios-soon"><span class="en i">Coming soon to the App Store</span><span class="tr i">Yakında App Store'da</span></span><span class="ios-live"><span class="en i">Download on the App Store</span><span class="tr i">App Store'dan indir</span> <span class="arw">&rarr;</span></span></a>
-          <a class="btn g" href="../jellyjars/"><span class="en i">Start pouring</span><span class="tr i">Dökmeye başla</span></a>
-          <a class="btn g" href="../jellyjars/privacy/"><span class="en i">Privacy</span><span class="tr i">Gizlilik</span></a>
-        </div>
+        <a class="tlink" href="../jellyjars/privacy/"><span class="en i">Privacy policy</span><span class="tr i">Gizlilik politikası</span></a>
+        </details>
       </div>
     </article>
 
     <!-- JELLY LOGIC -->
-    <article class="game g-logic flip rv" id="jellylogic" data-tags="all out mobile">
+    <article class="game g-logic rv" id="jellylogic">
       <a class="media" href="../jellylogic/" aria-label="Jelly Logic">
         <img src="../jellylogic/img/banner.webp" alt="" width="1024" height="500" loading="lazy">
-        <span class="sheen" aria-hidden="true"></span>
       </a>
       <div class="info">
-        <span class="num">06</span><span class="kind en i">Pure sudoku</span><span class="kind tr i">Saf sudoku</span>
         <h2>Jelly Logic</h2>
+        <span class="kind en i">Pure sudoku</span><span class="kind tr i">Saf sudoku</span>
         <p class="pitch en"><b>Think. Solve. Smile.</b> Pure sudoku with a wise jelly owl. Every board has exactly one solution and grows from tiny 4x4 to full 9x9. The first 20 levels are classic; from level 21, new rules join the game.</p>
         <p class="pitch tr"><b>Düşün. Çöz. Gülümse.</b> Bilge bir jöle baykuşla saf sudoku. Her tahtanın tek çözümü var; minik 4x4'ten tam 9x9'a büyür. İlk 20 bölüm klasik; 21. bölümden itibaren oyuna yeni kurallar girer.</p>
+        <div class="acts">
+          <a class="btn p" href="https://play.google.com/store/apps/details?id=com.jinjagames.jellylogic" target="_blank" rel="noopener"><span class="en i">Get it on Google Play</span><span class="tr i">Google Play'den indir</span></a>
+          <a class="btn g ios" data-ios="live" href="https://apps.apple.com/app/id6845199435" target="_blank" rel="noopener" aria-label="App Store"><svg class="apl" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.83-.81-3-.79-1.55.02-2.97.9-3.77 2.28-1.6 2.79-.41 6.92 1.16 9.18.76 1.1 1.67 2.35 2.87 2.3 1.15-.05 1.59-.74 2.98-.74 1.39 0 1.78.74 3 .72 1.24-.02 2.02-1.12 2.78-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.43-3.71zM14.1 5.86c.64-.77 1.07-1.84.95-2.91-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.02.08 2.07-.52 2.71-1.29z"/></svg><span class="ios-soon"><span class="en i">Coming soon to the App Store</span><span class="tr i">Yakında App Store'da</span></span><span class="ios-live"><span class="en i">Download on the App Store</span><span class="tr i">App Store'dan indir</span></span></a>
+          <a class="btn g" href="../jellylogic/"><span class="en i">Game page</span><span class="tr i">Oyun sayfası</span></a>
+        </div>
+        <details class="spec"><summary><span class="en i">Details</span><span class="tr i">Ayrıntılar</span></summary>
         <dl class="facts">
           <div><dt><span class="en i">Status</span><span class="tr i">Durum</span></dt><dd><span class="en i">Out now on Google Play and the App Store</span><span class="tr i">Google Play ve App Store'da yayında</span></dd></div>
           <div><dt>Platform</dt><dd>Android · iOS</dd></div>
@@ -579,26 +351,27 @@ a.ios[data-ios="soon"] .ios-live,a.ios[data-ios="live"] .ios-soon{display:none!i
           <li><span class="en i">Every new rule starts with a live demo that solves itself.</span><span class="tr i">Her yeni kural, kendiliğinden çözülen canlı bir gösterimle başlar.</span></li>
           <li><span class="en i">Free to play, with ads and optional purchases. An account is optional, only for cloud save.</span><span class="tr i">Ücretsiz; reklam içerir, satın almalar isteğe bağlı. Hesap isteğe bağlı, yalnızca bulut kaydı için.</span></li>
         </ul>
-        <div class="acts">
-          <a class="btn p" href="https://play.google.com/store/apps/details?id=com.jinjagames.jellylogic" target="_blank" rel="noopener"><span class="en i">Get it on Google Play</span><span class="tr i">Google Play'den indir</span> <span class="arw">&rarr;</span></a>
-          <a class="btn g ios" data-ios="live" href="https://apps.apple.com/app/id6845199435" target="_blank" rel="noopener" aria-label="App Store"><svg class="apl" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.83-.81-3-.79-1.55.02-2.97.9-3.77 2.28-1.6 2.79-.41 6.92 1.16 9.18.76 1.1 1.67 2.35 2.87 2.3 1.15-.05 1.59-.74 2.98-.74 1.39 0 1.78.74 3 .72 1.24-.02 2.02-1.12 2.78-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.43-3.71zM14.1 5.86c.64-.77 1.07-1.84.95-2.91-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.02.08 2.07-.52 2.71-1.29z"/></svg><span class="ios-soon"><span class="en i">Coming soon to the App Store</span><span class="tr i">Yakında App Store'da</span></span><span class="ios-live"><span class="en i">Download on the App Store</span><span class="tr i">App Store'dan indir</span> <span class="arw">&rarr;</span></span></a>
-          <a class="btn g" href="../jellylogic/"><span class="en i">Solve a grid</span><span class="tr i">Bir tablo çöz</span></a>
-          <a class="btn g" href="../jellylogic/privacy/"><span class="en i">Privacy</span><span class="tr i">Gizlilik</span></a>
-        </div>
+        <a class="tlink" href="../jellylogic/privacy/"><span class="en i">Privacy policy</span><span class="tr i">Gizlilik politikası</span></a>
+        </details>
       </div>
     </article>
 
     <!-- JELLY LOOPS -->
-    <article class="game g-loops rv" id="jellyloops" data-tags="all out mobile">
+    <article class="game g-loops rv" id="jellyloops">
       <a class="media" href="../jellyloops/" aria-label="Jelly Loops">
         <img src="../jellyloops/img/banner.webp" alt="" width="1024" height="500" loading="lazy">
-        <span class="sheen" aria-hidden="true"></span>
       </a>
       <div class="info">
-        <span class="num">07</span><span class="kind en i">Slitherlink</span><span class="kind tr i">Slitherlink (ip halkası)</span>
         <h2>Jelly Loops</h2>
+        <span class="kind en i">Slitherlink</span><span class="kind tr i">Slitherlink (ip halkası)</span>
         <p class="pitch en"><b>Pull the thread. Close the loop.</b> Draw one glossy thread loop through the dots so that every number is happy. Every puzzle has exactly one solution.</p>
         <p class="pitch tr"><b>İpi çek. Halkayı kapat.</b> Noktaların arasından, her sayı mutlu olacak şekilde tek bir parlak ip halkası çiz. Her bulmacanın tek bir çözümü var.</p>
+        <div class="acts">
+          <a class="btn p" href="https://play.google.com/store/apps/details?id=com.jinjagames.jellyloops" target="_blank" rel="noopener"><span class="en i">Get it on Google Play</span><span class="tr i">Google Play'den indir</span></a>
+          <a class="btn g ios" data-ios="live" href="https://apps.apple.com/app/id6845199854" target="_blank" rel="noopener" aria-label="App Store"><svg class="apl" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.83-.81-3-.79-1.55.02-2.97.9-3.77 2.28-1.6 2.79-.41 6.92 1.16 9.18.76 1.1 1.67 2.35 2.87 2.3 1.15-.05 1.59-.74 2.98-.74 1.39 0 1.78.74 3 .72 1.24-.02 2.02-1.12 2.78-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.43-3.71zM14.1 5.86c.64-.77 1.07-1.84.95-2.91-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.02.08 2.07-.52 2.71-1.29z"/></svg><span class="ios-soon"><span class="en i">Coming soon to the App Store</span><span class="tr i">Yakında App Store'da</span></span><span class="ios-live"><span class="en i">Download on the App Store</span><span class="tr i">App Store'dan indir</span></span></a>
+          <a class="btn g" href="../jellyloops/"><span class="en i">Game page</span><span class="tr i">Oyun sayfası</span></a>
+        </div>
+        <details class="spec"><summary><span class="en i">Details</span><span class="tr i">Ayrıntılar</span></summary>
         <dl class="facts">
           <div><dt><span class="en i">Status</span><span class="tr i">Durum</span></dt><dd><span class="en i">Out now on Google Play and the App Store</span><span class="tr i">Google Play ve App Store'da yayında</span></dd></div>
           <div><dt>Platform</dt><dd>Android · iOS</dd></div>
@@ -610,26 +383,27 @@ a.ios[data-ios="soon"] .ios-live,a.ios[data-ios="live"] .ios-soon{display:none!i
           <li><span class="en i">First 20 levels are plain. From level 21, new twists arrive about every 40 levels: loop length, blocked edges, stitches, knots, holes, colour zones, symmetry and more.</span><span class="tr i">İlk 20 bölüm yalın. 21. bölümden itibaren yaklaşık 40 bölümde bir yeni sürpriz gelir: halka uzunluğu, yasak kenarlar, dikişler, düğümler, delikler, renkli bölgeler, simetri ve daha fazlası.</span></li>
           <li><span class="en i">Free to play, with ads and optional purchases. An account is optional, only for cloud save.</span><span class="tr i">Ücretsiz; reklam içerir, satın almalar isteğe bağlı. Hesap isteğe bağlı, yalnızca bulut kaydı için.</span></li>
         </ul>
-        <div class="acts">
-          <a class="btn p" href="https://play.google.com/store/apps/details?id=com.jinjagames.jellyloops" target="_blank" rel="noopener"><span class="en i">Get it on Google Play</span><span class="tr i">Google Play'den indir</span> <span class="arw">&rarr;</span></a>
-          <a class="btn g ios" data-ios="live" href="https://apps.apple.com/app/id6845199854" target="_blank" rel="noopener" aria-label="App Store"><svg class="apl" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.83-.81-3-.79-1.55.02-2.97.9-3.77 2.28-1.6 2.79-.41 6.92 1.16 9.18.76 1.1 1.67 2.35 2.87 2.3 1.15-.05 1.59-.74 2.98-.74 1.39 0 1.78.74 3 .72 1.24-.02 2.02-1.12 2.78-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.43-3.71zM14.1 5.86c.64-.77 1.07-1.84.95-2.91-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.02.08 2.07-.52 2.71-1.29z"/></svg><span class="ios-soon"><span class="en i">Coming soon to the App Store</span><span class="tr i">Yakında App Store'da</span></span><span class="ios-live"><span class="en i">Download on the App Store</span><span class="tr i">App Store'dan indir</span> <span class="arw">&rarr;</span></span></a>
-          <a class="btn g" href="../jellyloops/"><span class="en i">Pull the thread</span><span class="tr i">İpi çek</span></a>
-          <a class="btn g" href="../jellyloops/privacy/"><span class="en i">Privacy</span><span class="tr i">Gizlilik</span></a>
-        </div>
+        <a class="tlink" href="../jellyloops/privacy/"><span class="en i">Privacy policy</span><span class="tr i">Gizlilik politikası</span></a>
+        </details>
       </div>
     </article>
 
     <!-- JELLY PARK -->
-    <article class="game g-park flip rv" id="jellypark" data-tags="all out mobile">
+    <article class="game g-park rv" id="jellypark">
       <a class="media" href="../jellypark/" aria-label="Jelly Park">
         <img src="../jellypark/img/banner.webp" alt="" width="1024" height="500" loading="lazy">
-        <span class="sheen" aria-hidden="true"></span>
       </a>
       <div class="info">
-        <span class="num">08</span><span class="kind en i">Parking jam puzzle</span><span class="kind tr i">Otopark çıkmazı</span>
         <h2>Jelly Park</h2>
+        <span class="kind en i">Parking jam puzzle</span><span class="kind tr i">Otopark çıkmazı</span>
         <p class="pitch en"><b>Honk, roll and clear the lot!</b> Tap a squishy jelly car and it drives as far as it can; if its road is clear, it honks and leaves. Find the right order and get every car home.</p>
         <p class="pitch tr"><b>Korna çal, yuvarlan, otoparkı boşalt!</b> Ezilebilir bir jöle arabaya dokun, gidebildiği kadar gitsin; yolu açıksa korna çalıp çıkar. Doğru sırayı bul, her arabayı eve gönder.</p>
+        <div class="acts">
+          <a class="btn p" href="https://play.google.com/store/apps/details?id=com.jinjagames.jellypark" target="_blank" rel="noopener"><span class="en i">Get it on Google Play</span><span class="tr i">Google Play'den indir</span></a>
+          <a class="btn g ios" data-ios="live" href="https://apps.apple.com/app/id6845199281" target="_blank" rel="noopener" aria-label="App Store"><svg class="apl" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.83-.81-3-.79-1.55.02-2.97.9-3.77 2.28-1.6 2.79-.41 6.92 1.16 9.18.76 1.1 1.67 2.35 2.87 2.3 1.15-.05 1.59-.74 2.98-.74 1.39 0 1.78.74 3 .72 1.24-.02 2.02-1.12 2.78-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.43-3.71zM14.1 5.86c.64-.77 1.07-1.84.95-2.91-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.02.08 2.07-.52 2.71-1.29z"/></svg><span class="ios-soon"><span class="en i">Coming soon to the App Store</span><span class="tr i">Yakında App Store'da</span></span><span class="ios-live"><span class="en i">Download on the App Store</span><span class="tr i">App Store'dan indir</span></span></a>
+          <a class="btn g" href="../jellypark/"><span class="en i">Game page</span><span class="tr i">Oyun sayfası</span></a>
+        </div>
+        <details class="spec"><summary><span class="en i">Details</span><span class="tr i">Ayrıntılar</span></summary>
         <dl class="facts">
           <div><dt><span class="en i">Status</span><span class="tr i">Durum</span></dt><dd><span class="en i">Out now on Google Play and the App Store</span><span class="tr i">Google Play ve App Store'da yayında</span></dd></div>
           <div><dt>Platform</dt><dd>Android · iOS</dd></div>
@@ -641,26 +415,27 @@ a.ios[data-ios="soon"] .ios-live,a.ios[data-ios="live"] .ios-soon{display:none!i
           <li><span class="en i">A boss every ten levels, with either a time limit or a move limit from level 30 on.</span><span class="tr i">Her on bölümde bir patron; 30. bölümden itibaren ya süre ya hamle sınırıyla.</span></li>
           <li><span class="en i">Free to play, with ads and optional purchases. An account is optional, only for cloud save.</span><span class="tr i">Ücretsiz; reklam içerir, satın almalar isteğe bağlı. Hesap isteğe bağlı, yalnızca bulut kaydı için.</span></li>
         </ul>
-        <div class="acts">
-          <a class="btn p" href="https://play.google.com/store/apps/details?id=com.jinjagames.jellypark" target="_blank" rel="noopener"><span class="en i">Get it on Google Play</span><span class="tr i">Google Play'den indir</span> <span class="arw">&rarr;</span></a>
-          <a class="btn g ios" data-ios="live" href="https://apps.apple.com/app/id6845199281" target="_blank" rel="noopener" aria-label="App Store"><svg class="apl" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.83-.81-3-.79-1.55.02-2.97.9-3.77 2.28-1.6 2.79-.41 6.92 1.16 9.18.76 1.1 1.67 2.35 2.87 2.3 1.15-.05 1.59-.74 2.98-.74 1.39 0 1.78.74 3 .72 1.24-.02 2.02-1.12 2.78-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.43-3.71zM14.1 5.86c.64-.77 1.07-1.84.95-2.91-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.02.08 2.07-.52 2.71-1.29z"/></svg><span class="ios-soon"><span class="en i">Coming soon to the App Store</span><span class="tr i">Yakında App Store'da</span></span><span class="ios-live"><span class="en i">Download on the App Store</span><span class="tr i">App Store'dan indir</span> <span class="arw">&rarr;</span></span></a>
-          <a class="btn g" href="../jellypark/"><span class="en i">Honk and go</span><span class="tr i">Korna çal, çık</span></a>
-          <a class="btn g" href="../jellypark/privacy/"><span class="en i">Privacy</span><span class="tr i">Gizlilik</span></a>
-        </div>
+        <a class="tlink" href="../jellypark/privacy/"><span class="en i">Privacy policy</span><span class="tr i">Gizlilik politikası</span></a>
+        </details>
       </div>
     </article>
 
     <!-- JELLY SEEK -->
-    <article class="game g-seek rv" id="jellyseek" data-tags="all out mobile">
+    <article class="game g-seek rv" id="jellyseek">
       <a class="media" href="../jellyseek/" aria-label="Jelly Seek">
         <img src="../jellyseek/img/banner.webp" alt="" width="1024" height="500" loading="lazy">
-        <span class="sheen" aria-hidden="true"></span>
       </a>
       <div class="info">
-        <span class="num">09</span><span class="kind en i">Minesweeper deduction</span><span class="kind tr i">Mayın tarlası çıkarımı</span>
         <h2>Jelly Seek</h2>
+        <span class="kind en i">Minesweeper deduction</span><span class="kind tr i">Mayın tarlası çıkarımı</span>
         <p class="pitch en"><b>Seek, deduce and smile!</b> Open the tiles, follow the numbers and find every hidden sweet without waking a sour jelly. Every level can be solved by logic alone.</p>
         <p class="pitch tr"><b>Ara, çıkarım yap, gülümse!</b> Karoları aç, sayıları izle ve tek bir ekşi jöleyi uyandırmadan her gizli şekeri bul. Her bölüm yalnızca mantıkla çözülür.</p>
+        <div class="acts">
+          <a class="btn p" href="https://play.google.com/store/apps/details?id=com.jinjagames.jellyseek" target="_blank" rel="noopener"><span class="en i">Get it on Google Play</span><span class="tr i">Google Play'den indir</span></a>
+          <a class="btn g ios" data-ios="live" href="https://apps.apple.com/app/id6845199651" target="_blank" rel="noopener" aria-label="App Store"><svg class="apl" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.83-.81-3-.79-1.55.02-2.97.9-3.77 2.28-1.6 2.79-.41 6.92 1.16 9.18.76 1.1 1.67 2.35 2.87 2.3 1.15-.05 1.59-.74 2.98-.74 1.39 0 1.78.74 3 .72 1.24-.02 2.02-1.12 2.78-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.43-3.71zM14.1 5.86c.64-.77 1.07-1.84.95-2.91-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.02.08 2.07-.52 2.71-1.29z"/></svg><span class="ios-soon"><span class="en i">Coming soon to the App Store</span><span class="tr i">Yakında App Store'da</span></span><span class="ios-live"><span class="en i">Download on the App Store</span><span class="tr i">App Store'dan indir</span></span></a>
+          <a class="btn g" href="../jellyseek/"><span class="en i">Game page</span><span class="tr i">Oyun sayfası</span></a>
+        </div>
+        <details class="spec"><summary><span class="en i">Details</span><span class="tr i">Ayrıntılar</span></summary>
         <dl class="facts">
           <div><dt><span class="en i">Status</span><span class="tr i">Durum</span></dt><dd><span class="en i">Out now on Google Play and the App Store</span><span class="tr i">Google Play ve App Store'da yayında</span></dd></div>
           <div><dt>Platform</dt><dd>Android · iOS</dd></div>
@@ -672,26 +447,27 @@ a.ios[data-ios="soon"] .ios-live,a.ios[data-ios="live"] .ios-soon{display:none!i
           <li><span class="en i">No guessing, ever: every board is solvable by deduction.</span><span class="tr i">Hiç tahmin yok: her tahta çıkarımla çözülür.</span></li>
           <li><span class="en i">Free to play, with ads and optional purchases. An account is optional, only for cloud save.</span><span class="tr i">Ücretsiz; reklam içerir, satın almalar isteğe bağlı. Hesap isteğe bağlı, yalnızca bulut kaydı için.</span></li>
         </ul>
-        <div class="acts">
-          <a class="btn p" href="https://play.google.com/store/apps/details?id=com.jinjagames.jellyseek" target="_blank" rel="noopener"><span class="en i">Get it on Google Play</span><span class="tr i">Google Play'den indir</span> <span class="arw">&rarr;</span></a>
-          <a class="btn g ios" data-ios="live" href="https://apps.apple.com/app/id6845199651" target="_blank" rel="noopener" aria-label="App Store"><svg class="apl" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.83-.81-3-.79-1.55.02-2.97.9-3.77 2.28-1.6 2.79-.41 6.92 1.16 9.18.76 1.1 1.67 2.35 2.87 2.3 1.15-.05 1.59-.74 2.98-.74 1.39 0 1.78.74 3 .72 1.24-.02 2.02-1.12 2.78-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.43-3.71zM14.1 5.86c.64-.77 1.07-1.84.95-2.91-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.02.08 2.07-.52 2.71-1.29z"/></svg><span class="ios-soon"><span class="en i">Coming soon to the App Store</span><span class="tr i">Yakında App Store'da</span></span><span class="ios-live"><span class="en i">Download on the App Store</span><span class="tr i">App Store'dan indir</span> <span class="arw">&rarr;</span></span></a>
-          <a class="btn g" href="../jellyseek/"><span class="en i">Start seeking</span><span class="tr i">Aramaya başla</span></a>
-          <a class="btn g" href="../jellyseek/privacy/"><span class="en i">Privacy</span><span class="tr i">Gizlilik</span></a>
-        </div>
+        <a class="tlink" href="../jellyseek/privacy/"><span class="en i">Privacy policy</span><span class="tr i">Gizlilik politikası</span></a>
+        </details>
       </div>
     </article>
 
     <!-- JELLY SLIDE -->
-    <article class="game g-slide flip rv" id="jellyslide" data-tags="all out mobile">
+    <article class="game g-slide rv" id="jellyslide">
       <a class="media" href="../jellyslide/" aria-label="Jelly Slide">
         <img src="../jellyslide/img/banner.webp" alt="" width="1024" height="500" loading="lazy">
-        <span class="sheen" aria-hidden="true"></span>
       </a>
       <div class="info">
-        <span class="num">10</span><span class="kind en i">Ice sliding puzzle</span><span class="kind tr i">Buzda kaydırma</span>
         <h2>Jelly Slide</h2>
+        <span class="kind en i">Ice sliding puzzle</span><span class="kind tr i">Buzda kaydırma</span>
         <p class="pitch en"><b>Swipe, slide and bump!</b> Swipe a jelly penguin across the ice. It glides until something stops it, so plan your path and reach the glowing exit hole.</p>
         <p class="pitch tr"><b>Kaydır, süzül, çarp!</b> Jöle penguenini buzun üstünde kaydır. Bir şey durdurana kadar süzülür; yolunu planla ve parlayan çıkış deliğine ulaş.</p>
+        <div class="acts">
+          <a class="btn p" href="https://play.google.com/store/apps/details?id=com.jinjagames.jellyslide" target="_blank" rel="noopener"><span class="en i">Get it on Google Play</span><span class="tr i">Google Play'den indir</span></a>
+          <a class="btn g ios" data-ios="live" href="https://apps.apple.com/app/id6845199051" target="_blank" rel="noopener" aria-label="App Store"><svg class="apl" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.83-.81-3-.79-1.55.02-2.97.9-3.77 2.28-1.6 2.79-.41 6.92 1.16 9.18.76 1.1 1.67 2.35 2.87 2.3 1.15-.05 1.59-.74 2.98-.74 1.39 0 1.78.74 3 .72 1.24-.02 2.02-1.12 2.78-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.43-3.71zM14.1 5.86c.64-.77 1.07-1.84.95-2.91-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.02.08 2.07-.52 2.71-1.29z"/></svg><span class="ios-soon"><span class="en i">Coming soon to the App Store</span><span class="tr i">Yakında App Store'da</span></span><span class="ios-live"><span class="en i">Download on the App Store</span><span class="tr i">App Store'dan indir</span></span></a>
+          <a class="btn g" href="../jellyslide/"><span class="en i">Game page</span><span class="tr i">Oyun sayfası</span></a>
+        </div>
+        <details class="spec"><summary><span class="en i">Details</span><span class="tr i">Ayrıntılar</span></summary>
         <dl class="facts">
           <div><dt><span class="en i">Status</span><span class="tr i">Durum</span></dt><dd><span class="en i">Out now on Google Play and the App Store</span><span class="tr i">Google Play ve App Store'da yayında</span></dd></div>
           <div><dt>Platform</dt><dd>Android · iOS</dd></div>
@@ -703,26 +479,25 @@ a.ios[data-ios="soon"] .ios-live,a.ios[data-ios="live"] .ios-soon{display:none!i
           <li><span class="en i">A boss every ten levels, with either a time limit or a move limit from level 30 on.</span><span class="tr i">Her on bölümde bir patron; 30. bölümden itibaren ya süre ya hamle sınırıyla.</span></li>
           <li><span class="en i">Free to play, with ads and optional purchases. An account is optional, only for cloud save.</span><span class="tr i">Ücretsiz; reklam içerir, satın almalar isteğe bağlı. Hesap isteğe bağlı, yalnızca bulut kaydı için.</span></li>
         </ul>
-        <div class="acts">
-          <a class="btn p" href="https://play.google.com/store/apps/details?id=com.jinjagames.jellyslide" target="_blank" rel="noopener"><span class="en i">Get it on Google Play</span><span class="tr i">Google Play'den indir</span> <span class="arw">&rarr;</span></a>
-          <a class="btn g ios" data-ios="live" href="https://apps.apple.com/app/id6845199051" target="_blank" rel="noopener" aria-label="App Store"><svg class="apl" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.83-.81-3-.79-1.55.02-2.97.9-3.77 2.28-1.6 2.79-.41 6.92 1.16 9.18.76 1.1 1.67 2.35 2.87 2.3 1.15-.05 1.59-.74 2.98-.74 1.39 0 1.78.74 3 .72 1.24-.02 2.02-1.12 2.78-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.43-3.71zM14.1 5.86c.64-.77 1.07-1.84.95-2.91-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.02.08 2.07-.52 2.71-1.29z"/></svg><span class="ios-soon"><span class="en i">Coming soon to the App Store</span><span class="tr i">Yakında App Store'da</span></span><span class="ios-live"><span class="en i">Download on the App Store</span><span class="tr i">App Store'dan indir</span> <span class="arw">&rarr;</span></span></a>
-          <a class="btn g" href="../jellyslide/"><span class="en i">Slide in</span><span class="tr i">Kaymaya başla</span></a>
-          <a class="btn g" href="../jellyslide/privacy/"><span class="en i">Privacy</span><span class="tr i">Gizlilik</span></a>
-        </div>
+        <a class="tlink" href="../jellyslide/privacy/"><span class="en i">Privacy policy</span><span class="tr i">Gizlilik politikası</span></a>
+        </details>
       </div>
     </article>
 
     <!-- DAYPOT -->
-    <article class="game g-warm rv" id="daypot" data-tags="all soon mobile">
+    <article class="game g-warm rv" id="daypot">
       <a class="media" href="../daypot/" aria-label="DayPot">
         <img class="pot" src="../daypot/img/daypot-icon.png" alt="" width="512" height="512" loading="lazy">
-        <span class="sheen" aria-hidden="true"></span>
       </a>
       <div class="info">
-        <span class="num">11</span><span class="kind en i">Kitchen assistant</span><span class="kind tr i">Mutfak yardımcısı</span>
         <h2>DayPot</h2>
+        <span class="kind en i">Kitchen assistant</span><span class="kind tr i">Mutfak yardımcısı</span>
         <p class="pitch en"><b>What should I cook today?</b> Mark what is in your kitchen and DayPot shows you what you can actually make right now, with what is missing spelled out for the recipes you nearly have.</p>
         <p class="pitch tr"><b>Bugün ne pişirsem?</b> Dolabındakini işaretle, DayPot şu anda gerçekten ne yapabileceğini göstersin; az kalan tariflerde neyin eksik olduğunu da açıkça yazsın.</p>
+        <div class="acts">
+          <a class="btn p" href="../daypot/"><span class="en i">About DayPot</span><span class="tr i">DayPot hakkında</span></a>
+        </div>
+        <details class="spec"><summary><span class="en i">Details</span><span class="tr i">Ayrıntılar</span></summary>
         <dl class="facts">
           <div><dt><span class="en i">Status</span><span class="tr i">Durum</span></dt><dd><span class="en i">In development, Google Play planned</span><span class="tr i">Yapımda, Google Play planlanıyor</span></dd></div>
           <div><dt>Platform</dt><dd>Android</dd></div>
@@ -734,24 +509,16 @@ a.ios[data-ios="soon"] .ios-live,a.ios[data-ios="live"] .ios-soon{display:none!i
           <li><span class="en i">A shopping list that knows amounts and units.</span><span class="tr i">Miktarı ve birimi bilen bir alışveriş listesi.</span></li>
           <li><span class="en i">Your voice is never recorded and never reaches a server.</span><span class="tr i">Sesin kaydedilmez ve hiçbir sunucuya gitmez.</span></li>
         </ul>
-        <div class="acts">
-          <a class="btn p" href="../daypot/"><span class="en i">Step into the kitchen</span><span class="tr i">Mutfağa gir</span> <span class="arw">&rarr;</span></a>
-          <a class="btn g" href="../daypot/privacy/"><span class="en i">Privacy</span><span class="tr i">Gizlilik</span></a>
-        </div>
+        <a class="tlink" href="../daypot/privacy/"><span class="en i">Privacy policy</span><span class="tr i">Gizlilik politikası</span></a>
+        </details>
       </div>
     </article>
-
-    <p class="empty" id="empty" hidden><span class="en i">Nothing here with that filter yet.</span><span class="tr i">Bu filtreyle henüz bir şey yok.</span></p>
   </div>
 
   <!-- KARŞILAŞTIRMA -->
-  <section class="blk" id="compare" style="padding-top:40px">
+  <section class="blk" id="compare">
     <div class="wrap">
-      <div class="head rv">
-        <span class="label"><span class="en i">At a glance</span><span class="tr i">Bir bakışta</span></span>
-        <h2 class="en">Side by <span class="hl">side.</span></h2>
-        <h2 class="tr">Yan <span class="hl">yana.</span></h2>
-      </div>
+      <div class="head"><h2><span class="en i">Compare</span><span class="tr i">Karşılaştırma</span></h2></div>
       <div class="tablewrap rv">
         <table>
           <thead><tr><th></th><th class="c-cy">Cyber Academy</th><th class="c-no">Locard</th><th class="c-jt">Jelly Trails</th><th class="c-jp">Jelly Pipes</th><th class="c-jjars">Jelly Jars</th><th class="c-jlogic">Jelly Logic</th><th class="c-jloops">Jelly Loops</th><th class="c-jpark">Jelly Park</th><th class="c-jseek">Jelly Seek</th><th class="c-jslide">Jelly Slide</th><th class="c-wa">DayPot</th></tr></thead>
@@ -760,7 +527,7 @@ a.ios[data-ios="soon"] .ios-live,a.ios[data-ios="live"] .ios-soon{display:none!i
             <tr><th>Platform</th><td>Windows, macOS, SteamOS + Linux</td><td><span class="en i">Windows (macOS planned)</span><span class="tr i">Windows (macOS planlanıyor)</span></td><td>Android · iOS</td><td>Android · iOS</td><td>Android · iOS</td><td>Android · iOS</td><td>Android · iOS</td><td>Android · iOS</td><td>Android · iOS</td><td>Android · iOS</td><td>Android</td></tr>
             <tr><th><span class="en i">Languages</span><span class="tr i">Diller</span></th><td><span class="en i">25 interface languages</span><span class="tr i">25 arayüz dili</span></td><td><span class="en i">25 interface languages, like Cyber Academy</span><span class="tr i">Cyber Academy gibi 25 arayüz dili</span></td><td><span class="en i">6 languages</span><span class="tr i">6 dil</span></td><td><span class="en i">6 languages</span><span class="tr i">6 dil</span></td><td><span class="en i">6 languages</span><span class="tr i">6 dil</span></td><td><span class="en i">6 languages</span><span class="tr i">6 dil</span></td><td><span class="en i">6 languages</span><span class="tr i">6 dil</span></td><td><span class="en i">6 languages</span><span class="tr i">6 dil</span></td><td><span class="en i">6 languages</span><span class="tr i">6 dil</span></td><td><span class="en i">6 languages</span><span class="tr i">6 dil</span></td><td>&middot;</td></tr>
             <tr><th><span class="en i">Internet</span><span class="tr i">İnternet</span></th><td><span class="en i">Required</span><span class="tr i">Gerekli</span></td><td><span class="en i">Online to play together</span><span class="tr i">Birlikte oynamak için çevrimiçi</span></td><td><span class="en i">Optional, for ads, purchases and cloud save</span><span class="tr i">İsteğe bağlı, reklam, satın alma ve bulut kaydı için</span></td><td><span class="en i">Optional, for ads, purchases and cloud save</span><span class="tr i">İsteğe bağlı, reklam, satın alma ve bulut kaydı için</span></td><td><span class="en i">Optional, for ads, purchases and cloud save</span><span class="tr i">İsteğe bağlı, reklam, satın alma ve bulut kaydı için</span></td><td><span class="en i">Optional, for ads, purchases and cloud save</span><span class="tr i">İsteğe bağlı, reklam, satın alma ve bulut kaydı için</span></td><td><span class="en i">Optional, for ads, purchases and cloud save</span><span class="tr i">İsteğe bağlı, reklam, satın alma ve bulut kaydı için</span></td><td><span class="en i">Optional, for ads, purchases and cloud save</span><span class="tr i">İsteğe bağlı, reklam, satın alma ve bulut kaydı için</span></td><td><span class="en i">Optional, for ads, purchases and cloud save</span><span class="tr i">İsteğe bağlı, reklam, satın alma ve bulut kaydı için</span></td><td><span class="en i">Optional, for ads, purchases and cloud save</span><span class="tr i">İsteğe bağlı, reklam, satın alma ve bulut kaydı için</span></td><td><span class="en i">Not needed</span><span class="tr i">Gerekmez</span></td></tr>
-            <tr><th><span class="en i">Where</span><span class="tr i">Nerede</span></th><td><a class="c-cy" href="https://store.steampowered.com/app/5067820/Cyber_Academy/" target="_blank" rel="noopener">Steam ↗</a></td><td><a class="c-no" href="https://store.steampowered.com/app/5296440/Locard/" target="_blank" rel="noopener">Steam ↗</a></td><td><a class="c-jt" href="https://play.google.com/store/apps/details?id=com.jinjagames.jellytrails" target="_blank" rel="noopener">Google Play ↗</a></td><td><a class="c-jp" href="https://play.google.com/store/apps/details?id=com.jinjagames.jellypipes" target="_blank" rel="noopener">Google Play ↗</a></td><td><a class="c-jjars" href="https://play.google.com/store/apps/details?id=com.jinjagames.jellyjars" target="_blank" rel="noopener">Google Play ↗</a></td><td><a class="c-jlogic" href="https://play.google.com/store/apps/details?id=com.jinjagames.jellylogic" target="_blank" rel="noopener">Google Play ↗</a></td><td><a class="c-jloops" href="https://play.google.com/store/apps/details?id=com.jinjagames.jellyloops" target="_blank" rel="noopener">Google Play ↗</a></td><td><a class="c-jpark" href="https://play.google.com/store/apps/details?id=com.jinjagames.jellypark" target="_blank" rel="noopener">Google Play ↗</a></td><td><a class="c-jseek" href="https://play.google.com/store/apps/details?id=com.jinjagames.jellyseek" target="_blank" rel="noopener">Google Play ↗</a></td><td><a class="c-jslide" href="https://play.google.com/store/apps/details?id=com.jinjagames.jellyslide" target="_blank" rel="noopener">Google Play ↗</a></td><td><span class="en i">Google Play, later</span><span class="tr i">Google Play, ileride</span></td></tr>
+            <tr><th><span class="en i">Where</span><span class="tr i">Nerede</span></th><td><a class="c-cy" href="https://store.steampowered.com/app/5067820/Cyber_Academy/" target="_blank" rel="noopener">Steam</a></td><td><a class="c-no" href="https://store.steampowered.com/app/5296440/Locard/" target="_blank" rel="noopener">Steam</a></td><td><a class="c-jt" href="https://play.google.com/store/apps/details?id=com.jinjagames.jellytrails" target="_blank" rel="noopener">Google Play</a></td><td><a class="c-jp" href="https://play.google.com/store/apps/details?id=com.jinjagames.jellypipes" target="_blank" rel="noopener">Google Play</a></td><td><a class="c-jjars" href="https://play.google.com/store/apps/details?id=com.jinjagames.jellyjars" target="_blank" rel="noopener">Google Play</a></td><td><a class="c-jlogic" href="https://play.google.com/store/apps/details?id=com.jinjagames.jellylogic" target="_blank" rel="noopener">Google Play</a></td><td><a class="c-jloops" href="https://play.google.com/store/apps/details?id=com.jinjagames.jellyloops" target="_blank" rel="noopener">Google Play</a></td><td><a class="c-jpark" href="https://play.google.com/store/apps/details?id=com.jinjagames.jellypark" target="_blank" rel="noopener">Google Play</a></td><td><a class="c-jseek" href="https://play.google.com/store/apps/details?id=com.jinjagames.jellyseek" target="_blank" rel="noopener">Google Play</a></td><td><a class="c-jslide" href="https://play.google.com/store/apps/details?id=com.jinjagames.jellyslide" target="_blank" rel="noopener">Google Play</a></td><td><span class="en i">Google Play, later</span><span class="tr i">Google Play, ileride</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -768,24 +535,16 @@ a.ios[data-ios="soon"] .ios-live,a.ios[data-ios="live"] .ios-soon{display:none!i
   </section>
 
   <!-- KAPI -->
-  <section class="blk" style="padding-top:20px">
+  <section class="blk">
     <div class="wrap">
-      <a class="portal rv" href="../banebender/" id="portal">
+      <a class="portal" href="../banebender/" id="portal">
         <div>
-          <span class="pk"><span class="en i">BEYOND THE STUDIO · MINECRAFT</span><span class="tr i">STÜDYONUN DIŞINDA · MINECRAFT</span></span>
-          <h2 class="en">Step through to <b>BaneBender's</b> mods.</h2>
-          <h2 class="tr"><b>BaneBender</b>'ın modlarına geç.</h2>
-          <p class="en">Minecraft mods: tower raids, mythic bosses, a parasite outbreak, a horror dream and a lot more. They get a world of their own, with a full wiki for every one.</p>
-          <p class="tr">Minecraft modları: kule baskınları, mitolojik boss'lar, bir parazit salgını, bir korku rüyası ve çok daha fazlası. Onlara kendi dünyalarını ayırdık; her biri için eksiksiz bir wiki.</p>
-          <span class="btn"><span class="en i">Open the wiki</span><span class="tr i">Wiki'yi aç</span> <span class="arw">&rarr;</span></span>
+          <h2><span class="en i">BaneBender's Minecraft mods</span><span class="tr i">BaneBender'ın Minecraft modları</span></h2>
+          <p class="en">Tower raids, mythic bosses, a parasite outbreak, a horror dream and a lot more. Every mod has its own full wiki.</p>
+          <p class="tr">Kule baskınları, mitolojik boss'lar, bir parazit salgını, bir korku rüyası ve çok daha fazlası. Her modun kendi eksiksiz wikisi var.</p>
+          <span class="btn"><span class="en i">Open the wiki</span><span class="tr i">Wiki'yi aç</span></span>
         </div>
-        <i class="px" aria-hidden="true"></i><i class="px" aria-hidden="true"></i><i class="px" aria-hidden="true"></i><i class="px" aria-hidden="true"></i>
-        <div class="cubewrap" aria-hidden="true">
-          <div class="cubefloat">
-            <div class="cube"><i class="f1 side"></i><i class="f2 side"></i><i class="f3 side"></i><i class="f4 side"></i><i class="f5 top"></i><i class="f6 bot"></i></div>
-            <div class="cubeshadow"></div>
-          </div>
-        </div>
+        <div class="cubewrap" aria-hidden="true"><div class="cube"><i class="f1 side"></i><i class="f2 side"></i><i class="f3 side"></i><i class="f4 side"></i><i class="f5 top"></i><i class="f6 bot"></i></div></div>
       </a>
     </div>
   </section>
@@ -794,24 +553,25 @@ a.ios[data-ios="soon"] .ios-live,a.ios[data-ios="live"] .ios-soon{display:none!i
 <footer>
   <div class="foot">
     <div>&copy; <span id="yr"></span> JinjaGames · Ankara, Türkiye</div>
-    <div><a href="../">&larr; JinjaGames</a> · <a href="../banebender/">BaneBender</a> · <a href="../privacy/"><span class="en i">Privacy</span><span class="tr i">Gizlilik</span></a></div>
+    <div><a href="../">JinjaGames</a> · <a href="../banebender/">BaneBender</a> · <a href="../privacy/"><span class="en i">Privacy</span><span class="tr i">Gizlilik</span></a></div>
   </div>
 </footer>
 
-<div class="dock" id="dock" role="navigation" aria-label="Sections">
-  <a class="on" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><span class="en i">Games</span><span class="tr i">Oyunlar</span></a>
-  <a class="apps-dock" href="/apps/" data-dock="apps"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="13" rx="2.2"/><path d="M8 20.5h8M12 17.5v3"/><path d="m9.5 9.5 2 1.5-2 1.5M13 13h2"/></svg><span class="en i">Apps</span><span class="tr i">Uygulamalar</span></a>
-  <a class="dock-dd" href="../about/" data-sheet="about-sheet" aria-haspopup="true" aria-expanded="false" aria-controls="about-sheet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9.5L12 4l8 5.5V20"/><path d="M9.5 20v-5.5h5V20"/></svg><span class="en i">About</span><span class="tr i">Hakkında</span></a>
-  <a href="../#faq"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.7"/><path d="M12 16.9v.2"/></svg><span class="en i">FAQ</span><span class="tr i">SSS</span></a>
-  <a class="jc-dock" href="/jinjacut/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.2"/><path d="m10.5 9.5 4 2.5-4 2.5z"/></svg><span>JinjaCut</span></a>
-  <a class="bb" href="../banebender/"><i aria-hidden="true"></i><span>BaneBender</span></a>
-</div>
-<div class="dock-sheet" id="about-sheet" hidden>
-  <a class="dd-link" href="/about/"><span><b><span class="en i">About JinjaGames</span><span class="tr i">JinjaGames Hakkında</span></b><small class="en i">Who we are, what we believe and our milestones</small><small class="tr i">Kim olduğumuz, neye inandığımız ve kilometre taşlarımız</small></span><i class="go" aria-hidden="true">&rarr;</i></a>
-  <a class="dd-link" href="/business/"><span><b><span class="en i">Business and support</span><span class="tr i">İş birliği ve destek</span></b><small class="en i">Partnerships, contact and player support</small><small class="tr i">Ortaklıklar, iletişim ve oyuncu desteği</small></span><i class="go" aria-hidden="true">&rarr;</i></a>
-  <a class="dd-link" href="/press/"><span><b><span class="en i">Press kit</span><span class="tr i">Basın kiti</span></b><small class="en i">Logos, screenshots and fact sheet</small><small class="tr i">Logolar, ekran görüntüleri ve bilgi notu</small></span><i class="go" aria-hidden="true">&rarr;</i></a>
-  <a class="dd-link" href="/publishers/"><span><b><span class="en i">For publishers</span><span class="tr i">Yayıncılar için</span></b><small class="en i">Projects open to publishing partnerships</small><small class="tr i">Yayın ortaklığına açık projeler</small></span><i class="go" aria-hidden="true">&rarr;</i></a>
-  <a class="dd-link" href="/roadmap/"><span><b><span class="en i">Roadmap</span><span class="tr i">Yol haritası</span></b><small class="en i">Where our games and apps are headed</small><small class="tr i">Oyunlarımız ve uygulamalarımız nereye gidiyor</small></span><i class="go" aria-hidden="true">&rarr;</i></a>
+<nav class="dock" id="dock" aria-label="Menu">
+  <a class="on" href="/games/" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 7h9a5 5 0 0 1 4.9 4l.9 4.6a2.6 2.6 0 0 1-4.5 2.2L15.5 15h-7l-2.3 2.8a2.6 2.6 0 0 1-4.500-2.200L2.6 11a5 5 0 0 1 4.900-4z"/><path d="M8 9.700v3M6.5 11.200h3M15.8 11.200h.01"/></svg><span class="en i">Games</span><span class="tr i">Oyunlar</span></a>
+  <a href="/apps/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg><span class="en i">Apps</span><span class="tr i">Uygulamalar</span></a>
+  <a href="/jinjacut/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6.500" r="2.500"/><circle cx="6" cy="17.500" r="2.500"/><path d="M8.200 7.800 20 16M8.200 16.200 20 8"/></svg><span>JinjaCut</span></a>
+  <a class="bb" href="/banebender/"><i aria-hidden="true"></i><span>BaneBender</span></a>
+  <a href="/about/" data-sheet="more-sheet" aria-expanded="false" aria-controls="more-sheet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.500h16M4 12h16M4 16.500h16"/></svg><span class="en i">Menu</span><span class="tr i">Menü</span></a>
+</nav>
+<div class="dock-sheet" id="more-sheet" hidden>
+  <a class="dd-link" href="/about/"><b><span class="en i">About JinjaGames</span><span class="tr i">JinjaGames Hakkında</span></b></a>
+  <a class="dd-link" href="/business/"><b><span class="en i">Business and support</span><span class="tr i">İş birliği ve destek</span></b></a>
+  <a class="dd-link" href="/press/"><b><span class="en i">Press kit</span><span class="tr i">Basın kiti</span></b></a>
+  <a class="dd-link" href="/publishers/"><b><span class="en i">For publishers</span><span class="tr i">Yayıncılar için</span></b></a>
+  <a class="dd-link" href="/roadmap/"><b><span class="en i">Roadmap</span><span class="tr i">Yol haritası</span></b></a>
+  <a class="dd-link" href="/#faq"><b><span class="en i">FAQ</span><span class="tr i">Sık sorulan sorular</span></b></a>
+  <a class="dd-link" href="/#contact"><b><span class="en i">Contact</span><span class="tr i">İletişim</span></b></a>
 </div>
 
 <script>
@@ -838,43 +598,14 @@ a.ios[data-ios="soon"] .ios-live,a.ios[data-ios="live"] .ios-soon{display:none!i
   var nav=$('#nav');
   window.addEventListener('scroll',function(){ nav.classList.toggle('stuck',(window.scrollY||window.pageYOffset)>10); },{passive:true});
 
-  /* belirme */
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); },{threshold:.06,rootMargin:'0px 0px -50px 0px'});
-    $$('.rv').forEach(function(el){ io.observe(el); });
-  } else { $$('.rv').forEach(function(el){ el.classList.add('in'); }); }
-
   /* videolar yalnız görünürken yüklenip oynar */
-  $$('.lazyvid[data-src]').forEach(function(v){
+  var calm=window.matchMedia&&(matchMedia('(max-width:680px)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if(!calm) $$('.lazyvid[data-src]').forEach(function(v){
+    v.addEventListener('playing',function(){ v.classList.add('on'); },{once:true});
     function load(){ if(!v.src){ v.src=v.getAttribute('data-src'); } var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
     if('IntersectionObserver' in window){
       new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) load(); else if(v.src) v.pause(); }); },{rootMargin:'200px 0px'}).observe(v);
     } else load();
-  });
-
-  /* fare ile hafif eğim + ışık */
-  var fine=window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches;
-  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(fine&&!reduce){
-    $$('.media').forEach(function(m){
-      m.addEventListener('mousemove',function(e){
-        var r=m.getBoundingClientRect(), x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
-        m.style.transform='perspective(1000px) rotateY('+((x-.5)*6)+'deg) rotateX('+((.5-y)*5)+'deg)';
-        m.style.setProperty('--mx',(x*100)+'%'); m.style.setProperty('--my',(y*100)+'%');
-      });
-      m.addEventListener('mouseleave',function(){ m.style.transform=''; });
-    });
-  }
-
-  /* filtre */
-  var chips=$$('[data-filter]'), games=$$('.game'), empty=$('#empty');
-  chips.forEach(function(c){
-    c.addEventListener('click',function(){
-      var f=c.getAttribute('data-filter'), shown=0;
-      chips.forEach(function(x){ x.setAttribute('aria-pressed', x===c?'true':'false'); });
-      games.forEach(function(g){ var on=(' '+g.getAttribute('data-tags')+' ').indexOf(' '+f+' ')>-1; g.hidden=!on; if(on){ shown++; g.classList.add('in'); } });
-      empty.hidden=shown>0;
-    });
   });
 
   var yr=$('#yr'); if(yr) yr.textContent=new Date().getFullYear();

@@ -4,29 +4,24 @@ Stüdyo/yayıncı sitesi. Tek dosyalık statik site (harici bağımlılık yok),
 
 ## Tasarım sistemi
 
-Dört sayfa aynı iskeleti paylaşır — aynı nav, aynı bölüm ritmi, aynı
-`jg_lang` / `jg_theme` anahtarları, aynı açık/koyu mantığı — ama her biri
-kendi dünyasının yüzeyini kullanır. Ortak olan yapı, farklı olan ten:
+Sade ve içerik önde: sistem yazı tipi, düz zemin, büyük görsel. Kırmızı yalnızca ana düğme, bağlantı ve
+seçili öğede kullanılır. Telefonda içerik kısa tutulur, uzun listeler yana kayar, ayrıntılar `<details>` içindedir.
 
-| Sayfa | His | Başlık | Gövde | Etiket | Vurgu |
-|---|---|---|---|---|---|
-| Ana sayfa | Editöryel stüdyo | Space Grotesk | Inter | JetBrains Mono | Kırmızı `#C42B2B` |
-| Cyber Academy | Terminal, gece | JetBrains Mono | Inter | JetBrains Mono | Camgöbeği |
-| Locard | Dosya / gizem | Playfair Display | Inter | Courier Prime | Damga kırmızısı |
-| DayPot | Sakin mutfak | Fraunces | Nunito | Nunito | Orman yeşili |
-| Jelly Trails | Pastel jöle | Fraunces | Nunito | Nunito | Mor `#7A4FD6` |
-| Jelly Pipes | Pastel su camı | Fraunces | Nunito | Nunito | Mavi `#1C7FB8` |
-| Jelly Jars | Bal rengi raf | Fraunces | Nunito | Nunito | Kehribar `#B8470A` |
-| Jelly Logic | Kitaplık, lavanta | Fraunces | Nunito | Nunito | İndigo `#5A47C9` |
-| Jelly Loops | Boncuk ve ip | Fraunces | Nunito | Nunito | Gül `#C2306F` |
-| Jelly Park | Şeker yolu | Fraunces | Nunito | Nunito | Kırmızı `#D1342F` |
-| Jelly Seek | Çimen, şeker | Fraunces | Nunito | Nunito | Yeşil `#1A7F4F` |
-| Jelly Slide | Buz, kar | Fraunces | Nunito | Nunito | Kobalt `#3560D8` |
+**Kullanılmayanlar:** başlık üstü büyük harfli küçük etiket, iki renkli ya da degrade başlık, ışık lekesi,
+parçacık/3B süs, üstüne gelince zıplayan kart, düğmede ok, sahte terminal, süs amaçlı numara.
 
-Locard'ın açık teması sararmış dosya kâğıdı, koyu teması gece bürosudur;
-ikisi de aynı ölçüleri kullanır. DayPot yuvarlak köşe ve geniş satır aralığı
-kullanır, keskin çizgi yoktur. Ana sayfada üç projenin başlığı kendi
-sayfasının yazı tipiyle yazılır, böylece fark okumadan önce hissedilir.
+| Dosya | Kullanan sayfalar |
+|---|---|
+| `assets/site.css` | Ana sayfa, oyunlar, uygulamalar, kurumsal sayfalar, Cyber Academy (menü, düğme, renk, telefon çubuğu) |
+| `assets/home.css` | Ana sayfa |
+| `assets/webapps.css` | `apps/` |
+| `assets/company.css` | Hakkında, iş birliği, basın, yayıncılar, yol haritası (HTML `tools/build_company.py` ile üretilir) |
+| `jinjacut/jc.css` | JinjaCut sayfaları |
+| `assets/gamepage.css` | Sekiz Jelly oyunu ve DayPot; sayfanın kendi `<style>` bloğundan sonra yüklenir |
+
+Bu dosyalar değişince bağlayan sayfalardaki `?v=` sayısı elle artırılır. Oyunların kendi rengi ve çizimleri
+sayfanın `:root` bloğunda kalır: Cyber Academy camgöbeği ve JetBrains Mono, Locard Playfair Display ve gece
+sahnesi, Jelly ve DayPot Nunito. JinjaQuiz, JinjaAstro, Jinja Football, minigames ve BaneBender'ın tasarımı ayrıdır.
 
 **Renk kuralı:** hiçbir bileşen sabit renk yazmaz, hepsi `:root` belirteçlerinden
 gelir. Metin/zemin çiftleri WCAG AA eşiğine (küçük metin 4.5, büyük metin 3.0)
@@ -48,7 +43,7 @@ Her sayfa kendi CSS ve JS'ini içinde taşır; harici bağımlılık yoktur.
 
 - `index.html` — ana sayfa (hero, üç projelik derli toplu kart vitrini, stüdyo, SSS, iletişim).
   Ayrıntı ana sayfada değil `games/` sayfasında; ana sayfa yalnız kapı.
-- `games/index.html` — oyunlar merkezi (jinjagames.com/games/): filtrelenebilir oyun satırları,
+- `games/index.html` — oyunlar merkezi (jinjagames.com/games/): oyun listesi,
   karşılaştırma tablosu ve BaneBender wikisine açılan kapı. Oyun sayfalarının adresleri
   (`/cyberacademy/`, `/locard/`, `/daypot/`) bilerek TAŞINMADI: Steam, Play Console ve dış
   bağlantılar bu adreslere bakıyor.
@@ -103,9 +98,6 @@ Her sayfa kendi CSS ve JS'ini içinde taşır; harici bağımlılık yoktur.
   uygulama içinden hesap silme). Oyunlara yeni bir veri işleyen hizmet eklenirse o betikteki metin güncellenip yeniden çalıştırılmalı.
   Play bağlantısı `build_new.py` içindeki `PLAY_URL`'ye yazılır. Ana sayfa ve `games/` değişiklikleri `tools/patch_home_jelly.py` ve
   `tools/patch_games_jelly.py` ile, ikinci tur düzen (Mobil = Jelly oyunları + Uygulamalar, 3B kart halkası `assets/games3d.js`, DayPot en sonda) `tools/patch_home_v2.py` ve `tools/patch_games_v2.py` ile (bir kez) yapıldı; sonrası elle düzenlenir.
-- Ana sayfa hero'su sayfalıdır: JinjaGames → Cyber Academy → Locard → Jelly Trails → Pipes → Jars → Logic → Loops → Park → Seek → Slide → DayPot → başa.
-  Yeni oyun eklerken `index.html` içindeki `.slide` listesine bir sayfa, `assets/home3d.js` içine bir parçacık biçimi
-  ekle (`data-shape` adı eşleşmeli; Jelly oyunlarının biçimleri kavanoz, sudoku tablosu, ip halkası, araba, büyüteç, kar tanesi). `home3d.js` değişince `index.html`'deki `?v=` sürümünü artır.
 - BaneBender yorumları: `tools/update_stats.py` sayılarla birlikte her modun CurseForge yorumlarını
   (`https://www.curseforge.com/api/v1/mods/<id>/comments`, anahtar gerekmez) `banebender/data/comments.js`'e yazar;
   GitHub Actions bunu 6 saatte bir çalıştırıp commit'ler. Mod sayfasında "CurseForge yorumları" bölümü olarak görünür.
@@ -169,13 +161,8 @@ Bu sitede iki kez ısırdılar, üçüncüsü olmasın diye buraya yazıyoruz:
 
 ## Canlı katmanlar
 
-- Ana sayfa hero'su: `assets/home3d.js`, üç dünyanın biçimleri (küp, parmak izi, tencere)
-  arasında dönüşen parçacık bulutu; hero listesindeki adların üzerine gelince biçim değişir.
-  Renkleri temadan (`--brand`, `--w-cyber` …) okur.
-- Ana sayfa "Yaptıklarımız": yan yana üç panel; üzerine gelinen açılır. Telefonda alt alta.
-- Cyber Academy: hero'da canlı ağ animasyonu ve yazı yazan terminal, "Karanlık Ağ'da bir
-  operasyon" adımları (kareler `cyberacademy/img/run/`, Karanlık Ağ fragmanından), imleci
-  izleyen kart ışığı, sayan rakamlar. Hepsi `prefers-reduced-motion` açıkken durur.
+- Cyber Academy: "Karanlık Ağ'da bir operasyon" adımları (kareler `cyberacademy/img/run/`, Karanlık Ağ
+  fragmanından) kendiliğinden ilerler; `prefers-reduced-motion` açıkken durur.
 
 ## Siteyi bilgisayarda açmak
 
