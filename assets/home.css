@@ -1,9 +1,52 @@
 /* Ana sayfaya özel yerleşim. Belirteçler ve ortak parçalar assets/site.css içinde. */
-.hero{padding:calc(var(--navh) + 72px) 0 0}
-.hero h1{font-size:clamp(34px,5.6vw,64px);letter-spacing:-.03em;line-height:1.06;max-width:15em}
-.tagline{max-width:600px;margin-top:18px;color:var(--ink-2);font-size:20px;line-height:1.5}
-.hero .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
-.hero+section.blk{padding-top:64px}
+/* Açılış ekranı: solda oyunun adı, sağda o oyunun biçimini alan 3B parçacık bulutu (assets/home3d.js) */
+.hero{position:relative;overflow:hidden;padding:calc(var(--navh) + 76px) 0 48px}
+#hero3d{position:absolute;right:0;top:0;width:58%;height:100%;pointer-events:none;opacity:0;transition:opacity .8s}
+#hero3d.ready{opacity:1}
+.hero-in{position:relative}
+.slides{display:grid;min-height:min(430px,60vh);align-items:center;touch-action:pan-y}
+.slide{grid-area:1/1;max-width:620px;opacity:0;visibility:hidden;transform:translateX(calc(28px * var(--dir,1)));transition:opacity .3s,transform .4s var(--ease),visibility 0s .3s;pointer-events:none}
+.slide.on{opacity:1;visibility:visible;transform:none;transition:opacity .4s,transform .5s var(--ease),visibility 0s;pointer-events:auto}
+.slide.out{transform:translateX(calc(-28px * var(--dir,1)))}
+.slide.drag{transition:none}
+.brandword{font-family:'Space Grotesk',var(--f-display);font-size:clamp(58px,10vw,128px);letter-spacing:-.055em;line-height:.95}
+.brandword .w2{color:var(--brand)}
+.gtitle{font-family:var(--gf);font-size:clamp(50px,8.2vw,104px);line-height:.98;letter-spacing:-.03em;color:var(--g)}
+.slide[data-shape="cyber"] .gtitle{font-size:clamp(40px,6.8vw,86px);letter-spacing:-.06em}
+.slide[data-shape="noir"] .gtitle{font-weight:900}
+.slide .btn.p{background:var(--g,var(--btn))}
+html[data-theme="dark"] .slide:not([data-shape="base"]) .btn.p{color:#10100F}
+.slide[data-shape="cyber"]{--g:var(--w-cyber);--gf:var(--f-mono)}
+.slide[data-shape="noir"]{--g:var(--w-noir);--gf:var(--f-noir)}
+.slide[data-shape="jelly"]{--g:var(--w-trails);--gf:var(--f-warm)}
+.slide[data-shape="drop"]{--g:var(--w-pipes);--gf:var(--f-warm)}
+.slide[data-shape="jars"]{--g:var(--w-jars);--gf:var(--f-warm)}
+.slide[data-shape="logic"]{--g:var(--w-logic);--gf:var(--f-warm)}
+.slide[data-shape="loops"]{--g:var(--w-loops);--gf:var(--f-warm)}
+.slide[data-shape="park"]{--g:var(--w-park);--gf:var(--f-warm)}
+.slide[data-shape="seek"]{--g:var(--w-seek);--gf:var(--f-warm)}
+.slide[data-shape="slide"]{--g:var(--w-slide);--gf:var(--f-warm)}
+.gmeta{margin-top:18px;color:var(--ink-3);font-size:16px}
+.tagline{max-width:530px;margin-top:10px;color:var(--ink-2);font-size:19px;line-height:1.5}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.pager{display:flex;align-items:center;gap:14px;margin-top:36px}
+.pg-arrow{width:44px;height:44px;border-radius:50%;border:0;display:grid;place-items:center;color:var(--ink);background:var(--card);cursor:pointer;flex-shrink:0;transition:transform .12s ease-out}
+.pg-arrow:active{transform:scale(.92)}
+.pg-arrow svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pg-segs{display:flex;gap:8px;flex:1;min-width:0}
+.pg-seg{flex:1;height:44px;position:relative;cursor:pointer;background:none;border:0;padding:0}
+.pg-seg::before,.pg-seg i{content:"";position:absolute;left:0;top:20px;height:4px;border-radius:4px;background:var(--line-2);width:100%}
+.pg-seg:hover::before{background:var(--ink-3)}
+.pg-seg i{background:var(--brand);transform:scaleX(0);transform-origin:left}
+.pg-seg.done i{transform:none}
+.pg-seg.on i{animation:pgfill var(--pgdur,8s) linear forwards}
+.pager.paused .pg-seg.on i{animation-play-state:paused}
+.pager.still .pg-seg.on i{animation:none;transform:none}
+.pager.still .pg-seg.done i{transform:scaleX(0)}
+@keyframes pgfill{to{transform:none}}
+.pg-name{font-size:15px;color:var(--ink-3);min-width:112px;text-align:right}
+.hero+section.blk{padding-top:56px}
+@media(prefers-reduced-motion:reduce){.slide,.slide.on,.slide.out{transform:none;transition:opacity .2s}}
 @font-face{font-family:'Spartan Locard';font-style:normal;font-weight:600;font-display:swap;src:url('fonts/spartan-semibold-locard.woff') format('woff')}
 
 /* PC oyunları: görsel temiz kalır, yazı altındadır */
@@ -40,14 +83,12 @@ main .more{margin-top:28px}
 .repos .tech{color:var(--ink-3);font-size:14px;text-align:right}
 
 /* Stüdyo */
-.studio-in{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:64px;align-items:start}
-.studio-in .lede{font-size:clamp(19px,2vw,23px);line-height:1.45;margin-bottom:18px;color:var(--ink)}
+.studio-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:64px;align-items:center}
+.studio-in .lede{font-size:clamp(20px,2.3vw,27px);line-height:1.4;margin-bottom:22px;color:var(--ink)}
 .studio-in p{color:var(--ink-2)}
-.creed{margin-top:32px;display:grid;gap:22px}
-.creed h4{font-size:18px;margin-bottom:4px}
-.founder{background:var(--card);border-radius:var(--r);overflow:hidden}
+.founder{background:var(--card);border-radius:var(--r);overflow:hidden;display:grid;grid-template-columns:200px minmax(0,1fr);align-items:center}
 .founder .ph img{width:100%;aspect-ratio:1;object-fit:cover}
-.founder .fin{padding:20px 22px 22px}
+.founder .fin{padding:20px 24px}
 .founder .name{font-size:20px;font-weight:700}
 .founder .role{color:var(--ink-3);font-size:15px;margin-bottom:8px}
 .founder p{font-size:16px}
@@ -80,10 +121,23 @@ html[data-lang="en"] .fa>div>.en,html[data-lang="tr"] .fa>div>.tr{display:block!
   .repos .tech{text-align:left}
 }
 @media(max-width:680px){
-  .hero{padding-top:calc(var(--navh) + 28px)}
-  .tagline{font-size:17px;margin-top:12px}
-  .hero .cta{margin-top:18px}
-  .hero+section.blk{padding-top:40px}
+  /* biçim üstte, ad ve düğmeler altında; hepsi ilk ekrana sığar */
+  .hero{padding:var(--navh) 0 20px}
+  #hero3d{position:relative;display:block;width:100%;height:min(32vh,260px)}
+  .slides{min-height:0;align-items:start}
+  .slide{max-width:none}
+  .brandword{font-size:clamp(50px,17vw,76px)}
+  .gtitle{font-size:clamp(40px,13vw,58px)}
+  .slide[data-shape="cyber"] .gtitle{font-size:clamp(32px,10.6vw,48px)}
+  .gmeta{margin-top:8px;font-size:15px}
+  .tagline{font-size:16.5px;line-height:1.45;margin-top:6px}
+  .hero .cta{margin-top:16px;gap:8px}
+  .hero .cta .btn{flex:1 1 0;padding:10px 12px;white-space:nowrap}
+  .hero .cta .btn.p:nth-last-child(n+3){flex-basis:100%}
+  .pager{margin-top:8px}
+  .pg-arrow,.pg-name{display:none}
+  .pg-segs{gap:6px}
+  .hero+section.blk{padding-top:28px}
   .pc{grid-template-columns:1fr;gap:30px}
   .pcg h3{font-size:23px;margin-top:14px}
   .pcg .what{font-size:16px;margin-top:4px}

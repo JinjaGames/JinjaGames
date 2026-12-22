@@ -50,7 +50,8 @@ if ((location.protocol === 'https:' || location.protocol === 'http:') && locatio
 </script>
 
 <link rel="stylesheet" href="assets/site.css?v=1" />
-<link rel="stylesheet" href="assets/home.css?v=1" />
+<link rel="stylesheet" href="assets/fonts.css" />
+<link rel="stylesheet" href="assets/home.css?v=2" />
 <script src="assets/clean-scroll.js?v=20261012d" defer></script>
 <script src="assets/local-links.js?v=20261012d"></script><script src="assets/to-top.js?v=2" defer></script>
 <link rel="stylesheet" href="/assets/webapps.css?v=20261222">
@@ -118,14 +119,97 @@ if ((location.protocol === 'https:' || location.protocol === 'http:') && locatio
 <main id="top">
   <span id="content"></span>
 
+  <!-- HERO -->
   <section class="hero">
-    <div class="wrap">
-      <h1><span class="en i">Games for your PC, your phone and your browser.</span><span class="tr i">Bilgisayarın, telefonun ve tarayıcın için oyunlar.</span></h1>
-      <p class="tagline en">I make games and apps on my own. Some teach you something, some hand you a case to crack, and some are just there for a five minute break.</p>
-      <p class="tagline tr">Oyunları ve uygulamaları tek başıma yapıyorum. Kimi sana bir şey öğretiyor, kimi önüne çözülecek bir vaka koyuyor, kimi de beş dakikalık bir mola için orada.</p>
-      <div class="cta">
-        <a class="btn p" href="games/"><span class="en i">All games</span><span class="tr i">Tüm oyunlar</span></a>
-        <a class="btn g" href="apps/"><span class="en i">Web apps</span><span class="tr i">Web uygulamaları</span></a>
+    <canvas id="hero3d" aria-hidden="true"></canvas>
+    <div class="wrap hero-in">
+      <div class="slides" id="slides">
+        <article class="slide on" data-shape="base" data-name="JinjaGames">
+          <h1 class="brandword"><span class="w1">Jinja</span><span class="w2">Games</span></h1>
+          <p class="gmeta"><span class="en i">Indie game studio · Ankara, Türkiye</span><span class="tr i">Bağımsız oyun stüdyosu · Ankara, Türkiye</span></p>
+          <p class="tagline en">I make games and apps on my own. Some teach you something, some hand you a case to crack, and some are just there for a five minute break.</p>
+          <p class="tagline tr">Oyunları ve uygulamaları tek başıma yapıyorum. Kimi sana bir şey öğretiyor, kimi önüne çözülecek bir vaka koyuyor, kimi de beş dakikalık bir mola için orada.</p>
+          <div class="cta">
+            <a class="btn p" href="games/"><span class="en i">See the games</span><span class="tr i">Oyunlara bak</span></a>
+            <a class="btn g" href="#studio"><span class="en i">About the studio</span><span class="tr i">Stüdyo hakkında</span></a>
+          </div>
+        </article>
+        <article class="slide" data-shape="cyber" data-name="Cyber Academy" aria-hidden="true">
+          <h2 class="gtitle">Cyber Academy</h2>
+          <p class="gmeta"><span class="en i">Cybersecurity game · Out now on Steam</span><span class="tr i">Siber güvenlik oyunu · Steam'de çıktı</span></p>
+          <p class="tagline en">Learn real security by doing it inside a virtual OS, then step into the Dark Net to attack, defend and trace other players.</p>
+          <p class="tagline tr">Gerçek güvenliği sanal bir işletim sisteminin içinde yaparak öğren, sonra diğer oyunculara saldırmak, savunmak ve iz sürmek için Karanlık Ağ'a gir.</p>
+          <div class="cta"><a class="btn p" href="cyberacademy/"><span class="en i">Enter the academy</span><span class="tr i">Akademiye gir</span></a><a class="btn g" href="https://store.steampowered.com/app/5067820/Cyber_Academy/" target="_blank" rel="noopener"><span class="en i">Steam</span><span class="tr i">Steam</span></a></div>
+        </article>
+        <article class="slide" data-shape="noir" data-name="Locard" aria-hidden="true">
+          <h2 class="gtitle">Locard</h2>
+          <p class="gmeta"><span class="en i">Detective game · Q1 2027</span><span class="tr i">Dedektif oyunu · 2027 Q1</span></p>
+          <p class="tagline en">Everybody is hiding something, but not every secret is a murder. A first person case in the coastal city of Meridian, alone or with up to three friends.</p>
+          <p class="tagline tr">Herkesin sakladığı bir şey vardır; fakat her sır cinayet değildir. Kıyı kenti Meridian'da birinci şahıs bir dosya, tek başına ya da üç arkadaşınla.</p>
+          <div class="cta"><a class="btn p" href="locard/"><span class="en i">Open the case file</span><span class="tr i">Dosyayı aç</span></a><a class="btn g" href="locard/#trailer"><span class="en i">Trailer</span><span class="tr i">Fragman</span></a></div>
+        </article>
+        <article class="slide" data-shape="jelly" data-name="Jelly Trails" aria-hidden="true">
+          <h2 class="gtitle">Jelly Trails</h2>
+          <p class="gmeta"><span class="en i">Flow puzzle · Android · iOS</span><span class="tr i">Flow bulmacası (renk yolu) · Android · iOS</span></p>
+          <p class="tagline en">Link matching jellies with glossy trails and fill every square. 500 handcrafted levels across 50 sweet worlds.</p>
+          <p class="tagline tr">Aynı renkli jöleleri parlak yollarla bağla ve her kareyi doldur. 50 tatlı dünyada özenle hazırlanmış 500 bölüm.</p>
+          <div class="cta"><a class="btn p" href="jellytrails/"><span class="en i">Meet the jellies</span><span class="tr i">Jölelerle tanış</span></a><a class="btn g" href="https://play.google.com/store/apps/details?id=com.jinjagames.jellytrails" target="_blank" rel="noopener"><span class="en i">Google Play</span><span class="tr i">Google Play</span></a><a class="btn g ios" data-ios="live" href="https://apps.apple.com/app/id6845198418" target="_blank" rel="noopener" aria-label="App Store"><svg class="apl" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.83-.81-3-.79-1.55.02-2.97.9-3.77 2.28-1.6 2.79-.41 6.92 1.16 9.18.76 1.1 1.67 2.35 2.87 2.3 1.15-.05 1.59-.74 2.98-.74 1.39 0 1.78.74 3 .72 1.24-.02 2.02-1.12 2.78-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.43-3.71zM14.1 5.86c.64-.77 1.07-1.84.95-2.91-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.02.08 2.07-.52 2.71-1.29z"/></svg><span class="ios-soon"><span class="en i">App Store · soon</span><span class="tr i">App Store · yakında</span></span><span class="ios-live">App Store</span></a></div>
+        </article>
+        <article class="slide" data-shape="drop" data-name="Jelly Pipes" aria-hidden="true">
+          <h2 class="gtitle">Jelly Pipes</h2>
+          <p class="gmeta"><span class="en i">Water pipe puzzle · Android · iOS</span><span class="tr i">Su borusu bulmacası · Android · iOS</span></p>
+          <p class="tagline en">Rotate glassy pipes so real flowing water reaches every flower. 500 handcrafted levels across 50 refreshing worlds.</p>
+          <p class="tagline tr">Cam boruları çevir, gerçek akan su her çiçeğe ulaşsın. 50 ferahlatıcı dünyada özenle hazırlanmış 500 bölüm.</p>
+          <div class="cta"><a class="btn p" href="jellypipes/"><span class="en i">Let the water flow</span><span class="tr i">Suyu akıt</span></a><a class="btn g" href="https://play.google.com/store/apps/details?id=com.jinjagames.jellypipes" target="_blank" rel="noopener"><span class="en i">Google Play</span><span class="tr i">Google Play</span></a><a class="btn g ios" data-ios="live" href="https://apps.apple.com/app/id6845198584" target="_blank" rel="noopener" aria-label="App Store"><svg class="apl" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.83-.81-3-.79-1.55.02-2.97.9-3.77 2.28-1.6 2.79-.41 6.92 1.16 9.18.76 1.1 1.67 2.35 2.87 2.3 1.15-.05 1.59-.74 2.98-.74 1.39 0 1.78.74 3 .72 1.24-.02 2.02-1.12 2.78-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.43-3.71zM14.1 5.86c.64-.77 1.07-1.84.95-2.91-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.02.08 2.07-.52 2.71-1.29z"/></svg><span class="ios-soon"><span class="en i">App Store · soon</span><span class="tr i">App Store · yakında</span></span><span class="ios-live">App Store</span></a></div>
+        </article>
+        <article class="slide" data-shape="jars" data-name="Jelly Jars" aria-hidden="true">
+          <h2 class="gtitle">Jelly Jars</h2>
+          <p class="gmeta"><span class="en i">Jelly sort puzzle · Android · iOS</span><span class="tr i">Jöle sıralama bulmacası · Android · iOS</span></p>
+          <p class="tagline en">Pour glossy jelly layers between glass jars until every jar is one colour. 500 handcrafted levels across 50 sweet worlds.</p>
+          <p class="tagline tr">Parlak jöle katmanlarını cam kavanozlar arasında dök, her kavanoz tek renk olsun. 50 tatlı dünyada özenle hazırlanmış 500 bölüm.</p>
+          <div class="cta"><a class="btn p" href="jellyjars/"><span class="en i">Start pouring</span><span class="tr i">Dökmeye başla</span></a><a class="btn g" href="https://play.google.com/store/apps/details?id=com.jinjagames.jellyjars" target="_blank" rel="noopener"><span class="en i">Google Play</span><span class="tr i">Google Play</span></a><a class="btn g ios" data-ios="live" href="https://apps.apple.com/app/id6845199175" target="_blank" rel="noopener" aria-label="App Store"><svg class="apl" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.83-.81-3-.79-1.55.02-2.97.9-3.77 2.28-1.6 2.79-.41 6.92 1.16 9.18.76 1.1 1.67 2.35 2.87 2.3 1.15-.05 1.59-.74 2.98-.74 1.39 0 1.78.74 3 .72 1.24-.02 2.02-1.12 2.78-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.43-3.71zM14.1 5.86c.64-.77 1.07-1.84.95-2.91-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.02.08 2.07-.52 2.71-1.29z"/></svg><span class="ios-soon"><span class="en i">App Store · soon</span><span class="tr i">App Store · yakında</span></span><span class="ios-live">App Store</span></a></div>
+        </article>
+        <article class="slide" data-shape="logic" data-name="Jelly Logic" aria-hidden="true">
+          <h2 class="gtitle">Jelly Logic</h2>
+          <p class="gmeta"><span class="en i">Pure sudoku · Android · iOS</span><span class="tr i">Saf sudoku · Android · iOS</span></p>
+          <p class="tagline en">Pure sudoku with a wise jelly owl. New rules join as you progress: cages, diagonals, odd and even, jigsaw. 500 handcrafted levels from 4x4 to 9x9.</p>
+          <p class="tagline tr">Bilge bir jöle baykuşla saf sudoku. Bölümler ilerledikçe yeni kurallar gelir: kafesler, çaprazlar, tek ve çift, yapboz bölgeleri. 4x4'ten 9x9'a özenle hazırlanmış 500 bölüm.</p>
+          <div class="cta"><a class="btn p" href="jellylogic/"><span class="en i">Solve a grid</span><span class="tr i">Bir tablo çöz</span></a><a class="btn g" href="https://play.google.com/store/apps/details?id=com.jinjagames.jellylogic" target="_blank" rel="noopener"><span class="en i">Google Play</span><span class="tr i">Google Play</span></a><a class="btn g ios" data-ios="live" href="https://apps.apple.com/app/id6845199435" target="_blank" rel="noopener" aria-label="App Store"><svg class="apl" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.83-.81-3-.79-1.55.02-2.97.9-3.77 2.28-1.6 2.79-.41 6.92 1.16 9.18.76 1.1 1.67 2.35 2.87 2.3 1.15-.05 1.59-.74 2.98-.74 1.39 0 1.78.74 3 .72 1.24-.02 2.02-1.12 2.78-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.43-3.71zM14.1 5.86c.64-.77 1.07-1.84.95-2.91-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.02.08 2.07-.52 2.71-1.29z"/></svg><span class="ios-soon"><span class="en i">App Store · soon</span><span class="tr i">App Store · yakında</span></span><span class="ios-live">App Store</span></a></div>
+        </article>
+        <article class="slide" data-shape="loops" data-name="Jelly Loops" aria-hidden="true">
+          <h2 class="gtitle">Jelly Loops</h2>
+          <p class="gmeta"><span class="en i">Slitherlink · Android · iOS</span><span class="tr i">Slitherlink (ip halkası) · Android · iOS</span></p>
+          <p class="tagline en">Slitherlink: draw one glossy thread loop that fits every number. Every puzzle has exactly one solution. 500 handcrafted levels.</p>
+          <p class="tagline tr">Slitherlink: her sayıya uyan tek bir parlak ip halkası çiz. Her bulmacanın tek bir çözümü var. Özenle hazırlanmış 500 bölüm.</p>
+          <div class="cta"><a class="btn p" href="jellyloops/"><span class="en i">Pull the thread</span><span class="tr i">İpi çek</span></a><a class="btn g" href="https://play.google.com/store/apps/details?id=com.jinjagames.jellyloops" target="_blank" rel="noopener"><span class="en i">Google Play</span><span class="tr i">Google Play</span></a><a class="btn g ios" data-ios="live" href="https://apps.apple.com/app/id6845199854" target="_blank" rel="noopener" aria-label="App Store"><svg class="apl" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.83-.81-3-.79-1.55.02-2.97.9-3.77 2.28-1.6 2.79-.41 6.92 1.16 9.18.76 1.1 1.67 2.35 2.87 2.3 1.15-.05 1.59-.74 2.98-.74 1.39 0 1.78.74 3 .72 1.24-.02 2.02-1.12 2.78-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.43-3.71zM14.1 5.86c.64-.77 1.07-1.84.95-2.91-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.02.08 2.07-.52 2.71-1.29z"/></svg><span class="ios-soon"><span class="en i">App Store · soon</span><span class="tr i">App Store · yakında</span></span><span class="ios-live">App Store</span></a></div>
+        </article>
+        <article class="slide" data-shape="park" data-name="Jelly Park" aria-hidden="true">
+          <h2 class="gtitle">Jelly Park</h2>
+          <p class="gmeta"><span class="en i">Parking jam puzzle · Android · iOS</span><span class="tr i">Otopark çıkmazı · Android · iOS</span></p>
+          <p class="tagline en">Tap the squishy jelly cars to honk and drive them out of the packed parking lot. 500 handcrafted levels across 50 sweet worlds.</p>
+          <p class="tagline tr">Ezilebilir jöle arabalara dokun, korna çalıp sıkışık otoparktan çıksınlar. 50 tatlı dünyada özenle hazırlanmış 500 bölüm.</p>
+          <div class="cta"><a class="btn p" href="jellypark/"><span class="en i">Honk and go</span><span class="tr i">Korna çal, çık</span></a><a class="btn g" href="https://play.google.com/store/apps/details?id=com.jinjagames.jellypark" target="_blank" rel="noopener"><span class="en i">Google Play</span><span class="tr i">Google Play</span></a><a class="btn g ios" data-ios="live" href="https://apps.apple.com/app/id6845199281" target="_blank" rel="noopener" aria-label="App Store"><svg class="apl" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.83-.81-3-.79-1.55.02-2.97.9-3.77 2.28-1.6 2.79-.41 6.92 1.16 9.18.76 1.1 1.67 2.35 2.87 2.3 1.15-.05 1.59-.74 2.98-.74 1.39 0 1.78.74 3 .72 1.24-.02 2.02-1.12 2.78-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.43-3.71zM14.1 5.86c.64-.77 1.07-1.84.95-2.91-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.02.08 2.07-.52 2.71-1.29z"/></svg><span class="ios-soon"><span class="en i">App Store · soon</span><span class="tr i">App Store · yakında</span></span><span class="ios-live">App Store</span></a></div>
+        </article>
+        <article class="slide" data-shape="seek" data-name="Jelly Seek" aria-hidden="true">
+          <h2 class="gtitle">Jelly Seek</h2>
+          <p class="gmeta"><span class="en i">Minesweeper deduction · Android · iOS</span><span class="tr i">Mayın tarlası çıkarımı · Android · iOS</span></p>
+          <p class="tagline en">Open the tiles, follow the numbers and find every hidden sweet. No guessing, only logic. 500 handcrafted levels.</p>
+          <p class="tagline tr">Karoları aç, sayıları izle, her gizli şekeri bul. Tahmin yok, yalnızca mantık. Özenle hazırlanmış 500 bölüm.</p>
+          <div class="cta"><a class="btn p" href="jellyseek/"><span class="en i">Start seeking</span><span class="tr i">Aramaya başla</span></a><a class="btn g" href="https://play.google.com/store/apps/details?id=com.jinjagames.jellyseek" target="_blank" rel="noopener"><span class="en i">Google Play</span><span class="tr i">Google Play</span></a><a class="btn g ios" data-ios="live" href="https://apps.apple.com/app/id6845199651" target="_blank" rel="noopener" aria-label="App Store"><svg class="apl" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.83-.81-3-.79-1.55.02-2.97.9-3.77 2.28-1.6 2.79-.41 6.92 1.16 9.18.76 1.1 1.67 2.35 2.87 2.3 1.15-.05 1.59-.74 2.98-.74 1.39 0 1.78.74 3 .72 1.24-.02 2.02-1.12 2.78-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.43-3.71zM14.1 5.86c.64-.77 1.07-1.84.95-2.91-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.02.08 2.07-.52 2.71-1.29z"/></svg><span class="ios-soon"><span class="en i">App Store · soon</span><span class="tr i">App Store · yakında</span></span><span class="ios-live">App Store</span></a></div>
+        </article>
+        <article class="slide" data-shape="slide" data-name="Jelly Slide" aria-hidden="true">
+          <h2 class="gtitle">Jelly Slide</h2>
+          <p class="gmeta"><span class="en i">Ice sliding puzzle · Android · iOS</span><span class="tr i">Buzda kaydırma · Android · iOS</span></p>
+          <p class="tagline en">Swipe a jelly penguin across the ice until it reaches the exit hole. 500 handcrafted levels across 50 frosty worlds.</p>
+          <p class="tagline tr">Jöle penguenini buzun üstünde kaydır, çıkış deliğine ulaştır. 50 buzlu dünyada özenle hazırlanmış 500 bölüm.</p>
+          <div class="cta"><a class="btn p" href="jellyslide/"><span class="en i">Slide in</span><span class="tr i">Kaymaya başla</span></a><a class="btn g" href="https://play.google.com/store/apps/details?id=com.jinjagames.jellyslide" target="_blank" rel="noopener"><span class="en i">Google Play</span><span class="tr i">Google Play</span></a><a class="btn g ios" data-ios="live" href="https://apps.apple.com/app/id6845199051" target="_blank" rel="noopener" aria-label="App Store"><svg class="apl" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.83-.81-3-.79-1.55.02-2.97.9-3.77 2.28-1.6 2.79-.41 6.92 1.16 9.18.76 1.1 1.67 2.35 2.87 2.3 1.15-.05 1.59-.74 2.98-.74 1.39 0 1.78.74 3 .72 1.24-.02 2.02-1.12 2.78-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.43-3.71zM14.1 5.86c.64-.77 1.07-1.84.95-2.91-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.02.08 2.07-.52 2.71-1.29z"/></svg><span class="ios-soon"><span class="en i">App Store · soon</span><span class="tr i">App Store · yakında</span></span><span class="ios-live">App Store</span></a></div>
+        </article>
+      </div>
+      <div class="pager" id="pager">
+        <button class="pg-arrow" id="pg-prev" type="button" aria-label="Previous page"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+        <div class="pg-segs" id="pg-segs" role="group" aria-label="JinjaGames"></div>
+        <button class="pg-arrow" id="pg-next" type="button" aria-label="Next page"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+        <span class="pg-name" id="pg-name">JinjaGames</span>
       </div>
     </div>
   </section>
@@ -209,15 +293,9 @@ if ((location.protocol === 'https:' || location.protocol === 'http:') && locatio
       <div class="head"><h2><span class="en i">The studio</span><span class="tr i">Stüdyo</span></h2></div>
       <div class="studio-in">
         <div>
-          <p class="lede en">JinjaGames is a one person studio in Ankara. Whenever I build something I'm after one of three things: to entertain you, to teach you something, or to make everyday life a little easier. That's the base I build PC, mobile and web games and apps on.</p>
-          <p class="lede tr">JinjaGames, Ankara'da tek kişilik bir stüdyo. Bir oyun geliştirirken üç şeyden birinin peşindeyim: seni eğlendirmek, sana bir şey öğretmek ya da günlük hayatını biraz kolaylaştırmak. PC, mobil ve web için yaptığım oyunlar ve uygulamalar bu temelin üstünde duruyor.</p>
-          <p class="en">I've been making games since mid 2023, and in the third quarter of 2026 I started putting that work under the JinjaGames name. I may be working alone, but every project gets long months of effort, and I don't let one go until it's something I'm proud of.</p>
-          <p class="tr">2023'ün ortasından beri oyun geliştiriyorum; 2026'nın üçüncü çeyreğinde bu işi JinjaGames adı altında toplamaya başladım. Tek başıma olsam da her projeye aylarca emek veriyorum ve gönül rahatlığıyla yayınlayabileceğim bir hâle gelene kadar bırakmıyorum.</p>
-          <div class="creed">
-            <div><h4><span class="en i">The player comes first</span><span class="tr i">Önce oynayan kişi</span></h4><p><span class="en i">Before adding a feature I ask myself whether you'll really use it or whether it just looks nice. If it's the second, it stays out.</span><span class="tr i">Bir özelliği eklemeden önce kendime soruyorum: bunu gerçekten kullanacak mısın, yoksa sadece güzel mi görünecek? Cevap ikincisiyse o özellik oyuna girmiyor.</span></p></div>
-            <div><h4><span class="en i">Learning without a lecture</span><span class="tr i">Ders anlatmadan öğrenmek</span></h4><p><span class="en i">A game that teaches doesn't have to be dull. If there's something to learn, it comes up while you play, not in a wall of text.</span><span class="tr i">Öğretici bir oyun sıkıcı olmak zorunda değil. Öğrenilecek bir şey varsa karşına uzun bir metinle değil, sen oynarken kendiliğinden çıkıyor.</span></p></div>
-            <div><h4><span class="en i">Hard isn't a reason to cut</span><span class="tr i">Zor diye kırpmamak</span></h4><p><span class="en i">If an idea turns out harder than I planned, I don't ship half of it. I'd rather push the date back and build the whole thing.</span><span class="tr i">Bir fikir planladığımdan zor çıkarsa yarım hâliyle yayınlamıyorum; gerekirse çıkış tarihini erteleyip tamamını yapıyorum.</span></p></div>
-          </div>
+          <p class="lede en">A one person studio in Ankara. I've been making games since mid 2023: some to entertain you, some to teach you something, some to make the day a little easier.</p>
+          <p class="lede tr">Ankara'da tek kişilik bir stüdyo. 2023'ün ortasından beri oyun yapıyorum: kimi seni eğlendirmek, kimi bir şey öğretmek, kimi de gününü biraz kolaylaştırmak için.</p>
+          <a class="btn g" href="about/"><span class="en i">About JinjaGames</span><span class="tr i">JinjaGames hakkında</span></a>
         </div>
         <aside class="founder">
           <div class="ph"><img src="linkedinphoto.jpg" alt="Eren Oğur" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
@@ -226,7 +304,6 @@ if ((location.protocol === 'https:' || location.protocol === 'http:') && locatio
             <div class="role"><span class="en i">Founder and developer</span><span class="tr i">Kurucu ve geliştirici</span></div>
             <p class="en">I handle the design, the code and the visuals myself, every step from the first idea to release.</p>
             <p class="tr">Tasarımı, kodu ve görselleri kendim yapıyorum; ilk fikirden yayına kadar her adım bende.</p>
-            <div class="fmeta"><a class="tlink" href="about/"><span class="en i">More about the studio</span><span class="tr i">Stüdyo hakkında</span></a></div>
           </div>
         </aside>
       </div>
@@ -430,6 +507,71 @@ if ((location.protocol === 'https:' || location.protocol === 'http:') && locatio
       else if(v.src) v.pause();
     }); }).observe(v);
   });
+})();
+</script>
+<script src="assets/vendor/three.min.js?v=20261012d" defer></script>
+<script src="assets/home3d.js?v=20261222" defer></script>
+<script>
+/* Açılış ekranı: JinjaGames ve oyunlar arasında geçen sayfalar.
+   Kendiliğinden ilerler; fare üstündeyken durur, kullanıcı bir kez kendisi gezince artık ilerlemez.
+   Ok tuşları, noktalar ve parmakla sürükleme çalışır. Her sayfa 3B parçacık bulutunu kendi biçimine çevirir. */
+(function(){
+  var box=document.getElementById('slides'), bar=document.getElementById('pg-segs'), pager=document.getElementById('pager'), hero=document.querySelector('.hero');
+  var slides=[].slice.call(box.querySelectorAll('.slide')), name=document.getElementById('pg-name');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, DUR=8000, cur=0, timer=null, hold=false, off=reduce;
+  pager.style.setProperty('--pgdur',DUR/1000+'s');
+  if(off) pager.classList.add('still');
+  var segs=slides.map(function(sl,i){
+    var b=document.createElement('button'), n=sl.getAttribute('data-name');
+    b.type='button'; b.className='pg-seg'; b.setAttribute('aria-label',n); b.title=n; b.innerHTML='<i></i>';
+    b.addEventListener('click',function(){ go(i,true); }); bar.appendChild(b); return b;
+  });
+  function go(i,user){
+    i=(i+slides.length)%slides.length;
+    if(user){ off=true; pager.classList.add('still'); }
+    if(i!==cur){
+      var back=user&&(i<cur), prev=slides[cur], sl=slides[i];
+      box.style.setProperty('--dir',back?-1:1);
+      prev.classList.remove('on'); prev.classList.add('out'); prev.setAttribute('aria-hidden','true'); prev.style.transform='';
+      setTimeout(function(){ prev.classList.remove('out'); },500);
+      sl.classList.remove('out'); void sl.offsetWidth;
+      sl.classList.add('on'); sl.setAttribute('aria-hidden','false'); name.textContent=sl.getAttribute('data-name');
+      cur=i;
+      if(window.__heroMorph) window.__heroMorph(sl.getAttribute('data-shape'));
+    }
+    segs.forEach(function(sg,k){ sg.classList.toggle('on',k===cur); sg.classList.toggle('done',k<cur); if(k===cur) sg.setAttribute('aria-current','true'); else sg.removeAttribute('aria-current'); });
+    restart();
+  }
+  function restart(){ clearTimeout(timer); if(!off&&!hold&&!document.hidden) timer=setTimeout(function(){ go(cur+1); },DUR); }
+  function pause(h){ if(off||hold===h) return; hold=h; pager.classList.toggle('paused',h); if(h) clearTimeout(timer); else { segs[cur].classList.remove('on'); void segs[cur].offsetWidth; segs[cur].classList.add('on'); restart(); } }
+  document.getElementById('pg-prev').addEventListener('click',function(){ go(cur-1,true); });
+  document.getElementById('pg-next').addEventListener('click',function(){ go(cur+1,true); });
+  if(matchMedia('(pointer: fine)').matches){ hero.addEventListener('mouseenter',function(){ pause(true); }); hero.addEventListener('mouseleave',function(){ pause(false); }); }
+  hero.addEventListener('focusin',function(){ pause(true); }); hero.addEventListener('focusout',function(){ pause(false); });
+  document.addEventListener('visibilitychange',restart);
+  document.addEventListener('keydown',function(e){
+    if(e.altKey||e.ctrlKey||e.metaKey||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)||hero.getBoundingClientRect().bottom<200) return;
+    if(e.key==='ArrowRight') go(cur+1,true); if(e.key==='ArrowLeft') go(cur-1,true);
+  });
+  /* parmak: sayfa parmağı birebir izler, bırakınca hızına göre geçer ya da yerine döner */
+  var x0=null,y0=0,dx=0,lock=0,trail=[];
+  hero.addEventListener('touchstart',function(e){ if(e.touches.length>1){ x0=null; return; } x0=e.touches[0].clientX; y0=e.touches[0].clientY; dx=0; lock=0; trail=[]; },{passive:true});
+  hero.addEventListener('touchmove',function(e){
+    if(x0===null) return;
+    var mx=e.touches[0].clientX-x0, my=e.touches[0].clientY-y0;
+    if(!lock){ if(Math.abs(mx)<10&&Math.abs(my)<10) return; lock=Math.abs(mx)>Math.abs(my)?1:2; if(lock===1){ x0+=mx; mx=0; slides[cur].classList.add('drag'); } }
+    if(lock!==1) return;
+    dx=mx; trail.push([e.timeStamp,dx]); if(trail.length>5) trail.shift();
+    slides[cur].style.transform='translateX('+dx+'px)'; slides[cur].style.opacity=Math.max(.25,1-Math.abs(dx)/320);
+  },{passive:true});
+  function end(){
+    if(x0===null) return; x0=null; if(lock!==1) return;
+    var s=slides[cur], a=trail[0]||[0,0], b=trail[trail.length-1]||a, v=b[0]>a[0]?(b[1]-a[1])/(b[0]-a[0]):0;
+    s.classList.remove('drag'); s.style.transform=''; s.style.opacity='';
+    var goal=dx+v*150; if(Math.abs(goal)>70) go(cur+(goal<0?1:-1),true);
+  }
+  hero.addEventListener('touchend',end); hero.addEventListener('touchcancel',function(){ dx=0; trail=[]; end(); });
+  segs[0].classList.add('on'); segs[0].setAttribute('aria-current','true'); restart();
 })();
 </script>
 </body>

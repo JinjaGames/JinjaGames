@@ -7,8 +7,8 @@ Stüdyo/yayıncı sitesi. Tek dosyalık statik site (harici bağımlılık yok),
 Sade ve içerik önde: sistem yazı tipi, düz zemin, büyük görsel. Kırmızı yalnızca ana düğme, bağlantı ve
 seçili öğede kullanılır. Telefonda içerik kısa tutulur, uzun listeler yana kayar, ayrıntılar `<details>` içindedir.
 
-**Kullanılmayanlar:** başlık üstü büyük harfli küçük etiket, iki renkli ya da degrade başlık, ışık lekesi,
-parçacık/3B süs, üstüne gelince zıplayan kart, düğmede ok, sahte terminal, süs amaçlı numara.
+**Kullanılmayanlar:** başlık üstü büyük harfli küçük etiket, (marka adı dışında) iki renkli ya da degrade başlık, ışık lekesi,
+ana sayfanın açılış ekranı dışında parçacık/3B süs, üstüne gelince zıplayan kart, düğmede ok, sahte terminal, süs amaçlı numara.
 
 | Dosya | Kullanan sayfalar |
 |---|---|
@@ -41,7 +41,7 @@ Fraunces, Nunito. Hepsi açık lisanslıdır (SIL OFL).
 ## Dosyalar
 Her sayfa kendi CSS ve JS'ini içinde taşır; harici bağımlılık yoktur.
 
-- `index.html` — ana sayfa (hero, üç projelik derli toplu kart vitrini, stüdyo, SSS, iletişim).
+- `index.html` — ana sayfa (JinjaGames ve 10 oyun arasında geçen 3B parçacıklı açılış ekranı: `assets/home3d.js`; üç projelik derli toplu kart vitrini, stüdyo, SSS, iletişim).
   Ayrıntı ana sayfada değil `games/` sayfasında; ana sayfa yalnız kapı.
 - `games/index.html` — oyunlar merkezi (jinjagames.com/games/): oyun listesi,
   karşılaştırma tablosu ve BaneBender wikisine açılan kapı. Oyun sayfalarının adresleri
@@ -295,8 +295,8 @@ DNS yayılması 10 dk – 24 saat sürebilir.
       Q1 2027" ibaresi Steam mağaza metniyle birebir aynı olmalı. Çıkış tarihi kesinleşince ya da
       mağaza "yakında" yerine tarih gösterirse `locard/index.html` künyesi güncellenmeli.
 - [ ] Cyber Academy 11 Eylül 2026'da Steam Erken Erişime çıktı; site "istek listesi" yerine
-      "Steam'de al" diyor. Modül sayısı sitede "25 modül planlanıyor, ilkleri oynanabilir"
-      olarak yazılı; yeni modüller duyurulunca kesin sayı yazılabilir. Steam'deki Erken Erişim
+      "Steam'de al" diyor. Modül sayısı sitede "şu an 5 modül, 25'i Ocak 2027'de planlı"
+      olarak yazılı; 25 modül çıkınca `cyberacademy/`, `games/`, yol haritası ve Hakkında birlikte güncellenmeli. Steam'deki Erken Erişim
       SSS'si hâlâ "25+ modules … English + Turkish" diyor, mağazadaki dil listesi 23 dil; oyun
       ise 25 arayüz dili taşıyor. Steamworks'teki bu metinler güncellenmeli (site doğru olanı söylüyor).
 - [ ] DayPot tarif sayısı sayfada "250+" olarak yazılıyor; katalog büyüdükçe bu eşik

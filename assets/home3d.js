@@ -11,7 +11,7 @@
   try { gl = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true, powerPreference: 'low-power' }); } catch (e) { return; }
   gl.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 
-  var N = 2600;
+  var N = window.innerWidth < 700 ? 1800 : 2600;
   var scene = new THREE.Scene();
   var camera = new THREE.PerspectiveCamera(40, 1, .1, 100);
   camera.position.set(0, 0, 9);
@@ -294,7 +294,12 @@
     var w = canvas.clientWidth, h = canvas.clientHeight;
     if (!w || !h) return;
     gl.setSize(w, h, false); camera.aspect = w / h;
-    camera.position.z = w < 700 ? 11 : 9;
+    var strip = h < 340;                                       /* telefonda yazının üstündeki alçak şerit */
+    camera.position.z = strip ? 7.6 : w < 700 ? 11 : 9;
+    group.position.y = strip ? -.1 : .35;
+    group.scale.setScalar(strip ? .84 : .74);
+    mat.size = strip ? .12 : .085;
+    ring.visible = !strip;
     camera.updateProjectionMatrix();
   }
   resize(); window.addEventListener('resize', resize);
@@ -328,7 +333,8 @@
       requestAnimationFrame(tick);
     })();
   }
-  window.__heroMorph = morph;
+  window.__heroMorph = function (n) { morph(n); if (reduce) { pos.set(target); mat.color.copy(targetColor); ringMat.color.copy(targetColor); loop(); } };
+  var first = document.querySelector('#slides .slide.on'); if (first) window.__heroMorph(first.getAttribute('data-shape'));   /* betik geç yüklenirse */
   canvas.classList.add('ready');
   loop();
 })();
