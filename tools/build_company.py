@@ -306,7 +306,7 @@ rm += f'''
     {row("/assets/img/apps/jinjaquiz.svg", "JinjaQuiz", "Web", "Web", "live", "Live", "Yayında", [("Song, trivia and number quizzes, solo or in a lobby", "Şarkı, trivia ve sayı quizleri; tek başına ya da lobide"), ("More reliable lobbies between phones", "Telefonlar arasında daha sağlam lobiler")])}
     {row("/assets/img/apps/jinjaastro.svg", "JinjaAstro", "Web", "Web", "live", "Live", "Yayında", [("Birth chart, compatibility, weekly and monthly readings", "Doğum haritası, uyum, haftalık ve aylık yorumlar"), ("Readings refreshed automatically every week and month", "Yorumlar her hafta ve ay kendiliğinden yenilenir")])}
     {row("/assets/img/apps/football.svg", "Jinja Football", "Web", "Web", "live", "Live", "Yayında", [("Daily match, transfer and manager news", "Günlük maç, transfer ve teknik direktör haberleri")])}
-    {row("/assets/img/apps/jinjapeer.svg", "JinjaPeer", "Web", "Web", "live", "Live", "Yayında", [("Encrypted device to device file transfer", "Cihazdan cihaza şifreli dosya gönderimi")])}
+    {row("/assets/img/apps/jinjapeer.svg?v=3", "JinjaPeer", "Web", "Web", "live", "Live", "Yayında", [("Encrypted device to device file transfer", "Cihazdan cihaza şifreli dosya gönderimi")])}
   </div>
 </section>
 ''' + cta("Have an idea for us?", "Bize bir fikrin mi var?", "Feature requests and feedback shape this roadmap.", "Özellik istekleri ve geri bildirimler bu yol haritasını şekillendiriyor.", "Roadmap feedback", "Send feedback", "Geri bildirim gönder")

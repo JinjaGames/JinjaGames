@@ -1,7 +1,7 @@
 /* JinjaPeer web: file transfer protocol on top of an encrypted PeerSession.
    Mirrors lib/services/transfer_service.dart (offer/accept/reject/fend/fdone/cancel/pause/resume). */
 import * as C from './core.js';
-import { yieldMacro } from './session.js';
+import { yieldMacro } from './session.js?v=2';
 
 export const MAX_ITEMS = 10000;
 export const MAX_PENDING = 5;

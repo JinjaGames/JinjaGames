@@ -352,7 +352,10 @@ Simgeler `assets/img/apps/` altındadır.
 - Dart uygulamasıyla uyumluluk testi JinjaPeer deposunda: `node --test tool/web_vectors/interop_test.mjs`
   (`bridge.dart` uygulamanın gerçek `lib/core` kodunu çalıştırır; 11 test).
 - **Kısa kod** (`peer/short.js`): varsayılan olarak 12 karakterlik kod (ör. `7KQ4-M9TX-2HFA`, bağlantı `/peer/#7KQ4-M9TX-2HFA`) takas edilir. Uzun JP1 kodu AES-GCM ile şifrelenip Nostr rölelerine (kind 30078, `d = jinjapeer:<etiket>`, NIP-40 bitiş etiketi) bırakılır; anahtar ve etiket yalnızca kısa koddan türetilir. Protokol (v1) değişmedi: uzun kod "Uzun kod" bölümünde durur, Windows/Android uygulamalarıyla o kullanılır.
-- Dosya değişince `index.html`'deki `?v=` sürümünü artır.
+- **Otomatik yanıt:** davete kısa kodla katılan, yanıt kodunu davetin kısa kodundan türetilen etikete (`sendReply`, tür `r`) bırakır; davet eden orayı dinler (`watchReply`). Uzun kodla ya da uygulamayla bağlanınca yanıt elle taşınır.
+- **Bekleme:** katılan taraf, yanıt davet edene ulaşana kadar tarayıcıdan 15 saniyede bir "failed" alır; bu hata sayılmaz. `session.js` `_keepTrying()` adresleri yeni bir foundation ile yeniden ekler (Chrome aynı adayı yok sayar), pes etme kararını zamanlayıcılar verir.
+- Denemek için iki ayrı kaynak kullan: `127.0.0.1:8765/peer/` ve `localhost:8765/peer/` (aynı kaynaktaki iki sekme aynı kimliği paylaşır, "kendi kodun" hatası verir).
+- Dosya değişince `index.html`'deki ve modüllerin içe aktarmalarındaki `?v=` sürümünü artır.
 
 ### Formalar ve Kramponlar (rafa kaldırıldı, 2026-11-08)
 

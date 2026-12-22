@@ -1,9 +1,9 @@
 /* JinjaPeer web: UI. Protocol lives in core.js / session.js / transfer.js. */
 import * as C from './core.js';
-import { PeerSession, S, buildIceServers } from './session.js';
-import { TransferService, isFinal, makeZip } from './transfer.js';
-import { t, setLangCode, getLang, applyStatic } from './i18n.js?v=3';
-import { publishShort, fetchShort, findShort, prettyShort } from './short.js?v=2';
+import { PeerSession, S, buildIceServers } from './session.js?v=2';
+import { TransferService, isFinal, makeZip } from './transfer.js?v=2';
+import { t, setLangCode, getLang, applyStatic } from './i18n.js?v=4';
+import { publishShort, fetchShort, findShort, prettyShort, sendReply, watchReply } from './short.js?v=3';
 import { sfx, sfxOn, setSfxOn } from './sfx.js?v=1';
 
 const $ = (id) => document.getElementById(id);
@@ -56,9 +56,10 @@ function flashCopied(btn) {
   const label = btn.querySelector('span') || btn;
   const old = label.getAttribute('data-orig') || label.textContent;
   label.setAttribute('data-orig', old);
+  clearTimeout(btn._t);
   label.textContent = t('copied'); btn.classList.add('done');
   $('copy-live').textContent = t('copied');
-  setTimeout(() => { label.textContent = old; btn.classList.remove('done'); $('copy-live').textContent = ''; }, 2000);
+  btn._t = setTimeout(() => { label.removeAttribute('data-orig'); label.textContent = label.dataset.i18n ? t(label.dataset.i18n) : old; btn.classList.remove('done'); $('copy-live').textContent = ''; }, 2000);
 }
 
 /* ---------- feature detection ---------- */
@@ -138,18 +139,10 @@ function showView(name) {
   else if (!(history.state && history.state.peer)) { try { history.pushState({ peer: 1 }, '', url); } catch {} }
   else if (location.pathname !== url) { try { history.replaceState(history.state, '', url); } catch {} }
   updBack();
-  for (const v of ['start', 'invite', 'join', 'live']) $('view-' + v).hidden = v !== name;
+  for (const v of ['start', 'invite', 'join', 'live', 'fail']) $('view-' + v).hidden = v !== name;
   lastUrl = location.pathname;
-  $('steps').hidden = name === 'start';
-  $('hero').hidden = name !== 'start';
-  $('info').hidden = name === 'live' ? false : false;
+  $('info').hidden = name !== 'start';
   window.scrollTo({ top: 0 });
-}
-function setSteps(n) { // n = current step (1..3)
-  document.querySelectorAll('#steps li').forEach((li) => {
-    const i = Number(li.dataset.step);
-    li.classList.toggle('on', i === n); li.classList.toggle('ok', i < n || (n === 3 && i === 3));
-  });
 }
 function status(el, text, kind) {
   if (kind === 'err' && text && el.textContent !== text) sfx('error');
@@ -184,22 +177,21 @@ window.addEventListener('popstate', () => {
 const ask = (o) => (window.JG ? window.JG.ask(o) : Promise.resolve(window.confirm(o.title)));
 function routePath(p = location.pathname) {
   const v = decodeURIComponent(p.slice(BASE.length)).replace(/\/$/, '');
-  if (v === 'send') $('go-send').click();
-  else if (v === 'receive') $('go-join').click();
+  if (v === 'send') startInvite();
+  else if (v === 'receive') goJoin('');
   else if (v) { try { history.replaceState(null, '', BASE + location.hash); } catch {} }
 }
 function doReset() {
   if (session) { const s = session; session = null; s.onended = null; s.onchange = null; s.close('userClosed'); svc.sessionEnded(s); }
-  clearInterval(expiryTimer); lostInfo = null;
-  $('inv-setup').hidden = false; $('inv-code').hidden = true; $('inv-answer').hidden = true;
-  $('inv-out').value = ''; $('ans-in').value = ''; $('inv-pw').value = '';
+  stopWatching(); clearTimeout(slowTimer); clearInterval(expiryTimer); lostInfo = null; joinShort = ''; joinAuto = false; inviteRun++;
+  $('inv-out').value = ''; $('ans-in').value = ''; $('start-code').value = '';
   $('join-in').hidden = false; $('join-out-card').hidden = true; $('join-code').value = ''; $('join-out').value = '';
   $('join-pw').value = ''; $('join-pw-wrap').hidden = true; $('join-who').textContent = ''; $('join-count').textContent = '';
-  $('inv-create').disabled = false; $('join-go').disabled = false; $('ans-go').disabled = false;
-  status($('inv-status'), ''); status($('join-status'), ''); status($('join-wait'), '');
+  $('go-send').disabled = false; $('join-go').disabled = false; $('ans-go').disabled = false;
+  status($('inv-status'), ''); status($('join-status'), ''); 
   $('lost').hidden = true; $('send-card').hidden = false;
   for (const p of ['inv', 'join']) { shortOf[p] = ''; shortFor[p] = null; $(p + '-short').textContent = ''; $(p + '-shortnote').textContent = ''; $(p + '-shortwrap').hidden = false; $(p + '-long').open = false; }
-  $('inv-qrlongbox').hidden = true; lastShortTried = '';
+  $('inv-manual').open = false; $('join-manual').open = false; $('inv-qrbox').hidden = true; $('inv-qrlongbox').hidden = true; lastShortTried = '';
   joinParsed = null; queue = []; renderQueue();
   showView('start');
 }
@@ -213,7 +205,7 @@ document.querySelectorAll('.top .jg-back, .top .product').forEach((a) => a.addEv
 }));
 
 /* ---------- code boxes (copy / share / qr / expiry) ---------- */
-function linkFor(code) { return location.origin + location.pathname + '#' + code; }
+function linkFor(code) { return location.origin + BASE + '#' + code; }
 /* ---------- kısa kod (short.js): varsayılan; uzun kod uygulamalar için katlanır bölümde ---------- */
 const shortOf = { inv: '', join: '' };
 const shortFor = { inv: null, join: null };
@@ -223,17 +215,21 @@ async function showShort(p, kind, myCode) {
   shortOf[p] = ''; shortFor[p] = myCode;
   const box = $(p + '-short'), note = $(p + '-shortnote');
   $(p + '-shortwrap').hidden = false; $(p + '-long').open = false;
-  box.textContent = '····-····-····'; box.classList.add('pending'); note.textContent = t('shortMaking');
+  box.textContent = '····-····-····'; box.classList.add('pending'); note.textContent = '';
   try {
     const c = await publishShort(kind, myCode.encoded, myCode.expiresAt);
     if (shortFor[p] !== myCode) return;
     shortOf[p] = c;
-    box.textContent = prettyShort(c); box.classList.remove('pending'); note.textContent = t('shortReady');
+    box.textContent = prettyShort(c); box.classList.remove('pending');
     sfx('code');
-    if (p === 'inv') renderQr(linkFor(prettyShort(c)), 'inv-qr', 'inv-qrbox');
+    if (p === 'inv') {
+      renderQr(linkFor(prettyShort(c)), 'inv-qr', 'inv-qrbox');
+      stopWatching(); stopWatch = watchReply(c, onAutoReply);
+    }
   } catch {
     if (shortFor[p] !== myCode) return;
     $(p + '-shortwrap').hidden = true; $(p + '-long').open = true;
+    if (p === 'inv') $('inv-manual').open = true;
     toast(t('shortFail'), 'error');
   }
 }
@@ -296,6 +292,18 @@ async function renderQr(code, imgId = 'inv-qr', boxId = 'inv-qrbox') {
 }
 
 /* ---------- session wiring ---------- */
+let stopWatch = null;   // davet edenin yanıt dinleyicisi
+let slowTimer = 0;
+let joinShort = '';     // katılınan davetin kısa kodu (yanıt oraya kendiliğinden gider)
+let joinAuto = false;
+let inviteRun = 0;
+function stopWatching() { if (stopWatch) stopWatch(); stopWatch = null; }
+async function onAutoReply(long) {
+  const s = session;
+  if (!s || s.role !== 'inviter' || s.state !== S.WAITING_ANSWER) return;
+  try { await s.applyAnswer(await C.parseCode(long, { expect: 'answer' })); }
+  catch (e) { console.warn('auto reply', e && e.key || e); } // geçersiz yanıt: dinlemeye devam
+}
 function sessionOpts(password) {
   return {
     identity, myName: C.sanitizeDisplayName(settings.name, 'Web'), iceServers: buildIceServers(settings.turn), password,
@@ -311,10 +319,23 @@ function wire(s) {
 function onSessionChange(s) {
   if (s !== session) return;
   if (view === 'live') renderPeer();
-  if (s.state === S.CONNECTING || s.state === S.SECURING) {
-    const key = s.state === S.CONNECTING ? 'connecting' : 'securing';
-    if (view === 'invite') status($('inv-status'), t(key), 'wait');
-    if (view === 'join') status($('join-wait'), t(key), 'wait');
+  paintWait();
+}
+/** Bekleme ekranlarındaki başlık ve durum satırı */
+function paintWait() {
+  const st = session && session.state;
+  const busy = st === S.CONNECTING || st === S.SECURING;
+  if (view === 'invite' && session) {
+    $('inv-title').textContent = busy ? t('connectingTo', { name: session.peerName }) : t('invCodeTitle');
+    $('inv-body').hidden = busy;
+    status($('inv-wait'), busy ? t('keepOpen') : t('waitingAnswer'), 'wait');
+  }
+  if (view === 'join' && session) {
+    $('join-title').textContent = joinAuto || busy ? t('connectingTo', { name: session.peerName }) : t('replyTitle');
+    $('join-text').textContent = joinAuto || busy ? t('keepOpen') : t('replyHint');
+    status($('join-wait'), t(joinAuto || busy ? 'connecting' : 'waitInviter'), 'wait');
+    $('join-manual').hidden = busy;
+    $('join-manual-sum').hidden = $('join-manual-hint').hidden = !joinAuto;
   }
 }
 function onSessionEnded(s) {
@@ -324,15 +345,22 @@ function onSessionEnded(s) {
   const msg = sesErr(s.error) || t('e.lost');
   if (view === 'live') {
     lostInfo = msg; renderPeer();
-  } else if (view === 'invite') {
-    status($('inv-status'), msg, 'err'); $('ans-go').disabled = true; $('inv-create').disabled = false;
-  } else if (view === 'join') {
-    status($('join-status'), msg, 'err'); status($('join-wait'), '');
+  } else {
+    const how = s.role === 'inviter' ? 'invite' : 'join';
+    stopWatching(); clearTimeout(slowTimer); clearInterval(expiryTimer);
+    showView('fail');
+    $('fail-text').textContent = msg; $('fail-again').dataset.how = how;
+    $('fail-again').textContent = t(how === 'invite' ? 'newCode' : 'enterAgain');
   }
 }
+$('fail-again').addEventListener('click', () => {
+  const how = $('fail-again').dataset.how;
+  doReset();
+  if (how === 'invite') startInvite(); else { showView('join'); $('join-code').focus(); }
+});
 function goLive() {
-  clearInterval(expiryTimer);
-  showView('live'); setSteps(3);
+  stopWatching(); clearTimeout(slowTimer); clearInterval(expiryTimer);
+  showView('live');
   $('lost').hidden = true; lostInfo = null;
   renderPeer(); renderTransfers(); renderQueue();
   toast(t('connectedTo') + ': ' + session.peerName);
@@ -340,28 +368,24 @@ function goLive() {
 }
 
 /* ---------- inviter ---------- */
-$('go-send').addEventListener('click', () => { showView('invite'); setSteps(1); $('inv-setup').hidden = false; $('inv-create').focus(); });
-$('inv-create').addEventListener('click', async () => {
+async function startInvite() {
   if (!supportedOrWarn()) return;
-  const btn = $('inv-create'); btn.disabled = true;
-  status($('inv-status'), '');
-  const minutes = Number($('inv-valid').value) || 60;
-  const pw = $('inv-pw').value;
-  $('inv-create').textContent = t('creating');
-  const s = await PeerSession.createInvite(sessionOpts(pw), minutes * 60);
-  $('inv-create').textContent = t('invCreate');
-  btn.disabled = false;
-  if (s.state === S.FAILED) { toast(sesErr(s.error), 'error'); status($('inv-status'), sesErr(s.error), 'err'); return; }
+  if (session) doReset();
+  const run = ++inviteRun;
+  showView('invite');
+  $('inv-title').textContent = t('creating'); $('inv-body').hidden = true;
+  status($('inv-wait'), t('creatingD'), 'wait'); status($('inv-status'), '');
+  const s = await PeerSession.createInvite(sessionOpts(''), (Number(settings.valid) || 60) * 60);
+  if (run !== inviteRun || view !== 'invite') { s.close(); return; } // bu arada geri dönüldü
+  if (s.state === S.FAILED) { session = s; onSessionEnded(s); return; }
   wire(s);
-  $('inv-setup').hidden = true; $('inv-code').hidden = false; $('inv-answer').hidden = false;
   fillCodeBox('inv-out', 'inv-count', s.myCode.encoded);
   startExpiry('inv-expiry', s.myCode.expiresAt);
-  $('inv-qrbox').hidden = true;
   renderQr(s.myCode.encoded, 'inv-qrlong', 'inv-qrlongbox');
   showShort('inv', 'i', s.myCode);
-  setSteps(2); $('steps').querySelector('[data-step="1"]').classList.add('ok');
-  status($('inv-status'), t('waitingAnswer'), 'wait');
-});
+  paintWait();
+}
+$('go-send').addEventListener('click', startInvite);
 
 async function connectWithAnswer(raw) {
   const out = $('inv-status');
@@ -381,7 +405,7 @@ async function connectWithAnswer(raw) {
   $('ans-go').disabled = true;
   try {
     const code = await C.parseCode(text, { expect: 'answer' });
-    status(out, t('connecting'), 'wait');
+    status(out, '');
     await session.applyAnswer(code);
   } catch (e) { status(out, codeErr(e), 'err'); }
   $('ans-go').disabled = false;
@@ -407,7 +431,7 @@ function dashShort(el, e) {
   el.value = out;
   el.setSelectionRange(pos, pos);
 }
-for (const id of ['join-code', 'ans-in']) $(id).addEventListener('input', (e) => dashShort($(id), e));
+for (const id of ['start-code', 'join-code', 'ans-in']) $(id).addEventListener('input', (e) => dashShort($(id), e));
 $('ans-in').addEventListener('paste', (e) => {
   const txt = (e.clipboardData && e.clipboardData.getData('text')) || '';
   if (isCodeLike(txt)) { e.preventDefault(); $('ans-in').value = findShort(txt) ? prettyShort(findShort(txt)) : C.extractCode(txt); connectWithAnswer(txt); }
@@ -420,14 +444,26 @@ $('ans-paste').addEventListener('click', async () => {
 
 /* ---------- joiner ---------- */
 let joinParsed = null;
-$('go-join').addEventListener('click', () => { showView('join'); setSteps(1); $('join-code').focus(); });
+function goJoin(text) {
+  showView('join'); $('join-in').hidden = false; $('join-out-card').hidden = true;
+  $('join-code').value = text ? (findShort(text) ? prettyShort(findShort(text)) : C.extractCode(text)) : '';
+  if (text) handleJoinText(text, true); else $('join-code').focus();
+}
+$('start-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const v = $('start-code').value.trim();
+  if (!v) { $('start-code').focus(); return; }
+  goJoin(v);
+  if (!isCodeLike(v)) status($('join-status'), t('e.notJp'), 'err');
+});
+$('start-code').addEventListener('input', () => { const v = $('start-code').value; if (isCodeLike(v)) goJoin(v); });
 
 async function handleJoinText(raw, auto) {
   const out = $('join-status');
   const sc = findShort(raw);
   if (sc) {
-    joinParsed = null; $('join-who').textContent = ''; $('join-pw-wrap').hidden = true;
-    $('join-count').textContent = t('shortTyped');
+    joinParsed = null; $('join-who').textContent = ''; $('join-pw-wrap').hidden = true; joinShort = '';
+    $('join-count').textContent = '';
     if (sc === lastShortTried) return;
     lastShortTried = sc;
     let long = await resolveShort(raw, 'i', out).catch(() => null);
@@ -441,13 +477,13 @@ async function handleJoinText(raw, auto) {
   }
   const text = C.extractCode(raw);
   if (!sc) $('join-count').textContent = text ? t('charCount', { n: text.length }) : '';
-  joinParsed = null; $('join-who').textContent = ''; $('join-pw-wrap').hidden = true;
+  joinParsed = null; joinShort = sc || ''; $('join-who').textContent = ''; $('join-pw-wrap').hidden = true;
   if (!text) { status(out, ''); return; }
   const kind = C.sniffKind(text);
   if (kind === 'answer') {
     if (session && session.role === 'inviter' && session.state === S.WAITING_ANSWER) {
       // an answer pasted on the wrong screen: route it to the open invite
-      showView('invite'); setSteps(2); $('steps').querySelector('[data-step="1"]').classList.add('ok');
+      showView('invite'); paintWait();
       $('ans-in').value = text; connectWithAnswer(text); return;
     }
     status(out, t('answerNotHere'), 'err'); return;
@@ -492,10 +528,23 @@ async function doJoin() {
   $('join-in').hidden = true; $('join-out-card').hidden = false;
   fillCodeBox('join-out', 'join-out-count', s.myCode.encoded);
   startExpiry('join-out-expiry', s.myCode.expiresAt);
-  showShort('join', 'a', s.myCode);
-  setSteps(2); $('steps').querySelector('[data-step="1"]').classList.add('ok');
-  status($('join-wait'), t('waitInviter'), 'wait');
+  $('join-manual').open = false;
+  joinAuto = !!joinShort;
+  paintWait();
+  if (joinAuto) {
+    try { await sendReply(joinShort, s.myCode.encoded, s.myCode.expiresAt); }
+    catch { joinAuto = false; }
+    if (session !== s || s.isOver) return;
+    // gecikirse (eski bir sayfa, engelli ağ) elle taşınacak yanıt kodu gösterilir
+    clearTimeout(slowTimer);
+    if (joinAuto) slowTimer = setTimeout(() => { if (session === s && s.state === S.WAITING_PEER) $('join-manual').open = true; }, 20000);
+  }
+  if (!joinAuto) $('join-manual').open = true;
+  paintWait();
 }
+$('join-manual').addEventListener('toggle', () => {
+  if ($('join-manual').open && session && session.role === 'joiner' && shortFor.join !== session.myCode) showShort('join', 'a', session.myCode);
+});
 $('join-go').addEventListener('click', doJoin);
 $('join-pw').addEventListener('keydown', (e) => { if (e.key === 'Enter') doJoin(); });
 
@@ -506,10 +555,8 @@ document.addEventListener('paste', (e) => {
   const txt = (e.clipboardData && e.clipboardData.getData('text')) || '';
   if (!isCodeLike(txt)) return;
   e.preventDefault();
-  const shown = findShort(txt) ? prettyShort(findShort(txt)) : C.extractCode(txt);
-  if (view === 'start') { showView('join'); setSteps(1); }
-  if (view === 'join') { $('join-code').value = shown; handleJoinText(txt, true); }
-  else if (view === 'invite' && !$('inv-answer').hidden) { $('ans-in').value = shown; connectWithAnswer(txt); }
+  if (view === 'start' || (view === 'join' && !$('join-in').hidden)) goJoin(txt);
+  else if (view === 'invite' && session) { $('inv-manual').open = true; $('ans-in').value = findShort(txt) ? prettyShort(findShort(txt)) : C.extractCode(txt); connectWithAnswer(txt); }
 });
 async function consumeHash() {
   const m = /^#?(JP1[IA]-[A-Za-z0-9_\-]+)/.exec(location.hash || '');
@@ -518,22 +565,22 @@ async function consumeHash() {
   history.replaceState(history.state, '', location.pathname + location.search); // fragment never leaves the browser; drop it from the bar
   if (session && session.isLive && !(await ask({ title: t('newInviteQ'), text: t('newInviteText'), ok: t('openInvite') }))) return;
   if (session || view !== 'start') doReset(); // aynı sekmede ikinci bağlantı: eski oturumun yanıt kodu kalmasın
-  showView('join'); setSteps(1);
-  const v = m ? m[1] : prettyShort(sc);
-  $('join-code').value = v; handleJoinText(v, true);
+  goJoin(m ? m[1] : prettyShort(sc));
 }
 
 /* ---------- live: peer + verification ---------- */
 function renderPeer() {
   if (!session) return;
   $('peer-name').textContent = session.peerName;
-  const bits = [`${t('fingerprint')} ${session.peerFingerprint}`];
+  const bits = [];
   if (session.route) bits.push(t('route_' + session.route));
   if (session.rttMs !== null) bits.push(t('rtt', { n: session.rttMs }));
   $('peer-meta').textContent = bits.join(' · ');
+  $('peer-fp').textContent = session.peerFingerprint;
   $('vcode').textContent = session.verificationCode;
   const lost = !session.isLive;
-  $('lost').hidden = !lost;
+  $('peer-card').classList.toggle('off', lost);
+  $('lost').hidden = !lost; $('verify').hidden = lost;
   $('send-card').hidden = lost;
   $('disconnect').hidden = lost;
   if (lost) { $('lost-title').textContent = t('lostTitle'); $('lost-text').textContent = (lostInfo || '') + ' ' + t('lostHint'); }
@@ -668,7 +715,7 @@ function makeBatchView(b) {
   const reason = h('p', { class: 'errline' });
   const list = h('ul', { class: 'files' });
   const small = b.tasks.length <= 300;
-  const details = h('details', {}, h('summary', { class: 'hint', text: t('fileCount', { n: b.tasks.length }) }), list);
+  const details = h('details', { open: b.tasks.length <= 5 }, h('summary', { class: 'hint', text: t('fileCount', { n: b.tasks.length }) }), list);
 
   const rows = small ? b.tasks.map((task) => {
     const nm = h('span', { class: 'fn' }); const st = h('span', { class: 'fs' });
@@ -795,7 +842,8 @@ function renderHistory() {
   const n = svc.history.length;
   if (n === lastHist) return; lastHist = n;
   const ul = $('hist'); ul.textContent = '';
-  if (!n) { ul.append(h('li', { text: t('histEmpty') })); return; }
+  $('hist-card').hidden = !n;
+  if (!n) return;
   for (const x of svc.history.slice(0, 100)) {
     ul.append(h('li', {}, h('span', { text: `${x.direction === 'send' ? '↑' : '↓'} ${x.name}` }),
       h('span', { class: 'hm', text: `${fmtB(x.size)} · ${t('st_' + x.status)} · ${x.peer} · ${new Date(x.at).toLocaleTimeString(getLang() === 'tr' ? 'tr-TR' : 'en-GB', { hour: '2-digit', minute: '2-digit' })}` })));
@@ -827,7 +875,8 @@ function renderAll() {
   if (view === 'live') { renderPeer(); }
   for (const [, v] of views) v.el.remove(); views.clear();
   renderTransfers(); renderQueue(); lastHist = -1; renderHistory();
-  if (session && session.myCode && !$('inv-code').hidden) fillCodeBox('inv-out', 'inv-count', session.myCode.encoded);
+  paintWait();
+  if (session && session.myCode && view === 'invite') fillCodeBox('inv-out', 'inv-count', session.myCode.encoded);
 }
 
 /* ---------- settings dialog ---------- */
@@ -835,6 +884,7 @@ const dlg = $('settings');
 $('btn-settings').addEventListener('click', () => {
   $('set-name').value = settings.name; $('set-turn-url').value = settings.turn.url || '';
   $('set-turn-user').value = settings.turn.user || ''; $('set-turn-pass').value = settings.turn.pass || '';
+  $('set-valid').value = String(settings.valid || 60);
   $('set-fp').textContent = identity.fingerprint;
   document.querySelectorAll('#set-theme button').forEach((b) => b.classList.toggle('on', b.dataset.themeSet === root.getAttribute('data-theme')));
   document.querySelectorAll('#set-lang button').forEach((b) => b.classList.toggle('on', b.dataset.langSet === getLang()));
@@ -843,6 +893,7 @@ $('btn-settings').addEventListener('click', () => {
 dlg.addEventListener('close', () => {
   if (dlg.returnValue === 'save') {
     settings.name = C.sanitizeDisplayName($('set-name').value, settings.name);
+    settings.valid = Number($('set-valid').value) || 60;
     settings.turn = { url: $('set-turn-url').value.trim(), user: $('set-turn-user').value, pass: $('set-turn-pass').value };
     saveSettings();
   }

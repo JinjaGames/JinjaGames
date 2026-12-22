@@ -12,6 +12,8 @@ const LABEL = 'jinjapeer';
 const HIGH_WATER = 8 * 1024 * 1024;
 const LOW_WATER = 2 * 1024 * 1024;
 const GATHER_MS = 6000;
+const GATHER_MAX_MS = 15000; // no address found yet: a code without one could never connect, so wait longer
+const RETRY_MS = 2000;       // how often the addresses of the other side are tried again while waiting
 
 export const DEFAULT_STUN = ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'];
 
@@ -49,6 +51,7 @@ export class PeerSession {
     this._helloSent = false; this._helloReceived = false;
     this._recvTail = Promise.resolve();
     this._ping = null; this._hsTimer = null; this._lastPong = 0;
+    this._retry = null; this._waitTimer = null;
   }
 
   get isLive() { return this.state === S.CONNECTED; }
@@ -102,6 +105,8 @@ export class PeerSession {
       });
       await s._deriveKeys();
       s._set(S.WAITING_PEER);
+      s._keepTrying();
+      s._waitTimer = setTimeout(() => { if (ORDER.indexOf(s.state) < ORDER.indexOf(S.SECURING)) s._fail('replyExpired'); }, Math.max(0, s.myCode.expiresAt - Date.now()));
     } catch (e) {
       if (e instanceof C.CodeError) s._fail(e.key); else s._fail('prepare', { detail: String(e && e.message || e) });
     }
@@ -122,6 +127,7 @@ export class PeerSession {
     this._set(S.CONNECTING);
     try { await this.pc.setRemoteDescription({ type: 'answer', sdp: answer.sdp }); }
     catch (e) { this._fail('remoteDesc', { detail: String(e && e.message || e) }); return; }
+    this._keepTrying();
     this._armHandshake();
   }
 
@@ -131,23 +137,50 @@ export class PeerSession {
     this.pc = pc;
     pc.onconnectionstatechange = () => {
       switch (pc.connectionState) {
-        case 'connecting': if (this.state === S.WAITING_PEER) this._set(S.CONNECTING); break;
         case 'connected':
           if (ORDER.indexOf(this.state) < ORDER.indexOf(S.SECURING)) this._set(S.SECURING);
           this._detectRoute(); break;
-        case 'failed': this._fail(this.state === S.CONNECTED ? 'lost' : 'noRoute'); break;
+        case 'failed':
+          // Before the connection is up this is not final. The joiner starts knocking as soon as the reply code
+          // exists, but the inviter's router stays shut until that code has been carried over by a person; browsers
+          // report "failed" after about 15 seconds of that. _keepTrying() goes on; the timers decide when to give up.
+          if (this.state === S.CONNECTED) this._fail('lost');
+          break;
         case 'closed': this._set(S.CLOSED); break;
         default:
       }
     };
   }
 
+  /** Offers the other side's addresses to the browser again until connected: it drops them after a failed round. */
+  _keepTrying() {
+    clearInterval(this._retry);
+    const sdp = this.peerCode.sdp;
+    const mid = (sdp.match(/^a=mid:(\S+)/m) || [])[1];
+    const lines = (sdp.match(/^a=candidate:.*$/gm) || []).map((l) => l.trim().slice(2));
+    let round = 0;
+    this._retry = setInterval(() => {
+      const pc = this.pc;
+      if (!pc || this.isOver || ORDER.indexOf(this.state) >= ORDER.indexOf(S.SECURING)) { clearInterval(this._retry); return; }
+      if (!['failed', 'disconnected'].includes(pc.iceConnectionState)) return;
+      // Chrome ignores an address it already knows; a new foundation (first field) makes it a new candidate.
+      round++;
+      lines.forEach((l, i) => {
+        const candidate = l.replace(/^candidate:\S+/, `candidate:9${round}${i}`);
+        pc.addIceCandidate({ candidate, sdpMid: mid, sdpMLineIndex: 0 }).catch(() => {});
+      });
+    }, RETRY_MS);
+  }
+
   async _gathered() {
     const pc = this.pc;
     if (pc.iceGatheringState !== 'complete') {
       await new Promise((res) => {
-        const t = setTimeout(done, GATHER_MS);
-        function done() { clearTimeout(t); pc.removeEventListener('icegatheringstatechange', chk); res(); }
+        const has = () => /^a=candidate:(?!.* tcp )/mi.test((pc.localDescription && pc.localDescription.sdp) || '');
+        const t = setTimeout(() => { if (has()) done(); else pc.addEventListener('icecandidate', late); }, GATHER_MS);
+        const max = setTimeout(done, GATHER_MAX_MS);
+        function late() { if (has()) done(); }
+        function done() { clearTimeout(t); clearTimeout(max); pc.removeEventListener('icecandidate', late); pc.removeEventListener('icegatheringstatechange', chk); res(); }
         function chk() { if (pc.iceGatheringState === 'complete') done(); }
         pc.addEventListener('icegatheringstatechange', chk);
       });
@@ -216,7 +249,7 @@ export class PeerSession {
   _armHandshake() {
     clearTimeout(this._hsTimer);
     this._hsTimer = setTimeout(() => {
-      if (this.state !== S.CONNECTED && !this.isOver) this._fail('timeout');
+      if (this.state !== S.CONNECTED && !this.isOver) this._fail(ORDER.indexOf(this.state) < ORDER.indexOf(S.SECURING) ? 'noRoute' : 'timeout');
     }, 45000);
   }
 
@@ -309,7 +342,7 @@ export class PeerSession {
   }
 
   _teardown() {
-    clearInterval(this._ping); clearTimeout(this._hsTimer);
+    clearInterval(this._ping); clearTimeout(this._hsTimer); clearInterval(this._retry); clearTimeout(this._waitTimer);
     const dc = this.dc, pc = this.pc;
     this.dc = null; this.pc = null;
     // let a queued "bye" leave before the socket is torn down

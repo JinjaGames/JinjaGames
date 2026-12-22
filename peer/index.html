@@ -9,8 +9,8 @@
 <meta name="description" content="JinjaPeer web: send files and folders straight from browser to browser, or to the JinjaPeer Windows and Android apps. No upload, no account, end to end encrypted. Dosyaları doğrudan ve uçtan uca şifreli gönder." />
 <meta name="robots" content="index,follow" />
 <link rel="canonical" href="https://jinjagames.com/peer/" />
-<meta name="theme-color" content="#FCFAF8" media="(prefers-color-scheme: light)" />
-<meta name="theme-color" content="#0E0C0D" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-j-shuriken-32.png?v=2" />
 <link rel="icon" type="image/png" sizes="48x48" href="../favicon-j-shuriken-48.png?v=2" />
 <link rel="apple-touch-icon" href="../favicon-j-shuriken-180.png?v=2" />
@@ -19,11 +19,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://jinjagames.com/peer/" />
 <meta property="og:image" content="https://jinjagames.com/JinjaGamesBanner.png" />
-<link rel="preload" as="font" type="font/woff2" href="../assets/fonts/space-grotesk-latin-700.woff2" crossorigin />
-<link rel="preload" as="font" type="font/woff2" href="../assets/fonts/inter-latin-400.woff2" crossorigin />
-<link rel="stylesheet" href="../assets/fonts.css?v=20261012d" />
 <script src="boot.js?v=1"></script>
-<link rel="stylesheet" href="peer.css?v=5" />
+<link rel="stylesheet" href="peer.css?v=6" />
 <link rel="stylesheet" href="/assets/jg-shell.css?v=1" />
 <script src="/assets/jg-shell.js?v=1" defer></script>
 </head>
@@ -33,7 +30,7 @@
 <header class="top" id="top">
   <div class="top-in">
     <a class="jg-back" id="jg-back" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg><img src="/favicon-j-shuriken-32.png" width="20" height="20" alt=""></a>
-    <a class="product jg-brand" href="./" aria-label="JinjaPeer"><img src="/assets/img/apps/jinjapeer.svg" alt="" width="28" height="28"><b>Jinja</b><i>Peer</i></a>
+    <a class="product jg-brand" href="./" aria-label="JinjaPeer"><img src="/assets/img/apps/jinjapeer.svg?v=3" alt="" width="28" height="28"><span><b>Jinja</b><i>Peer</i></span></a>
     <div class="top-end jg-end">
       <button class="jg-btn" id="btn-settings" type="button" aria-haspopup="dialog" data-i18n-attr="aria-label:settings,title:settings">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
@@ -53,248 +50,192 @@
 
 <main id="main" class="wrap">
   <noscript><p class="notice err">JinjaPeer needs JavaScript. / JinjaPeer için JavaScript gerekir.</p></noscript>
-
-  <section class="hero" id="hero">
-    <div class="hero-txt">
-    <p class="eyebrow" data-i18n="eyebrow">Web · same protocol as the apps</p>
-    <h1 data-i18n="h1">Send files straight to another device.</h1>
-    <p class="lead" data-i18n="lead">No upload, no account, no server in the middle. Files travel directly between the two devices, encrypted end to end.</p>
-    <ul class="chips">
-      <li data-i18n="chip1">End to end encrypted</li>
-      <li data-i18n="chip2">Nothing is uploaded</li>
-      <li data-i18n="chip3">Works with the Windows and Android apps</li>
-    </ul>
-    </div>
-    <div class="pv" aria-hidden="true">
-      <div class="pv-dev a"><svg viewBox="0 0 32 24"><rect x="1" y="1" width="30" height="18" rx="2.5"/><path d="M11 23h10M16 19v4"/></svg><span class="pv-file"><i></i><i></i></span></div>
-      <div class="pv-beam"><i></i><i></i><i></i><i></i><i></i><span class="pv-lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></div>
-      <div class="pv-dev b"><svg viewBox="0 0 16 24"><rect x="1" y="1" width="14" height="22" rx="3"/><path d="M6.5 20h3"/></svg><span class="pv-ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
-      <code class="pv-code">K7QM · 2XRP · 9FHT</code>
-    </div>
-  </section>
-
   <div id="unsupported" class="notice err" hidden role="alert"></div>
 
-  <section class="stage" id="stage" aria-label="JinjaPeer">
-    <ol class="steps" id="steps" hidden aria-label="Steps">
-      <li data-step="1"><span class="dot">1</span><span data-i18n="step1">Invite</span></li>
-      <li data-step="2"><span class="dot">2</span><span data-i18n="step2">Reply</span></li>
-      <li data-step="3"><span class="dot">3</span><span data-i18n="step3">Connected</span></li>
-    </ol>
-
-    <!-- START -->
-    <div id="view-start" class="view">
-      <div class="paths">
-        <button class="path primary" id="go-send" type="button">
-          <span class="path-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span><i class="path-go" aria-hidden="true">&rarr;</i>
-          <b data-i18n="pathSend">Send files / create invite</b>
-          <span data-i18n="pathSendD">Make an invite code and give it to the other person.</span>
-        </button>
-        <button class="path" id="go-join" type="button">
-          <span class="path-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span><i class="path-go" aria-hidden="true">&rarr;</i>
-          <b data-i18n="pathJoin">Join with a code</b>
-          <span data-i18n="pathJoinD">Paste the invite code you received.</span>
-        </button>
+  <!-- START -->
+  <section id="view-start" class="view narrow">
+    <img class="mark" src="/assets/img/apps/jinjapeer.svg?v=3" alt="" width="76" height="76">
+    <h1 data-i18n="h1">Send files straight to another device</h1>
+    <p class="lead" data-i18n="lead">No upload, no account. The two devices connect to each other and files travel end to end encrypted.</p>
+    <button class="btn p big" id="go-send" type="button" data-i18n="pathSend">Create a code</button>
+    <form class="have" id="start-form" autocomplete="off">
+      <label for="start-code" data-i18n="haveCode">Got a code?</label>
+      <div class="inrow">
+        <input id="start-code" class="codein" type="text" spellcheck="false" autocomplete="off" autocapitalize="characters" data-i18n-attr="placeholder:joinPh" />
+        <button class="btn" type="submit" data-i18n="connect">Connect</button>
       </div>
-      <p class="hint center" data-i18n="startHint">Either side can send or receive once connected. Pasting a link or code anywhere on this page also works.</p>
+    </form>
+  </section>
+
+  <!-- INVITER -->
+  <section id="view-invite" class="view narrow" hidden>
+    <h1 id="inv-title"></h1>
+    <div id="inv-body">
+      <div id="inv-shortwrap">
+        <output class="shortcode pending" id="inv-short" aria-live="polite"></output>
+        <p class="note" id="inv-shortnote" hidden></p>
+      </div>
+      <div class="actions mid">
+        <button class="btn p" id="inv-copylink" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3.1-3.1a4 4 0 0 0-5.7-5.7L12 6.300M14 10a4 4 0 0 0-5.7 0l-3.1 3.100a4 4 0 0 0 5.7 5.700L12 17.7"/></svg><span data-i18n="copyLink">Copy link</span></button>
+        <button class="btn" id="inv-copyshort" type="button"><span data-i18n="copyCode">Copy code</span></button>
+        <button class="btn" id="inv-share" type="button" hidden><span data-i18n="share">Share</span></button>
+      </div>
+      <div class="live-msg sr" id="copy-live" aria-live="polite"></div>
+      <figure class="qr" id="inv-qrbox" hidden>
+        <img id="inv-qr" alt="QR" width="176" height="176" />
+        <figcaption data-i18n="qrHint">Or scan it with a phone camera</figcaption>
+      </figure>
     </div>
-
-    <!-- INVITER -->
-    <div id="view-invite" class="view" hidden>
-      <div class="card" id="inv-setup">
-        <h2 data-i18n="invTitle">1. Create an invite</h2>
-        <p class="hint" data-i18n="invIntro">You create an invite code. The other person pastes it, creates a reply code and sends it back to you.</p>
-        <div class="row2">
-          <label class="field" hidden><span data-i18n="pwLabel">Password (optional)</span>
-            <input id="inv-pw" type="password" autocomplete="off" maxlength="128" data-i18n-attr="placeholder:pwPh" />
-          </label>
-          <label class="field"><span data-i18n="validLabel">Invite valid for</span>
-            <select id="inv-valid">
-              <option value="15" data-i18n="v15">15 minutes</option>
-              <option value="60" selected data-i18n="v60">1 hour</option>
-              <option value="1440" data-i18n="v1440">24 hours</option>
-            </select>
-          </label>
+    <p class="status" id="inv-wait" aria-live="polite"></p>
+    <p class="note"><span id="inv-expiry" class="expiry"></span></p>
+    <div class="folds">
+      <details class="fold" id="inv-manual">
+        <summary data-i18n="ansTitle">I was sent a reply code</summary>
+        <div class="inrow">
+          <input id="ans-in" class="codein" type="text" spellcheck="false" autocomplete="off" autocapitalize="off" data-i18n-attr="placeholder:ansPh,aria-label:ansLabel" />
+          <button class="btn" id="ans-paste" type="button" data-i18n="paste">Paste</button>
+          <button class="btn" id="ans-go" type="button" data-i18n="connect">Connect</button>
         </div>
-        <p class="hint" hidden data-i18n="pwHint">A password adds a second lock: the other person must type it too. Tell them by voice or another chat, not together with the code.</p>
-        <div class="actions"><button class="btn p" id="inv-create" type="button" data-i18n="invCreate">Create invite code</button>
-          <button class="btn g" data-back type="button" data-i18n="back">Back</button></div>
-      </div>
-
-      <div class="card" id="inv-code" hidden>
-        <h2 data-i18n="invCodeTitle">1. Send this code to the other person</h2>
-        <p class="hint" data-i18n="invCodeHint">They open jinjagames.com/peer, choose "Join with a code" and type it, or simply open the link.</p>
-        <div class="shortwrap" id="inv-shortwrap">
-          <output class="shortcode pending" id="inv-short" aria-live="polite"></output>
-          <div class="meta"><span id="inv-shortnote"></span><span id="inv-expiry" class="expiry"></span></div>
-        </div>
+        <p class="status" id="inv-status" aria-live="polite"></p>
+      </details>
+      <details class="fold" id="inv-long">
+        <summary data-i18n="longShow">Connect with the Windows or Android app</summary>
+        <p class="hint" data-i18n="longHint"></p>
+        <textarea id="inv-out" class="codebox" readonly rows="4" spellcheck="false" autocomplete="off" data-i18n-attr="aria-label:invCodeLabel"></textarea>
+        <span id="inv-count" hidden></span>
         <div class="actions">
-          <button class="btn p" id="inv-copyshort" type="button"><span data-i18n="copyCode">Copy code</span></button>
-          <button class="btn" id="inv-copylink" type="button"><span data-i18n="copyLink">Copy link</span></button>
-          <button class="btn" id="inv-share" type="button" hidden><span data-i18n="share">Share</span></button>
+          <button class="btn" data-copy="inv-out" type="button"><span data-i18n="copyLong">Copy long code</span></button>
+          <button class="btn" id="inv-copylonglink" type="button"><span data-i18n="copyLongLink">Copy long link</span></button>
         </div>
-        <div class="live-msg sr" id="copy-live" aria-live="polite"></div>
-        <details class="qr" id="inv-qrbox" hidden>
-          <summary data-i18n="qrShow">Show QR code</summary>
-          <img id="inv-qr" alt="" width="260" height="260" />
-          <p class="hint" data-i18n="qrHint">Scan it with the phone camera; the link opens with the code ready.</p>
-        </details>
-        <p class="hint" data-i18n="linkHint">With a short code, the long code waits encrypted on public Nostr relays until it expires; the relays cannot read it.</p>
-        <details class="long" id="inv-long">
-          <summary data-i18n="longShow">Long code (for the Windows / Android app)</summary>
-          <p class="hint" data-i18n="longHint">Use it with the JinjaPeer app, or if you want to connect without the code passing through any server.</p>
-          <div class="codewrap">
-            <label class="sr" for="inv-out" data-i18n="invCodeLabel">Your invite code</label>
-            <textarea id="inv-out" class="codebox" readonly rows="4" spellcheck="false" autocomplete="off"></textarea>
-            <div class="meta"><span id="inv-count"></span></div>
+        <figure class="qr" id="inv-qrlongbox" hidden>
+          <img id="inv-qrlong" alt="QR" width="240" height="240" />
+          <figcaption data-i18n="qrLongHint">Scan it with the JinjaPeer app on a phone.</figcaption>
+        </figure>
+      </details>
+    </div>
+    <button class="btn g" data-back type="button" data-i18n="cancel">Cancel</button>
+  </section>
+
+  <!-- JOINER -->
+  <section id="view-join" class="view narrow" hidden>
+    <div id="join-in">
+      <h1 data-i18n="joinTitle">Enter the code</h1>
+      <p class="lead" data-i18n="joinIntro">Type or paste the code you were sent.</p>
+      <div class="inrow">
+        <input id="join-code" class="codein" type="text" spellcheck="false" autocomplete="off" autocapitalize="characters" data-i18n-attr="placeholder:joinPh,aria-label:joinLabel" />
+        <button class="btn" id="join-paste" type="button" data-i18n="paste">Paste</button>
+      </div>
+      <p class="note"><span id="join-count" hidden></span><span id="join-who"></span></p>
+      <label class="field" id="join-pw-wrap" hidden><span data-i18n="pwNeeded">This invite needs a password</span>
+        <input id="join-pw" type="password" autocomplete="off" maxlength="128" />
+      </label>
+      <p class="status" id="join-status" aria-live="polite"></p>
+      <div class="actions mid">
+        <button class="btn p" id="join-go" type="button" data-i18n="connect">Connect</button>
+        <button class="btn g" data-back type="button" data-i18n="back">Back</button>
+      </div>
+    </div>
+    <div id="join-out-card" hidden>
+      <h1 id="join-title"></h1>
+      <p class="lead" id="join-text"></p>
+      <p class="status" id="join-wait" aria-live="polite"></p>
+      <div class="folds">
+        <details class="fold" id="join-manual">
+          <summary id="join-manual-sum" data-i18n="replyManual">Still not connected? Send a reply code</summary>
+          <p class="hint" id="join-manual-hint" data-i18n="replyHint"></p>
+          <div id="join-shortwrap">
+            <output class="shortcode sm pending" id="join-short" aria-live="polite"></output>
+            <p class="note" id="join-shortnote" hidden></p>
           </div>
-          <div class="actions">
-            <button class="btn" data-copy="inv-out" type="button"><span data-i18n="copyLong">Copy long code</span></button>
-            <button class="btn" id="inv-copylonglink" type="button"><span data-i18n="copyLongLink">Copy long link</span></button>
+          <div class="actions mid">
+            <button class="btn p" id="join-copyshort" type="button"><span data-i18n="copyCode">Copy code</span></button>
+            <button class="btn" id="join-share" type="button" hidden><span data-i18n="share">Share</span></button>
           </div>
-          <details class="qr" id="inv-qrlongbox" hidden>
-            <summary data-i18n="qrLongShow">QR for the app</summary>
-            <img id="inv-qrlong" alt="" width="260" height="260" />
-            <p class="hint" data-i18n="qrLongHint">Scan it with the JinjaPeer app on a phone.</p>
+          <p class="note"><span id="join-out-expiry" class="expiry"></span></p>
+          <details class="fold in" id="join-long">
+            <summary data-i18n="longReply">Long code (for the Windows or Android app)</summary>
+            <textarea id="join-out" class="codebox" readonly rows="4" spellcheck="false" autocomplete="off" data-i18n-attr="aria-label:replyLabel"></textarea>
+            <span id="join-out-count" hidden></span>
+            <div class="actions"><button class="btn" data-copy="join-out" type="button"><span data-i18n="copyLong">Copy long code</span></button></div>
           </details>
         </details>
       </div>
-
-      <div class="card" id="inv-answer" hidden>
-        <h2 data-i18n="ansTitle">2. Paste the reply code</h2>
-        <p class="hint" data-i18n="ansIntro">When the other person sends their reply code (starts with JP1A-), paste it here.</p>
-        <label class="sr" for="ans-in" data-i18n="ansLabel">Reply code</label>
-        <textarea id="ans-in" class="codebox codein" rows="2" spellcheck="false" autocomplete="off" autocapitalize="off" data-i18n-attr="placeholder:ansPh"></textarea>
-        <div class="actions">
-          <button class="btn" id="ans-paste" type="button" data-i18n="paste">Paste</button>
-          <button class="btn p" id="ans-go" type="button" data-i18n="connect">Connect</button>
-          <button class="btn g" data-back type="button" data-i18n="cancel">Cancel</button>
-        </div>
-        <p class="status" id="inv-status" aria-live="polite"></p>
-      </div>
-    </div>
-
-    <!-- JOINER -->
-    <div id="view-join" class="view" hidden>
-      <div class="card" id="join-in">
-        <h2 data-i18n="joinTitle">1. Paste the invite code</h2>
-        <p class="hint" data-i18n="joinIntro">Paste the code that starts with JP1I- (or the whole link). It is recognised automatically.</p>
-        <label class="sr" for="join-code" data-i18n="joinLabel">Invite code</label>
-        <textarea id="join-code" class="codebox codein" rows="2" spellcheck="false" autocomplete="off" autocapitalize="off" data-i18n-attr="placeholder:joinPh"></textarea>
-        <div class="meta"><span id="join-count"></span><span id="join-who" class="expiry"></span></div>
-        <label class="field" id="join-pw-wrap" hidden><span data-i18n="pwNeeded">This invite needs a password</span>
-          <input id="join-pw" type="password" autocomplete="off" maxlength="128" />
-        </label>
-        <div class="actions">
-          <button class="btn" id="join-paste" type="button" data-i18n="paste">Paste</button>
-          <button class="btn p" id="join-go" type="button" data-i18n="joinGo">Create reply code</button>
-          <button class="btn g" data-back type="button" data-i18n="back">Back</button>
-        </div>
-        <p class="status" id="join-status" aria-live="polite"></p>
-      </div>
-      <div class="card" id="join-out-card" hidden>
-        <h2 data-i18n="replyTitle">2. Send this reply code back</h2>
-        <p class="hint" data-i18n="replyIntro">Give it to the person who invited you. The connection starts as soon as they paste it.</p>
-        <div class="shortwrap" id="join-shortwrap">
-          <output class="shortcode pending" id="join-short" aria-live="polite"></output>
-          <div class="meta"><span id="join-shortnote"></span><span id="join-out-expiry" class="expiry"></span></div>
-        </div>
-        <div class="actions">
-          <button class="btn p" id="join-copyshort" type="button"><span data-i18n="copyCode">Copy code</span></button>
-          <button class="btn" id="join-share" type="button" hidden><span data-i18n="share">Share</span></button>
-          <button class="btn g" data-back type="button" data-i18n="cancel">Cancel</button>
-        </div>
-        <details class="long" id="join-long">
-          <summary data-i18n="longShow">Long code (for the Windows / Android app)</summary>
-          <p class="hint" data-i18n="longHint">Use it with the JinjaPeer app, or if you want to connect without the code passing through any server.</p>
-          <div class="codewrap">
-            <label class="sr" for="join-out" data-i18n="replyLabel">Your reply code</label>
-            <textarea id="join-out" class="codebox" readonly rows="4" spellcheck="false" autocomplete="off"></textarea>
-            <div class="meta"><span id="join-out-count"></span></div>
-          </div>
-          <div class="actions"><button class="btn" data-copy="join-out" type="button"><span data-i18n="copyLong">Copy long code</span></button></div>
-        </details>
-        <p class="status wait" id="join-wait" aria-live="polite"></p>
-      </div>
-    </div>
-
-    <!-- LIVE -->
-    <div id="view-live" class="view" hidden>
-      <div class="notice err" id="lost" hidden role="alert">
-        <b id="lost-title"></b>
-        <span id="lost-text"></span>
-        <button class="btn p" id="lost-new" type="button" data-i18n="newConn">New connection</button>
-      </div>
-
-      <div class="card peer" id="peer-card">
-        <div class="peer-head">
-          <div>
-            <p class="eyebrow" data-i18n="connectedTo">Connected to</p>
-            <h2 id="peer-name"></h2>
-            <p class="hint mono" id="peer-meta"></p>
-          </div>
-          <button class="btn g" id="disconnect" type="button" data-i18n="disconnect">Disconnect</button>
-        </div>
-        <div class="verify">
-          <p class="eyebrow" data-i18n="verifyTitle">Verification code</p>
-          <p class="vcode mono" id="vcode" aria-label="Verification code"></p>
-          <p class="hint" data-i18n="verifyHint">Both screens must show exactly the same code. Compare it by voice or in person. If it differs, disconnect: someone may be in the middle.</p>
-        </div>
-      </div>
-
-      <div id="incoming"></div>
-
-      <div class="card" id="send-card">
-        <h2 data-i18n="sendTitle">Send files</h2>
-        <div class="drop" id="drop" tabindex="0" role="button" data-i18n-attr="aria-label:dropAria">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
-          <b data-i18n="dropTitle">Drop files or folders here</b>
-          <span data-i18n="dropSub">or use the buttons below</span>
-        </div>
-        <input id="pick-files" type="file" multiple hidden />
-        <input id="pick-folder" type="file" webkitdirectory multiple hidden />
-        <div class="actions">
-          <button class="btn" id="add-files" type="button" data-i18n="addFiles">Add files</button>
-          <button class="btn" id="add-folder" type="button" data-i18n="addFolder">Add folder</button>
-        </div>
-        <ul class="queue" id="queue" aria-live="polite"></ul>
-        <div class="actions" id="queue-actions" hidden>
-          <span class="total" id="queue-total"></span>
-          <button class="btn g" id="queue-clear" type="button" data-i18n="clearList">Clear list</button>
-          <button class="btn p" id="queue-send" type="button" data-i18n="sendNow">Send</button>
-        </div>
-      </div>
-
-      <div class="card" id="xfer-card" hidden>
-        <div class="card-head"><h2 data-i18n="xferTitle">Transfers</h2>
-          <button class="btn g sm" id="xfer-clear" type="button" data-i18n="clearDone">Clear finished</button></div>
-        <div id="xfers"></div>
-      </div>
-
-      <details class="card hist" id="hist-card">
-        <summary><h2 data-i18n="histTitle">History of this session</h2></summary>
-        <p class="hint" data-i18n="histHint">Kept only in this tab. It disappears when you close or reload the page.</p>
-        <ul id="hist" class="histlist"></ul>
-      </details>
+      <button class="btn g" data-back type="button" data-i18n="cancel">Cancel</button>
     </div>
   </section>
 
-  <section class="info" id="info">
-    <h2 data-i18n="infoHow">How it works</h2>
-    <ol class="how">
-      <li data-i18n="how1">One side creates an invite code, the other pastes it and creates a reply code.</li>
-      <li data-i18n="how2">The reply code goes back and the two devices connect directly.</li>
-      <li data-i18n="how3">Compare the verification code on both screens, then send. Either side can send and receive.</li>
-    </ol>
+  <!-- FAILED -->
+  <section id="view-fail" class="view narrow" hidden>
+    <h1 data-i18n="failTitle">Could not connect</h1>
+    <p class="lead" id="fail-text" role="alert"></p>
+    <button class="btn p big" id="fail-again" type="button"></button>
+    <button class="btn g" data-back type="button" data-i18n="back">Back</button>
+  </section>
 
-    <h2 data-i18n="infoApps">Works with the JinjaPeer apps</h2>
-    <p data-i18n="appsText">This is the same protocol (v1) as the JinjaPeer Windows and Android apps. You can send between web and app, web and web, in both directions, as the one who invites or the one who joins.</p>
+  <!-- LIVE -->
+  <section id="view-live" class="view live" hidden>
+    <div class="notice err" id="lost" hidden role="alert">
+      <b id="lost-title"></b> <span id="lost-text"></span>
+      <button class="btn p" id="lost-new" type="button" data-i18n="newConn">New connection</button>
+    </div>
+    <div class="peer-head" id="peer-card">
+      <div>
+        <h1 id="peer-name"></h1>
+        <p class="note" id="peer-meta"></p>
+      </div>
+      <button class="btn g" id="disconnect" type="button" data-i18n="disconnect">Disconnect</button>
+    </div>
+    <details class="fold verify" id="verify">
+      <summary><span data-i18n="verifyTitle">Verification code</span><b class="vcode" id="vcode"></b></summary>
+      <p class="hint" data-i18n="verifyHint"></p>
+      <p class="hint"><span data-i18n="fingerprint">Identity</span>: <span class="mono" id="peer-fp"></span></p>
+    </details>
 
-    <h2 data-i18n="infoSupport">What your browser supports</h2>
-    <ul class="support" id="support"></ul>
+    <div id="incoming"></div>
 
-    <h2 data-i18n="infoSec">Security in plain words</h2>
-    <table class="sec">
+    <div id="send-card">
+      <div class="drop" id="drop" tabindex="0" role="button" data-i18n-attr="aria-label:dropAria">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M28 6H14a4 4 0 0 0-4 4v28a4 4 0 0 0 4 4h20a4 4 0 0 0 4-4V16z"/><path d="M28 6v10h10M24 35V23M18.5 28.5 24 23l5.5 5.5"/></svg>
+        <b data-i18n="dropTitle">Choose files or drop them here</b>
+      </div>
+      <input id="pick-files" type="file" multiple hidden />
+      <input id="pick-folder" type="file" webkitdirectory multiple hidden />
+      <div class="actions mid">
+        <button class="btn" id="add-files" type="button" data-i18n="addFiles">Add files</button>
+        <button class="btn" id="add-folder" type="button" data-i18n="addFolder">Add folder</button>
+      </div>
+      <ul class="queue" id="queue" aria-live="polite"></ul>
+      <div class="actions" id="queue-actions" hidden>
+        <span class="total" id="queue-total"></span>
+        <button class="btn g" id="queue-clear" type="button" data-i18n="clearList">Clear list</button>
+        <button class="btn p" id="queue-send" type="button" data-i18n="sendNow">Send</button>
+      </div>
+    </div>
+
+    <div id="xfer-card" hidden>
+      <div class="card-head"><h2 data-i18n="xferTitle">Transfers</h2>
+        <button class="btn g" id="xfer-clear" type="button" data-i18n="clearDone">Clear finished</button></div>
+      <div id="xfers"></div>
+    </div>
+
+    <details class="fold" id="hist-card" hidden>
+      <summary data-i18n="histTitle">History of this session</summary>
+      <p class="hint" data-i18n="histHint"></p>
+      <ul id="hist" class="histlist"></ul>
+    </details>
+  </section>
+
+  <section class="info folds" id="info">
+    <details class="fold"><summary data-i18n="infoHow">How it works</summary>
+      <ol class="plain">
+        <li data-i18n="how1"></li>
+        <li data-i18n="how2"></li>
+        <li data-i18n="how3"></li>
+      </ol>
+      <p data-i18n="appsText">This is the same protocol (v1) as the JinjaPeer Windows and Android apps. You can send between web and app, web and web, in both directions, as the one who invites or the one who joins.</p>
+    </details>
+    <details class="fold"><summary data-i18n="infoSec">Security</summary>
+      <table class="sec">
       <tbody>
         <tr><th data-i18n="sec1h">Signed codes</th><td data-i18n="sec1">Every code is signed (Ed25519). If a single character is altered it is rejected.</td></tr>
         <tr><th data-i18n="sec2h">Fresh keys every time</th><td data-i18n="sec2">Each connection uses new one time keys (X25519), so old recordings cannot be opened later.</td></tr>
@@ -304,14 +245,19 @@
         <tr><th data-i18n="sec6h">You decide</th><td data-i18n="sec6">Nothing is written before you accept. File names are cleaned, nothing overwrites an existing file, nothing is opened automatically.</td></tr>
       </tbody>
     </table>
-    <h3 data-i18n="infoNet">Network note</h3>
-    <p data-i18n="netText">File data never touches a server. To find a route between two networks the browser asks public STUN servers (Google and Cloudflare) which address it appears as; this reveals your public IP address to them, like any video call does. Very strict networks may need your own TURN relay (Settings); data stays end to end encrypted even then.</p>
-    <h3 data-i18n="infoLimits">Honest limits</h3>
-    <ul class="plain">
+      <ul class="plain">
       <li data-i18n="lim1">If you do not compare the verification code and the channel you used to exchange codes is hijacked, someone in the middle is possible. Compare it.</li>
       <li data-i18n="lim2">The identity key of this browser is stored in this browser (like the app stores it on the device). Clearing site data creates a new identity.</li>
       <li data-i18n="lim3">Both pages must stay open during a transfer. Reconnecting needs new codes.</li>
     </ul>
+    </details>
+    <details class="fold"><summary data-i18n="infoNet">Network and privacy</summary>
+      <p data-i18n="netText">File data never touches a server. To find a route between two networks the browser asks public STUN servers (Google and Cloudflare) which address it appears as; this reveals your public IP address to them, like any video call does. Very strict networks may need your own TURN relay (Settings); data stays end to end encrypted even then.</p>
+      <p data-i18n="linkHint"></p>
+    </details>
+    <details class="fold"><summary data-i18n="infoSupport">What your browser supports</summary>
+      <ul class="support" id="support"></ul>
+    </details>
   </section>
 </main>
 
@@ -346,12 +292,18 @@
       <div class="row2"><input id="set-turn-user" type="text" autocomplete="off" data-i18n-attr="placeholder:turnUser,aria-label:turnUser" />
         <input id="set-turn-pass" type="password" autocomplete="off" data-i18n-attr="placeholder:turnPass,aria-label:turnPass" /></div>
     </fieldset>
+    <label class="field"><span data-i18n="validLabel">Codes stay valid for</span>
+      <select id="set-valid">
+        <option value="15" data-i18n="v15">15 minutes</option>
+        <option value="60" data-i18n="v60">1 hour</option>
+        <option value="1440" data-i18n="v1440">24 hours</option>
+      </select></label>
     <p class="hint"><span data-i18n="idLabel">Your identity</span>: <span class="mono" id="set-fp"></span></p>
     <div class="actions"><button class="btn p" id="set-save" value="save" type="submit" data-i18n="save">Save</button></div>
   </form>
 </dialog>
 
 <div id="toasts" class="toasts" aria-live="polite" role="status"></div>
-<script type="module" src="app.js?v=9"></script>
+<script type="module" src="app.js?v=10"></script>
 </body>
 </html>
