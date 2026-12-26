@@ -1,6 +1,6 @@
 /* Otomatik: tools/update_stats.py (6 saatte bir, GitHub Actions). Elle düzenleme. */
 window.BB_STATS={
- "total": 12170,
+ "total": 12174,
  "projects": 24,
  "mods": {
   "all-irons": {
@@ -11,7 +11,7 @@ window.BB_STATS={
   },
   "board-games": {
    "name": "Board Games",
-   "dl": 1679,
+   "dl": 1683,
    "created": "2026-10-16T07:48Z",
    "updated": "2026-12-12T07:57Z"
   },
@@ -151,7 +151,7 @@ window.BB_STATS={
  "unlisted": [
   "vivacity"
  ],
- "updated": "2026-12-25T20:29Z",
+ "updated": "2026-12-26T01:01Z",
  "source": "cfwidget",
  "datesAt": "2026-11-29T22:06Z"
 };
