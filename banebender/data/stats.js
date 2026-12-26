@@ -1,6 +1,6 @@
 /* Otomatik: tools/update_stats.py (6 saatte bir, GitHub Actions). Elle düzenleme. */
 window.BB_STATS={
- "total": 12174,
+ "total": 12175,
  "projects": 24,
  "mods": {
   "all-irons": {
@@ -113,7 +113,7 @@ window.BB_STATS={
   },
   "seraph": {
    "name": "Seraph",
-   "dl": 356,
+   "dl": 357,
    "created": "2026-10-05T11:03Z",
    "updated": "2026-10-24T10:11Z"
   },
@@ -151,7 +151,7 @@ window.BB_STATS={
  "unlisted": [
   "vivacity"
  ],
- "updated": "2026-12-26T01:01Z",
+ "updated": "2026-12-26T09:40Z",
  "source": "cfwidget",
  "datesAt": "2026-11-29T22:06Z"
 };
