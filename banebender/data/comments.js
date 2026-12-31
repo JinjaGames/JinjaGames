@@ -290,6 +290,20 @@ window.BB_COMMENTS={
  ],
  "seraph": [
   {
+   "id": 100224700,
+   "n": "bluesky4",
+   "t": "Wow, this mod is so much fun!! My favorite part is when it forces the game window to move! I haven’t finished it yet, but I think everyone should give it a try. I hope you’ll create something just as amazing in the future!Also, after you finish reading the scripture, killing an animal will bring up a photo of that animal in the real world. I find this mechanic really interesting. I don’t think it’s scary at all—it’s actually kind of fascinating.",
+   "d": "2026-12-31",
+   "p": false
+  },
+  {
+   "id": 100224700,
+   "n": "bluesky4",
+   "t": "Wow, this mod is so much fun!! My favorite part is when it forces the game window to move! I haven’t finished it yet, but I think everyone should give it a try. I hope you’ll create something just as amazing in the future!Also, after you finish reading the scripture, killing an animal will bring up a photo of that animal in the real world. I find this mechanic really interesting. I don’t think it’s scary at all—it’s actually kind of fascinating.",
+   "d": "2026-12-31",
+   "p": false
+  },
+  {
    "id": 8537378,
    "n": "King_SweetCorn",
    "t": "This mod is so beautiful! I made a video on this mod. I literally stopped killing animals in Minecraft because I felt bad, the psychological horror is soooooo good. For anyone reading this comment PLAY THE MOD for 2+ hours to get the full experience. The churches, Gabriel, and all The Bible verses together make it so scary and cinematic. I was honestly surprised that this mod doesn't have hundreds of thousands of downloads, it's not like The Broken Script either were it takes way too long to work. I'm genuinely scared the whole time while playing, this mod doesn't rely on jumpscares or dwellers or anything it's just actually scary. 10/10 Mod!",
