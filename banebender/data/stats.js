@@ -1,6 +1,6 @@
 /* Otomatik: tools/update_stats.py (6 saatte bir, GitHub Actions). Elle düzenleme. */
 window.BB_STATS={
- "total": 13515,
+ "total": 13532,
  "projects": 24,
  "mods": {
   "all-irons": {
@@ -71,7 +71,7 @@ window.BB_STATS={
   },
   "hearthly": {
    "name": "Hearthly",
-   "dl": 1788,
+   "dl": 1805,
    "created": "2026-10-12T12:44Z",
    "updated": "2026-10-24T21:07Z"
   },
@@ -151,7 +151,7 @@ window.BB_STATS={
  "unlisted": [
   "vivacity"
  ],
- "updated": "2027-01-02T10:07Z",
+ "updated": "2027-01-02T19:56Z",
  "source": "cfwidget",
  "datesAt": "2026-11-29T22:06Z"
 };
